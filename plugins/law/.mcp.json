@@ -1,0 +1,1 @@
+{"mcpServers":{"law":{"command":"python3","args":["${CLAUDE_PLUGIN_ROOT}/server/law_server.py"],"env":{"CASA_PLUGIN_LAW_DATA_REPO":"${CASA_PLUGIN_LAW_DATA_REPO:-}"}}}}
