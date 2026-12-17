@@ -147,3 +147,15 @@ def test_identity_requires_nonempty_identity_strings(tmp_path, key, value):
     with sqlite3.connect(path) as conn:
         conn.execute('UPDATE meta SET value=? WHERE key=?', (value, key))
     assert s.identity(path) is None
+
+
+@pytest.mark.parametrize('change', ['truncate', 'append'])
+@pytest.mark.parametrize('index', [False, True])
+def test_newer_schema_is_classified_before_file_length(tmp_path, change, index):
+    path = build_store(tmp_path)
+    with sqlite3.connect(path) as conn:
+        conn.execute("UPDATE meta SET value='2' WHERE key='schema_version'")
+    data = path.read_bytes()
+    path.write_bytes(data[:-1] if change == 'truncate' else data + b'\x00')
+    with pytest.raises(s.StoreNewer):
+        s.check_store(path, index=index)
