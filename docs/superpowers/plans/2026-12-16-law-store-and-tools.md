@@ -506,7 +506,11 @@ class OutlineRow:
 class Parsed:
     bwb_id: str; version_date: str; title: str     # title: the citeertitel's text without its meta-data, else the intitule's, else ""
     units: list[Unit]; outline: list[OutlineRow]   # both in document order
-def parse_toestand(data: bytes, *, bwb_id: str | None = None, version_date: str | None = None) -> Parsed
+def parse_toestand(data: bytes, *, bwb_id: str | None = None, version_date: str | None = None, label: str | None = None) -> Parsed
+#   label (`YYYY-MM-DD_N`), when given: the root's own identifier `bwb-ng-vast-deel` must end in `/<bwb-id>/<YYYY-MM-DD>/<N>` for the
+#   document's `bwb-id` and that label, else ParseError("another document"). All 320 sampled texts carry it in that form
+#   (`http://wetten.overheid.nl/id/BWBR0031268/2012-01-01/1`). The date alone cannot tell two versions of one day apart, and 26 of 418
+#   version lists have such a pair; whoever reads a text for a label passes the label.
 def parser_revision() -> str                       # first 16 hex of the sha256 of this module's source file
 ```
 
@@ -920,6 +924,14 @@ def test_the_document_must_be_the_one_asked_for():
     for other in (dict(bwb_id="BWBR0003045", version_date="2022-07-27"), dict(bwb_id="BWBR0046971", version_date="2022-07-28")):
         with pytest.raises(x.ParseError, match="another document"):
             x.parse_toestand(data, **other)
+    assert x.parse_toestand(data, bwb_id="BWBR0046971", label="2022-07-27_0").units
+    rule = (FIX / "policy_rule.xml").read_bytes()                      # BWBR0031268, 2012-01-01_1
+    assert x.parse_toestand(rule, bwb_id="BWBR0031268", version_date="2012-01-01", label="2012-01-01_1").units
+    for sibling in ("2012-01-01_0", "2012-01-01_11", "2012-01-02_1", "2012-01-01", "2012-01-01_x"):   # the same day's other version; not a label
+        with pytest.raises(x.ParseError, match="another document"):
+            x.parse_toestand(rule, bwb_id="BWBR0031268", version_date="2012-01-01", label=sibling)
+    with pytest.raises(x.ParseError, match="another document"):       # a root that does not say which version it is cannot be checked
+        x.parse_toestand(rule.replace(b"/id/BWBR0031268/2012-01-01/1", b"/id/BWBR0031268"), bwb_id="BWBR0031268", label="2012-01-01_1")
 
 def test_outline_is_in_document_order_with_depth():
     paths = [r.path for r in BW2.outline]
@@ -945,7 +957,7 @@ def test_every_sampled_real_text_parses_whole():
     files = sorted(Path(SAMPLE).glob("*.xml")); assert len(files) >= 200
     for f in files:
         bwb_id, label = f.stem.split("_", 1)
-        p = x.parse_toestand(f.read_bytes(), bwb_id=bwb_id, version_date=label[:10])
+        p = x.parse_toestand(f.read_bytes(), bwb_id=bwb_id, version_date=label[:10], label=label)
         assert p.units and len({u.stam_id for u in p.units}) == len(p.units), f.name
         assert all(u.number for u in p.units if u.kind == "artikel"), f.name
         for u in x.parse_toestand(with_marks(f.read_bytes(), {u.stam_id for u in p.units})).units:
@@ -1305,7 +1317,7 @@ def reset() -> None                    # forget the open store; the next current
 
 `current()` stats the installed file on every call and keeps the open `Store` only while the file's identity (inode, size, modification time in nanoseconds) is the one it opened; otherwise it lets go of it and opens the file that is there now (it does not close the old one: a call that holds it finishes on it, and the connection ends with the last reference). A plugin server runs once per agent session, so an install made by one process reaches the others at their next tool call. A tool call takes `current()` once and uses that one `Store` for its data and its source line. Opening a store reads `meta` and wants `schema_version` to be `SCHEMA_VERSION`: a later one raises `StoreNewer`, any other value `StoreError`; the server turns each into a plain answer (Task 8).
 
-`search` without `upcoming` returns the units of the version that `version_on` gives for `on` whose standing on `on` is `goed` or `started` (`bwbxml.standing`, Task 3: the store selects by text and version and lets that function decide, here and in `nothing_in_force`). With `upcoming=True` it returns what is not yet in force on `on`: units of versions that start after `on`, and units of the version that applies on `on` whose standing is `nogniet`. Units with status `vervallen` are never hits. Each whitespace-separated term is quoted for the index, double quotes removed, a trailing `*` kept as a prefix match; a query with no usable term returns no hits. An index error is reported as no hits. `find_regulations` applies `kind` and `authority` in its query, before the limit. A regulation whose `ended_on` lies before `on` has nothing in force on `on`: `search` returns none of its units and `version_on` returns None, whatever its stored versions say (a withdrawal still to come leaves an open-ended version in the store). For the same reason every `valid_to` this module gives out (in a `Hit`, a `StoredVersion`) is the stored end or the regulation's `ended_on`, whichever is earlier: nothing that reads the store shows a version applying past the regulation's last day. And a stored version that starts after `ended_on` is given out by nothing: not by `search` with `upcoming`, not by `version_on`, and `versions` leaves it out (the two official sources can differ, Task 11, and then the regulation's own list may still carry a version beyond the end the other source gives). **The store does not choose between versions.** The build works the days out from the regulation's whole list and writes each version with the days on which the list gives that version and no other (`stored_span`, Tasks 2 and 11); `check_store` refuses a store in which two versions of a regulation share a day (Task 4). So `version_on` finds at most one row, `versions` gives the rows as they are, `search` with `upcoming` announces the rows that start after `on` with their own dates, and a day that no row covers is a day for which the store holds no text. That includes a day on which the official list gives two versions: the text for it is read from the official source, where the reader can say that it chose (Task 7), and never from the store, where a hit or an unverified read could not.
+`search` without `upcoming` returns the units of the version that `version_on` gives for `on` whose standing on `on` is `goed` or `started` (`bwbxml.standing`, Task 3: the store selects by text and version and lets that function decide, here and in `nothing_in_force`). With `upcoming=True` it returns what is not yet in force on `on`: units of versions that start after `on`, and units of the version that applies on `on` whose standing is `nogniet`. Units with status `vervallen` are never hits. Each whitespace-separated term is quoted for the index, double quotes removed, a trailing `*` kept as a prefix match; a query with no usable term returns no hits. An index error is not a result: every term is quoted, so the index can only fail when the file is damaged, and `search` and `find_regulations` then raise `StoreError` ("the search index of the installed store cannot be read"), never an empty list. The server answers it as it answers a damaged store (Task 8), and `setup_law` replaces such a store (Task 9). `find_regulations` applies `kind` and `authority` in its query, before the limit. A regulation whose `ended_on` lies before `on` has nothing in force on `on`: `search` returns none of its units and `version_on` returns None, whatever its stored versions say (a withdrawal still to come leaves an open-ended version in the store). For the same reason every `valid_to` this module gives out (in a `Hit`, a `StoredVersion`) is the stored end or the regulation's `ended_on`, whichever is earlier: nothing that reads the store shows a version applying past the regulation's last day. And a stored version that starts after `ended_on` is given out by nothing: not by `search` with `upcoming`, not by `version_on`, and `versions` leaves it out (the two official sources can differ, Task 11, and then the regulation's own list may still carry a version beyond the end the other source gives). **The store does not choose between versions.** The build works the days out from the regulation's whole list and writes each version with the days on which the list gives that version and no other (`stored_span`, Tasks 2 and 11); `check_store` refuses a store in which two versions of a regulation share a day (Task 4). So `version_on` finds at most one row, `versions` gives the rows as they are, `search` with `upcoming` announces the rows that start after `on` with their own dates, and a day that no row covers is a day for which the store holds no text. That includes a day on which the official list gives two versions: the text for it is read from the official source, where the reader can say that it chose (Task 7), and never from the store, where a hit or an unverified read could not.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -1342,6 +1354,14 @@ def test_upcoming_versions_are_separate(tmp_path):
 @pytest.mark.parametrize("query", ['"', 'NEAR(', 'a OR', '*', '', 'art. 2:216 "BW"', "col:x", "ré-sumé"])
 def test_odd_queries_never_raise(store, query):
     assert isinstance(store.search(query, on=ON), list)
+
+def test_a_broken_index_is_an_error_and_not_an_empty_result(tmp_path):
+    path = build_store(tmp_path); assert Store(path).search("rechtspersoonlijkheid", on=ON)
+    conn = sqlite3.connect(path); conn.execute("DELETE FROM unit_fts_data"); conn.commit(); conn.close()   # the index's own pages, gone
+    with pytest.raises(schema.StoreError, match="search index"):
+        Store(path).search("rechtspersoonlijkheid", on=ON)
+    with pytest.raises(schema.StoreError, match="search index"):
+        Store(path).find_regulations("Burgerlijk Wetboek")
 
 def test_find_regulation_by_title_or_abbreviation(store):
     assert store.find_regulations("BW2")[0].bwb_id == "BWBR0003045"
@@ -1487,7 +1507,7 @@ Both return the text shown to the model, without the store's source line (Task 8
    - `withdrawn`: "<title> was withdrawn with effect from <work.ends>" followed by "; its last day was <last_day>" when the selection gives one, else "; the last text the official list holds of it ends on <last_to>" when it lists a visible version, else "; the official list holds no text of it", then ". Nothing of it applies on <on>.", then the lines of `facts(work, on)` (Task 2), which carry the day of a withdrawal that works back: "(Withdrawn on <work.withdrawn>, with effect back to and including <work.works_back_to>.)" The date is the regulation's own, so a withdrawn regulation whose last listed version is still open-ended is not read as in force.
    - `no_text`: "the official source has no text of <title> for <on>. The versions it lists cover <first_from> to <last_to or "open">." (or "It lists no version." when there is none), then only what the list itself says: the lines of `facts(work, on)` (Task 2), "It is withdrawn with effect from <work.ends>." when it gives a withdrawal, and always "This does not say whether it applied on <on>."
    - `in_force` with `has_xml` false: "the official source lists version <label> for <on> but offers no text for it", then the lines of `facts(work, on)`, for both tools.
-   - `in_force` otherwise: the text comes from the store when `store.versions` has that label **with the same `fingerprint`** and the store was written by this specialist's parser (`store.info.parser_revision == bwbxml.parser_revision()`); if not, `fetch_version`, then `parse_toestand(text.data, bwb_id=<regulation>, version_date=<the label's date>)`. A failure of that live read returns "the version of <label> could not be read from the official source: <reason>" and no text. So after an upgrade that corrects the parser, a store written by the old one is no longer the source of a verified answer: every read is made from the official text until the rebuilt snapshot is installed. When `others` is not empty the result carries "Note: the official list gives more than one version for <on> and does not say which one applies. This is <label>, taken by a fixed rule (the one visible from the latest day, then the one valid from the latest day, then the highest label). Also listed: <labels>."
+   - `in_force` otherwise: the text comes from the store when `store.versions` has that label **with the same `fingerprint`** and the store was written by this specialist's parser (`store.info.parser_revision == bwbxml.parser_revision()`); if not, `fetch_version`, then `parse_toestand(text.data, bwb_id=<regulation>, version_date=<the label's date>, label=<label>)` (so the text of the same day's other version, served in its place, is refused; in the tests a document served for a label carries that label in its root, as real ones do, and a helper that rewrites a fixture's date rewrites the root's identifier with it). A failure of that live read returns "the version of <label> could not be read from the official source: <reason>" and no text. So after an upgrade that corrects the parser, a store written by the old one is no longer the source of a verified answer: every read is made from the official text until the rebuilt snapshot is installed. When `others` is not empty the result carries "Note: the official list gives more than one version for <on> and does not say which one applies. This is <label>, taken by a fixed rule (the one visible from the latest day, then the one valid from the latest day, then the highest label). Also listed: <labels>."
 4. **Unverified path** (`OfficialError` or `ManifestError` in step 2). If the store has no row for the regulation: "could not reach the official source, and this regulation is not in the store". If `store.version_on(regulation, on)` is a version with an empty `text_sha512`: "could not reach the official source; the snapshot holds version <label> for <on> without its text (the official source offered none when the snapshot was made), so nothing can be said about its provisions", for both tools and before any provision is looked up. If it is a version with text: its units, and when the store was written by another parser than this specialist's the result also carries "Note: this text was rendered by an earlier version of the specialist and could not be read again from the official source; run update_law." If not, and the regulation's `ended_on` is before `on`: "according to the snapshot, <title> ended on <ended_on> at the latest" (the snapshot's end date of a regulation that has ended comes from the list of regulations, which does not say when a withdrawal works back to an earlier day). If the store holds no version of it at all (an ended regulation keeps only its row): "could not reach the official source; the store holds no text of <title>, which ended on <ended_on> at the latest according to the snapshot, so nothing can be said about <on>" (without the clause about its end when the row has none). Otherwise: "could not reach the official source; the store holds no version of <title> for <on> (it holds <first stored valid_from> to <last stored valid_to or open>), so nothing can be said about that date". Every outcome of this path ends with the `NOT VERIFIED` line of step 9, and none of them states when the regulation first applied.
 5. A header printed above text uses the same `<title>` rule; for a regulation read live that is `Parsed.title`, or the identifier when that is empty.
 6. The unit. By `stam_id`: the unit with that identity in this version; if absent, "this provision (stam <id>) does not exist in the version of <label>". By `article`: the units whose `number` equals it (for a policy rule that is a division's number, "3.1"). None: "no article <n> in the version of <label>". More than one: list each candidate with its path, heading and `stam_id`, and return no text. One: that unit.
@@ -1532,7 +1552,7 @@ def test_same_label_with_a_changed_list_entry_is_read_live(store, serving):
 def test_two_labels_for_one_start_date_uses_the_view_valid_today(store, serving):
     asked = serving({MANIFEST: manifest_rows([("2011-07-01_0", "2011-07-01", "2011-12-31", "2011-07-01", "2011-12-31"),
                                              ("2011-07-01_1", "2011-07-01", "2011-12-31", "2012-01-01", "9999-12-31")]),
-                     version_url("2011-07-01_1"): xml_2012_excerpt(version_date="2011-07-01")})
+                     version_url("2011-07-01_1"): xml_2012_excerpt(label="2011-07-01_1")})
     out = art(store, article="1", on=date(2011, 8, 1))
     assert asked[-1].endswith("BWBR0003045_2011-07-01_1.xml")
     assert "bezitten rechtspersoonlijkheid" in out and "version 2011-07-01_1, applies 2011-07-01 to 2011-12-31" in out
@@ -1665,7 +1685,7 @@ def test_a_version_that_applies_before_the_regulation_took_effect_is_read_from_t
 def test_two_listed_versions_for_one_date_are_named(store, serving):
     serving({MANIFEST: manifest_rows([("2019-11-12_1", "2019-11-12", "2020-06-03", "2020-06-04", "9999-12-31"),
                                       ("2019-12-11_0", "2019-12-11", "9999-12-31", "2019-12-11", "9999-12-31")]),
-             version_url("2019-11-12_1"): xml_2012_excerpt(version_date="2019-11-12")})
+             version_url("2019-11-12_1"): xml_2012_excerpt(label="2019-11-12_1")})
     out = art(store, article="1", on=date(2020, 1, 15))
     assert "version 2019-11-12_1" in out and "more than one version for 2020-01-15 and does not say which one applies" in out
     assert "Also listed: 2019-12-11_0" in out and "published last" not in out
@@ -1939,6 +1959,8 @@ Copy the loop of `casa-specialist-mtg/plugins/mtg/server/mtg_server.py` (`main`,
 | `update_law` | none required; `install` boolean |
 | `setup_law` | none |
 
+Every `search_law` result carries, as the line before the source line, `SEARCH_NOTE = "Search reads the local snapshot: nothing here is checked against the official list today, and what is missing here may still exist. Read a provision with get_article or get_regulation to check it."` A search answers from the snapshot alone, so the dates on a hit are the snapshot's and an empty result is no statement about the law; the note says so every time, hits or none.
+
 `search_law` prints first "Regulations by name:" (from `find_regulations` with the same `kind` and `authority`, at most 5, each `bwb_id | title | kind | abbreviations | "ended by <date>" when its last day is past (for an ended regulation the date is the latest it can be), "ends <date>" when it is still to come | "no provision in force on <date>" when `store.nothing_in_force` says so for the date searched`), then "Provisions:" (each `bwb_id | title | unit label | heading | stam <id> | version <label>, applies <from> to <to or open> | snippet`, the heading field left out when the unit has none, the end being the store's and so never later than the regulation's last day); a hit with `images` carries ` | HAS AN IMAGE: TEXT INCOMPLETE` before the snippet (a snippet shows a few words, so the mark in the text may not be among them); a hit with `inside` carries ` | STANDS INSIDE ANOTHER PROVISION (stam <id>): READ THAT ONE FIRST` there, for the same reason; a hit with a `spent_on` carries ` | REGULATION MATERIALLY SPENT SINCE <date>` there, or ` | REGULATION MATERIALLY SPENT FROM <date>` when that day is after the date searched, and a name row carries "materially spent since <date>" ("materially spent from <date>" when that day is still to come); a hit whose standing on the date searched (`bwbxml.standing`) is `nogniet` carries ` | NOT YET IN FORCE` before the snippet, with `, STARTS <in_force_from>` when the file gives that day, one whose standing is `started` carries ` | MARKED NOT YET IN FORCE IN THIS TEXT, WHICH GIVES <in_force_from> AS ITS START`, and a hit from a version that starts after the date carries ` | APPLIES FROM <from>`. `law_info` prints the snapshot date, when it was built, the numbers of regulations, versions and units, and the official host texts are checked against. With no store installed: "the law store is not installed; ask for setup_law". With an installed file of a later schema (`StoreNewer`): "the installed law store was written by a newer version of the specialist; update the specialist". With one that is not a sound store: "the installed law store is damaged; ask for setup_law". With one that could not be read: "the law store could not be read: <reason>". None of the three is a tool error. A `date` that is not a real calendar date returns "date must be YYYY-MM-DD". Every result ends with the source line `law_store: snapshot <snapshot_date>, built <built_at>` taken from the `Store` object the result was computed with, followed by `; rendered by an earlier version of the specialist: run update_law` when that store's `parser_revision` is not this specialist's (search results and snippets come from that rendering), or `law_store: not installed`; when the snapshot is more than 21 days older than today the line ends with `; OLDER THAN THREE WEEKS`. `plugin.json`: `casa.setupTool` is `setup_law`; `casa.resultContract` version 1 lists the five other tools as `{"result": "safe"}`; `casa.provides_tools` lists all six served names. `.mcp.json` starts `python3 ${CLAUDE_PLUGIN_ROOT}/server/law_server.py` with env `CASA_PLUGIN_LAW_DATA_REPO: "${CASA_PLUGIN_LAW_DATA_REPO:-}"`. The server puts its own directory first on `sys.path`.
 
 - [ ] **Step 1: Write the failing tests**
@@ -1967,6 +1989,9 @@ def test_search_result_ends_with_the_source_line(installed):
     out = text("search_law", query="rechtspersoonlijkheid")
     assert "Provisions:" in out and "stam 2918683" in out
     assert out.splitlines()[-1] == "law_store: snapshot 2026-12-14, built 2026-12-14T03:00:00Z"
+    assert out.splitlines()[-2].startswith("Search reads the local snapshot:")
+    nothing = text("search_law", query="zzzgeenwoord")                    # no hit: the same two closing lines, and no claim that nothing exists
+    assert nothing.splitlines()[-2].startswith("Search reads the local snapshot:") and nothing.splitlines()[-1].startswith("law_store: snapshot")
 
 def test_regulations_by_name_come_first(installed):
     out = text("search_law", query="BW2")
@@ -2052,6 +2077,11 @@ def test_a_store_of_a_later_schema_and_a_damaged_one_get_a_plain_answer(installe
     (installed / "law.sqlite").write_bytes(b"<html>")
     assert "damaged; ask for setup_law" in text("law_info")
 
+def test_a_store_whose_index_broke_gets_the_same_plain_answer_from_a_search(installed):
+    conn = sqlite3.connect(installed / "law.sqlite"); conn.execute("DELETE FROM unit_fts_data"); conn.commit(); conn.close()
+    out = text("search_law", query="rechtspersoonlijkheid")            # a StoreError raised inside the call, not at opening
+    assert "damaged; ask for setup_law" in out and "Provisions:" not in out
+
 @pytest.mark.parametrize("d", ["2026-02-30", "16-12-2026", "yesterday"])
 def test_bad_date(installed, d):
     assert "date must be YYYY-MM-DD" in text("get_article", regulation="BWBR0003045", article="1", date=d)
@@ -2085,7 +2115,7 @@ def test_contract_lists_every_tool_but_the_setup_tool():
 
 ```python
 DEFAULT_REPO = "bonzanni/casa-law-data"; ENV_REPO = "CASA_PLUGIN_LAW_DATA_REPO"
-ASSET_NAME = "law.sqlite.xz"; MANIFEST_NAME = "manifest.json"; LOCK_NAME = "law.install.lock"
+ASSET_NAME = "law.sqlite.xz"; MANIFEST_NAME = "manifest.json"; LOCK_NAME = "law.install.lock"; STAGING_PREFIX = "law.staging."; DIGEST_NAME = "law.sqlite.sha256"
 MAX_DOWNLOAD_BYTES = 1536 * 1024 * 1024; MAX_STORE_BYTES = 4 * 1024 ** 3
 DOWNLOAD_TIMEOUT_S = 900.0; SOCKET_TIMEOUT_S = 30.0; MAX_JSON_BYTES = 4 * 1024 * 1024
 class InstallError(Exception): ...
@@ -2093,32 +2123,43 @@ class InstallError(Exception): ...
 class Release:
     tag: str; asset_url: str; asset_sha256: str; manifest: dict
 def latest_release(repo: str) -> Release           # GitHub API: latest release, its two assets, the asset's published digest
-def installed(data_dir: Path) -> StoreInfo | None  # read-only check_store on the installed file; None when there is none or
+def installed(data_dir: Path, *, deep: bool = False) -> StoreInfo | None  # read-only check_store on the installed file; None when there is none or
                                                    # it raises StoreError; StoreNewer and StoreUnreadable are not caught here
+                                                   # deep=True looks harder, and what it finds is damage like any other (None). It asks first whether the
+                                                   # file is still the one that was installed: its sha256 must equal the one kept beside it in DIGEST_NAME
+                                                   # (step 9); no such file, or another digest, is damage WHATEVER the file says of itself, a later schema
+                                                   # included. Only a file whose digest matches is then given to check_store, so StoreNewer is raised only
+                                                   # for a store some specialist really installed. It reads the whole file and it holds the install lock
+                                                   # while it looks (identity and digest are then of one file; InstallError "another install is running"
+                                                   # when the lock is held). `setup`, `update` when asked to install, and step 8 of `install_store` ask
+                                                   # for it; step 8 already holds the lock and uses the same look through a private function that does
+                                                   # not take it again. `update`'s plain report and the reader's every call take the quick look
 def install_store(release: Release, data_dir: Path) -> str
-def setup(args: dict, data_dir: Path) -> str       # casa.setupTool: keeps a sound installed store, or one of a later schema; else installs the latest
+def setup(args: dict, data_dir: Path) -> str       # casa.setupTool: keeps an installed store that `installed(data_dir, deep=True)` calls sound, or one of
+                                                   # a later schema that is byte for byte as it was installed; else installs the latest. `setup_law` is what a person is sent to when a store reads
+                                                   # as damaged, so it is the one that looks harder
 def update(args: dict, data_dir: Path) -> str      # reports; installs when args["install"] is true
 def _urlopen(request, timeout)                     # the single network point of this module
 ```
 
-There is one installed artefact, `law.sqlite`, and no record beside it: what is installed is read from the store's own `meta` (`snapshot_date`, `built_at`). `update` compares the published manifest's `built_at` with `installed()`: equal is "up to date", later is "a newer snapshot is published", unless that release's `snapshot_date` is earlier than the installed one, which `update` reports as "the latest release describes an earlier day than the installed snapshot; not installed". So the only change to what is installed is one `os.replace`.
+There is one installed artefact, `law.sqlite`: what is installed is read from the store's own `meta` (`snapshot_date`, `built_at`), never from a record beside it. The one file beside it, `law.sqlite.sha256`, holds the digest the store had when it was installed and is used for one thing only, the harder look: when it is missing or names another digest the store counts as damaged and is replaced by a download, so a wrong or stale digest file can cost a download and can never make a store look sound or newer. `update` compares the published manifest's `built_at` with `installed()`, read with `deep=True` when `args["install"]` is true (whoever asks for an install gets the harder look, and a store it calls damaged counts as none installed, so the install repairs it; the plain report stays quick): equal is "up to date", later is "a newer snapshot is published", unless that release's `snapshot_date` is earlier than the installed one, which `update` reports as "the latest release describes an earlier day than the installed snapshot; not installed". So the only change to what is installed is one `os.replace`.
 
 Published `manifest.json` (written by Task 12): `schema_version`, `snapshot_date`, `built_at`, `inventory_date`, `store_sha256`, `store_bytes`, `asset_sha256`, `asset_bytes`, `counts` (`regulations`, `versions`, `units`), `lawcore_ref`, `parser_revision`, `swept`, `texts_fetched`, `removed`, `digest_unchecked`, `without_text`, `disagreements`.
 
 `install_store`, in order, each failure an `InstallError` that leaves the installed store untouched:
 
-1. Take an exclusive, non-blocking `fcntl.flock` on `law.install.lock` in `data_dir`; if it is held: "another install is running". Everything below happens with the lock held, and it is released in every case.
+1. Create `data_dir` when it is absent (`mkdir(parents=True, exist_ok=True)`: without `CLAUDE_PLUGIN_DATA` it is a folder nothing else makes). Take an exclusive, non-blocking `fcntl.flock` on `law.install.lock` in `data_dir`; if it is held: "another install is running". Everything below happens with the lock held, and it is released in every case. With the lock held, remove every directory in `data_dir` whose name starts with `STAGING_PREFIX`: an install that was killed could not remove its own, and whoever holds the lock is the only install running.
 2. `manifest["schema_version"] == SCHEMA_VERSION`, else "this snapshot needs a newer version of the specialist".
 3. `asset_bytes <= MAX_DOWNLOAD_BYTES` and `store_bytes <= MAX_STORE_BYTES`; free space in `data_dir` at least `asset_bytes + store_bytes + 64 MiB`.
 4. The release's published digest equals `manifest["asset_sha256"]`.
-5. Download to a temporary directory created inside `data_dir`; https on every hop, at most 5 redirects; the byte cap and the deadline are checked per chunk; the sha256 of what arrived equals `asset_sha256`.
+5. Download to a temporary directory created inside `data_dir`, its name starting with `STAGING_PREFIX`; https on every hop, at most 5 redirects; the body is read with `read1`, so the byte cap and the deadline are checked after every read from the socket (a `read(n)` waits until it has all `n` bytes, and a server that sends a byte now and then, each within the socket timeout, would hold the lock far past the deadline); the sha256 of what arrived equals `asset_sha256`.
 6. Decompress with `lzma` as a stream to a file in the same temporary directory, stopping with an error past `store_bytes`; the sha256 of the result equals `store_sha256`.
 7. `check_store(result, index=True)`; its counts, `snapshot_date` and `built_at` equal the manifest's; then the sha256 of the file is taken again and must still equal `store_sha256`.
-8. Read `installed(data_dir)` now, inside the lock and after the download: the new `built_at` must be later than the installed store's ("not newer than the installed snapshot"). Two snapshots of one day are ordered by it too. Its `snapshot_date` must also not be earlier than the installed store's: a release built later for an earlier day is refused ("release <tag> describes an earlier day than the installed snapshot") and nothing is replaced. A store of an older schema reads as unsound to this specialist, but it still says what it is: when `check_store` raises `StoreError` and `schema.identity` gives an older `schema_version`, the same two comparisons are made with its `snapshot_date` and `built_at`, and a release that is not newer than it is refused in the same words. Such a store is replaced only by something newer. An unsound file of this specialist's own schema, or one without an identity, is replaced. No installed file, or one that `check_store` finds unsound, is replaced. An installed file that could not be read (`StoreUnreadable`) is no verdict: the install stops with "could not read the installed store: <reason>" and replaces nothing. An installed file of a later schema (`StoreNewer`) belongs to a newer specialist and is never replaced: "the installed store was written by a newer version of the specialist; update the specialist". That holds too when this process fetched its release before the newer store appeared. `setup` and `update` answer with the same sentence and install nothing.
-9. `os.fsync` the staged file (a failure is an `InstallError`, nothing replaced); `os.replace` onto `law.sqlite`; `os.fsync` the directory, and if that fails the result says "installed the snapshot of <date>; the folder could not be synced: <reason>". Then `store.reset()`, which runs whether or not the replace raised. Other server processes that have the old file open keep a working file (the rename leaves it readable) and move to the new one at their next tool call, by the check in `store.current()` (Task 6).
+8. Take the harder look of `installed(data_dir, deep=True)` now, inside the lock this install already holds and after the download (the same harder look `setup` takes, so a store that `setup` found damaged is damaged here too and the very snapshot it came from can repair it): the new `built_at` must be later than the installed store's ("not newer than the installed snapshot"). Two snapshots of one day are ordered by it too. Its `snapshot_date` must also not be earlier than the installed store's: a release built later for an earlier day is refused ("release <tag> describes an earlier day than the installed snapshot") and nothing is replaced. A store of an older schema reads as unsound to this specialist, but it still says what it is: when `check_store` raises `StoreError` and `schema.identity` gives an older `schema_version`, the same two comparisons are made with its `snapshot_date` and `built_at`, and a release that is not newer than it is refused in the same words. Such a store is replaced only by something newer. An unsound file of this specialist's own schema, or one without an identity, is replaced: it serves nothing, and a sound snapshot that says its own date is better than none. When such a file still gives an identity (`schema.identity`) and the release is older than it by either comparison, the result says so after its usual sentence: "; this is older than the damaged store it replaced (snapshot of <date>)". No installed file, or one that `check_store` finds unsound, is replaced. An installed file that could not be read (`StoreUnreadable`) is no verdict: the install stops with "could not read the installed store: <reason>" and replaces nothing. An installed file of a later schema (`StoreNewer`) belongs to a newer specialist and is never replaced: "the installed store was written by a newer version of the specialist; update the specialist". That holds too when this process fetched its release before the newer store appeared. `setup` and `update` answer with the same sentence and install nothing.
+9. `os.fsync` the staged file (a failure is an `InstallError`, nothing replaced); `os.replace` onto `law.sqlite`; then write `store_sha256` to `law.sqlite.sha256` (a temporary file in the staging directory, renamed onto it; a crash between the two renames leaves the new store beside the old digest, which the harder look reads as damage and the next `setup` repairs with one more download); `os.fsync` the directory, and if that fails the result says "installed the snapshot of <date>; the folder could not be synced: <reason>". Then `store.reset()`, which runs whether or not the replace raised. Other server processes that have the old file open keep a working file (the rename leaves it readable) and move to the new one at their next tool call, by the check in `store.current()` (Task 6).
 10. The temporary directory is removed in every case.
 
-Copy the transport of `casa-specialist-mtg/plugins/mtg/server/setup_corpus.py` (`_NoRedirect`, `_https_host`, `_open_asset`, `_download`, `get_json`, `published_sha256`) without its token handling: the data repository is public.
+Copy the transport of `casa-specialist-mtg/plugins/mtg/server/setup_corpus.py` (`_NoRedirect`, `_https_host`, `_open_asset`, `_download`, `get_json`, `published_sha256`) without its token handling: the data repository is public. One change to it: its `_download` reads with `read(65536)`; here the loop reads with `read1(65536)` (step 5).
 
 - [ ] **Step 1: Design-attack round before any code of this task.** Brief Astra (`high`, timeout raised) and Terra (`medium`) with this task's text and `setup_corpus.py` as the reference, asking for a sequence of events in which the installed store ends up unusable, older, or different from what its source line says, while `update_law` reported success or the server kept answering. Fold findings into this task before Step 2; a finding that changes the mechanism gets a second round.
 - [ ] **Step 2: Write the failing tests**
@@ -2130,7 +2171,7 @@ def test_first_install(data_dir, published):
     rel, _ = published()
     assert "installed the snapshot of 2026-12-14" in inst.install_store(rel, data_dir)
     assert inst.installed(data_dir).built_at == rel.manifest["built_at"]
-    assert sorted(p.name for p in data_dir.iterdir()) == ["law.install.lock", "law.sqlite"]
+    assert sorted(p.name for p in data_dir.iterdir()) == ["law.install.lock", "law.sqlite", "law.sqlite.sha256"]
 
 @pytest.mark.parametrize("override, message", [
     (dict(schema_version=2), "newer version of the specialist"),
@@ -2148,20 +2189,47 @@ def test_a_snapshot_that_fails_a_check_is_refused_and_the_old_store_stays(data_d
     with pytest.raises(inst.InstallError, match=message):
         inst.install_store(bad, data_dir)
     assert (data_dir / "law.sqlite").read_bytes() == before
-    assert sorted(p.name for p in data_dir.iterdir()) == ["law.install.lock", "law.sqlite"]
+    assert sorted(p.name for p in data_dir.iterdir()) == ["law.install.lock", "law.sqlite", "law.sqlite.sha256"]
 
-@pytest.mark.parametrize("failure", ["cut_after_half", "stall", "http_500", "redirect_to_http",
+@pytest.mark.parametrize("failure", ["cut_after_half", "stall", "trickle", "http_500", "redirect_to_http",
                                      "disk_full_on_write", "disk_full_on_decompress", "replace_raises"])
 def test_any_failure_leaves_the_old_store_served(data_dir, published, failure, monkeypatch):
+    # "trickle": the body arrives one byte at a time, each well inside the socket timeout, and never ends
     old, _ = published(snapshot_date="2026-12-07"); inst.install_store(old, data_dir)
     before = (data_dir / "law.sqlite").read_bytes()
+    held = store_mod.current(); found = held.search("rechtspersoonlijkheid", on=date(2026, 12, 7))   # a reader opened before the failure
     new, transport = published(snapshot_date="2026-12-14"); transport.fail(failure, monkeypatch)
-    monkeypatch.setattr(inst, "DOWNLOAD_TIMEOUT_S", 0.5)
+    monkeypatch.setattr(inst, "DOWNLOAD_TIMEOUT_S", 0.5); started = time.monotonic()
     with pytest.raises(inst.InstallError):
         inst.install_store(new, data_dir)
+    assert time.monotonic() - started < 5                                  # the deadline ends a download that only trickles
     assert (data_dir / "law.sqlite").read_bytes() == before
+    assert held.search("rechtspersoonlijkheid", on=date(2026, 12, 7)) == found and found  # the reader that was open keeps answering
     assert store_mod.current().info.snapshot_date == "2026-12-07"
     store_mod.reset(); assert store_mod.current().info.snapshot_date == "2026-12-07"      # and after a restart
+
+def test_the_first_install_makes_the_data_folder(tmp_path, published):
+    rel, _ = published(); fresh = tmp_path / "not" / "there" / "yet"
+    assert "installed the snapshot of 2026-12-14" in inst.install_store(rel, fresh)
+    assert inst.installed(fresh).built_at == rel.manifest["built_at"]
+
+def test_what_a_killed_install_left_is_removed_by_the_next(data_dir, published, monkeypatch):
+    left = data_dir / (inst.STAGING_PREFIX + "killed"); left.mkdir(parents=True); (left / "law.sqlite").write_bytes(b"x" * 4096)
+    other = data_dir / "not-ours"; other.mkdir()
+    rel, transport = published(); transport.fail("http_500", monkeypatch)
+    with pytest.raises(inst.InstallError):
+        inst.install_store(rel, data_dir)                                  # removed even when this install fails later
+    assert not left.exists() and other.exists()
+
+def test_a_damaged_store_replaced_by_an_older_snapshot_is_said(data_dir, published, damage):
+    new, _ = published(snapshot_date="2026-12-21"); inst.install_store(new, data_dir)
+    damage(data_dir / "law.sqlite")        # helper: zeroes a table page; schema.identity still reads, check_store raises StoreError
+    assert inst.installed(data_dir) is None
+    old, _ = published(snapshot_date="2026-12-14")
+    out = inst.install_store(old, data_dir)
+    assert "installed the snapshot of 2026-12-14" in out and "older than the damaged store it replaced (snapshot of 2026-12-21)" in out
+    damage(data_dir / "law.sqlite")                                        # the installed 2026-12-14 store, damaged in turn
+    assert "older than" not in inst.install_store(old, data_dir)           # the very same snapshot repairs it, without the remark
 
 def test_what_is_installed_is_what_the_file_says_after_a_restart(data_dir, published):
     a, _ = published(snapshot_date="2026-12-07"); inst.install_store(a, data_dir)
@@ -2212,8 +2280,9 @@ def test_a_release_built_later_for_an_earlier_day_is_not_installed(data_dir, pub
 
 def test_a_newer_store_of_an_older_schema_is_not_replaced_by_a_release_fetched_before_it(data_dir, published):
     mine, slow = published(snapshot_date="2026-12-16", built_at="2026-12-16T10:00:00Z")      # resolved by this specialist
-    slow.before_download(lambda: replace_store(data_dir, snapshot_date="2026-12-21", built_at="2026-12-21T03:00:05Z", schema_version=0))
-    #   meanwhile a process of the previous specialist installs a later snapshot, in its older schema
+    slow.before_download(lambda: replace_store(data_dir, snapshot_date="2026-12-21", built_at="2026-12-21T03:00:05Z", schema_version=0, digest=True))
+    #   meanwhile a process of the previous specialist installs a later snapshot, in its older schema. `digest=True`: the helper leaves the
+    #   digest file beside the store, as an install does; without it the store would read as damaged, which other tests cover
     with pytest.raises(inst.InstallError, match="not newer than the installed snapshot"):
         inst.install_store(mine, data_dir)
     assert schema.identity(data_dir / "law.sqlite") == (0, "2026-12-21", "2026-12-21T03:00:05Z")
@@ -2222,7 +2291,7 @@ def test_a_newer_store_of_an_older_schema_is_not_replaced_by_a_release_fetched_b
 
 def test_an_older_specialist_does_not_replace_a_store_written_for_a_newer_one(data_dir, published):
     mine, slow = published(snapshot_date="2026-12-14")                 # resolved by a process of this, older, specialist
-    slow.before_download(lambda: replace_store(data_dir, snapshot_date="2026-12-21", schema_version=2))   # an upgraded process installs meanwhile
+    slow.before_download(lambda: replace_store(data_dir, snapshot_date="2026-12-21", schema_version=2, digest=True))   # an upgraded process installs meanwhile
     with pytest.raises(inst.InstallError, match="newer version of the specialist"):
         inst.install_store(mine, data_dir)
     assert stored_meta(data_dir, "schema_version") == "2"              # helper: reads one meta value of the installed file
@@ -2233,9 +2302,10 @@ def test_the_staged_file_is_synced_before_the_rename_and_the_folder_after(data_d
     order = []
     real_fsync, real_replace = os.fsync, os.replace
     monkeypatch.setattr(os, "fsync", lambda fd: (order.append("fsync:" + kind_of(fd)), real_fsync(fd))[1])   # helper: "file" or "dir"
-    monkeypatch.setattr(os, "replace", lambda a, b: (order.append("replace"), real_replace(a, b))[1])
+    monkeypatch.setattr(os, "replace", lambda a, b: (order.append("replace:" + Path(b).name), real_replace(a, b))[1])
     rel, _ = published(); inst.install_store(rel, data_dir)
-    assert order[-3:] == ["fsync:file", "replace", "fsync:dir"]
+    assert order.index("fsync:file") < order.index("replace:law.sqlite") < order.index("replace:law.sqlite.sha256")
+    assert order[-1] == "fsync:dir" and order.count("replace:law.sqlite") == 1
 
 def test_a_second_install_at_the_same_time_is_refused(data_dir, published):
     rel, transport = published(snapshot_date="2026-12-14")
@@ -2247,7 +2317,7 @@ def test_a_second_install_at_the_same_time_is_refused(data_dir, published):
 def test_the_age_check_uses_what_is_installed_at_commit_time(data_dir, published):
     base, _ = published(snapshot_date="2026-12-07"); inst.install_store(base, data_dir)
     older, slow = published(snapshot_date="2026-12-14")
-    slow.before_download(lambda: replace_store(data_dir, snapshot_date="2026-12-21"))   # a newer store appears meanwhile
+    slow.before_download(lambda: replace_store(data_dir, snapshot_date="2026-12-21", digest=True))   # a newer store appears meanwhile
     with pytest.raises(inst.InstallError, match="not newer"):
         inst.install_store(older, data_dir)
     assert inst.installed(data_dir).snapshot_date == "2026-12-21"
@@ -2271,6 +2341,48 @@ def test_setup_keeps_a_sound_store_without_network_and_replaces_a_damaged_one(da
         assert "kept" in inst.setup({}, data_dir)
     (data_dir / "law.sqlite").write_bytes(b"damaged"); latest(rel)
     assert "installed the snapshot of 2026-12-14" in inst.setup({}, data_dir)
+    conn = sqlite3.connect(data_dir / "law.sqlite"); conn.execute("DELETE FROM unit_fts_data"); conn.commit(); conn.close()
+    assert inst.installed(data_dir) is not None                            # the quick look still calls it sound
+    assert inst.installed(data_dir, deep=True) is None                     # the harder look does not
+    assert "up to date" in inst.update({}, data_dir)                       # the plain report takes the quick look
+    assert "installed the snapshot of 2026-12-14" in inst.update({"install": True}, data_dir)   # asked to install, update repairs it
+    assert store_mod.current().search("rechtspersoonlijkheid", on=date(2026, 12, 14))
+    conn = sqlite3.connect(data_dir / "law.sqlite"); conn.execute("DELETE FROM unit_fts_data"); conn.commit(); conn.close()
+    assert "installed the snapshot of 2026-12-14" in inst.setup({}, data_dir)   # and so does setup, with the very same snapshot
+    assert store_mod.current().search("rechtspersoonlijkheid", on=date(2026, 12, 14))
+
+def test_the_harder_look_takes_any_changed_byte_and_a_missing_digest_for_damage(data_dir, published, latest):
+    rel, _ = published(); inst.install_store(rel, data_dir); latest(rel)
+    assert inst.installed(data_dir, deep=True) is not None
+    conn = sqlite3.connect(data_dir / "law.sqlite")                        # one provision's text changed, nothing SQLite would notice
+    conn.execute("UPDATE unit SET text = text || ' ' WHERE id = (SELECT min(id) FROM unit)"); conn.commit(); conn.close()
+    assert inst.installed(data_dir, deep=True) is None
+    assert "installed the snapshot of 2026-12-14" in inst.setup({}, data_dir) and inst.installed(data_dir, deep=True) is not None
+    (data_dir / inst.DIGEST_NAME).unlink()                                 # as after a crash between the two renames
+    assert inst.installed(data_dir) is not None and inst.installed(data_dir, deep=True) is None
+    assert "installed the snapshot of 2026-12-14" in inst.setup({}, data_dir) and inst.installed(data_dir, deep=True) is not None
+    (data_dir / inst.DIGEST_NAME).write_text("0" * 64)                     # a digest file that names something else
+    assert inst.installed(data_dir, deep=True) is None
+
+def test_a_store_that_calls_itself_newer_is_kept_only_when_it_is_as_installed(data_dir, published, latest):
+    rel, _ = published(); inst.install_store(rel, data_dir); latest(rel)
+    conn = sqlite3.connect(data_dir / "law.sqlite")                        # one changed character, as a storage fault could leave it
+    conn.execute("UPDATE meta SET value = '3' WHERE key = 'schema_version'"); conn.commit(); conn.close()
+    assert "installed the snapshot of 2026-12-14" in inst.setup({}, data_dir)          # not as installed: damage, and repaired
+    newer = build_store(data_dir, schema_version=2)                        # helper: a store of a later schema, written where the store lives
+    (data_dir / inst.DIGEST_NAME).write_text(hashlib.sha256(newer.read_bytes()).hexdigest())   # as its own installer left it
+    with pytest.raises(StoreNewer):
+        inst.installed(data_dir, deep=True)
+    before = newer.read_bytes()
+    assert "newer version of the specialist" in inst.setup({}, data_dir) and (data_dir / "law.sqlite").read_bytes() == before
+
+def test_the_harder_look_waits_for_no_install_and_says_one_is_running(data_dir, published, latest):
+    rel, _ = published(); inst.install_store(rel, data_dir); latest(rel)
+    with holding_install_lock(data_dir):                                   # helper: another process holds the flock
+        assert inst.installed(data_dir) is not None                        # the quick look takes no lock
+        with pytest.raises(inst.InstallError, match="another install is running"):
+            inst.installed(data_dir, deep=True)
+        assert "another install is running" in inst.setup({}, data_dir)
 
 def test_update_reports_and_installs_only_when_asked(data_dir, published, latest):
     a, _ = published(snapshot_date="2026-12-07"); inst.install_store(a, data_dir); latest(published(snapshot_date="2026-12-14")[0])
@@ -2316,6 +2428,9 @@ class Fetcher:
     #   the version's XML, passed through lawcore.official.accept; a refused digest is an OfficialError and is not tried again.
     #   With a cache directory the body is kept as <cache>/<bwb_id>_<label>_<fingerprint>_<first 16 hex of its sha512>.xml,
     #   written by rename, and served from there while the file still hashes to its name; accept runs on a cached body too.
+    def forget(self, bwb_id: str, version: Version) -> None
+    #   removes what the cache holds for this list entry (nothing to remove is fine). The build calls it for a text it could not
+    #   use, so that the next run asks the source again and is not served the same body from the cache week after week.
     def head_of(self, url: str, until: bytes, *, max_bytes: int = 1024 * 1024) -> bytes   # reads until the marker, then stops
 def wti_info(wti_head: bytes) -> tuple[str, list[str]]     # (issuing body, legal areas); ("", []) when the head has neither
 
@@ -2439,6 +2554,12 @@ def test_a_cached_body_that_no_longer_hashes_to_its_name_is_fetched_again(tmp_pa
     f.text("BWBR0046971", small()); (cached,) = tmp_path.iterdir(); cached.write_bytes(b"damaged")
     assert f.text("BWBR0046971", small()).data == BODY and counting.requests == 2
 
+def test_a_forgotten_body_is_fetched_again(tmp_path, counting):
+    f = fetch.Fetcher(cache=tmp_path, per_second=1000); counting(BODY)
+    f.text("BWBR0046971", small()); f.forget("BWBR0046971", small()); assert list(tmp_path.iterdir()) == []
+    f.forget("BWBR0046971", small())                                       # nothing to remove is fine
+    assert f.text("BWBR0046971", small()).data == BODY and counting.requests == 2
+
 def test_a_refused_digest_is_not_tried_again_and_an_old_entry_is_accepted_unchecked(counting):
     f = fetch.Fetcher(per_second=1000); counting(BODY)
     with pytest.raises(official.OfficialError, match="digest"):
@@ -2494,7 +2615,7 @@ def assemble(conn, inventory: Inventory, fetcher: Fetcher, today: date, *, reuse
 def reconcile(conn, inventory: Inventory, today: date, results: Iterable[RegResult]) -> None      # BuildError
 ```
 
-`update_regulation` (a regulation in `inventory.to_sweep`): fetch and parse its version list, always. The versions to hold are those of `current_and_future(work, versions, today)` for which `stored_span(v, versions, today)` (Task 2) gives days, and each is written with those days as its `valid_from` and `valid_to`: the build hands `put_version` and `refresh_version` the version with the two dates replaced (`dataclasses.replace`; the fingerprint does not depend on them), and the same dates go into the result's `rows`. So the store holds a version for the days on which the list gives that version and no other, worked out here, where the whole list is at hand (Task 6). A version all of whose days from today on are also another's is not held, and a regulation can then be without any version in the store: its result says `overlaps`, it is named in the summary's `overlapping`, and it is not put in `without_text`, which is about texts the source does not offer. A version with a contested stretch still to come is held up to the day before it; what follows arrives with the build of the week it begins. Without overlapping versions the days are the listed ones. For each version held: when `reuse_texts` and the store holds that label with the same `fingerprint`, `refresh_version`, which rewrites its dates without fetching; when the version has no XML, `put_version(parsed=None, text_sha512="")`; otherwise `fetcher.text`, then `parse_toestand(text.data, bwb_id=..., version_date=<the label's date>)`, then `put_version`, whose return value must equal `len(parsed.units)`. Then `drop_versions` for every other label. The issuing body and legal areas come from the head of the WTI, fetched when the store has no row for the regulation yet or its stored `wti_changed` is not the `work.wti_changed` the list gives now; otherwise the stored values are kept. So a change of ministry reaches the store although no text changed. `put_regulation` with title, kind, abbreviations and other titles from `meta`, `wti_changed` and `spent_on` (`work.spent`) from the list, and `ended_on` the day before the earlier of `meta.lapses_on` and the regulation's own `work.ends`, whichever are given, else empty. When `work.withdrawn` is not `meta.lapses_on`, the versions still follow its own list (one that says "withdrawn" leaves no version), the result says `disagrees`, and because `ended_on` took the earlier of the two days, search and offline reads stop at the earliest end either official source gives, as a verified read does. A version list or a text that cannot be fetched, a refused digest, or a list or text that does not parse raises `BuildError` naming the regulation and the label.
+`update_regulation` (a regulation in `inventory.to_sweep`): fetch and parse its version list, always. The list must be this regulation's: `work.bwb_id != meta.bwb_id` is a `BuildError` ("<bwb_id>: the version list served is that of <other>"), before anything is written. Every text is parsed with the regulation's identifier and the label of the version asked for (`parse_toestand(..., bwb_id=, version_date=, label=)`, Task 3), so the text of another version, the same day's other one included, is "another document". A version's text that cannot be used (it does not parse, it is the text of another version, or the units written differ from the units parsed) is a `BuildError` as before, and `fetcher.forget(bwb_id, version)` is called first, so a body the cache holds cannot fail the same way on every later run. The versions to hold are those of `current_and_future(work, versions, today)` for which `stored_span(v, versions, today)` (Task 2) gives days, and each is written with those days as its `valid_from` and `valid_to`: the build hands `put_version` and `refresh_version` the version with the two dates replaced (`dataclasses.replace`; the fingerprint does not depend on them), and the same dates go into the result's `rows`. So the store holds a version for the days on which the list gives that version and no other, worked out here, where the whole list is at hand (Task 6). A version all of whose days from today on are also another's is not held, and a regulation can then be without any version in the store: its result says `overlaps`, it is named in the summary's `overlapping`, and it is not put in `without_text`, which is about texts the source does not offer. A version with a contested stretch still to come is held up to the day before it; what follows arrives with the build of the week it begins. Without overlapping versions the days are the listed ones. For each version held: when `reuse_texts` and the store holds that label with the same `fingerprint`, `refresh_version`, which rewrites its dates without fetching; when the version has no XML, `put_version(parsed=None, text_sha512="")`; otherwise `fetcher.text`, then `parse_toestand(text.data, bwb_id=..., version_date=<the label's date>, label=<the label>)`, then `put_version`, whose return value must equal `len(parsed.units)`. Then `drop_versions` for every other label. The issuing body and legal areas come from the head of the WTI, fetched when the store has no row for the regulation yet or its stored `wti_changed` is not the `work.wti_changed` the list gives now; otherwise the stored values are kept. So a change of ministry reaches the store although no text changed. `put_regulation` with title, kind, abbreviations and other titles from `meta`, `wti_changed` and `spent_on` (`work.spent`) from the list, and `ended_on` the day before the earlier of `meta.lapses_on` and the regulation's own `work.ends`, whichever are given, else empty. When `work.withdrawn` is not `meta.lapses_on`, the versions still follow its own list (one that says "withdrawn" leaves no version), the result says `disagrees`, and because `ended_on` took the earlier of the two days, search and offline reads stop at the earliest end either official source gives, as a verified read does. A version list or a text that cannot be fetched, a refused digest, or a list or text that does not parse raises `BuildError` naming the regulation and the label.
 
 `record_ended` (a regulation in `inventory.ended`): no request. It drops the regulation's versions and writes its row with `ended_on` the day before `lapses_on`, keeping a stored issuing body and areas. A regulation's end date always comes from the list of regulations, in a first build and in every later one, so two runs cannot give it two dates.
 
@@ -2517,8 +2638,9 @@ What the official data itself lacks is stored as that and reported, never treate
 #  list of regulations and that regulation's version list say; official.inventory(today) parses the fake list;
 #  official.requests records every URL)
 D14, D21, D28 = date(2026, 12, 14), date(2026, 12, 21), date(2026, 12, 28)
-def build(conn, official, today, reuse_texts=True):
-    return asm.assemble(conn, official.inventory(today), official.fetcher, today, reuse_texts=reuse_texts)
+def build(conn, official, today, reuse_texts=True, cache=None):
+    fetcher = official.fetcher if cache is None else official.fetcher_keeping(cache)   # helper: a Fetcher on the same fake source with this cache folder
+    return asm.assemble(conn, official.inventory(today), fetcher, today, reuse_texts=reuse_texts)
 
 def test_current_and_future_versions_are_written(conn, official):
     official.regulation("BWBR0003045", versions=[("2025-01-01_0", "2025-01-01", "2026-12-31"), ("2027-01-01_0", "2027-01-01", "9999-12-31")])
@@ -2696,6 +2818,7 @@ def test_names_follow_the_list_of_regulations(conn, official):
 
 @pytest.mark.parametrize("failure", ["manifest_500", "manifest_html", "xml_500", "xml_digest_differs_on_a_recent_entry", "xml_truncated",
                                      "xml_shorter_than_its_content_length", "xml_of_another_version", "future_version_xml_500",
+                                     "manifest_of_another_regulation",
                                      "units_written_differ", "wti_500"])
 def test_any_failure_fails_the_whole_build_and_names_it(conn, official, failure):
     official.regulation("BWBR0003045", versions=[("2025-01-01_0", "2025-01-01", "2026-12-31"), ("2027-01-01_0", "2027-01-01", "9999-12-31")])
@@ -2703,6 +2826,24 @@ def test_any_failure_fails_the_whole_build_and_names_it(conn, official, failure)
     official.fail("BWBR0003045", failure)
     with pytest.raises(asm.BuildError, match="BWBR0003045"):
         build(conn, official, D14)
+
+def test_the_same_days_other_version_served_for_the_one_asked_fails_the_build(conn, official):
+    official.regulation("BWBR0031268", versions=[("2012-01-01_1", "2012-01-01", "9999-12-31")],
+                        entry_changed="2017-10-20T10:00:00+02:00", listed_digest="00" * 64)    # no digest to tell: only the document's own identity can
+    official.fail("BWBR0031268", "xml_of_the_same_days_other_version")       # the whole text, its root saying .../BWBR0031268/2012-01-01/0
+    with pytest.raises(asm.BuildError, match="BWBR0031268"):
+        build(conn, official, D14)
+    assert conn.execute("SELECT COUNT(*) FROM version WHERE bwb_id='BWBR0031268'").fetchone()[0] == 0
+
+def test_a_text_that_cannot_be_used_does_not_stay_in_the_cache(conn, official, tmp_path):
+    official.regulation("BWBR0031268", versions=[("2012-01-01_1", "2012-01-01", "9999-12-31")],
+                        entry_changed="2017-10-20T10:00:00+02:00", listed_digest="00" * 64)    # too old for its digest to be checked: the body reaches the cache
+    official.fail("BWBR0031268", "xml_truncated")
+    with pytest.raises(asm.BuildError, match="BWBR0031268"):
+        build(conn, official, D14, cache=tmp_path)                         # helper: the Fetcher of this build keeps its texts in this folder
+    assert list(tmp_path.iterdir()) == []
+    official.mend("BWBR0031268")                                           # helper: the source serves the whole text again
+    assert build(conn, official, D21, cache=tmp_path).texts_fetched == 1
 
 @pytest.mark.parametrize("damage, message", [
     ("UPDATE version SET valid_to='2026-12-31' WHERE bwb_id='BWBR0003045'", "2025-01-01_0"),
