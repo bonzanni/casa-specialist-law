@@ -241,7 +241,7 @@ def current() -> Store | None:
         reset()
         return None
     except OSError as exc:
-        raise schema.StoreUnreadable(str(exc)) from exc
+        raise schema.StoreUnreadable(schema.error_reason(exc)) from exc
     identity = (stat.st_ino, stat.st_size, stat.st_mtime_ns)
     if _store is None or identity != _identity:
         reset()

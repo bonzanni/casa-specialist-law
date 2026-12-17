@@ -190,7 +190,7 @@ def _tool_call_result(params):
     except RecursionError:
         raise
     except Exception as exc:
-        return finish(f'tool error: {exc}', True)
+        return finish(f'tool error: {schema.error_reason(exc)}', True)
     return finish(message)
 
 

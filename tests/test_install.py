@@ -147,8 +147,8 @@ def published(tmp_path_factory, monkeypatch):
 
     monkeypatch.setattr(inst, "_urlopen", fetch)
 
-    def publish(snapshot_date="2026-12-14", built_at=None, marker=None, manifest_overrides=None):
-        path = make_store(tmp_path_factory.mktemp("release"), snapshot_date=snapshot_date, built_at=built_at)
+    def publish(snapshot_date="2026-12-14", built_at=None, marker=None, manifest_overrides=None, **options):
+        path = make_store(tmp_path_factory.mktemp("release"), snapshot_date=snapshot_date, built_at=built_at, **options)
         if marker:
             with closing(sqlite3.connect(path)) as db:
                 db.execute("UPDATE unit SET text=text || ? WHERE id=(SELECT min(id) FROM unit)", (marker,))
@@ -514,3 +514,34 @@ def test_cleanup_failure_warns_after_install(data_dir, published, latest, monkey
     assert "Input/output error" in result
     assert (data_dir / inst.DIGEST_NAME).read_text().strip() == rel.manifest["store_sha256"]
     assert inst.installed(data_dir, deep=True).snapshot_date == "2026-12-14"
+
+
+def test_install_refuses_noncanonical_withdrawal(data_dir, published):
+    current, _ = published()
+    inst.install_store(current, data_dir)
+    path = data_dir / "law.sqlite"
+    before = path.read_bytes()
+    release, _ = published(snapshot_date="2026-12-31", alike=[("BWBR0049677", "Regeling", "regeling")],
+                           ended_on={"BWBR0049677": "20261230"})
+    with pytest.raises(inst.InstallError, match="ended_on"):
+        inst.install_store(release, data_dir)
+    assert path.read_bytes() == before
+    assert (data_dir / inst.DIGEST_NAME).read_text().strip() == current.manifest["store_sha256"]
+
+
+@pytest.mark.parametrize("action", [inst.setup, inst.update])
+@pytest.mark.parametrize("setting", ["", "  \t"])
+def test_blank_plugin_setting_uses_default_repository(data_dir, monkeypatch, action, setting):
+    config = json.loads((Path(inst.__file__).parents[1] / ".mcp.json").read_text())
+    for key, value in config["mcpServers"]["law"]["env"].items():
+        assert value == "${" + key + ":-}"
+        monkeypatch.setenv(key, setting)
+    requests = []
+
+    def offline(request, timeout):
+        requests.append(request.full_url)
+        raise OSError("offline")
+
+    monkeypatch.setattr(inst, "_urlopen", offline)
+    action({}, data_dir)
+    assert requests == [f"https://api.github.com/repos/{inst.DEFAULT_REPO}/releases/latest"]

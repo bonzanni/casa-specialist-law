@@ -388,3 +388,72 @@ assert not error and message.startswith("setup complete")
     child = subprocess.run([sys.executable, "-c", script], cwd="plugins/law/server",
                            capture_output=True, text=True)
     assert child.returncode == 0, child.stderr
+
+
+@pytest.mark.parametrize("name,args", [
+    ("search_law", {"query": "rechtspersoonlijkheid"}),
+    ("get_article", {"regulation": "BWBR0003045", "article": "1"}),
+    ("get_regulation", {"regulation": "BWBR0003045"}),
+    ("law_info", {}),
+    ("update_law", {}),
+    ("setup_law", {}),
+])
+def test_unreadable_store_hides_path(not_installed, monkeypatch, name, args):
+    import install
+
+    folder = not_installed / "MarkerFolder"
+    monkeypatch.setenv("CLAUDE_PLUGIN_DATA", str(folder))
+    monkeypatch.setattr(install, "_urlopen", lambda *a: pytest.fail("unexpected request"))
+    path = build_store(folder)
+    (folder / install.DIGEST_NAME).write_text(hashlib.sha256(path.read_bytes()).hexdigest())
+
+    def denied(path, mode):
+        raise PermissionError(13, "Permission denied", path)
+
+    monkeypatch.setattr(srv.schema, "open", denied, raising=False)
+    monkeypatch.setattr(install, "open", denied, raising=False)
+    result = json.dumps(call(name, **args))
+    assert "Permission denied" in result and "MarkerFolder" not in result
+
+
+@pytest.mark.parametrize("name", ["setup_law", "update_law"])
+def test_unwritable_data_folder_hides_path(not_installed, monkeypatch, name):
+    import install
+
+    folder = not_installed / "MarkerFolder"
+    folder.mkdir()
+    monkeypatch.setenv("CLAUDE_PLUGIN_DATA", str(folder))
+    monkeypatch.setattr(install, "_urlopen", lambda *a: pytest.fail("unexpected request"))
+
+    def denied(path, mode):
+        raise PermissionError(13, "Permission denied", path)
+
+    monkeypatch.setattr(type(folder), "open", denied)
+    result = json.dumps(call(name, **({"install": True} if name == "update_law" else {})))
+    assert "Permission denied" in result and "MarkerFolder" not in result
+
+
+@pytest.mark.parametrize("reason", ["Permission denied", None])
+def test_tool_error_hides_path(not_installed, monkeypatch, reason):
+    def denied(*args):
+        raise PermissionError(13, reason, not_installed / "MarkerFolder")
+
+    monkeypatch.setattr(srv, "_execute", denied)
+    out = text("law_info")
+    assert out.startswith(f"tool error: {reason or 'PermissionError'}\n")
+    assert "MarkerFolder" not in out
+
+
+def test_store_stat_hides_path(not_installed, monkeypatch):
+    folder = not_installed / "MarkerFolder"
+    monkeypatch.setenv("CLAUDE_PLUGIN_DATA", str(folder))
+    original = type(folder).stat
+
+    def stat(path, **kwargs):
+        if path == folder / "law.sqlite":
+            raise PermissionError(13, "Permission denied", path)
+        return original(path, **kwargs)
+
+    monkeypatch.setattr(type(folder), "stat", stat)
+    out = text("law_info")
+    assert "Permission denied" in out and "MarkerFolder" not in out

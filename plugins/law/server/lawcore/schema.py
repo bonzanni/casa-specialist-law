@@ -61,9 +61,32 @@ def create_store(path: Path) -> sqlite3.Connection:
     return conn
 
 
+_DAY_COLUMNS = {
+    'regulation': {'ended_on': (None, ''), 'spent_on': ('',)},
+    'version': {'valid_from': (), 'valid_to': (), 'seen_from': ()},
+    'unit': {'in_force_from': ('',)},
+}
+
+
+def _require_day(table, field, value):
+    if value not in _DAY_COLUMNS[table][field] and not valid_day(value):
+        raise ValueError(f'invalid {field}')
+
+
+def _version_days(version):
+    days = []
+    for field in _DAY_COLUMNS['version']:
+        value = str(getattr(version, field))
+        _require_day('version', field, value)
+        days.append(value)
+    return days
+
+
 def put_regulation(conn, *, bwb_id: str, title: str, kind: str, authority: str,
                    abbreviations: list[str], other_titles: list[str], areas: list[str],
                    ended_on: str | None, wti_changed: str = '', spent_on: str = '') -> None:
+    _require_day('regulation', 'ended_on', ended_on)
+    _require_day('regulation', 'spent_on', spent_on)
     conn.execute('''INSERT INTO regulation VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(bwb_id) DO UPDATE SET title=excluded.title, kind=excluded.kind,
         authority=excluded.authority, abbreviations=excluded.abbreviations,
@@ -75,9 +98,12 @@ def put_regulation(conn, *, bwb_id: str, title: str, kind: str, authority: str,
 
 
 def put_version(conn, *, bwb_id: str, version: Version, parsed: Parsed | None, text_sha512: str) -> int:
+    days = _version_days(version)
+    if parsed is not None:
+        for unit in parsed.units:
+            _require_day('unit', 'in_force_from', unit.in_force_from)
     conn.execute('INSERT OR REPLACE INTO version VALUES (?, ?, ?, ?, ?, ?, ?)',
-                 (bwb_id, version.label, str(version.valid_from), str(version.valid_to),
-                  str(version.seen_from), version.fingerprint, text_sha512))
+                 (bwb_id, version.label, *days, version.fingerprint, text_sha512))
     for table in ('unit', 'outline'):
         conn.execute(f'DELETE FROM {table} WHERE bwb_id=? AND label=?', (bwb_id, version.label))
     if parsed is None:
@@ -93,11 +119,12 @@ def put_version(conn, *, bwb_id: str, version: Version, parsed: Parsed | None, t
 
 
 def refresh_version(conn, *, bwb_id: str, version: Version) -> int:
+    days = _version_days(version)
     row = conn.execute('SELECT fingerprint FROM version WHERE bwb_id=? AND label=?', (bwb_id, version.label)).fetchone()
     if row is None or row[0] != version.fingerprint:
         raise StoreError('version list entry differs')
     conn.execute('UPDATE version SET valid_from=?, valid_to=?, seen_from=? WHERE bwb_id=? AND label=?',
-                 (str(version.valid_from), str(version.valid_to), str(version.seen_from), bwb_id, version.label))
+                 (*days, bwb_id, version.label))
     return conn.execute('SELECT COUNT(*) FROM unit WHERE bwb_id=? AND label=?', (bwb_id, version.label)).fetchone()[0]
 
 
@@ -135,10 +162,16 @@ def _readonly(path):
     return sqlite3.connect(Path(path).resolve().as_uri() + '?mode=ro', uri=True)
 
 
+def error_reason(exc):
+    if isinstance(exc, OSError):
+        return exc.strerror or type(exc).__name__
+    return str(exc)
+
+
 def _translate(exc):
     code = getattr(exc, 'sqlite_errorcode', 0) & 255
     if isinstance(exc, OSError) or code in (sqlite3.SQLITE_IOERR, sqlite3.SQLITE_CANTOPEN, sqlite3.SQLITE_PERM, sqlite3.SQLITE_READONLY):
-        raise StoreUnreadable(str(exc)) from exc
+        raise StoreUnreadable(error_reason(exc)) from exc
     raise StoreError(str(exc)) from exc
 
 
@@ -176,7 +209,7 @@ def identity(path: Path) -> tuple[int, str, str] | None:
     except (OSError, sqlite3.Error) as exc:
         code = getattr(exc, 'sqlite_errorcode', 0) & 255
         if isinstance(exc, OSError) or code in (sqlite3.SQLITE_IOERR, sqlite3.SQLITE_CANTOPEN, sqlite3.SQLITE_PERM, sqlite3.SQLITE_READONLY):
-            raise StoreUnreadable(str(exc)) from exc
+            raise StoreUnreadable(error_reason(exc)) from exc
         return None
 
 
@@ -254,6 +287,13 @@ def check_store(path: Path, *, index: bool = False) -> StoreInfo:
             info = StoreInfo(schema, meta['snapshot_date'], meta['built_at'], meta['parser_revision'], *counts)
         if index:
             with closing(sqlite3.connect(path)) as conn:
+                conn.create_function('valid_day', 1, valid_day)
+                for table, fields in _DAY_COLUMNS.items():
+                    for field, allowed in fields.items():
+                        exclusions = ''.join(f' AND {field} IS NOT ?' for _ in allowed)
+                        sql = f'SELECT 1 FROM {table} WHERE NOT valid_day({field}){exclusions} LIMIT 1'
+                        if conn.execute(sql, allowed).fetchone():
+                            raise StoreError(f'invalid {table}.{field}')
                 for table in ('unit_fts', 'regulation_fts'):
                     try:
                         conn.execute(f"INSERT INTO {table}({table}, rank) VALUES('integrity-check', 1)")

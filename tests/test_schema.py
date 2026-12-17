@@ -178,3 +178,48 @@ def test_newer_schema_is_classified_before_file_length(tmp_path, change, index):
     path.write_bytes(data[:-1] if change == 'truncate' else data + b'\x00')
     with pytest.raises(s.StoreNewer):
         s.check_store(path, index=index)
+
+
+@pytest.mark.parametrize("field", ["ended_on", "spent_on"])
+def test_regulation_writer_requires_calendar_day(tmp_path, field):
+    conn = s.create_store(tmp_path / "law.sqlite")
+    days = dict(ended_on=None, spent_on="")
+    days[field] = "20261230"
+    with pytest.raises(ValueError, match=field):
+        s.put_regulation(conn, bwb_id="BWBR0049677", title="Regeling", kind="regeling",
+                         authority="", abbreviations=[], other_titles=[], areas=[], **days)
+
+
+@pytest.mark.parametrize("field", ["valid_from", "valid_to", "seen_from"])
+@pytest.mark.parametrize("writer", [s.put_version, s.refresh_version])
+def test_version_writers_require_calendar_day(tmp_path, field, writer):
+    conn = new_store_with_bw2(tmp_path)
+    version = a_version("2026-07-01_0", **{field: "20261230"})
+    extra = dict(parsed=BW2, text_sha512=SHA) if writer is s.put_version else {}
+    with pytest.raises(ValueError, match=field):
+        writer(conn, bwb_id="BWBR0003045", version=version, **extra)
+
+
+def test_unit_writer_requires_calendar_day(tmp_path):
+    conn = new_store_with_bw2(tmp_path)
+    unit = dataclasses.replace(BW2.units[0], in_force_from="20261230")
+    with pytest.raises(ValueError, match="in_force_from"):
+        s.put_version(conn, bwb_id="BWBR0003045", version=a_version("2026-07-01_0"),
+                      parsed=dataclasses.replace(BW2, units=(unit,)), text_sha512=SHA)
+
+
+@pytest.mark.parametrize("table,field,value", [
+    ("regulation", "ended_on", "20261230"),
+    ("regulation", "spent_on", "2026-02-30"),
+    ("version", "valid_from", "20261230"),
+    ("version", "valid_to", None),
+    ("version", "seen_from", ""),
+    ("unit", "in_force_from", "20261230"),
+])
+def test_whole_check_requires_calendar_day(tmp_path, table, field, value):
+    path = build_store(tmp_path)
+    with sqlite3.connect(path) as conn:
+        conn.execute(f"UPDATE {table} SET {field}=? WHERE rowid=(SELECT max(rowid) FROM {table})", (value,))
+    s.check_store(path)
+    with pytest.raises(s.StoreError, match=field):
+        s.check_store(path, index=True)
