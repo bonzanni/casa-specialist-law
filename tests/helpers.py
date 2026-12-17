@@ -346,3 +346,138 @@ def replace_store(tmp_path, **kwargs):
     with tempfile.TemporaryDirectory(dir=tmp_path) as directory:
         path = build_store(Path(directory), **kwargs)
         os.replace(path, tmp_path / 'law.sqlite')
+
+
+# Reader fixtures
+from hashlib import sha512
+from lawcore import official
+
+FIX = _FIXTURES
+manifest_url = official.manifest_url
+MANIFEST = manifest_url("BWBR0003045")
+MANIFEST_LONG = manifest_url("BWBR0000003")
+MANIFEST_NESTED = manifest_url("BWBR0000021")
+LONG_ARTICLE_TEXT = "Lees de wet." * 2500
+
+
+def version_url(label, bwb_id="BWBR0003045"):
+    return official.version_url(bwb_id, label)
+
+
+VERSION_2012 = version_url("2012-10-01_0")
+VERSION_2020 = version_url("2020-01-01_0")
+VERSION_CURRENT = version_url("2026-07-01_0")
+VERSION_NEW = version_url("2026-12-15_0")
+VERSION_LONG = version_url("2026-07-01_0", "BWBR0000003")
+_OLD = "2017-10-20T10:00:00+02:00"
+
+
+def manifest_rows(rows, *, bwb_id="BWBR0003045", xml=True, withdrawn=None,
+                  commenced=None, spent=None, changed=_OLD):
+    root = ET.Element("work", label=bwb_id)
+    meta = ET.SubElement(root, "metadata")
+    for key, value in (("datum_intrekking", withdrawn), ("datum_inwerkingtreding", commenced),
+                       ("datum_materiele_uitwerking", spent)):
+        if value:
+            ET.SubElement(meta, key).text = value
+    for label, start, end, seen, until in rows:
+        expression = ET.SubElement(root, "expression", label=label)
+        meta = ET.SubElement(expression, "metadata")
+        for key, value in (("datum_inwerkingtreding", start), ("einddatum", end),
+                           ("zichtdatum_start", seen), ("zichtdatum_eind", until),
+                           ("tijdstip_laatste_wijziging", changed)):
+            ET.SubElement(meta, key).text = str(value)
+        if xml:
+            body = ET.SubElement(expression, "manifestation", label="xml")
+            meta = ET.SubElement(body, "metadata")
+            ET.SubElement(meta, "hashcode").text = "ab" * 64
+            ET.SubElement(meta, "size").text = "10"
+            ET.SubElement(body, "item", _deleted="false")
+    return ET.tostring(root)
+
+
+def manifest_for(store, *, bwb_id="BWBR0003045", older=None, newer=None, rival=None,
+                 close_current_on=None, current_entry_changed=False, **metadata):
+    current = store.versions(bwb_id)[0]
+    # The official entry can still be open even if the inventory has ended it.
+    end = store.conn.execute("SELECT valid_to FROM version WHERE bwb_id=? AND label=?",
+                             (bwb_id, current.label)).fetchone()[0]
+    row = (current.label, current.valid_from, close_current_on or end, current.seen_from, OPEN_END)
+    changed = a_version(current.label).changed
+    if current_entry_changed or current.fingerprint == a_version(current.label, changed=_OLD).fingerprint:
+        changed = _OLD
+    root = ET.fromstring(manifest_rows([row], bwb_id=bwb_id, changed=changed, **metadata))
+    for label in (older, newer, rival):
+        if label:
+            end = current.valid_from - timedelta(days=1) if label == older else OPEN_END
+            extra = manifest_rows([(label, label[:10], end, label[:10], OPEN_END)], bwb_id=bwb_id)
+            root.append(ET.fromstring(extra).find("expression"))
+    return ET.tostring(root)
+
+
+def xml_2012_excerpt(label="2012-10-01_0"):
+    root = ET.parse(FIX / "bw2_2012_excerpt.xml").getroot()
+    root.set("inwerkingtreding", label[:10])
+    root.set("bwb-ng-vast-deel", "http://wetten.overheid.nl/id/BWBR0003045/" + label.replace("_", "/"))
+    return ET.tostring(root, encoding="utf-8")
+
+
+def xml_2020():
+    return xml_2012_excerpt("2020-01-01_0")
+
+
+def _document(identifier, label, title, contents):
+    return f"""<toestand bwb-id="{identifier}" inwerkingtreding="{label[:10]}"
+        bwb-ng-vast-deel="http://wetten.overheid.nl/id/{identifier}/{label.replace('_', '/')}">
+        <wetgeving stam-id="1"><citeertitel stam-id="2" bwb-ng-variabel-deel="/Titel">{title}</citeertitel>
+        {contents}</wetgeving></toestand>""".encode()
+
+
+def _article(n, text):
+    return f"""<artikel stam-id="10{n}" status="goed" bwb-ng-variabel-deel="/Hoofdstuk1/Artikel{n}">
+        <kop><label>Artikel</label><nr>{n}</nr></kop><al>{text}</al></artikel>"""
+
+
+def xml_new(label="2026-12-15_0"):
+    return _document("BWBR0003045", label, "Boek 2", _article(1, "NIEUWE TEKST"))
+
+
+def xml_other_regulation(title):
+    return _document("BWBR0000007", "2020-01-01_0", title, _article(1, "Voorbeeld."))
+
+
+def xml_long(insert="", insert_article=None):
+    rows = []
+    for n in range(1, 2001):
+        if n == 51 and insert_article:
+            rows.append(_article(insert_article, "Toegevoegd."))
+        text = f"Bepaling {n}."
+        if n == 100:
+            text = insert + LONG_ARTICLE_TEXT
+        elif n == 101:
+            text = "Anders. " + LONG_ARTICLE_TEXT
+        rows.append(_article(n, text))
+    chapter = ('<hoofdstuk stam-id="3" status="goed" bwb-ng-variabel-deel="/Hoofdstuk1">'
+               '<kop><label>Hoofdstuk</label><nr>1</nr></kop>' + "".join(rows) + '</hoofdstuk>')
+    return _document("BWBR0000003", "2026-07-01_0", "Lange wet", chapter)
+
+
+def build_long_store(tmp_path, render=lambda t: t):
+    data = xml_long()
+    parsed = bwbxml.parse_toestand(data)
+    parsed = replace(parsed, units=[replace(u, text=render(u.text)) for u in parsed.units])
+    path = build_store(tmp_path)
+    import sqlite3
+    with sqlite3.connect(path) as conn:
+        schema.put_regulation(conn, bwb_id=parsed.bwb_id, title=parsed.title, kind="wet", authority="",
+                              abbreviations=[], other_titles=[], areas=[], ended_on=None)
+        schema.put_version(conn, bwb_id=parsed.bwb_id, version=a_version("2026-07-01_0"),
+                           parsed=parsed, text_sha512=sha512(data).hexdigest())
+        finish_reader_store(conn)
+    conn.close()
+    return path
+
+
+def finish_reader_store(conn):
+    schema.finalize(conn, snapshot_date="2026-12-14", inventory_date="2026-12-14",
+                    built_at="2026-12-14T03:00:00Z", parser_revision=bwbxml.parser_revision())
