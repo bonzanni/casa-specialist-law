@@ -527,6 +527,45 @@ def test_a_readable_build_time_still_protects_incomplete_metadata(data_dir, publ
         inst.install_store(old, data_dir)
 
 
+def test_invalid_utf8_snapshot_date_does_not_allow_rollback(data_dir, published, monkeypatch):
+    old, _ = published(snapshot_date="2026-12-14")
+    new, _ = published(snapshot_date="2026-12-21")
+    inst.install_store(old, data_dir)
+    path = data_dir / "law.sqlite"
+    replace = os.replace
+
+    def interrupt_after_store(src, dst):
+        replace(src, dst)
+        if dst == path:
+            raise SystemExit
+
+    with monkeypatch.context() as patch:
+        patch.setattr(os, "replace", interrupt_after_store)
+        with pytest.raises(SystemExit):
+            inst.install_store(new, data_dir)
+    with closing(sqlite3.connect(path)) as db:
+        db.execute("UPDATE meta SET value=CAST(x'ff' || substr(value, 2) AS TEXT) WHERE key='snapshot_date'")
+        db.commit()
+        assert db.execute("SELECT value FROM meta WHERE key='built_at'").fetchone()[0] == new.manifest["built_at"]
+    with pytest.raises(inst.InstallError, match="not newer"):
+        inst.install_store(old, data_dir)
+
+
+@pytest.mark.parametrize("later", [False, True])
+def test_damaged_future_snapshot_date_allows_repair_or_replacement(data_dir, published, damage, later):
+    release, _ = published(snapshot_date="2026-12-14")
+    inst.install_store(release, data_dir)
+    path = data_dir / "law.sqlite"
+    with closing(sqlite3.connect(path)) as db:
+        db.execute("UPDATE meta SET value='9999-12-31' WHERE key='snapshot_date'")
+        db.commit()
+    damage(path)
+    if later:
+        release, _ = published(snapshot_date="2026-12-21")
+    inst.install_store(release, data_dir)
+    assert inst.installed(data_dir, deep=True).built_at == release.manifest["built_at"]
+
+
 def test_installed_compact_date_counts_as_damage(data_dir, published, latest):
     replace_store(data_dir, snapshot_date="20261214", built_at="2026-12-14T03:00:00Z", digest=True)
     latest(published()[0])

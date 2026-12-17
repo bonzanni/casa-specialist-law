@@ -294,12 +294,12 @@ def _check_age(release, data_dir):
     try:
         current = _inspect(data_dir, deep=True)
         if current:
-            day, built = current.snapshot_date, current.built_at
+            built = current.built_at
         else:
             path = data_dir / store.STORE_NAME
             if not path.exists():
                 return
-            day, built = schema.installed_dates(path)
+            built = schema.installed_build_time(path)
             if built is None:
                 return
     except StoreUnreadable as exc:
@@ -310,7 +310,7 @@ def _check_age(release, data_dir):
     incoming = release.manifest["built_at"]
     if incoming < built or (current and incoming == built):
         raise InstallError("not newer than the installed snapshot")
-    if day and release.manifest["snapshot_date"] < day:
+    if current and release.manifest["snapshot_date"] < current.snapshot_date:
         raise InstallError(f"release {release.tag} describes an earlier day than the installed snapshot")
 
 
