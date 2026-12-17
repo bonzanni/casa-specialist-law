@@ -353,7 +353,7 @@ def test_wordless_query_is_a_plain_answer(installed, query):
 
 
 def test_deep_request_does_not_end_stdio_loop(not_installed):
-    nested = "[" * 1100 + "0" + "]" * 1100
+    nested = "[" * 100_000 + "0" + "]" * 100_000   # deep enough that every supported Python refuses to decode it
     request = ('{"jsonrpc":"2.0","id":1,"method":"tools/call","params":'
                '{"name":"search_law","arguments":{"query":' + nested + '}}}')
     child = subprocess.run(
