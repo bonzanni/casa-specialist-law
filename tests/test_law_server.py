@@ -1,4 +1,5 @@
 from datetime import date
+import hashlib
 import json
 import re
 import sqlite3
@@ -245,6 +246,35 @@ def test_search_note_on_errors(installed):
     (installed / "law.sqlite").write_bytes(b"<html>")
     for args in ({}, {"query": "x"}, {"query": "x", "date": "bad"}):
         assert text("search_law", **args).splitlines()[-2] == srv.SEARCH_NOTE
+
+
+@pytest.mark.parametrize("name, args", [
+    ("search_law", {"query": "rechtspersoonlijkheid"}),
+    ("get_article", {"regulation": "BWBR0003045", "article": "1"}),
+    ("get_regulation", {"regulation": "BWBR0003045"}),
+    ("law_info", {}),
+    ("update_law", {}),
+    ("setup_law", {}),
+])
+def test_malformed_store_build_time(installed, serving, monkeypatch, name, args):
+    import install
+
+    def offline(repo):
+        raise OSError("down")
+
+    serving({})
+    monkeypatch.setattr(install, "latest_release", offline)
+    path = installed / "law.sqlite"
+    with sqlite3.connect(path) as conn:
+        conn.execute("UPDATE meta SET value=? WHERE key='built_at'", ("2026-12-14\n03:00:00Z",))
+    conn.close()
+    (installed / install.DIGEST_NAME).write_text(hashlib.sha256(path.read_bytes()).hexdigest())
+
+    out = text(name, **args)
+    if name == "get_article":
+        assert "bezitten rechtspersoonlijkheid" not in out
+    assert out.count("law_store:") == 1
+    assert out.splitlines()[-1] == "law_store: damaged; ask for setup_law"
 
 
 def test_invalid_snapshot_date_returns_damage_sentence(installed):

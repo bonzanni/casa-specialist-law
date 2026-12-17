@@ -1,5 +1,6 @@
 from contextlib import closing
 from dataclasses import dataclass
+from datetime import date, datetime
 import json
 from pathlib import Path
 import sqlite3
@@ -12,7 +13,9 @@ SCHEMA_VERSION = 1
 
 
 class StoreError(Exception):
-    pass
+    def __init__(self, *args, snapshot_date=None):
+        super().__init__(*args)
+        self.snapshot_date = snapshot_date
 
 
 class StoreNewer(Exception):
@@ -139,12 +142,34 @@ def _translate(exc):
     raise StoreError(str(exc)) from exc
 
 
+def valid_day(value) -> bool:
+    try:
+        return date.fromisoformat(value).isoformat() == value
+    except (TypeError, ValueError):
+        return False
+
+
+def valid_build_time(value) -> bool:
+    try:
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").isoformat() + "Z" == value
+    except (TypeError, ValueError):
+        return False
+
+
+def _check_dates(meta):
+    if not valid_day(meta.get('snapshot_date')):
+        raise StoreError('invalid snapshot_date')
+    if not valid_build_time(meta.get('built_at')):
+        raise StoreError('invalid built_at', snapshot_date=meta['snapshot_date'])
+
+
 def identity(path: Path) -> tuple[int, str, str] | None:
     try:
         with closing(_readonly(path)) as conn:
             meta = dict(conn.execute("SELECT key, value FROM meta WHERE key IN ('schema_version', 'snapshot_date', 'built_at')"))
-            if not meta.get('snapshot_date') or not meta.get('built_at'):
+            if 'snapshot_date' not in meta or 'built_at' not in meta:
                 return None
+            _check_dates(meta)
             return int(meta['schema_version']), meta['snapshot_date'], meta['built_at']
     except (KeyError, ValueError, TypeError):
         return None
@@ -202,9 +227,11 @@ def check_store(path: Path, *, index: bool = False) -> StoreInfo:
                 actual = {r[1] for r in conn.execute(f'PRAGMA table_info({table})')}
                 if not set(columns.split()) <= actual:
                     raise StoreError(f'missing columns in {table}')
-            for key in ('built_at', 'snapshot_date', 'parser_revision'):
-                if not meta.get(key):
-                    raise StoreError(f'missing {key}')
+            _check_dates(meta)
+            if not valid_day(meta.get('inventory_date')):
+                raise StoreError('invalid inventory_date')
+            if not meta.get('parser_revision'):
+                raise StoreError('missing parser_revision')
             counts = []
             for key, table in (('regulations', 'regulation'), ('versions', 'version'), ('units', 'unit')):
                 count = conn.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]

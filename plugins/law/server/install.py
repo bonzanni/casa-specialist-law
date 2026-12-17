@@ -1,7 +1,6 @@
 """Download, verify and atomically install a published law store."""
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import date, datetime
 import fcntl
 import hashlib
 from http.client import HTTPException
@@ -204,26 +203,12 @@ def _sha256(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def _valid_day(value):
-    try:
-        return date.fromisoformat(value).isoformat() == value
-    except (TypeError, ValueError):
-        return False
-
-
-def _valid_build(value):
-    try:
-        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").isoformat() + "Z" == value
-    except (TypeError, ValueError):
-        return False
-
-
 def _release_dates(release):
     day = release.manifest.get("snapshot_date")
     built = release.manifest.get("built_at")
-    if not _valid_day(day):
+    if not schema.valid_day(day):
         raise InstallError(f"release {release.tag} has a malformed snapshot date")
-    if not _valid_build(built):
+    if not schema.valid_build_time(built):
         raise InstallError(f"release {release.tag} has a malformed build time")
     return day, built
 
@@ -245,12 +230,9 @@ def _inspect(data_dir, *, deep):
     except OSError as exc:
         raise StoreUnreadable(str(exc)) from exc
     try:
-        info = schema.check_store(path)
+        return schema.check_store(path), deep
     except StoreError:
         return None, deep
-    if not _valid_day(info.snapshot_date) or not _valid_build(info.built_at):
-        return None, deep
-    return info, deep
 
 
 def installed(data_dir: Path, *, deep: bool = False) -> StoreInfo | None:
@@ -320,14 +302,20 @@ def _check_age(release, data_dir):
             path = data_dir / store.STORE_NAME
             if not path.exists():
                 return ""
-            identity = schema.identity(path)
-            if identity is None:
-                return ""
-            version, day, built = identity
-            valid_day, valid_build = _valid_day(day), _valid_build(built)
-            if not verified or version >= SCHEMA_VERSION or not (valid_day and valid_build):
-                if ((valid_build and release.manifest["built_at"] < built)
-                        or (valid_day and release.manifest["snapshot_date"] < day)):
+            try:
+                identity = schema.identity(path)
+            except StoreError as exc:
+                # A damaged build time can still leave a known snapshot day.
+                day, built = exc.snapshot_date, None
+                protected = False
+            else:
+                if identity is None:
+                    return ""
+                version, day, built = identity
+                protected = verified and version < SCHEMA_VERSION
+            if not protected:
+                if day and (release.manifest["snapshot_date"] < day
+                            or (built and release.manifest["built_at"] < built)):
                     return f"; this is older than the damaged store it replaced (snapshot of {day})"
                 return ""
     except StoreUnreadable as exc:

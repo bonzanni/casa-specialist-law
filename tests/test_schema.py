@@ -140,13 +140,32 @@ def test_newer_schema_is_classified_before_other_metadata(tmp_path, index):
         s.check_store(path, index=index)
 
 
-@pytest.mark.parametrize('key', ['snapshot_date', 'built_at'])
-@pytest.mark.parametrize('value', [None, ''])
-def test_identity_requires_nonempty_identity_strings(tmp_path, key, value):
+@pytest.mark.parametrize('reader', [s.check_store, s.identity])
+@pytest.mark.parametrize('key, value', [
+    ('built_at', '2026-12-14\n03:00:00Z'),
+    ('built_at', '2026-12-14T03:00:00.500Z'),
+    ('built_at', '2026-12-14T03:00:00+00:00'),
+    ('built_at', '2026-12-14T24:00:00Z'),
+    ('snapshot_date', '2026-13-01'),
+    ('snapshot_date', None),
+    ('snapshot_date', ''),
+    ('built_at', None),
+    ('built_at', ''),
+])
+def test_malformed_store_dates(tmp_path, reader, key, value):
     path = build_store(tmp_path)
     with sqlite3.connect(path) as conn:
         conn.execute('UPDATE meta SET value=? WHERE key=?', (value, key))
-    assert s.identity(path) is None
+    with pytest.raises(s.StoreError, match=key):
+        reader(path)
+
+
+def test_malformed_store_inventory_date(tmp_path):
+    path = build_store(tmp_path)
+    with sqlite3.connect(path) as conn:
+        conn.execute("UPDATE meta SET value='2026-02-30' WHERE key='inventory_date'")
+    with pytest.raises(s.StoreError, match='inventory_date'):
+        s.check_store(path)
 
 
 @pytest.mark.parametrize('change', ['truncate', 'append'])

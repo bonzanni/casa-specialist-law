@@ -461,8 +461,7 @@ def test_update_says_plainly_when_the_release_cannot_be_read(data_dir, published
 def test_malformed_release_dates_are_refused_before_comparison(data_dir, published, latest, field, value, label):
     replace_store(data_dir, digest=True)
     before = (data_dir / "law.sqlite").read_bytes()
-    values = {"built_at": "2026-12-14T03:00:00Z", field: value}
-    rel, transport = published(**values)
+    rel, transport = published(manifest_overrides={field: value})
     latest(rel)
     message = f"release {rel.tag} has a malformed {label}"
     with pytest.raises(inst.InstallError) as error:
