@@ -215,32 +215,28 @@ def _release_dates(release):
 
 
 def _inspect(data_dir, *, deep):
-    """Return the sound store and whether its digest was verified.
-
-    Only a verified file can claim the age protection of an older schema.
-    """
     path = data_dir / store.STORE_NAME
     try:
         path.stat()
         if deep:
             expected = (data_dir / DIGEST_NAME).read_bytes().strip()
             if _sha256(path).encode() != expected:
-                return None, False
+                return None
     except FileNotFoundError:
-        return None, False
+        return None
     except OSError as exc:
         raise StoreUnreadable(reason(exc)) from exc
     try:
-        return schema.check_store(path), deep
+        return schema.check_store(path)
     except StoreError:
-        return None, deep
+        return None
 
 
 def installed(data_dir: Path, *, deep: bool = False) -> StoreInfo | None:
     if deep:
         with _lock(data_dir):
-            return _inspect(data_dir, deep=True)[0]
-    return _inspect(data_dir, deep=False)[0]
+            return _inspect(data_dir, deep=True)
+    return _inspect(data_dir, deep=False)
 
 
 def _check_release(release, data_dir):
@@ -296,44 +292,32 @@ def _stage(release, staging):
 
 def _check_age(release, data_dir):
     try:
-        current, verified = _inspect(data_dir, deep=True)
+        current = _inspect(data_dir, deep=True)
         if current:
             day, built = current.snapshot_date, current.built_at
         else:
             path = data_dir / store.STORE_NAME
             if not path.exists():
-                return ""
-            try:
-                identity = schema.identity(path)
-            except StoreError as exc:
-                # A damaged build time can still leave a known snapshot day.
-                day, built = exc.snapshot_date, None
-                protected = False
-            else:
-                if identity is None:
-                    return ""
-                version, day, built = identity
-                protected = verified and version < SCHEMA_VERSION
-            if not protected:
-                if day and (release.manifest["snapshot_date"] < day
-                            or (built and release.manifest["built_at"] < built)):
-                    return f"; this is older than the damaged store it replaced (snapshot of {day})"
-                return ""
+                return
+            day, built = schema.installed_dates(path)
+            if built is None:
+                return
     except StoreUnreadable as exc:
         raise InstallError(f"could not read the installed store: {reason(exc)}") from exc
     except StoreNewer:
         raise InstallError(_NEWER) from None
 
-    if release.manifest["built_at"] <= built:
+    incoming = release.manifest["built_at"]
+    if incoming < built or (current and incoming == built):
         raise InstallError("not newer than the installed snapshot")
-    if release.manifest["snapshot_date"] < day:
+    if day and release.manifest["snapshot_date"] < day:
         raise InstallError(f"release {release.tag} describes an earlier day than the installed snapshot")
-    return ""
 
 
 def _commit(path, data_dir, release):
     m = release.manifest
-    result = f"installed the snapshot of {m['snapshot_date']}" + _check_age(release, data_dir)
+    _check_age(release, data_dir)
+    result = f"installed the snapshot of {m['snapshot_date']}"
     with path.open("rb") as f:
         os.fsync(f.fileno())
     try:

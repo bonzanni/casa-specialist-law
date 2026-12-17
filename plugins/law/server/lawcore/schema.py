@@ -191,21 +191,32 @@ def _check_dates(meta):
         raise StoreError('invalid built_at', snapshot_date=meta['snapshot_date'])
 
 
-def identity(path: Path) -> tuple[int, str, str] | None:
+def _identity_fields(path: Path) -> dict:
     try:
         with closing(_readonly(path)) as conn:
-            meta = dict(conn.execute("SELECT key, value FROM meta WHERE key IN ('schema_version', 'snapshot_date', 'built_at')"))
-            if 'snapshot_date' not in meta or 'built_at' not in meta:
-                return None
-            _check_dates(meta)
-            return int(meta['schema_version']), meta['snapshot_date'], meta['built_at']
-    except (KeyError, ValueError, TypeError):
-        return None
+            return dict(conn.execute("SELECT key, value FROM meta WHERE key IN ('schema_version', 'snapshot_date', 'built_at')"))
     except (OSError, sqlite3.Error) as exc:
         code = getattr(exc, 'sqlite_errorcode', 0) & 255
         if isinstance(exc, OSError) or code in (sqlite3.SQLITE_IOERR, sqlite3.SQLITE_CANTOPEN, sqlite3.SQLITE_PERM, sqlite3.SQLITE_READONLY):
             raise StoreUnreadable(reason(exc)) from exc
+        return {}
+
+
+def identity(path: Path) -> tuple[int, str, str] | None:
+    meta = _identity_fields(path)
+    if 'snapshot_date' not in meta or 'built_at' not in meta:
         return None
+    _check_dates(meta)
+    try:
+        return int(meta['schema_version']), meta['snapshot_date'], meta['built_at']
+    except (KeyError, ValueError, TypeError):
+        return None
+
+
+def installed_dates(path: Path) -> tuple[str | None, str | None]:
+    meta = _identity_fields(path)
+    day, built = meta.get('snapshot_date'), meta.get('built_at')
+    return day if valid_day(day) else None, built if valid_build_time(built) else None
 
 
 _COLUMNS = {

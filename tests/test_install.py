@@ -1,5 +1,6 @@
 from contextlib import closing, contextmanager
 from datetime import date
+import errno
 import fcntl
 import hashlib
 import io
@@ -276,15 +277,40 @@ def test_what_a_killed_install_left_is_removed_by_the_next(data_dir, published, 
         inst.install_store(rel, data_dir)                                  # removed even when this install fails later
     assert not left.exists() and other.exists()
 
-def test_a_damaged_store_replaced_by_an_older_snapshot_is_said(data_dir, published, damage):
-    new, _ = published(snapshot_date="2026-12-21"); inst.install_store(new, data_dir)
-    damage(data_dir / "law.sqlite")        # helper: zeroes a table page; schema.identity still reads, check_store raises StoreError
+def test_failed_digest_rename_still_protects_the_served_store(data_dir, published, server_process, monkeypatch):
+    old, _ = published(snapshot_date="2026-12-14")
+    new, _ = published(snapshot_date="2026-12-21")
+    replace = os.replace
+
+    def fail_digest(src, dst):
+        if dst == data_dir / inst.DIGEST_NAME:
+            raise OSError(errno.ENOSPC, "no space")
+        replace(src, dst)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(os, "replace", fail_digest)
+        assert "digest could not be saved" in inst.install_store(new, data_dir)
+    assert not (data_dir / inst.DIGEST_NAME).exists()
+    server = server_process(data_dir)
+    assert "snapshot 2026-12-21" in server.call("law_info")
+    with pytest.raises(inst.InstallError, match="not newer"):
+        inst.install_store(old, data_dir)
+    assert "snapshot 2026-12-21" in server.call("law_info")
+    inst.install_store(new, data_dir)
+    assert inst.installed(data_dir, deep=True).built_at == new.manifest["built_at"]
+
+
+def test_a_damaged_store_with_readable_identity_allows_repair_but_no_rollback(data_dir, published, damage):
+    new, _ = published(snapshot_date="2026-12-21")
+    inst.install_store(new, data_dir)
+    damage(data_dir / "law.sqlite")
     assert inst.installed(data_dir) is None
     old, _ = published(snapshot_date="2026-12-14")
-    out = inst.install_store(old, data_dir)
-    assert "installed the snapshot of 2026-12-14" in out and "older than the damaged store it replaced (snapshot of 2026-12-21)" in out
-    damage(data_dir / "law.sqlite")                                        # the installed 2026-12-14 store, damaged in turn
-    assert "older than" not in inst.install_store(old, data_dir)           # the very same snapshot repairs it, without the remark
+    with pytest.raises(inst.InstallError, match="not newer"):
+        inst.install_store(old, data_dir)
+    inst.install_store(new, data_dir)
+    assert inst.installed(data_dir, deep=True).built_at == new.manifest["built_at"]
+
 
 def test_what_is_installed_is_what_the_file_says_after_a_restart(data_dir, published):
     a, _ = published(snapshot_date="2026-12-07"); inst.install_store(a, data_dir)
@@ -483,10 +509,22 @@ def test_installed_fractional_build_time_counts_as_damage(data_dir, published, l
 
 
 @pytest.mark.parametrize("version", [0, schema.SCHEMA_VERSION])
-def test_malformed_installed_build_time_keeps_the_damaged_store_date_warning(data_dir, published, version):
+def test_an_unreadable_build_time_allows_an_older_release(data_dir, published, version):
     replace_store(data_dir, snapshot_date="2026-12-21", built_at="2026-12-21", schema_version=version, digest=True)
     rel, _ = published()
-    assert "older than the damaged store it replaced (snapshot of 2026-12-21)" in inst.install_store(rel, data_dir)
+    assert inst.install_store(rel, data_dir) == "installed the snapshot of 2026-12-14"
+    assert inst.installed(data_dir, deep=True).built_at == rel.manifest["built_at"]
+
+
+@pytest.mark.parametrize("field", ["snapshot_date", "schema_version"])
+def test_a_readable_build_time_still_protects_incomplete_metadata(data_dir, published, field):
+    replace_store(data_dir, snapshot_date="2026-12-21", digest=True)
+    with closing(sqlite3.connect(data_dir / "law.sqlite")) as db:
+        db.execute("DELETE FROM meta WHERE key=?", (field,))
+        db.commit()
+    old, _ = published(snapshot_date="2026-12-14")
+    with pytest.raises(inst.InstallError, match="not newer"):
+        inst.install_store(old, data_dir)
 
 
 def test_installed_compact_date_counts_as_damage(data_dir, published, latest):
@@ -496,7 +534,6 @@ def test_installed_compact_date_counts_as_damage(data_dir, published, latest):
 
 
 def test_cleanup_failure_warns_after_install(data_dir, published, latest, monkeypatch):
-    import errno
 
     replace_store(data_dir, snapshot_date="2026-12-07", digest=True)
     rel, _ = published()

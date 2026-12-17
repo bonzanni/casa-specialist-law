@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from hashlib import sha256
 from typing import Iterable, TypeVar
 from xml.etree import ElementTree as ET
@@ -130,11 +130,14 @@ def parse_manifest(data: bytes) -> tuple[Work, list[Version]]:
             meta = expression.find("metadata")
             xml = expression.find("manifestation[@label='xml']")
             item = xml.find("item") if xml is not None else None
+            changed = value(meta, "tijdstip_laatste_wijziging")
+            if len(changed) != 25 or datetime.strptime(changed, "%Y-%m-%dT%H:%M:%S%z").isoformat() != changed:
+                raise ValueError("invalid tijdstip_laatste_wijziging")
             versions.append(Version(
                 expression.get("label", ""), day(meta, "datum_inwerkingtreding", True),
                 day(meta, "einddatum", True), day(meta, "zichtdatum_start", True),
                 day(meta, "zichtdatum_eind", True), value(xml, "metadata/hashcode"),
-                int(value(xml, "metadata/size") or 0), value(meta, "tijdstip_laatste_wijziging"),
+                int(value(xml, "metadata/size") or 0), changed,
                 xml is not None, item is not None and item.get("_deleted") == "true",
             ))
         return work, versions

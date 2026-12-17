@@ -225,6 +225,18 @@ def test_the_fingerprint_follows_the_list_entry_and_nothing_else():
               dataclasses.replace(a, has_xml=not a.has_xml)]     # a text that appears or goes is another entry, whatever else stays
     assert len({a.fingerprint, *(o.fingerprint for o in others)}) == 5
 
+@pytest.mark.parametrize("stamp", [
+    b" 2022-07-28T06:18:42+02:00", b"2022-07-28T06:18:42+02:00 ", b"",
+    b"2022-02-30T06:18:42+02:00", b"2022-07-28T24:18:42+02:00",
+    b"2022-07-28", b"2022-07-28T06:18:42", b"2022-07-28T06:18:42Z",
+    b"2022-07-28T06:18:42+0200", b"2022-07-28T06:18:42+02:60",
+    b"2022-07-28T06:18:42.123+02:00",
+])
+def test_invalid_modification_timestamp_breaks_the_list(stamp):
+    data = (FIX / "manifest_modern_small.xml").read_bytes()
+    with pytest.raises(v.ManifestError):
+        v.parse_manifest(data.replace(b"2022-07-28T06:18:42+02:00", stamp))
+
 def test_which_entries_carry_a_usable_digest():
     _, (a,) = v.parse_manifest(manifest([("2001-01-01_0", "2001-01-01", "9999-12-31", "2001-01-01", "9999-12-31", "false")]))
     usable = lambda stamp: dataclasses.replace(a, changed=stamp).digest_usable

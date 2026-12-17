@@ -3,8 +3,8 @@
 Date: 2026-12-16. Status: approved by the operator on 2026-12-16, with the persona changed to a
 woman. The implementation plan comes next and gets its own review before any code.
 
-Brief: `~/Scratch/casa-specialist-lawyer/2026-12-16-kickoff/BRIEF.md`.
-Evidence this design rests on: `~/Scratch/casa-specialist-lawyer/2026-12-16-keeper-spike/RESULTS.md`
+The kickoff brief of 2026-12-16 is kept outside the repository.
+This design draws on the keeper trial results kept outside the repository
 (a throwaway specialist acted as keeper on casa-test), the Casa code and docs at
 ha-casa-app v0.397.2, and checks of the Dutch open-data services made on 2026-12-16.
 
@@ -185,7 +185,7 @@ She follows the archive plugin's skill and each archive's guide. On top of that:
   conversion (a card is a finding aid; scanned pages are read from the page image, figures twice,
   and no machine reading of a scan is kept; signatures only from the image; what comes from an
   e-mail is marked as such; when a record is restricted; shared documents; how to edit; the
-  self-check). Its notes are in `~/Scratch/administration-archive/2026-12-16-conversion/kit/`
+  self-check). Its notes are kept outside the repository
   (`BRIEF-common.md`, `BRIEF-outlook-filing.md`, `BRIEF-final-pass.md`, `REVIEW-common.md`,
   `REVIEW-scanner-round.md`). The builder lifts the general rules into the keeper skill in new
   words with invented examples; nothing from those files is copied, since they quote private

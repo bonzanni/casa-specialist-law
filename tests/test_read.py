@@ -7,7 +7,7 @@ import pytest
 
 from helpers import (FIX, LONG_ARTICLE_TEXT, MANIFEST, MANIFEST_LONG, MANIFEST_NESTED,
                      VERSION_2012, VERSION_2020, VERSION_CURRENT, VERSION_LONG, VERSION_NEW,
-                     build_long_store, build_store, finish_reader_store, manifest_for,
+                     a_version, build_long_store, build_store, finish_reader_store, manifest_for,
                      manifest_rows, manifest_url, version_url, xml_2012_excerpt, xml_2020,
                      xml_long, xml_new, xml_other_regulation)
 from lawcore import bwbxml, official as o, schema
@@ -88,6 +88,39 @@ def test_text_from_the_store_after_a_fresh_check(store, serving):
     assert "bezitten rechtspersoonlijkheid" in out and "version 2026-07-01_0, applies 2026-07-01 to open" in out
     assert "version list checked 2026-12-16T18:03Z" in out and "text from the store" in out
     assert asked == [MANIFEST]
+
+def test_whitespace_in_a_recent_timestamp_prevents_a_verified_read(serving):
+    reg = "BWBR0046971"
+    data = (FIX / "manifest_modern_small.xml").read_bytes()
+    stamp = b"2022-07-28T06:18:42+02:00"
+    changed = (FIX / "modern_small.xml").read_bytes().replace(b"subsidieplafond", b"GEWIJZIGD")
+    asked = serving({manifest_url(reg): data.replace(stamp, b" " + stamp),
+                     version_url("2022-07-27_0", reg): changed})
+    out = art(None, regulation=reg, stam_id="16437223")
+    assert "NOT VERIFIED" in out and "GEWIJZIGD" not in out
+    assert asked == [manifest_url(reg)]
+
+
+def test_search_and_read_the_sole_provision_of_a_decree(tmp_path, serving):
+    reg = "BWBR0013300"
+    decree = bwbxml.parse_toestand((FIX / "enig_artikel.xml").read_bytes())
+    path = tmp_path / "law.sqlite"
+    conn = schema.create_store(path)
+    schema.put_regulation(conn, bwb_id=reg, title=decree.title, kind="besluit", authority="",
+                          abbreviations=[], other_titles=[], areas=[], ended_on=None)
+    schema.put_version(conn, bwb_id=reg, version=a_version("2002-03-01_0"),
+                       parsed=decree, text_sha512="ab" * 64)
+    finish_reader_store(conn)
+    conn.close()
+    st = Store(path)
+    serving({manifest_url(reg): manifest_for(st, bwb_id=reg)})
+    hit, = st.search("bodemsanering", on=T["today"])
+    assert (hit.bwb_id, hit.stam_id) == (reg, "4095153")
+    out = art(st, regulation=hit.bwb_id, stam_id=hit.stam_id)
+    assert "€ 40.658.707,- beschikbaar is voor het verschaffen van garanties" in out
+    assert "version 2002-03-01_0, applies 2002-03-01 to open" in out
+    assert "version list checked 2026-12-16T18:03Z" in out and "text from the store" in out
+
 
 def test_the_date_asked_about_never_leaves_the_box(store, serving):
     asked = serving({MANIFEST: manifest_for(store, older="2020-01-01_0"), VERSION_2020: xml_2020()})
