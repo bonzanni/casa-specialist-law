@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
+import bisect
+import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -27,40 +30,81 @@ def matches(data):
             for line in result.stdout.split(b"\n") if line]
 
 
-def leaks(data):
-    result = subprocess.run(["gitleaks", "stdin", "--config", config, "--redact",
-                             "--no-banner", "--log-level", "warn"], input=data)
-    if result.returncode not in (0, 1):
+def leak_lines(data):
+    rules = config or str(pathlib.Path(__file__).resolve().parents[1] / ".gitleaks.toml")
+    result = subprocess.run(["gitleaks", "stdin", "--config", rules, "--redact",
+                             "--no-banner", "--log-level", "warn", "--exit-code", "3",
+                             "--report-format", "json", "--report-path", "-"],
+                            input=data, stdout=subprocess.PIPE)
+    if result.returncode == 0:
+        return []
+    if result.returncode != 3:
         sys.exit(result.returncode)
-    return result.returncode == 1
+    lines = [finding["StartLine"] for finding in json.loads(result.stdout)]
+    if not lines:
+        sys.exit("deny-sweep: missing leak locations")
+    return lines
+
+
+# Keep archive magic away from the start of stdin. Each item starts on a new
+# line so a redacted JSON finding can be traced back to its source.
+stream = bytearray(b"\n")
+ends = []
+sources = []
+
+
+def enqueue(data, kind, oid=None, path=None):
+    stream.extend(data)
+    stream.extend(b"\n")
+    ends.append((ends[-1] if ends else 1) + data.count(b"\n") + 1)
+    sources.append((kind, oid, path))
+
+
+def report_leaks():
+    findings = {sources[bisect.bisect_left(ends, line)] for line in leak_lines(stream)}
+    for kind, oid, path in findings:
+        if kind == "blob":
+            raw = os.fsencode(path)
+            private = ("path", None, path) in findings or (deny.is_file() and matches(raw))
+            label = "[redacted]" if private else path
+            print(f"{label}:{short_id(oid)}")
+        elif oid:
+            print(f"{short_id(oid)}:{kind}")
+        else:
+            print(f"[redacted]:{kind}")
+    return bool(findings)
 
 
 def short_id(oid):
     return git("rev-parse", "--short", oid).decode("ascii").strip()
 
 
-def scan_message(oid, message):
+def scan_metadata(kind, data, oid=None):
     if config:
-        if leaks(message):
-            print(f"{short_id(oid)}:message")
-            return True
+        enqueue(data, kind, oid)
         return False
-    lines = matches(message)
+    lines = matches(data)
     for number in lines:
-        print(f"{short_id(oid)}:message:{number}")
+        label = short_id(oid) if oid else "[redacted]"
+        print(f"{label}:{kind}:{number}")
     return bool(lines)
 
 
-def tag_messages(revisions):
+def tag_objects(revisions):
     seen = set()
     for oid in git("rev-parse", "--revs-only", *revisions).splitlines():
         if oid.startswith(b"^"):
             continue
-        while oid not in seen and git("cat-file", "-t", oid).strip() == b"tag":
+        while oid not in seen:
             seen.add(oid)
-            header, _, message = git("cat-file", "tag", oid).partition(b"\n\n")
-            yield oid, message
-            oid = header.splitlines()[0].split()[1]
+            kind = git("cat-file", "-t", oid).strip()
+            if kind == b"commit":
+                break
+            if kind != b"tag":
+                sys.exit("guard only reads commits")
+            data = git("cat-file", "tag", oid)
+            yield oid, data
+            oid = data.split(b"\n", 1)[0].split()[1]
 
 
 paths = {}
@@ -70,7 +114,9 @@ seen_blobs = set()
 def scan(path, data=None, blob=None):
     if path not in paths:
         raw = os.fsencode(path)
-        paths[path] = leaks(raw) if config else bool(matches(raw))
+        if config:
+            enqueue(raw, "path", path=path)
+        paths[path] = not config and bool(matches(raw))
         if paths[path]:
             print("[redacted]:path")
     private = paths[path]
@@ -81,16 +127,14 @@ def scan(path, data=None, blob=None):
         data = git("cat-file", "blob", blob)
     if data is None:  # A submodule has a path but no blob in this repository.
         return private
-    label = "[redacted]" if private else path
     if config:
-        if not leaks(data):
-            return private
-        if not private and deny.is_file() and matches(os.fsencode(path)):
-            label = "[redacted]"
-        print(f"{label}:{short_id(blob)}")
-        return True
+        enqueue(data, "blob", blob, path)
+        return False
     lines = matches(data)
     if lines:
+        if not private:
+            private = not shutil.which("gitleaks") or leak_lines(b"\n" + os.fsencode(path))
+        label = "[redacted]" if private else path
         suffix = f":{short_id(blob)}" if blob and mode == "range" else ""
         for number in lines:
             print(f"{label}:{number}{suffix}")
@@ -128,11 +172,13 @@ try:
             path = os.fsdecode(records[index + 1])
             hit |= scan(path, blob=None if mode_bits == b"160000" else oid)
     elif mode == "range" and len(sys.argv) >= 3:
-        for oid, message in tag_messages(sys.argv[2:]):
-            hit |= scan_message(oid, message)
+        tags = list(tag_objects(sys.argv[2:]))
+        if "CASA_LAW_PUSH_REF" in os.environ:
+            hit |= scan_metadata("ref", os.environb[b"CASA_LAW_PUSH_REF"])
+        for oid, data in tags:
+            hit |= scan_metadata("tag", data, oid)
         for commit in git("rev-list", *sys.argv[2:]).splitlines():
-            message = git("cat-file", "commit", commit).partition(b"\n\n")[2]
-            hit |= scan_message(commit, message)
+            hit |= scan_metadata("commit", git("cat-file", "commit", commit), commit)
             for record in git("ls-tree", "-r", "-z", commit).split(b"\0"):
                 if not record:
                     continue
@@ -141,6 +187,8 @@ try:
                 hit |= scan(os.fsdecode(path), blob=oid if kind == b"blob" else None)
     else:
         sys.exit("usage: deny-sweep.sh staged | tree [directory] | range revision [revision ...]")
+    if config and sources:
+        hit |= report_leaks()
     sys.exit(1 if hit else 0)
 except (IndexError, OSError, subprocess.CalledProcessError):
     sys.exit("deny-sweep: could not scan requested content")

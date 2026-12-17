@@ -8,6 +8,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   else
     range="$remote_sha..$local_sha"
   fi
+  export CASA_LAW_PUSH_REF="$remote_ref"
   scripts/deny-sweep.sh range "$range"
   scripts/run-gitleaks.sh range "$range"
 done

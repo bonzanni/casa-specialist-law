@@ -1,5 +1,9 @@
-import os, subprocess, pathlib
+import os, subprocess, pathlib, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+def reported_path(path):
+    return path if shutil.which('gitleaks') else '[redacted]'
+
 
 def run(tmp_path, text, patterns):
     deny = tmp_path / "deny.txt"; deny.write_text(patterns)
@@ -9,7 +13,7 @@ def run(tmp_path, text, patterns):
 
 def test_sweep_refuses_a_listed_name(tmp_path):
     r = run(tmp_path, "the deed of Voorbeeld Holding B.V.\n", "Voorbeeld Holding\n")
-    assert r.returncode != 0 and "a.md" in r.stdout + r.stderr
+    assert r.returncode != 0 and reported_path("a.md") in r.stdout + r.stderr
 
 def test_sweep_passes_clean_text(tmp_path):
     assert run(tmp_path, "artikel 2:216 BW\n", "Voorbeeld Holding\n").returncode == 0
@@ -46,7 +50,7 @@ def test_staged_scans_index_not_working_copy(tmp_path):
     file.write_text("Voorbeeld Holding\n")
     git_repo(repo, "add", "a.md")
     result = sweep_repo(repo, deny, "staged")
-    assert result.returncode != 0 and "a.md" in result.stdout + result.stderr
+    assert result.returncode != 0 and reported_path("a.md") in result.stdout + result.stderr
     file.write_text("clean\n")
     git_repo(repo, "add", "a.md")
     file.write_text("Voorbeeld Holding\n")
@@ -67,7 +71,7 @@ def test_range_scans_names_removed_by_later_commit(tmp_path):
     git_repo(repo, "commit", "-qam", "remove")
     for revision in (base + "..HEAD", "HEAD"):
         result = sweep_repo(repo, deny, "range", revision)
-        assert result.returncode != 0 and f"a.md:2:{added}" in result.stdout
+        assert result.returncode != 0 and f"{reported_path('a.md')}:2:{added}" in result.stdout
         assert "Voorbeeld Holding" not in result.stdout + result.stderr
 
 
@@ -102,7 +106,7 @@ def test_carriage_return_is_content_and_never_reported(tmp_path):
     ranged = sweep_repo(repo, deny, 'range', 'HEAD')
     for result in (staged, ranged):
         assert result.returncode != 0
-        assert 'a.md:1' in result.stdout
+        assert reported_path('a.md') + ':1' in result.stdout
         assert 'Fictieve' not in result.stdout + result.stderr
         assert 'Firma' not in result.stdout + result.stderr
 
@@ -137,7 +141,7 @@ def test_range_accepts_multiple_revision_arguments(tmp_path):
     (repo / 'a.md').write_text('Voorbeeld Holding\n')
     git_repo(repo, 'commit', '-qam', 'add')
     result = sweep_repo(repo, deny, 'range', 'HEAD', '--not', base)
-    assert result.returncode != 0 and 'a.md:1' in result.stdout
+    assert result.returncode != 0 and reported_path('a.md') + ':1' in result.stdout
 
 
 def require_gitleaks():
@@ -290,7 +294,7 @@ def test_push_scans_commit_messages_with_both_guards(tmp_path):
     short = git_repo(repo, 'rev-parse', '--short', 'HEAD')
     git_repo(repo, 'commit', '--allow-empty', '-qm', 'tip')
     result = push(repo, deny)
-    assert result.returncode != 0 and f'{short}:message:3' in (result.stdout + result.stderr)
+    assert result.returncode != 0 and f'{short}:commit:7' in (result.stdout + result.stderr)
     assert 'Fictieve' not in result.stdout + result.stderr
     assert 'Firma' not in result.stdout + result.stderr
     deny.write_text('Other Firm\n')
@@ -309,7 +313,8 @@ def test_sweep_reports_invalid_utf8_and_nul_locations(tmp_path):
     for result in (staged, sweep_repo(repo, deny, 'tree', str(repo)),
                    sweep_repo(repo, deny, 'range', 'HEAD')):
         assert result.returncode == 1
-        assert 'a.md:1' in result.stdout and 'b.md:1' in result.stdout
+        locations = sorted(line.split(':')[:2] for line in result.stdout.splitlines())
+        assert locations == [[reported_path(name), '1'] for name in ('a.md', 'b.md')]
 
 
 def test_first_push_scans_shared_blob_under_venv_once(tmp_path):
@@ -321,7 +326,7 @@ def test_first_push_scans_shared_blob_under_venv_once(tmp_path):
     git_repo(repo, 'commit', '-qm', 'add')
     short = git_repo(repo, 'rev-parse', '--short', 'HEAD:z')
     result = push(repo, deny)
-    assert result.returncode != 0 and f'.venv/a:1:{short}' in (result.stdout + result.stderr)
+    assert result.returncode != 0 and f"{reported_path('.venv/a')}:1:{short}" in (result.stdout + result.stderr)
     assert (result.stdout + result.stderr).count(f':1:{short}') == 1
 
 
@@ -363,7 +368,7 @@ def test_range_scans_unchanged_files_in_selected_commit(tmp_path):
     git_repo(repo, 'commit', '-qm', 'base')
     git_repo(repo, 'commit', '--allow-empty', '-qm', 'update')
     result = sweep_repo(repo, deny, 'range', 'HEAD^..HEAD')
-    assert result.returncode == 1 and 'a.md:1:' in result.stdout
+    assert result.returncode == 1 and reported_path('a.md') + ':1:' in result.stdout
 
 
 def tag_repo(tmp_path):
@@ -380,7 +385,7 @@ def test_push_refuses_annotated_tag_with_listed_name(tmp_path):
     short = git_repo(repo, 'rev-parse', '--short', 'v1.0')
     result = push(repo, deny, 'refs/tags/v1.0')
     output = result.stdout + result.stderr
-    assert result.returncode != 0 and f'{short}:message:3' in output
+    assert result.returncode != 0 and f'{short}:tag:8' in output
     assert 'Fictieve' not in output and 'Firma' not in output
 
 
@@ -431,3 +436,59 @@ def test_push_refuses_renamed_svg_secret(tmp_path):
     git_repo(repo, 'mv', 'diagram.svg', 'diagram.txt')
     git_repo(repo, 'commit', '-qm', 'rename')
     assert_svg_leak(repo, push(repo, deny), 'diagram.txt')
+
+
+def test_push_refuses_listed_author(tmp_path):
+    require_gitleaks()
+    repo, deny = push_repo(tmp_path)
+    git_repo(repo, '-c', 'user.name=Fictieve Firma', 'commit', '--allow-empty', '-qm', 'base')
+    result = push(repo, deny)
+    output = result.stdout + result.stderr
+    assert result.returncode != 0 and ':commit:2' in output
+    assert 'Fictieve Firma' not in output
+
+
+def test_push_refuses_listed_tag_name(tmp_path):
+    repo, deny = tag_repo(tmp_path)
+    deny.write_text('FictieveFirma\n')
+    git_repo(repo, 'tag', '-a', 'FictieveFirma', '-m', 'Release')
+    result = push(repo, deny, 'refs/tags/FictieveFirma:refs/tags/release')
+    output = result.stdout + result.stderr
+    assert result.returncode != 0 and ':tag:3' in output
+    assert 'FictieveFirma' not in output
+
+
+def test_push_refuses_file_tag(tmp_path):
+    require_gitleaks()
+    repo, deny = push_repo(tmp_path)
+    (repo / 'draft').write_text('clean\n')
+    git_repo(repo, 'add', 'draft')
+    git_repo(repo, 'commit', '-qm', 'base')
+    git_repo(repo, 'tag', '-a', 'file', 'HEAD:draft', '-m', 'Release')
+    result = push(repo, deny, 'refs/tags/file')
+    assert result.returncode != 0 and 'guard only reads commits' in result.stderr
+
+
+def test_push_refuses_stored_zip_secret(tmp_path):
+    import zipfile
+    repo, deny = push_repo(tmp_path)
+    with zipfile.ZipFile(repo / 'draft.zip', 'w', compression=zipfile.ZIP_STORED) as archive:
+        archive.writestr('draft.txt', '\n' + token() + '\n')
+    git_repo(repo, 'add', 'draft.zip')
+    git_repo(repo, 'commit', '-qm', 'archive')
+    result = push(repo, deny)
+    assert_leak(result)
+    assert 'draft.zip' in result.stdout + result.stderr
+    assert token() not in result.stdout + result.stderr
+
+
+def test_push_redacts_secret_path_on_name_hit(tmp_path):
+    repo, deny = push_repo(tmp_path)
+    name = token() + '.md'
+    (repo / name).write_text('Fictieve Firma\n')
+    git_repo(repo, 'add', name)
+    git_repo(repo, 'commit', '-qm', 'draft')
+    result = push(repo, deny)
+    output = result.stdout + result.stderr
+    assert result.returncode != 0 and '[redacted]:1:' in output
+    assert token() not in output and 'Fictieve Firma' not in output
