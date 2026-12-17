@@ -14,7 +14,7 @@ def test_every_sampled_real_text_parses_whole():
     files = sorted(Path(SAMPLE).glob("*.xml")); assert len(files) >= 200
     for f in files:
         bwb_id, label = f.stem.split("_", 1)
-        p = x.parse_toestand(f.read_bytes(), bwb_id=bwb_id, version_date=label[:10])
+        p = x.parse_toestand(f.read_bytes(), bwb_id=bwb_id, version_date=label[:10], label=label)
         assert p.units and len({u.stam_id for u in p.units}) == len(p.units), f.name
         assert all(u.number for u in p.units if u.kind == "artikel"), f.name
         for u in x.parse_toestand(with_marks(f.read_bytes(), {u.stam_id for u in p.units})).units:

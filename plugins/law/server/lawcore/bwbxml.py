@@ -279,7 +279,7 @@ def _classify(law):
     return nested
 
 
-def parse_toestand(data: bytes, *, bwb_id: str | None = None, version_date: str | None = None) -> Parsed:
+def parse_toestand(data: bytes, *, bwb_id: str | None = None, version_date: str | None = None, label: str | None = None) -> Parsed:
     try:
         root = ET.fromstring(data)
     except (ET.ParseError, LookupError, ValueError) as exc:
@@ -291,6 +291,10 @@ def parse_toestand(data: bytes, *, bwb_id: str | None = None, version_date: str 
         raise ParseError("incomplete or foreign document")
     if (bwb_id is not None and bwb_id != identifier) or (version_date is not None and version_date != start):
         raise ParseError("another document")
+    if label is not None:
+        match = re.fullmatch(r"([0-9]{4}-[0-9]{2}-[0-9]{2})_([0-9]+)", label)
+        if not match or not root.get("bwb-ng-vast-deel", "").endswith(f"/{identifier}/{match[1]}/{match[2]}"):
+            raise ParseError("another document")
 
     nested = _classify(law)
     units = []

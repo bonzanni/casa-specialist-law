@@ -310,6 +310,14 @@ def test_the_document_must_be_the_one_asked_for():
     for other in (dict(bwb_id="BWBR0003045", version_date="2022-07-27"), dict(bwb_id="BWBR0046971", version_date="2022-07-28")):
         with pytest.raises(x.ParseError, match="another document"):
             x.parse_toestand(data, **other)
+    assert x.parse_toestand(data, bwb_id="BWBR0046971", label="2022-07-27_0").units
+    rule = (FIX / "policy_rule.xml").read_bytes()                      # BWBR0031268, 2012-01-01_1
+    assert x.parse_toestand(rule, bwb_id="BWBR0031268", version_date="2012-01-01", label="2012-01-01_1").units
+    for sibling in ("2012-01-01_0", "2012-01-01_11", "2012-01-02_1", "2012-01-01", "2012-01-01_x"):   # the same day's other version; not a label
+        with pytest.raises(x.ParseError, match="another document"):
+            x.parse_toestand(rule, bwb_id="BWBR0031268", version_date="2012-01-01", label=sibling)
+    with pytest.raises(x.ParseError, match="another document"):       # a root that does not say which version it is cannot be checked
+        x.parse_toestand(rule.replace(b"/id/BWBR0031268/2012-01-01/1", b"/id/BWBR0031268"), bwb_id="BWBR0031268", label="2012-01-01_1")
 
 def test_outline_is_in_document_order_with_depth():
     paths = [r.path for r in BW2.outline]
