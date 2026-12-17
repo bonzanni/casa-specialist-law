@@ -4,11 +4,10 @@ cd "$(git rev-parse --show-toplevel)"
 while read -r local_ref local_sha remote_ref remote_sha; do
   [[ "$local_sha" =~ ^0+$ ]] && continue
   if [[ "$remote_sha" =~ ^0+$ ]]; then
-    scripts/deny-sweep.sh range "$local_sha" --not "--remotes=$1"
-    scripts/run-gitleaks.sh range "$local_sha --not --remotes=$1"
+    range="$local_sha"
   else
     range="$remote_sha..$local_sha"
-    scripts/deny-sweep.sh range "$range"
-    scripts/run-gitleaks.sh range "$range"
   fi
+  scripts/deny-sweep.sh range "$range"
+  scripts/run-gitleaks.sh range "$range"
 done

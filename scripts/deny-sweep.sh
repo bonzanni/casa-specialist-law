@@ -14,23 +14,43 @@ def git(*args):
     return subprocess.check_output(["git", "-C", str(root), *args])
 
 
-def excluded(path):
-    return any(part in {".git", ".venv"} for part in pathlib.PurePath(path).parts)
-
-
-def scan(path, data, blob=None):
-    if excluded(path) or b"\0" in data:
-        return False
-    result = subprocess.run(["grep", "-En", "-f", str(deny)], input=data,
+def matches(data):
+    result = subprocess.run(["grep", "-aEn", "-f", str(deny)], input=data,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    if result.returncode > 1:
+    if result.returncode not in (0, 1):
         sys.exit("deny-sweep: could not evaluate denylist")
-    for line in result.stdout.split(b"\n"):
-        if not line:
-            continue
-        number = line.split(b":", 1)[0].decode("ascii")
-        print(f"{path}:{number}" + (f":{blob}" if blob else ""))
-    return result.returncode == 0
+    return [line.partition(b":")[0].decode("ascii")
+            for line in result.stdout.split(b"\n") if line]
+
+
+def short_id(oid):
+    return git("rev-parse", "--short", oid).decode("ascii").strip()
+
+
+paths = {}
+seen_blobs = set()
+
+
+def scan(path, data=None, blob=None):
+    if path not in paths:
+        paths[path] = bool(matches(os.fsencode(path)))
+        if paths[path]:
+            print("[redacted]:path")
+    private = paths[path]
+    if blob is not None:
+        if blob in seen_blobs:
+            return private
+        seen_blobs.add(blob)
+        data = git("cat-file", "blob", blob)
+    if data is None:  # A submodule has a path but no blob in this repository.
+        return private
+    lines = matches(data)
+    if lines:
+        label = "[redacted]" if private else path
+        suffix = f":{short_id(blob)}" if blob else ""
+        for number in lines:
+            print(f"{label}:{number}{suffix}")
+    return private or bool(lines)
 
 
 try:
@@ -48,7 +68,7 @@ try:
                 for name in files:
                     path = pathlib.Path(current) / name
                     if path.is_file() and not path.is_symlink():
-                        hit |= scan(str(path), path.read_bytes())
+                        hit |= scan(str(path.relative_to(directory)), path.read_bytes())
         else:
             for raw in git("ls-files", "-z").split(b"\0"):
                 if raw:
@@ -62,17 +82,17 @@ try:
                 path = os.fsdecode(raw)
                 hit |= scan(path, git("show", ":" + path))
     elif mode == "range" and len(sys.argv) >= 3:
-        seen = set()
-        for record in git("rev-list", "--objects", *sys.argv[2:]).split(b"\n"):
-            object_id, separator, raw_path = record.partition(b" ")
-            if not separator or object_id in seen:
-                continue
-            seen.add(object_id)
-            if git("cat-file", "-t", os.fsdecode(object_id)).strip() != b"blob":
-                continue
-            path = os.fsdecode(raw_path)
-            short = git("rev-parse", "--short", os.fsdecode(object_id)).decode("ascii").strip()
-            hit |= scan(path, git("cat-file", "blob", os.fsdecode(object_id)), short)
+        for commit in git("rev-list", *sys.argv[2:]).splitlines():
+            message = git("cat-file", "commit", commit).partition(b"\n\n")[2]
+            for number in matches(message):
+                print(f"{short_id(commit)}:message:{number}")
+                hit = True
+            for record in git("ls-tree", "-r", "-z", commit).split(b"\0"):
+                if not record:
+                    continue
+                metadata, path = record.split(b"\t", 1)
+                _, kind, oid = metadata.split()
+                hit |= scan(os.fsdecode(path), blob=oid if kind == b"blob" else None)
     else:
         sys.exit("usage: deny-sweep.sh staged | tree [directory] | range revision [revision ...]")
     sys.exit(1 if hit else 0)
