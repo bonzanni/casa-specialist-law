@@ -551,6 +551,38 @@ def test_invalid_utf8_snapshot_date_does_not_allow_rollback(data_dir, published,
         inst.install_store(old, data_dir)
 
 
+def test_corrupt_meta_index_does_not_allow_rollback(data_dir, published, monkeypatch):
+    old, _ = published(snapshot_date="2026-12-14")
+    new, _ = published(snapshot_date="2026-12-21")
+    inst.install_store(old, data_dir)
+    path = data_dir / "law.sqlite"
+    replace = os.replace
+
+    def interrupt_after_store(src, dst):
+        replace(src, dst)
+        if dst == path:
+            raise SystemExit
+
+    with monkeypatch.context() as patch:
+        patch.setattr(os, "replace", interrupt_after_store)
+        with pytest.raises(SystemExit):
+            inst.install_store(new, data_dir)
+    with closing(sqlite3.connect(path)) as db:
+        page = db.execute("SELECT rootpage FROM sqlite_master WHERE name='sqlite_autoindex_meta_1'").fetchone()[0]
+        size = db.execute("PRAGMA page_size").fetchone()[0]
+    with path.open("r+b") as f:
+        f.seek((page - 1) * size)
+        contents = f.read(size)
+        offset = contents.index(b"inventory_date")
+        f.seek((page - 1) * size + offset)
+        f.write(bytes([contents[offset] ^ 8]))
+    with closing(sqlite3.connect(path)) as db:
+        assert db.execute("SELECT value FROM meta NOT INDEXED WHERE key='built_at'").fetchone()[0] == new.manifest["built_at"]
+        assert db.execute("SELECT value FROM meta WHERE key='built_at'").fetchone() is None
+    with pytest.raises(inst.InstallError, match="not newer"):
+        inst.install_store(old, data_dir)
+
+
 @pytest.mark.parametrize("later", [False, True])
 def test_damaged_future_snapshot_date_allows_repair_or_replacement(data_dir, published, damage, later):
     release, _ = published(snapshot_date="2026-12-14")

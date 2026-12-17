@@ -214,7 +214,7 @@ def identity(path: Path) -> tuple[int, str, str] | None:
 
 
 def installed_build_time(path: Path) -> str | None:
-    meta = _identity_fields(path, "SELECT key, value FROM meta WHERE key='built_at'")
+    meta = _identity_fields(path, "SELECT key, value FROM meta NOT INDEXED WHERE key='built_at'")
     built = meta.get('built_at')
     return built if valid_build_time(built) else None
 
