@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?><toestand xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bwb-ng-vast-deel="http://wetten.overheid.nl/id/BWBV0004033/2013-07-01/0" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-toestand/2016-1/xsd/toestand_2016-1.xsd" bwb-id="BWBV0004033" inwerkingtreding="2013-07-01"><wetgeving dtdversie="2.0" sleutel="V3489" soort="verdrag" verdragnummer="008491" stam-id="10003834633" versie-id="10003906872" id="C10006990701" label-id="10003822134" inwerkingtredingsdatum="1958-01-01"><intitule bwb-ng-variabel-deel="/Intitule" stam-id="10003834653" versie-id="10003903942" id="C10005648581" label-id="10003819204" inwerking="1958-01-01" bron="Trb.1957-92" effect="nieuwe-regeling" publicatie_bron="1957-07-12" publicatie_iwt="1957-12-27" status="goed">Verdrag tot oprichting van de Europese Gemeenschap voor Atoomenergie (EURATOM)<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1957-92"><publicatiejaar>1957</publicatiejaar><publicatienr>92</publicatienr><uitgiftedatum isodatum="1957-07-12">12-07-1957</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1957-250"><publicatiejaar>1957</publicatiejaar><publicatienr>250</publicatienr><uitgiftedatum isodatum="1957-12-27">27-12-1957</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1958-01-01">01-01-1958</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></intitule><citeertitel bwb-ng-variabel-deel="/Citeertitel" status="redactioneel" stam-id="10003834663" versie-id="10003903952" id="C10005648591" label-id="10003819214" inwerking="1958-01-01" bron="Trb.1957-92" effect="nieuwe-regeling" publicatie_bron="1957-07-12" publicatie_iwt="1957-12-27">Verdrag tot oprichting van de Europese Gemeenschap voor Atoomenergie (EURATOM)<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1957-92"><publicatiejaar>1957</publicatiejaar><publicatienr>92</publicatienr><uitgiftedatum isodatum="1957-07-12">12-07-1957</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1957-250"><publicatiejaar>1957</publicatiejaar><publicatienr>250</publicatienr><uitgiftedatum isodatum="1957-12-27">27-12-1957</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1958-01-01">01-01-1958</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></citeertitel><verdrag bwb-ng-variabel-deel="/Verdrag" tekst="authentiek" xml:lang="nl" stam-id="10003837573" versie-id="10003906862" id="C10005648561" label-id="10003822124" inwerking="1958-01-01" status="goed"><verdragtekst bwb-ng-variabel-deel="/Verdrag/VerdragtekstII" cms-nr="B3" stam-id="10003837453" versie-id="10003906742" id="C10005648441" label-id="10003822004" inwerking="1958-01-01" label="BIJLAGE II[B3]" bron="Trb.1957-92" effect="nieuwe-regeling" publicatie_bron="1957-07-12" publicatie_iwt="1957-12-27" status="goed">
+  <kop>
+    <label>BIJLAGE</label>
+    <nr status="officieel">II</nr>
+    <titel status="officieel">TAKKEN VAN INDUSTRIE</titel>
+    <subtitel>
+      <nadruk type="cur">bedoeld in artikel 41 van het Verdrag</nadruk>
+    </subtitel>
+  </kop>
+  <vrije-tekst><tekst bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst" stam-id="10003837443" versie-id="10003906732" id="C10005648431" label-id="10003821994" inwerking="1958-01-01" status="goed">
+  <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel1">
+      <li.nr>1.</li.nr>
+      <al>Winning van uranium- en thoriumertsen.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=1&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=1"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel2">
+      <li.nr>2.</li.nr>
+      <al>Concentratie van die ertsen.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=2&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=2"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel3">
+      <li.nr>3.</li.nr>
+      <al>Scheikundige behandeling en zuivering van de concentraten van uranium en thorium.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=3&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=3"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel4">
+      <li.nr>4.</li.nr>
+      <al>Bereiding van splijtstoffen in elke vorm.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=4&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=4"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel5">
+      <li.nr>5.</li.nr>
+      <al>Vervaardiging van splijt stof elementen.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=5&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=5"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel6">
+      <li.nr>6.</li.nr>
+      <al>Vervaardiging van uraniumhexafluoride.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=6&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=6"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel7">
+      <li.nr>7.</li.nr>
+      <al>Produktie van verrijkt uranium.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=7&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=7"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel8">
+      <li.nr>8.</li.nr>
+      <al>Behandeling van bestraalde splijtstoffen voor de afscheiding van alle of een deel der elementen, welke deze bevatten.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=8&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=8"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel9">
+      <li.nr>9.</li.nr>
+      <al>Produktie van moderatoren voor reactoren.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=9&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=9"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel10">
+      <li.nr>10.</li.nr>
+      <al>Produktie van hafniumvrij zirkonium of van verbindingen daarvan.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=10&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=10"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel11">
+      <li.nr>11.</li.nr>
+      <al>Kernreactoren van elk type en voor elk doel.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=11&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=11"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel12">
+      <li.nr>12.</li.nr>
+      <al>Installaties voor de industriële behandeling van radioactieve afval, opgericht in verband met een of meer van de in deze lijst bedoelde installaties.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=12&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=12"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst/Onderdeel13">
+      <li.nr>13.</li.nr>
+      <al>Semi-industriële installaties bestemd voor de voorbereiding van de bouw van bedrijven, vallende onder de takken van industrie 3 tot en met 10.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;o=13&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="o=13"/></jcis></meta-data></li>
+  </lijst>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1957-92"><publicatiejaar>1957</publicatiejaar><publicatienr>92</publicatienr><uitgiftedatum isodatum="1957-07-12">12-07-1957</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1957-250"><publicatiejaar>1957</publicatiejaar><publicatienr>250</publicatienr><uitgiftedatum isodatum="1957-12-27">27-12-1957</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1958-01-01">01-01-1958</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></tekst></vrije-tekst>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1957-92"><publicatiejaar>1957</publicatiejaar><publicatienr>92</publicatienr><uitgiftedatum isodatum="1957-07-12">12-07-1957</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1957-250"><publicatiejaar>1957</publicatiejaar><publicatienr>250</publicatienr><uitgiftedatum isodatum="1957-12-27">27-12-1957</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1958-01-01">01-01-1958</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0004033&amp;verdragtekst=II&amp;g=2013-07-01" onderdeel="verdragtekst=II" korte-verwijzing="1.0:c:BWBV0004033&amp;verdragtekst=II"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="bijlage=II" korte-verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=II"/></jcis></meta-data></verdragtekst><verdragtekst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV" cms-nr="B5" stam-id="10003837493" versie-id="10003906782" id="C10005648481" label-id="10003822044" inwerking="1958-01-01" label="BIJLAGE IV[B5]" bron="Trb.1957-92" effect="nieuwe-regeling" publicatie_bron="1957-07-12" publicatie_iwt="1957-12-27" status="goed">
+  <kop>
+    <label>BIJLAGE</label>
+    <nr status="officieel">IV</nr>
+    <titel status="officieel">LIJSTEN VAN GOEDEREN EN PRODUKTEN</titel>
+    <subtitel>
+      <nadruk>die vallen onder de bepalingen van hoofdstuk IX met betrekking tot de gemeenschappelijke markt op het gebied van de kernenergie</nadruk>
+    </subtitel>
+  </kop>
+  <vrije-tekst><tekst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst" stam-id="10003837483" versie-id="10004979152" id="C10007524001" label-id="10003822034" inwerking="1959-03-01" status="goed">
+  <al>
+    <nadruk type="vet">Lijst A<sup>1</sup></nadruk>
+  </al>
+  <al>Uraniumertsen bevattende meer dan 5 gewichtspercenten natuurlijk uranium.</al>
+  <al>Pekblende (uraanpikerts) bevattende meer dan 5 gewichtspercenten natuurlijk uranium.</al>
+  <al>Uraniumoxyde.</al>
+  <al>Anorganische verbindingen van natuurlijk uranium, andere dan uraniumoxyde en uraanhexafluoride.</al>
+  <al>Organische verbindingen van natuurlijk uranium.</al>
+  <al>Natuurlijk uranium, ruw of bewerkt.</al>
+  <al>Legeringen bevattende plutonium.</al>
+  <al>Organische en anorganische verbindingen van uranium, verrijkt in organische of in anorganische verbindingen van uranium 235.</al>
+  <al>Organische en anorganische verbindingen van uranium 233.</al>
+  <al>Thorium, verrijkt met uranium 233.</al>
+  <al>Organische en anorganische verbindingen van plutonium.</al>
+  <al>Uranium, verrijkt met plutonium.</al>
+  <al>Uranium, verrijkt in uranium 235.</al>
+  <al>Legeringen bevattende uranium verrijkt in uranium 235 of uranium 233.</al>
+  <al>Plutonium.</al>
+  <al>Uranium 233.</al>
+  <al>Uraanhexafluoride.</al>
+  <al>Monaziet.</al>
+  <al>Thoriumertsen, bevattende meer dan 20 gewichtspercenten thorium.</al>
+  <al>Urano-thoraniet, bevattende meer dan 20 gewichtspercenten thorium.</al>
+  <al>Thorium, ruw of bewerkt.</al>
+  <al>Thoriumoxyde.</al>
+  <al>Anorganische verbindingen van thorium, andere dan thoriumoxyde.</al>
+  <al>Organische verbindingen van thorium.</al>
+  <al>
+    <nadruk type="vet">Lijst A<sup>2</sup></nadruk>
+  </al>
+  <al>Zware waterstof (deuterium) en verbindingen daarvan (zwaarwater daaronder begrepen), waarin de verhouding van het aantal atomen zware waterstof tot het aantal atomen normale waterstof 1 : 5000 overschrijdt.</al>
+  <al>Zware paraffine, waarin de verhouding van het aantal atomen zware waterstof tot het aantal atomen normale waterstof 1 : 5000 overschrijdt.</al>
+  <al>Mengsels en oplossingen, waarin de verhouding van het aantal atomen zware waterstof tot het aantal atomen normale waterstof 1 : 5000 overschrijdt.</al>
+  <al>Apparaten voor het scheiden van uraniumisotopen door gasdiffusie of volgens andere werkwijzen.</al>
+  <al>Kernreactoren.</al>
+  <al>Apparatuur voor het bereiden van zware waterstof en van verbindingen daarvan (zwaarwater daaronder begrepen), zomede voor het bereiden van derivaten, mengsels en oplossingen, welke zware waterstof bevatten en waarin de verhouding van het aantal atomen zware waterstof tot het aantal atomen normale waterstof 1 : 5000 overschrijdt</al>
+  <lijst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_1" level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_1/Onderdeel._1">
+      <li.nr>-</li.nr>
+      <al>apparaten waarvan de werking berust op de elektrolyse van water;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_1/Onderdeel._2">
+      <li.nr>-</li.nr>
+      <al>apparaten waarvan de werking berust op de distillatie van water, van vloeibare waterstof enz.;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_1/Onderdeel._3">
+      <li.nr>-</li.nr>
+      <al>apparaten waarin door middel van een verandering van de temperatuur een uitwisseling van isotopen wordt tot stand gebracht tussen zwavelwaterstof en water;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_1/Onderdeel._4">
+      <li.nr>-</li.nr>
+      <al>apparaten welke werken volgens andere werkwijzen.</al>
+    </li>
+  </lijst>
+  <al>Apparaten, welke speciaal zijn vervaardigd voor de scheikundige behandeling van radioactieve stoffen</al>
+  <lijst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_2" level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_2/Onderdeel._1">
+      <li.nr>-</li.nr>
+      <al>apparaten voor het scheiden van bestraalde splijtstof</al>
+      <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+        <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_2/Onderdeel._1/Onderdeel._1">
+          <li.nr>-</li.nr>
+          <al>langs scheikundige weg (door oplosmiddelen, neerslaan, ionenuitwisseling, enz.);</al>
+        </li>
+        <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_2/Onderdeel._1/Onderdeel._2">
+          <li.nr>-</li.nr>
+          <al>langs natuurkundige weg (door gefractioneerde distillatie, enz.);</al>
+        </li>
+      </lijst>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_2/Onderdeel._2">
+      <li.nr>-</li.nr>
+      <al>apparaten voor de behandeling van afvalstoffen,</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_2/Onderdeel._3">
+      <li.nr>-</li.nr>
+      <al>apparaten voor het weer in omloop brengen van splijtstof.</al>
+    </li>
+  </lijst>
+  <al>Voertuigen speciaal ingericht en uitgerust voor het vervoer van sterk radioactieve stoffen</al>
+  <lijst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_3" level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_3/Onderdeel._1">
+      <li.nr>-</li.nr>
+      <al>goederen wagens voor spoor- en tramwegen voor iedere spoorwegbreedte;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_3/Onderdeel._2">
+      <li.nr>-</li.nr>
+      <al>automobielen voor goederenvervoer;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_3/Onderdeel._3">
+      <li.nr>-</li.nr>
+      <al>transport wagentjes, vorkheftrucks en dergelijke motorvoertuigen;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_3/Onderdeel._4">
+      <li.nr>-</li.nr>
+      <al>aanhangwagens, opleggers en dergelijke voertuigen zonder eigen beweegkracht.</al>
+    </li>
+  </lijst>
+  <al>Verpakkingsmiddelen voor het vervoer en de opslag van radioactieve stoffen, voorzien van een loden bekleding ter afscherming van radioactieve straling.</al>
+  <al>Kunstmatig verkregen radioactieve isotopen en organische en anorganische verbindingen daarvan.</al>
+  <al>Werktuigen voor het hanteren van goederen op afstand, speciaal vervaardigd voor het hanteren van sterk radioactieve stoffen</al>
+  <lijst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_4" level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_4/Onderdeel.">
+      <li.nr>-</li.nr>
+      <al>al dan niet verplaatsbare mechanische werktuigen, niet bestemd om met handkracht te worden bediend.</al>
+    </li>
+  </lijst>
+  <al>
+    <nadruk type="vet">Lijst B</nadruk>
+  </al>
+  <al>
+    <redactie type="vervanging">(Vermelding geschrapt)</redactie>
+  </al>
+  <al>Lithiumertsen en concentraten daarvan.</al>
+  <al>Metalen van de zuiverheid vereist voor toepassing op het gebied van de kernenergie</al>
+  <lijst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_5" level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_5/Onderdeel._1">
+      <li.nr>-</li.nr>
+      <al>beryllium (glucinium), ruw;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_5/Onderdeel._2">
+      <li.nr>-</li.nr>
+      <al>bismuth, ruw;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_5/Onderdeel._3">
+      <li.nr>-</li.nr>
+      <al>niobium (columbium), ruw;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_5/Onderdeel._4">
+      <li.nr>-</li.nr>
+      <al>zirkonium (vrij van hafnium), ruw;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_5/Onderdeel._5">
+      <li.nr>-</li.nr>
+      <al>lithium, ruw;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_5/Onderdeel._6">
+      <li.nr>-</li.nr>
+      <al>aluminium, ruw;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_5/Onderdeel._7">
+      <li.nr>-</li.nr>
+      <al>calcium, ruw;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_5/Onderdeel._8">
+      <li.nr>-</li.nr>
+      <al>magnesium, ruw.</al>
+    </li>
+  </lijst>
+  <al>Boriumtrifluoride.</al>
+  <al>Watervrije fluorwaterstof.</al>
+  <al>Chloortrifluoride.</al>
+  <al>Broomtrifluoride.</al>
+  <al>Lithiumhydroxyde.</al>
+  <al>Lithiumfluoride.</al>
+  <al>Lithiumchloride.</al>
+  <al>Lithiumhydride.</al>
+  <al>Lithiumcarbonaat.</al>
+  <al>Berylliumoxyde (glucine) van de zuiverheid vereist voor toepassing op het gebied van de kernenergie.</al>
+  <al>Vuurvaste stenen van berylliumoxyde van de zuiverheid vereist voor toepassing op het gebied van de kernenergie.</al>
+  <al>Andere vuurvaste produkten van berylliumoxyde van de zuiverheid vereist voor toepassing op het gebied van de kernenergie.</al>
+  <al>Kunstmatig grafiet in blokken of staven, waarin het boriumgehalte niet meer bedraagt dan 1 op een miljoen en waarvan de totale microscopische werkzame doorsnede voor de absorptie van thermische neutronen niet meer bedraagt dan 5 millibarns.</al>
+  <al>Kunstmatig afgescheiden stabiele isotopen.</al>
+  <al>Elektromagnetische ionenscheidingsapparaten, massaspectrografen en massaspectrometers daaronder begrepen.</al>
+  <al>Simulatoren (apparaten voor het nabootsen van de werking van kernreactoren, te weten speciaal ontworpen rekenmachines, werkend volgens het principe van de „analogie”).</al>
+  <al>Mechanische werktuigen voor het hanteren van goederen op afstand</al>
+  <lijst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_6" level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_6/Onderdeel.">
+      <li.nr>-</li.nr>
+      <al>voor handgebruik (d.w.z. welke als een werktuig met de hand worden bediend).</al>
+    </li>
+  </lijst>
+  <al>Pompen voor vloeibaar metaal.</al>
+  <al>Hoogvacuumpompen.</al>
+  <al>Warmtewisselaars speciaal vervaardigd voor kernenergiecentrales.</al>
+  <al>Instrumenten voor het aantonen van straling (en daarvoor bestemde vervangingsonderdelen) van een der volgende typen, speciaal ontworpen voor of geschikt om te worden aangepast aan het aantonen of de meting van kernstraling zoals <nadruk type="cur">alpha</nadruk>- en <nadruk type="cur">beta</nadruk>-deeltjes, <nadruk type="cur">gamma</nadruk>-straling, neutronen en protonen:</al>
+  <lijst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7" level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._1">
+      <li.nr>-</li.nr>
+      <al>Geiger-telbuizen en proportionele telbuizen;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._2">
+      <li.nr>-</li.nr>
+      <al>instrumenten voor het aantonen of het meten, werkend met Geiger-Müller-buizen of met proportionele telbuizen;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._3">
+      <li.nr>-</li.nr>
+      <al>ionisatiekamers;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._4">
+      <li.nr>-</li.nr>
+      <al>instrumenten werkend met ionisatiekamers;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._5">
+      <li.nr>-</li.nr>
+      <al>apparaten voor het aantonen of meten van stralingen welke worden gebruikt bij de opsporing van delfstoffen en bij het controleren van reactoren, van de lucht, van het water en van de bodem;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._6">
+      <li.nr>-</li.nr>
+      <al>buizen voor het aantonen van neutronen, waarin borium, boriumtrifluoride, waterstof of een splijtbaar element wordt toegepast;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._7">
+      <li.nr>-</li.nr>
+      <al>aantonings- en meetinstrumenten voorzien van buizen ter aantoning van neutronen, waarin borium, boriumtrifluoride, waterstof of een splijtbaar element wordt toegepast;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._8">
+      <li.nr>-</li.nr>
+      <al>scintillatiekristallen, gemonteerd of in metalen huls (vaste scintillatoren);</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._9">
+      <li.nr>-</li.nr>
+      <al>apparaten voor het aantonen of het meten, welke vaste, vloeibare of gasvormige scintillatoren bevatten;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._10">
+      <li.nr>-</li.nr>
+      <al>speciaal voor meting van kernstraling ontworpen versterkers, lineaire versterkers, voorversterkers, versterkers met getrapte versterking, analysatoren (impuls-hoogte-analysatoren);</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._11">
+      <li.nr>-</li.nr>
+      <al>coïncidentieapparatuur voor gebruik met instrumenten voor het aantonen van straling;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._12">
+      <li.nr>-</li.nr>
+      <al>elektroscopen en elektrometers, met inbegrip van dosimeters (evenwel met uitzondering van toestellen voor het onderwijs, eenvoudige metaalblad-elektroscopen, dosimeters speciaal bestemd voor gebruik met röntgenapparaten voor medische doeleinden en apparaten voor het meten van statische elektriciteit);</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._13">
+      <li.nr>-</li.nr>
+      <al>apparaten voor het meten van stromen zwakker dan een micro - micro - ampère;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._14">
+      <li.nr>-</li.nr>
+      <al>fotomultiplicatorbuizen, voorzien van een fotokathode, welke een stroom geeft van ten minste 10 micro-ampère per lumen en waarvan de gemiddelde versterkingsfactor groter is dan 10<sup>5</sup> en verder elk ander elektrisch versterkingssysteem werkend met positieve ionen;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_7/Onderdeel._15">
+      <li.nr>-</li.nr>
+      <al>meetschalen en elektronische integratoren ten gebruike in instrumenten voor het aantonen van straling.</al>
+    </li>
+  </lijst>
+  <al>Cyclotrons, elektrostatische spanningsgeneratoren van het type „van de Graaf” of „Cockroft en Walton”, lineaire versnellingsapparaten en andere elektrische machines gebruikt bij het kernonderzoek en de isotopenproduktie, waarmede aan kerndeeltjes een energie van meer dan een miljoen elektronvolts kan worden gegeven.</al>
+  <al>Speciaal voor vorengenoemde machines vervaardigde magneten (voor cyclotrons enz.).</al>
+  <al>Versnellingsbuizen en buizen voor het bundelen van stralen van de soorten welke worden gebruikt in massaspectrometers en massaspectrografen.</al>
+  <al>Langs elektronische weg verkregen sterke bronnen van positieve ionen, welke gebruikt worden in apparaten voor het versnellen van deeltjes, in massaspectrometers en andere soortgelijke apparaten.</al>
+  <al>Straling werend glas (spiegelglas)</al>
+  <lijst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_8" level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_8/Onderdeel._1">
+      <li.nr>-</li.nr>
+      <al>gegoten of gewalst spiegelglas (alsmede draadglas en geplateerd glas, dat in één arbeidsgang is verkregen), enkel geslepen of gepolijst op één of op beide zijden, in vierkante of rechthoekige platen of bladen;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_8/Onderdeel._2">
+      <li.nr>-</li.nr>
+      <al>gegoten of gewalst spiegelglas (ook indien geslepen of gepolijst), anders dan vierkant of rechthoekig gesneden, gebogen of anders bewerkt (met schuingeslepen randen, gegraveerd, enz.);</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_8/Onderdeel._3">
+      <li.nr>-</li.nr>
+      <al>veiligheidsglas, bestaande uit geharde glasplaten (hardglas) of uit twee of meer opeengekitte glasplaten (triplexglas, pantserglas, enz.), ook indien in een bepaalde vorm.</al>
+    </li>
+  </lijst>
+  <al>Beschermende kleding (van het type duikerpakken e.d.) ter bescherming tegen straling en besmetting met radioactieve stoffen</al>
+  <lijst bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_9" level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_9/Onderdeel._1">
+      <li.nr>-</li.nr>
+      <al>van kunstmatige plastische stoffen;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_9/Onderdeel._2">
+      <li.nr>-</li.nr>
+      <al>van rubber;</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_9/Onderdeel._3">
+      <li.nr>-</li.nr>
+      <al>van textiel, geïmpregneerd of voorzien van een deklaag</al>
+      <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+        <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_9/Onderdeel._3/Onderdeel._1">
+          <li.nr>-</li.nr>
+          <al>voor mannen,</al>
+        </li>
+        <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstIV/Tekst/Opsomming_9/Onderdeel._3/Onderdeel._2">
+          <li.nr>-</li.nr>
+          <al>voor vrouwen.</al>
+        </li>
+      </lijst>
+    </li>
+  </lijst>
+  <al>Difenyl (voor zover het betreft de aromatische koolwaterstof:</al>
+  <al>C<inf>6</inf>H<inf>5</inf> - C<inf>6</inf>H<inf>5</inf>).</al>
+  <al> Trifenyl.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="wijziging" soort="Trb" urlidentifier="trb-1976-79"><publicatiejaar>1976</publicatiejaar><publicatienr>79</publicatienr><uitgiftedatum isodatum="1976-06-18">18-06-1976</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="wijziging" soort="Trb" urlidentifier="trb-1976-79"><publicatiejaar>1976</publicatiejaar><publicatienr>79</publicatienr><uitgiftedatum isodatum="1976-06-18">18-06-1976</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1959-03-01">01-03-1959</inwerkingtreding.datum></inwerkingtreding><opmerkingen-inhoud><al>Voor wijziging en inwerkingtreding zie ook Verordening No. 5 van 22 december 1958 (Pb EU 185/59). </al></opmerkingen-inhoud></brondata></meta-data></tekst></vrije-tekst>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1957-92"><publicatiejaar>1957</publicatiejaar><publicatienr>92</publicatienr><uitgiftedatum isodatum="1957-07-12">12-07-1957</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1957-250"><publicatiejaar>1957</publicatiejaar><publicatienr>250</publicatienr><uitgiftedatum isodatum="1957-12-27">27-12-1957</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1958-01-01">01-01-1958</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0004033&amp;verdragtekst=IV&amp;g=2013-07-01" onderdeel="verdragtekst=IV" korte-verwijzing="1.0:c:BWBV0004033&amp;verdragtekst=IV"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=IV&amp;z=2013-07-01&amp;g=2013-07-01" onderdeel="bijlage=IV" korte-verwijzing="jci1.3:c:BWBV0004033&amp;bijlage=IV"/></jcis></meta-data></verdragtekst></verdrag></wetgeving></toestand>

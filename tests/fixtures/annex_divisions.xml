@@ -1,0 +1,895 @@
+<?xml version="1.0" encoding="UTF-8"?><toestand xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bwb-ng-vast-deel="http://wetten.overheid.nl/id/BWBR0027116/2016-11-02/0" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-toestand/2016-1/xsd/toestand_2016-1.xsd" bwb-id="BWBR0027116" inwerkingtreding="2016-11-02"><bwb-inputbestand/><bwb-wijzigingen/><redactionele-correcties><redactionele-correctie label-id="10369344" oud-revisie-id="34027061" nieuw-revisie-id="36767881"/></redactionele-correcties><wetgeving dtdversie="2.0" soort="ministeriele-regeling" stam-id="10393963" versie-id="17100592" id="C23597551" label-id="10369354" inwerkingtredingsdatum="2010-01-27">
+  <intitule bwb-ng-variabel-deel="/Intitule" stam-id="10393993" versie-id="17100502" id="C23597461" label-id="10369264" inwerking="2010-01-27" bron="Stcrt.2010-959" effect="nieuwe-regeling" ondertekening_bron="2010-01-19" publicatie_bron="2010-01-26" publicatie_iwt="2010-01-26" status="goed">Regeling van de Minister van Binnenlandse Zaken en Koninkrijksrelaties van 19 januari 2010, nr. 2010-0000023760, CZW/WSG, tot vaststelling van het registratieformulier voor klachten over discriminatie en intrekking van de Stimuleringsregeling professionalisering antidiscriminatiebureaus (ADB’s)<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie><inwerkingtreding.datum isodatum="2010-01-27">27-01-2010</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></intitule>
+  <citeertitel bwb-ng-variabel-deel="/Citeertitel" status="officieel" stam-id="10394003" versie-id="17100512" id="C23597471" label-id="10369274" inwerking="2010-01-27" bron="Stcrt.2010-959" effect="nieuwe-regeling" ondertekening_bron="2010-01-19" publicatie_bron="2010-01-26" publicatie_iwt="2010-01-26">Regeling registratieformulier antidiscriminatievoorzieningen<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie><inwerkingtreding.datum isodatum="2010-01-27">27-01-2010</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></citeertitel>
+  <regeling>
+    <aanhef bwb-ng-variabel-deel="/Aanhef" stam-id="10394013" versie-id="17100522" id="C23597481" label-id="10369284" inwerking="2010-01-27" bron="Stcrt.2010-959" effect="nieuwe-regeling" ondertekening_bron="2010-01-19" publicatie_bron="2010-01-26" publicatie_iwt="2010-01-26" status="goed">
+  <wie>De Minister van Binnenlandse Zaken en Koninkrijksrelaties,</wie>
+  <considerans>
+    <considerans.al bevat="grondslag">Gelet op <extref doc="jci1.3:c:BWBR0026168&amp;artikel=2" verwijzing-id="2329442" bwb-id="BWBR0026168" label-id="10116014">artikel 2, vierde lid, van de Wet gemeentelijke antidiscriminatievoorzieningen</extref>;</considerans.al>
+  </considerans>
+  <afkondiging>
+    <al>Besluit:</al>
+  </afkondiging>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie><inwerkingtreding.datum isodatum="2010-01-27">27-01-2010</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></aanhef>
+    <regeling-tekst>
+      <artikel bwb-ng-variabel-deel="/Artikel1" stam-id="10394023" versie-id="17100532" id="C23597491" label-id="10369294" inwerking="2010-01-27" label="Artikel 1" bron="Stcrt.2010-959" effect="nieuwe-regeling" ondertekening_bron="2010-01-19" publicatie_bron="2010-01-26" publicatie_iwt="2010-01-26" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">1</nr>
+  </kop>
+  <al>Het formulier ten behoeve van de registratie door een antidiscriminatievoorziening van klachten over discriminatie wordt vastgesteld overeenkomstig de bij deze regeling behorende <intref verwijzing-id="2329444" bwb-id="BWBR0027116" label-id="10369344" bwb-ng-variabel-deel="/Bijlage" doc="">bijlage</intref>.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie><inwerkingtreding.datum isodatum="2010-01-27">27-01-2010</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0027116&amp;artikel=1&amp;g=2016-11-02" onderdeel="artikel=1" korte-verwijzing="1.0:c:BWBR0027116&amp;artikel=1"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0027116&amp;artikel=1&amp;z=2016-11-02&amp;g=2016-11-02" onderdeel="artikel=1" korte-verwijzing="jci1.3:c:BWBR0027116&amp;artikel=1"/></jcis></meta-data></artikel>
+      <artikel bwb-ng-variabel-deel="/Artikel2" stam-id="10394033" versie-id="17100542" id="C23597501" label-id="10369304" inwerking="2010-01-27" label="Artikel 2" bron="Stcrt.2010-959" effect="nieuwe-regeling" ondertekening_bron="2010-01-19" publicatie_bron="2010-01-26" publicatie_iwt="2010-01-26" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">2</nr>
+  </kop>
+  <al>De <extref doc="jci1.3:c:BWBR0012267" verwijzing-id="2329443" bwb-id="BWBR0012267" label-id="4532214">Stimuleringsregeling professionalisering antidiscriminatiebureaus (ADB’s)</extref> wordt ingetrokken.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie><inwerkingtreding.datum isodatum="2010-01-27">27-01-2010</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0027116&amp;artikel=2&amp;g=2016-11-02" onderdeel="artikel=2" korte-verwijzing="1.0:c:BWBR0027116&amp;artikel=2"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0027116&amp;artikel=2&amp;z=2016-11-02&amp;g=2016-11-02" onderdeel="artikel=2" korte-verwijzing="jci1.3:c:BWBR0027116&amp;artikel=2"/></jcis></meta-data></artikel>
+      <artikel bwb-ng-variabel-deel="/Artikel3" stam-id="10394043" versie-id="17100552" id="C23597511" label-id="10369314" inwerking="2010-01-27" label="Artikel 3" bron="Stcrt.2010-959" effect="nieuwe-regeling" ondertekening_bron="2010-01-19" publicatie_bron="2010-01-26" publicatie_iwt="2010-01-26" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">3</nr>
+  </kop>
+  <al>Deze regeling treedt in werking met ingang van de dag na de datum van uitgifte van de Staatscourant waarin zij wordt geplaatst.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie><inwerkingtreding.datum isodatum="2010-01-27">27-01-2010</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0027116&amp;artikel=3&amp;g=2016-11-02" onderdeel="artikel=3" korte-verwijzing="1.0:c:BWBR0027116&amp;artikel=3"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0027116&amp;artikel=3&amp;z=2016-11-02&amp;g=2016-11-02" onderdeel="artikel=3" korte-verwijzing="jci1.3:c:BWBR0027116&amp;artikel=3"/></jcis></meta-data></artikel>
+      <artikel bwb-ng-variabel-deel="/Artikel4" stam-id="10394053" versie-id="17100562" id="C23597521" label-id="10369324" inwerking="2010-01-27" label="Artikel 4" bron="Stcrt.2010-959" effect="nieuwe-regeling" ondertekening_bron="2010-01-19" publicatie_bron="2010-01-26" publicatie_iwt="2010-01-26" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">4</nr>
+  </kop>
+  <al>Deze regeling wordt aangehaald als: Regeling registratieformulier antidiscriminatievoorzieningen.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie><inwerkingtreding.datum isodatum="2010-01-27">27-01-2010</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0027116&amp;artikel=4&amp;g=2016-11-02" onderdeel="artikel=4" korte-verwijzing="1.0:c:BWBR0027116&amp;artikel=4"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0027116&amp;artikel=4&amp;z=2016-11-02&amp;g=2016-11-02" onderdeel="artikel=4" korte-verwijzing="jci1.3:c:BWBR0027116&amp;artikel=4"/></jcis></meta-data></artikel>
+    </regeling-tekst>
+    <regeling-sluiting bwb-ng-variabel-deel="/SlotformulierEnOndertekening" stam-id="10394063" versie-id="17100572" id="C23597531" label-id="10369334" inwerking="2010-01-27" bron="Stcrt.2010-959" effect="nieuwe-regeling" ondertekening_bron="2010-01-19" publicatie_bron="2010-01-26" publicatie_iwt="2010-01-26" status="goed">
+  <slotformulering>
+    <al>Deze regeling zal met de toelichting in de Staatscourant worden geplaatst.</al>
+  </slotformulering>
+  <ondertekening>De <functie>Minister</functie> van <organisatie afkorting="BZK">Binnenlandse Zaken en Koninkrijksrelaties</organisatie>, <naam><voornaam>G. ter</voornaam><achternaam>Horst</achternaam></naam></ondertekening>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie><inwerkingtreding.datum isodatum="2010-01-27">27-01-2010</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></regeling-sluiting>
+    <bijlage bwb-ng-variabel-deel="/Bijlage" stam-id="10394073" versie-id="23636582" id="C36767881" label-id="10369344" inwerking="2016-11-02" label="Bijlage" bron="Stcrt.2016-57586" effect="wijziging" ondertekening_bron="2016-10-24" publicatie_bron="2016-11-01" publicatie_iwt="2016-11-01" status="goed">
+  <kop>
+    <label>Bijlage</label>
+    <titel status="officieel">behorende bij <intref doc="jci1.3:c:BWBR0027116&amp;artikel=1&amp;z=2016-11-02&amp;g=2016-11-02" label-id="10369294" verwijzing-id="2789602" bwb-id="BWBR0027116" bwb-ng-variabel-deel="/Artikel1">artikel 1</intref> van de Regeling registratieformulier antidiscriminatievoorzieningen</titel>
+  </kop>
+  <table colsep="1" frame="all" pgwide="1" rowsep="1" tabstyle="xml1">
+    <tgroup align="left" char="" charoff="50" cols="2" tgroupstyle="xml1">
+      <colspec colname="col1" colnum="1" colwidth="202*"/>
+      <colspec colname="col2" colnum="2" colwidth="320*"/>
+      <thead valign="bottom">
+        <row rowsep="1">
+          <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Rapportage ten behoeve van de gemeente</al>
+          </entry>
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+        </row>
+      </thead>
+      <tbody valign="top">
+        <row rowsep="1">
+          <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Naam antidiscriminatievoorziening</al>
+          </entry>
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Jaar van registratie</al>
+          </entry>
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+        </row>
+      </tbody>
+    </tgroup>
+  </table>
+  <divisie bwb-ng-variabel-deel="/Bijlage/Divisie1" opmaak="default">
+    <kop>
+      <nr status="officieel">1</nr>
+      <titel status="officieel">Totaal aantal klachten dat bij de gemeentelijke antidiscriminatievoorziening is gemeld</titel>
+    </kop>
+    <table colsep="1" frame="all" pgwide="1" rowsep="1" tabstyle="xml1">
+      <tgroup align="left" char="" charoff="50" cols="6" tgroupstyle="xml1">
+        <colspec colname="col1" colnum="1" colwidth="96*"/>
+        <colspec colname="col2" colnum="2" colwidth="130*"/>
+        <colspec colname="col3" colnum="3" colwidth="113*"/>
+        <colspec colname="col4" colnum="4" colwidth="41*"/>
+        <colspec colname="col5" colnum="5" colwidth="89*"/>
+        <colspec colname="col6" colnum="6" colwidth="56*"/>
+        <thead valign="bottom">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="1" rotate="0" valign="top"/>
+            <entry align="left" colname="col2" colsep="1" morerows="0" nameend="col4" namest="col2" rotate="0" valign="top">
+              <al>Klacht van ingezetene van deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col5" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Klacht van niet-ingezetene over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col6" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in andere gemeente</al>
+            </entry>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+        </thead>
+        <tbody valign="top">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </divisie>
+  <divisie bwb-ng-variabel-deel="/Bijlage/Divisie2a" opmaak="default">
+    <kop>
+      <nr status="officieel">2a</nr>
+      <titel status="officieel">Wettelijke discriminatiegronden<noot id="n1e10369344_10369344" type="voet"><noot.nr>1</noot.nr><noot.al>Niet-wettelijke gronden: zie tabel 2c. Het totaal van de klachten vermeld in tabel 2a plus tabel 2c kan afwijken van het totaal aantal binnengekomen klachten, vermeld in tabel 1. Een klacht kan namelijk betrekking hebben op meer dan één categorie. Hierdoor kan er een verschil ontstaan tussen deze totalen.</noot.al><noot.al>Tabel 2b bevat een specificatie van klachten die reeds in tabel 2a of 2c zijn genoemd. Tabel 2b is bedoeld om discriminatie van specifieke groepen zichtbaar te maken.</noot.al></noot></titel>
+    </kop>
+    <table colsep="1" frame="all" pgwide="1" rowsep="1" tabstyle="xml1">
+      <tgroup align="left" char="" charoff="50" cols="6" tgroupstyle="xml1">
+        <colspec colname="col1" colnum="1" colwidth="106*"/>
+        <colspec colname="col2" colnum="2" colwidth="130*"/>
+        <colspec colname="col3" colnum="3" colwidth="113*"/>
+        <colspec colname="col4" colnum="4" colwidth="41*"/>
+        <colspec colname="col5" colnum="5" colwidth="89*"/>
+        <colspec colname="col6" colnum="6" colwidth="48*"/>
+        <thead valign="bottom">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="1" rotate="0" valign="top"/>
+            <entry align="left" colname="col2" colsep="1" morerows="0" nameend="col4" namest="col2" rotate="0" valign="top">
+              <al>Klacht van ingezetene van deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col5" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Klacht van niet-ingezetene over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col6" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in andere gemeente</al>
+            </entry>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+        </thead>
+        <tbody valign="top">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Ras</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Nationaliteit</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Handicap/chronische ziekte</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Leeftijd</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Seksuele gerichtheid</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Geslacht</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Arbeidsduur</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Arbeidscontract vast/tijdelijk</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Burgerlijke staat</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Godsdienst</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Levensovertuiging</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Politieke gezindheid</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>
+                <nadruk type="vet">Totaal</nadruk>
+              </al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </divisie>
+  <divisie bwb-ng-variabel-deel="/Bijlage/Divisie2b" opmaak="default">
+    <kop>
+      <nr status="officieel">2b</nr>
+      <titel status="officieel">Specifieke subcategorieën<noot id="n2e10369344_10369344" type="voet"><noot.nr>2</noot.nr><noot.al>Tabel 2b bevat een specificatie van klachten die reeds in tabel 2a of 2c zijn genoemd. Tabel 2b is bedoeld om discriminatie van specifieke groepen zichtbaar te maken.</noot.al></noot></titel>
+    </kop>
+    <table colsep="1" frame="all" pgwide="1" rowsep="1" tabstyle="xml1">
+      <tgroup align="left" char="" charoff="50" cols="6" tgroupstyle="xml1">
+        <colspec colname="col1" colnum="1" colwidth="106*"/>
+        <colspec colname="col2" colnum="2" colwidth="130*"/>
+        <colspec colname="col3" colnum="3" colwidth="113*"/>
+        <colspec colname="col4" colnum="4" colwidth="41*"/>
+        <colspec colname="col5" colnum="5" colwidth="89*"/>
+        <colspec colname="col6" colnum="6" colwidth="48*"/>
+        <thead valign="bottom">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="1" rotate="0" valign="top"/>
+            <entry align="left" colname="col2" colsep="1" morerows="0" nameend="col4" namest="col2" rotate="0" valign="top">
+              <al>Klacht van ingezetene van deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col5" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Klacht van niet-ingezetene over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col6" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in andere gemeente</al>
+            </entry>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+        </thead>
+        <tbody valign="top">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Antisemitisme</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Moslimdiscriminatie</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </divisie>
+  <divisie bwb-ng-variabel-deel="/Bijlage/Divisie2c" opmaak="default">
+    <kop>
+      <nr status="officieel">2c</nr>
+      <titel status="officieel">Niet-wettelijke gronden<noot id="n3e10369344_10369344" type="voet"><noot.nr>3</noot.nr><noot.al>Het totaal van de klachten vermeld in tabel 2a plus tabel 2c kan afwijken van het totaal aantal binnengekomen klachten, vermeld in tabel 1. Een klacht kan namelijk betrekking hebben op meer dan één categorie. Hierdoor kan er een verschil ontstaan tussen deze totalen.</noot.al></noot></titel>
+    </kop>
+    <table colsep="1" frame="all" pgwide="1" rowsep="1" tabstyle="xml1">
+      <tgroup align="left" char="" charoff="50" cols="6" tgroupstyle="xml1">
+        <colspec colname="col1" colnum="1" colwidth="106*"/>
+        <colspec colname="col2" colnum="2" colwidth="130*"/>
+        <colspec colname="col3" colnum="3" colwidth="113*"/>
+        <colspec colname="col4" colnum="4" colwidth="41*"/>
+        <colspec colname="col5" colnum="5" colwidth="89*"/>
+        <colspec colname="col6" colnum="6" colwidth="48*"/>
+        <thead valign="bottom">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="1" rotate="0" valign="top"/>
+            <entry align="left" colname="col2" colsep="1" morerows="0" nameend="col4" namest="col2" rotate="0" valign="top">
+              <al>Klacht van ingezetene van deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col5" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Klacht van niet-ingezetene over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col6" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in andere gemeente</al>
+            </entry>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+        </thead>
+        <tbody valign="top">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Overig (niet-wettelijke) gronden</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Onbekend</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </divisie>
+  <divisie bwb-ng-variabel-deel="/Bijlage/Divisie3" opmaak="default">
+    <kop>
+      <nr status="officieel">3</nr>
+      <titel status="officieel">Maatschappelijk terrein</titel>
+    </kop>
+    <table colsep="1" frame="all" pgwide="1" rowsep="1" tabstyle="xml1">
+      <tgroup align="left" char="" charoff="50" cols="6" tgroupstyle="xml1">
+        <colspec colname="col1" colnum="1" colwidth="11.00*"/>
+        <colspec colname="col2" colnum="2" colwidth="10.76*"/>
+        <colspec colname="col3" colnum="3" colwidth="8.62*"/>
+        <colspec colname="col4" colnum="4" colwidth="3.86*"/>
+        <colspec colname="col6" colnum="5" colwidth="7.29*"/>
+        <colspec colname="col7" colnum="6" colwidth="4.10*"/>
+        <thead valign="bottom">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="1" rotate="0" valign="top"/>
+            <entry align="left" colname="col2" colsep="1" morerows="0" nameend="col4" namest="col2" rotate="0" valign="top">
+              <al>Klacht van ingezetene van deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col6" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Klacht van niet-ingezetene over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col7" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in andere gemeente</al>
+            </entry>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+        </thead>
+        <tbody valign="top">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Arbeidsmarkt</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Buurt/wijk</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Collectieve voorzieningen</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Commerciële dienstverlening</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Horeca/amusement</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Huisvesting</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Media en reclame</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Onderwijs</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Politie/OM/Vreemdelingen-dienst</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Privésfeer</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Publieke/politieke opinie</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Sport/recreatie</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Openbare ruimte/publiek domein</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Overig</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Onbekend/n.v.t.</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>
+                <nadruk type="vet">Totaal</nadruk>
+              </al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col7" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </divisie>
+  <divisie bwb-ng-variabel-deel="/Bijlage/Divisie4" opmaak="default">
+    <kop>
+      <nr status="officieel">4</nr>
+      <titel status="officieel">Aard<noot id="n4e10369344_10369344" type="voet"><noot.nr>4</noot.nr><noot.al>Een klacht kan betrekking hebben op meerdere categorieën in deze tabel. Het totale aantal van tabel 4 kan dus groter zijn dan het totale aantal klachten, vermeld in tabel 1.</noot.al></noot></titel>
+    </kop>
+    <table colsep="1" frame="all" pgwide="1" rowsep="1" tabstyle="xml1">
+      <tgroup align="left" char="" charoff="50" cols="6" tgroupstyle="xml1">
+        <colspec colname="col1" colnum="1" colwidth="135*"/>
+        <colspec colname="col2" colnum="2" colwidth="121*"/>
+        <colspec colname="col3" colnum="3" colwidth="100*"/>
+        <colspec colname="col4" colnum="4" colwidth="40*"/>
+        <colspec colname="col5" colnum="5" colwidth="85*"/>
+        <colspec colname="col6" colnum="6" colwidth="46*"/>
+        <thead valign="bottom">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="1" rotate="0" valign="top"/>
+            <entry align="left" colname="col2" colsep="1" morerows="0" nameend="col4" namest="col2" rotate="0" valign="top">
+              <al>Klacht van ingezetene van deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col5" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Klacht van niet-ingezetene over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col6" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in andere gemeente</al>
+            </entry>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+        </thead>
+        <tbody valign="top">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Omstreden behandeling</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Vijandige bejegening</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Geweld</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Bedreiging</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Overig</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Onbekend</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>
+                <nadruk type="vet">Totaal</nadruk>
+              </al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </divisie>
+  <divisie bwb-ng-variabel-deel="/Bijlage/Divisie5" opmaak="default">
+    <kop>
+      <nr status="officieel">5</nr>
+      <titel status="officieel">Klachtbehandeling<noot id="n5e10369344_10369344" type="voet"><noot.nr>5</noot.nr><noot.al>Per klacht kunnen meerdere wijzen van klachtbehandeling worden toegepast en geregistreerd. Daarbij kan de wijze van klachtbehandeling niet of niet volledig ingevuld zijn voor de op het moment van rapportage nog lopende klachten. Het totale aantal geregistreerde werkwijzen van klachtbehandeling kan om die redenen dan ook afwijken van het totale aantal klachten, vermeld in tabel 1.</noot.al></noot></titel>
+    </kop>
+    <table colsep="1" frame="all" pgwide="1" rowsep="1" tabstyle="xml1">
+      <tgroup align="left" char="" charoff="50" cols="6" tgroupstyle="xml1">
+        <colspec colname="col1" colnum="1" colwidth="135*"/>
+        <colspec colname="col2" colnum="2" colwidth="101*"/>
+        <colspec colname="col3" colnum="3" colwidth="120*"/>
+        <colspec colname="col4" colnum="4" colwidth="40*"/>
+        <colspec colname="col5" colnum="5" colwidth="83*"/>
+        <colspec colname="col6" colnum="6" colwidth="48*"/>
+        <thead valign="bottom">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="1" rotate="0" valign="top"/>
+            <entry align="left" colname="col2" colsep="1" morerows="0" nameend="col4" namest="col2" rotate="0" valign="top">
+              <al>Klacht van ingezetene van deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col5" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Klacht van niet-ingezetene over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col6" colsep="1" morerows="1" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in deze gemeente</al>
+            </entry>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>over voorval in andere gemeente</al>
+            </entry>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Totaal</al>
+            </entry>
+          </row>
+        </thead>
+        <tbody valign="top">
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Registratie¹</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Advies/informatie</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Beïnvloeding beleid</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Bemiddeling</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Bijstaan in procedures</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Doorverwijzing</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Eigen onderzoek ADV</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>Overig</al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+          <row rowsep="1">
+            <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+              <al>
+                <nadruk type="vet">Totaal</nadruk>
+              </al>
+            </entry>
+            <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col5" colsep="1" morerows="0" rotate="0" valign="top"/>
+            <entry align="left" colname="col6" colsep="1" morerows="0" rotate="0" valign="top"/>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <al>¹ De werkwijze ‘registratie’ betekent dat de klachtbehandeling heeft bestaan uit het registreren van de klacht of melding en uit het geven van een korte reactie (telefonisch of per e-mail).</al>
+  </divisie>
+<meta-data><brondata><oorspronkelijk><publicatie effect="wijziging" soort="Stcrt" urlidentifier="stcrt-2016-57586"><publicatiejaar>2016</publicatiejaar><publicatienr>57586</publicatienr><uitgiftedatum isodatum="2016-11-01">01-11-2016</uitgiftedatum><ondertekeningsdatum isodatum="2016-10-24">24-10-2016</ondertekeningsdatum><kenmerk>2016-0000663458</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="wijziging" soort="Stcrt" urlidentifier="stcrt-2016-57586"><publicatiejaar>2016</publicatiejaar><publicatienr>57586</publicatienr><uitgiftedatum isodatum="2016-11-01">01-11-2016</uitgiftedatum><ondertekeningsdatum isodatum="2016-10-24">24-10-2016</ondertekeningsdatum><kenmerk>2016-0000663458</kenmerk></publicatie><inwerkingtreding.datum isodatum="2016-11-02">02-11-2016</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></bijlage>
+  </regeling>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2010-959"><publicatiejaar>2010</publicatiejaar><publicatienr>959</publicatienr><uitgiftedatum isodatum="2010-01-26">26-01-2010</uitgiftedatum><ondertekeningsdatum isodatum="2010-01-19">19-01-2010</ondertekeningsdatum><kenmerk>2010-0000023760,CZW/WSG</kenmerk></publicatie><inwerkingtreding.datum isodatum="2010-01-27">27-01-2010</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0027116&amp;g=2016-11-02" onderdeel="wetgeving" korte-verwijzing="1.0:c:BWBR0027116"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0027116&amp;z=2016-11-02&amp;g=2016-11-02" onderdeel="wetgeving" korte-verwijzing="jci1.3:c:BWBR0027116"/></jcis></meta-data></wetgeving></toestand>

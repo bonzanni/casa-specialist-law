@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?><toestand xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bwb-ng-vast-deel="http://wetten.overheid.nl/id/BWBR0051873/2026-01-01/0" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-toestand/2016-1/xsd/toestand_2016-1.xsd" bwb-id="BWBR0051873" inwerkingtreding="2026-01-01"><bwb-inputbestand/><bwb-wijzigingen/><redactionele-correcties/><wetgeving dtdversie="2.0" soort="wet" stam-id="17624233" versie-id="31112372" id="C44534571" label-id="17524494" inwerkingtredingsdatum="2026-01-01">
+  <intitule bwb-ng-variabel-deel="/Intitule" stam-id="17624253" versie-id="31112272" id="C44534471" label-id="17524394" inwerking="2026-01-01" bron="Stb.2025-391" effect="nieuwe-regeling" ondertekening_bron="2025-11-19" publicatie_bron="2025-11-27" publicatie_iwt="2025-11-28" status="goed">Wet van 19 november 2025 tot wijziging van de Wet kwaliteit, klachten en geschillen zorg in verband met het regelen van regie op kwaliteitsregistraties in de zorg en grondslagen om ten behoeve van die kwaliteitsregistraties bijzondere persoonsgegevens te kunnen verwerken (Wet kwaliteitsregistraties zorg)<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-399"><publicatiejaar>2025</publicatiejaar><publicatienr>399</publicatienr><uitgiftedatum isodatum="2025-11-28">28-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-26">26-11-2025</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></intitule>
+  <citeertitel bwb-ng-variabel-deel="/Citeertitel" status="redactioneel" stam-id="17624263" versie-id="31112282" id="C44534481" label-id="17524404" inwerking="2026-01-01" bron="Stb.2025-391" effect="nieuwe-regeling" ondertekening_bron="2025-11-19" publicatie_bron="2025-11-27" publicatie_iwt="2025-11-28">Wet kwaliteitsregistraties zorg<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-399"><publicatiejaar>2025</publicatiejaar><publicatienr>399</publicatienr><uitgiftedatum isodatum="2025-11-28">28-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-26">26-11-2025</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></citeertitel>
+  <wet-besluit>
+    <aanhef bwb-ng-variabel-deel="/Aanhef" stam-id="17624273" versie-id="31112292" id="C44534491" label-id="17524414" inwerking="2026-01-01" bron="Stb.2025-391" effect="nieuwe-regeling" ondertekening_bron="2025-11-19" publicatie_bron="2025-11-27" publicatie_iwt="2025-11-28" status="goed">
+  <wij>Wij Willem-Alexander, bij de gratie Gods, Koning der Nederlanden, Prins van Oranje-Nassau, enz. enz. enz.</wij>
+  <considerans>
+    <considerans.al>Allen, die deze zullen zien of horen lezen, saluut! doen te weten:</considerans.al>
+    <considerans.al>Alzo, Wij in overweging genomen hebben, dat het noodzakelijk is om wettelijke grondslagen te creëren voor de verwerking van persoonsgegevens ten behoeve van kwaliteitsregistraties in de zorg, het verder de verwachting is dat het aantal kwaliteitsregistraties in de toekomst zal toenemen en het wenselijk is daartoe een bestendig wettelijk kader te bieden waarin betrokken partijen, met het oog op het meten en verbeteren van de kwaliteit van zorg, gezamenlijk voor de beheersing van deze kwaliteitsregistraties kunnen zorgen;</considerans.al>
+  </considerans>
+  <afkondiging>
+    <al>Zo is het, dat Wij, de Afdeling advisering van de Raad van State gehoord, en met gemeen overleg der Staten-Generaal, hebben goedgevonden en verstaan, gelijk Wij goedvinden en verstaan bij deze:</al>
+  </afkondiging>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-399"><publicatiejaar>2025</publicatiejaar><publicatienr>399</publicatienr><uitgiftedatum isodatum="2025-11-28">28-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-26">26-11-2025</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></aanhef>
+    <wettekst>
+      <artikel bwb-ng-variabel-deel="/ArtikelI" stam-id="17624283" versie-id="31112302" id="C44534501" label-id="17524424" inwerking="2026-01-01" label="Artikel I" bron="Stb.2025-391" effect="nieuwe-regeling" ondertekening_bron="2025-11-19" publicatie_bron="2025-11-27" publicatie_iwt="2025-11-28" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">I</nr>
+  </kop>
+  <al>
+    <redactie type="vervanging">Wijzigt de Wet kwaliteit, klachten en geschillen zorg.</redactie>
+  </al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-399"><publicatiejaar>2025</publicatiejaar><publicatienr>399</publicatienr><uitgiftedatum isodatum="2025-11-28">28-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-26">26-11-2025</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding><opmerkingen-inhoud><al>Onderdelen A, Aa en B t/m F.</al></opmerkingen-inhoud></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0051873&amp;artikel=I&amp;g=2026-01-01" onderdeel="artikel=I" korte-verwijzing="1.0:c:BWBR0051873&amp;artikel=I"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=I&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="artikel=I" korte-verwijzing="jci1.3:c:BWBR0051873&amp;artikel=I"/></jcis></meta-data></artikel>
+      <artikel bwb-ng-variabel-deel="/ArtikelIa" stam-id="17624293" versie-id="31112312" id="C44534511" label-id="17524434" inwerking="2027-01-01" label="Artikel Ia" bron="Stb.2025-391" effect="nieuwe-regeling" ondertekening_bron="2025-11-19" publicatie_bron="2025-11-27" publicatie_iwt="2025-11-27" status="nogniet">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">Ia</nr>
+  </kop>
+  <al>
+    <redactie type="vervanging">Wijzigt de Wet kwaliteit, klachten en geschillen zorg.</redactie>
+  </al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie><inwerkingtreding.datum isodatum="2027-01-01">01-01-2027</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0051873&amp;artikel=Ia&amp;g=2026-01-01" onderdeel="artikel=Ia" korte-verwijzing="1.0:c:BWBR0051873&amp;artikel=Ia"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=Ia&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="artikel=Ia" korte-verwijzing="jci1.3:c:BWBR0051873&amp;artikel=Ia"/></jcis></meta-data></artikel>
+      <artikel bwb-ng-variabel-deel="/ArtikelII" stam-id="17624303" versie-id="31112322" id="C44534521" label-id="17524444" inwerking="2026-01-01" label="Artikel II" bron="Stb.2025-391" effect="nieuwe-regeling" ondertekening_bron="2025-11-19" publicatie_bron="2025-11-27" publicatie_iwt="2025-11-28" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">II</nr>
+  </kop>
+  <al>
+    <nadruk type="cur">[Vervallen]</nadruk>
+  </al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-399"><publicatiejaar>2025</publicatiejaar><publicatienr>399</publicatienr><uitgiftedatum isodatum="2025-11-28">28-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-26">26-11-2025</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0051873&amp;artikel=II&amp;g=2026-01-01" onderdeel="artikel=II" korte-verwijzing="1.0:c:BWBR0051873&amp;artikel=II"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=II&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="artikel=II" korte-verwijzing="jci1.3:c:BWBR0051873&amp;artikel=II"/></jcis></meta-data></artikel>
+      <artikel bwb-ng-variabel-deel="/ArtikelIII" stam-id="17624313" versie-id="31112332" id="C44534531" label-id="17524454" inwerking="2026-01-01" label="Artikel III" bron="Stb.2025-391" effect="nieuwe-regeling" ondertekening_bron="2025-11-19" publicatie_bron="2025-11-27" publicatie_iwt="2025-11-28" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">III</nr>
+  </kop>
+  <lid bwb-ng-variabel-deel="/ArtikelIII/Lid1" label-id="17524454L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>In afwijking van <extref label-id="17524134" verwijzing-id="3406270" doc="onbekend">artikel 11l, vierde lid</extref>, neemt het Zorginstituut de kwaliteitsregistratie van acute zorg, als bedoeld in <extref doc="jci1.3:c:BWBR0037173&amp;artikel=30b" label-id="16041264" verwijzing-id="3406271" bwb-id="BWBR0037173">artikel 30b van de Wet kwaliteit, klachten en geschillen zorg</extref>, zoals dat artikel luidde voor de dag waarop <intref doc="jci1.3:c:BWBR0051873&amp;artikel=I&amp;z=2026-01-01&amp;g=2026-01-01" label-id="17524424" verwijzing-id="3406278" bwb-id="BWBR0051873" bwb-ng-variabel-deel="/ArtikelI">Artikel I, onderdeel F</intref>, in werking trad, op aanvraag van de verwerkingsverantwoordelijke zonder onderzoek op in het register voor kwaliteitsregistraties.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=III&amp;lid=1&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/ArtikelIII/Lid2" label-id="17524454L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Als de kwaliteitsregistratie van acute zorg op grond van het eerste lid is opgenomen in het register voor kwaliteitsregistraties vermeldt het Zorginstituut, in afwijking van <extref label-id="17524154" verwijzing-id="3406272" doc="onbekend">artikel 11n, eerste lid</extref>, in dat register de regels die bij algemene maatregel van bestuur waren gesteld krachtens <extref doc="jci1.3:c:BWBR0037173&amp;artikel=30b" label-id="16041264" verwijzing-id="3406273" bwb-id="BWBR0037173">artikel 30b van de Wet kwaliteit, klachten en geschillen zorg</extref>, zoals dat artikel luidde voor de dag waarop <intref doc="jci1.3:c:BWBR0051873&amp;artikel=I&amp;z=2026-01-01&amp;g=2026-01-01" label-id="17524424" verwijzing-id="3406279" bwb-id="BWBR0051873" bwb-ng-variabel-deel="/ArtikelI">Artikel I, onderdeel F</intref>, in werking trad.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=III&amp;lid=2&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/ArtikelIII/Lid3" label-id="17524454L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>In afwijking van <extref label-id="17524134" verwijzing-id="3406274" doc="onbekend">artikel 11l, vierde lid</extref>, neemt het Zorginstituut de kwaliteitsregistratie van verslavingszorg, als bedoeld in <extref doc="jci1.3:c:BWBR0037173&amp;artikel=30a" label-id="16041254" verwijzing-id="3406275" bwb-id="BWBR0037173">artikel 30a van de Wet kwaliteit, klachten en geschillen zorg</extref>, zoals dat artikel luidde voor de dag waarop <intref doc="jci1.3:c:BWBR0051873&amp;artikel=II&amp;z=2026-01-01&amp;g=2026-01-01" label-id="17524444" verwijzing-id="3406280" bwb-id="BWBR0051873" bwb-ng-variabel-deel="/ArtikelII">Artikel II, onderdeel C</intref>, in werking trad, op aanvraag van de verwerkingsverantwoordelijke zonder onderzoek op in het register voor kwaliteitsregistraties.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=III&amp;lid=3&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="lid=3"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/ArtikelIII/Lid4" label-id="17524454L4">
+    <lidnr status="officieel">4</lidnr>
+    <al>Als de kwaliteitsregistratie van verslavingszorg op grond van het derde lid is opgenomen in het register voor kwaliteitsregistraties vermeldt het Zorginstituut, in afwijking van <extref label-id="17524154" verwijzing-id="3406276" doc="onbekend">artikel 11n, eerste lid</extref>, in dat register de regels die bij algemene maatregel van bestuur waren gesteld krachtens <extref doc="jci1.3:c:BWBR0037173&amp;artikel=30a" label-id="16041254" verwijzing-id="3406277" bwb-id="BWBR0037173">artikel 30a van de Wet kwaliteit, klachten en geschillen zorg</extref>, zoals dat artikel luidde voor de dag waarop <intref doc="jci1.3:c:BWBR0051873&amp;artikel=II&amp;z=2026-01-01&amp;g=2026-01-01" label-id="17524444" verwijzing-id="3406281" bwb-id="BWBR0051873" bwb-ng-variabel-deel="/ArtikelII">Artikel II, onderdeel C</intref>, in werking trad.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=III&amp;lid=4&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="lid=4"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-399"><publicatiejaar>2025</publicatiejaar><publicatienr>399</publicatienr><uitgiftedatum isodatum="2025-11-28">28-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-26">26-11-2025</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0051873&amp;artikel=III&amp;g=2026-01-01" onderdeel="artikel=III" korte-verwijzing="1.0:c:BWBR0051873&amp;artikel=III"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=III&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="artikel=III" korte-verwijzing="jci1.3:c:BWBR0051873&amp;artikel=III"/></jcis></meta-data></artikel>
+      <artikel bwb-ng-variabel-deel="/ArtikelIIIa" stam-id="17624323" versie-id="31112342" id="C44534541" label-id="17524464" inwerking="2026-01-01" label="Artikel IIIa" bron="Stb.2025-391" effect="nieuwe-regeling" ondertekening_bron="2025-11-19" publicatie_bron="2025-11-27" publicatie_iwt="2025-11-28" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">IIIa</nr>
+  </kop>
+  <al>Onze Minister van Volksgezondheid, Welzijn en Sport zendt binnen drie jaar na inwerkingtreding van deze wet aan de Staten-Generaal een verslag over de doeltreffendheid en de effecten van deze wet in de praktijk.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-399"><publicatiejaar>2025</publicatiejaar><publicatienr>399</publicatienr><uitgiftedatum isodatum="2025-11-28">28-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-26">26-11-2025</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0051873&amp;artikel=IIIa&amp;g=2026-01-01" onderdeel="artikel=IIIa" korte-verwijzing="1.0:c:BWBR0051873&amp;artikel=IIIa"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=IIIa&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="artikel=IIIa" korte-verwijzing="jci1.3:c:BWBR0051873&amp;artikel=IIIa"/></jcis></meta-data></artikel>
+      <artikel bwb-ng-variabel-deel="/ArtikelIV" stam-id="17624333" versie-id="31112352" id="C44534551" label-id="17524474" inwerking="2026-01-01" label="Artikel IV" bron="Stb.2025-391" effect="nieuwe-regeling" ondertekening_bron="2025-11-19" publicatie_bron="2025-11-27" publicatie_iwt="2025-11-28" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">IV</nr>
+  </kop>
+  <lid bwb-ng-variabel-deel="/ArtikelIV/Lid1" label-id="17524474L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Deze wet treedt in werking op een bij Koninklijk Besluit te bepalen tijdstip dat voor de verschillende artikelen of onderdelen daarvan verschillend kan worden vastgesteld.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=IV&amp;lid=1&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/ArtikelIV/Lid2" label-id="17524474L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>In afwijking van het eerste lid treedt <intref doc="jci1.3:c:BWBR0051873&amp;artikel=Ia&amp;z=2026-01-01&amp;g=2026-01-01" label-id="17524434" verwijzing-id="3406283" bwb-id="BWBR0051873" bwb-ng-variabel-deel="/ArtikelIa">artikel IA</intref> in werking één jaar na inwerkingtreding van <intref doc="jci1.3:c:BWBR0051873&amp;artikel=I&amp;z=2026-01-01&amp;g=2026-01-01" label-id="17524424" verwijzing-id="3406445" bwb-id="BWBR0051873" bwb-ng-variabel-deel="/ArtikelI">artikel I, onderdeel D</intref>.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=IV&amp;lid=2&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-399"><publicatiejaar>2025</publicatiejaar><publicatienr>399</publicatienr><uitgiftedatum isodatum="2025-11-28">28-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-26">26-11-2025</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0051873&amp;artikel=IV&amp;g=2026-01-01" onderdeel="artikel=IV" korte-verwijzing="1.0:c:BWBR0051873&amp;artikel=IV"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;artikel=IV&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="artikel=IV" korte-verwijzing="jci1.3:c:BWBR0051873&amp;artikel=IV"/></jcis></meta-data></artikel>
+    </wettekst>
+    <wetsluiting bwb-ng-variabel-deel="/SlotformulierEnOndertekening" stam-id="17624343" versie-id="31112362" id="C44534561" label-id="17524484" inwerking="2026-01-01" bron="Stb.2025-391" effect="nieuwe-regeling" ondertekening_bron="2025-11-19" publicatie_bron="2025-11-27" publicatie_iwt="2025-11-28" status="goed">
+  <slotformulering>
+    <al>Lasten en bevelen dat deze in het Staatsblad zal worden geplaatst en dat alle ministeries, autoriteiten, colleges en ambtenaren die zulks aangaat, aan de nauwkeurige uitvoering de hand zullen houden.</al>
+  </slotformulering>
+  <gegeven>
+    <label>Gegeven te </label>
+    <dagtekening>
+      <plaats>’s-Gravenhage</plaats>
+      <datum isodatum="2025-11-19">19 november 2025</datum>
+    </dagtekening>
+    <koning>Willem-Alexander</koning>
+  </gegeven>
+  <ondertekening>
+    <functie>De Minister van Volksgezondheid, Welzijn en Sport,</functie>
+    <naam>
+      <voornaam>J.A.</voornaam>
+      <achternaam>Bruijn</achternaam>
+    </naam>
+  </ondertekening>
+  <ondertekening>
+    <functie>De Minister van Binnenlandse Zaken en Koninkrijksrelaties,</functie>
+    <naam>
+      <voornaam>F.</voornaam>
+      <achternaam>Rijkaart</achternaam>
+    </naam>
+  </ondertekening>
+  <uitgifte>
+    <datum isodatum="2025-11-27">de <nadruk type="cur">zevenentwintigste</nadruk> november 2025</datum>
+    <ondertekening>
+      <functie>De Minister van Justitie en Veiligheid,</functie>
+      <naam>
+        <voornaam>F. van</voornaam>
+        <achternaam>Oosten</achternaam>
+      </naam>
+    </ondertekening>
+  </uitgifte>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-399"><publicatiejaar>2025</publicatiejaar><publicatienr>399</publicatienr><uitgiftedatum isodatum="2025-11-28">28-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-26">26-11-2025</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></wetsluiting>
+  </wet-besluit>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-391"><publicatiejaar>2025</publicatiejaar><publicatienr>391</publicatienr><uitgiftedatum isodatum="2025-11-27">27-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-19">19-11-2025</ondertekeningsdatum><dossierref dossier="36278">36278</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2025-399"><publicatiejaar>2025</publicatiejaar><publicatienr>399</publicatienr><uitgiftedatum isodatum="2025-11-28">28-11-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-11-26">26-11-2025</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0051873&amp;g=2026-01-01" onderdeel="wetgeving" korte-verwijzing="1.0:c:BWBR0051873"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0051873&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="wetgeving" korte-verwijzing="jci1.3:c:BWBR0051873"/></jcis></meta-data></wetgeving></toestand>

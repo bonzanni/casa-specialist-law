@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><toestand xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bwb-ng-vast-deel="http://wetten.overheid.nl/id/BWBR0047683/2026-01-01/0" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-toestand/2016-1/xsd/toestand_2016-1.xsd" bwb-id="BWBR0047683" inwerkingtreding="2026-01-01"><wetgeving dtdversie="2.0" soort="beleidsregel" stam-id="16610223" versie-id="29132282" id="C41401761" label-id="16529174" inwerkingtredingsdatum="2023-01-01"><intitule bwb-ng-variabel-deel="/Intitule" stam-id="16610253" versie-id="29131762" id="C41401241" label-id="16528654" inwerking="2023-01-01" bron="Stcrt.2022-34286" effect="nieuwe-regeling" ondertekening_bron="2022-12-19" publicatie_bron="2022-12-21" publicatie_iwt="2022-12-21" status="goed">Beleidsregel van de Minister van Landbouw, Natuur en Voedselkwaliteit van 19 december 2022, nr. WJZ/ 22259319, houdende beleidsregels omtrent het verlagen van subsidie verleend voor plattelandsinterventies en sectorale interventies in het kader van Verordening (EU) 2021/2115 (Beleidsregel verlagen subsidie GLB)<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2022-34286"><publicatiejaar>2022</publicatiejaar><publicatienr>34286</publicatienr><uitgiftedatum isodatum="2022-12-21">21-12-2022</uitgiftedatum><ondertekeningsdatum isodatum="2022-12-19">19-12-2022</ondertekeningsdatum><kenmerk>WJZ/22259319</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2022-34286"><publicatiejaar>2022</publicatiejaar><publicatienr>34286</publicatienr><uitgiftedatum isodatum="2022-12-21">21-12-2022</uitgiftedatum><ondertekeningsdatum isodatum="2022-12-19">19-12-2022</ondertekeningsdatum><kenmerk>WJZ/22259319</kenmerk></publicatie><inwerkingtreding.datum isodatum="2023-01-01">01-01-2023</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></intitule><citeertitel bwb-ng-variabel-deel="/Citeertitel" status="officieel" stam-id="16610263" versie-id="29131772" id="C41401251" label-id="16528664" inwerking="2023-01-01" bron="Stcrt.2022-34286" effect="nieuwe-regeling" ondertekening_bron="2022-12-19" publicatie_bron="2022-12-21" publicatie_iwt="2022-12-21">Beleidsregel verlagen subsidie GLB<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2022-34286"><publicatiejaar>2022</publicatiejaar><publicatienr>34286</publicatienr><uitgiftedatum isodatum="2022-12-21">21-12-2022</uitgiftedatum><ondertekeningsdatum isodatum="2022-12-19">19-12-2022</ondertekeningsdatum><kenmerk>WJZ/22259319</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stcrt" urlidentifier="stcrt-2022-34286"><publicatiejaar>2022</publicatiejaar><publicatienr>34286</publicatienr><uitgiftedatum isodatum="2022-12-21">21-12-2022</uitgiftedatum><ondertekeningsdatum isodatum="2022-12-19">19-12-2022</ondertekeningsdatum><kenmerk>WJZ/22259319</kenmerk></publicatie><inwerkingtreding.datum isodatum="2023-01-01">01-01-2023</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></citeertitel><regeling><bijlage bwb-ng-variabel-deel="/Bijlage2" stam-id="16610743" versie-id="31200832" id="C44632431" label-id="16529144" inwerking="2026-01-01" label="Bijlage 2" bron="Stcrt.2025-41812" effect="wijziging" ondertekening_bron="2025-12-11" publicatie_bron="2025-12-12" publicatie_iwt="2025-12-12" status="goed">
+  <kop>
+    <label>Bijlage</label>
+    <nr status="officieel">2</nr>
+    <titel status="officieel">Opgave-, wijzigings- en meldingstermijnen ANLb als bedoeld in de <intref doc="jci1.3:c:BWBR0047683&amp;hoofdstuk=2&amp;artikel=2.4&amp;z=2026-01-01&amp;g=2026-01-01" label-id="16528794" verwijzing-id="3205495" bwb-id="BWBR0047683" bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2.4">artikelen 2.4, tweede lid</intref>, en <intref doc="jci1.3:c:BWBR0047683&amp;hoofdstuk=2&amp;artikel=2.8&amp;z=2026-01-01&amp;g=2026-01-01" label-id="16528834" verwijzing-id="3205496" bwb-id="BWBR0047683" bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2.8">2.8, derde en vierde lid</intref></titel>
+  </kop>
+  <table colsep="1" frame="all" pgwide="1" rowsep="1" tabstyle="xml1">
+    <tgroup align="left" char="" charoff="50" cols="4" tgroupstyle="xml1">
+      <colspec colname="col1" colnum="1" colwidth="111*"/>
+      <colspec colname="col2" colnum="2" colwidth="147*"/>
+      <colspec colname="col3" colnum="3" colwidth="137*"/>
+      <colspec colname="col4" colnum="4" colwidth="141*"/>
+      <thead valign="bottom">
+        <row rowsep="1">
+          <entry align="left" colname="col1" colsep="1" morerows="0" rotate="0" valign="top">
+            <al/>
+          </entry>
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Verplichting</al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Korting met 1% per werkdag indien de onderstaande termijnen worden overschreden:</al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Geen jaarbetaling indien de onderstaande termijnen worden overschreden:</al>
+          </entry>
+        </row>
+      </thead>
+      <tbody valign="top">
+        <row rowsep="1">
+          <entry align="left" colname="col1" colsep="1" morerows="4" rotate="0" thscope="row" valign="top">
+            <al>Artikel 3.11, onderdeel d, van de SVNL 2016</al>
+            <al>(opgave en wijzigen van beheeractiviteiten)</al>
+          </entry>
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• Opvoeren nieuwe activiteiten c.q. wijzigen van activiteiten</al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Uiterlijk 7 kalenderdagen voor het starten van de activiteit</al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Daags voor de start van de activiteit</al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• periode verlengen (=verlengen rustperiode of inundatieperiode)</al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>7 kalenderdagen vóór de oorspronkelijke einddatum</al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Daags voor de oorspronkelijke einddatum</al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• periode verkorten (=verkorten of naar voren halen rustperiode of inundatieperiode)</al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>7 kalenderdagen voor de nieuwe einddatum</al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Daags voor de nieuwe einddatum</al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• Opvoeren c.q. wijzigen startdatum<sup>1</sup></al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>7 kalenderdagen voor de (nieuwe) startdatum</al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Daags voor de (nieuwe) startdatum</al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• Opvoeren c.q. wijzigen ingangsdatum aanwezigheid gewasresten (activiteit 9)<sup>2</sup></al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>7 kalenderdagen voor de (nieuwe) ingangsdatum aanwezigheid van de gewasresten</al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Daags voor de (nieuwe) ingangsdatum aanwezigheid van de gewasresten</al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col1" colsep="1" morerows="6" rotate="0" thscope="row" valign="top">
+            <al>Artikel 3.11, onderdeel l, van de SVNL 2016</al>
+            <al>(melden uitvoeren van beheeractiviteiten)</al>
+          </entry>
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• Activiteit 5 (melden van startdatum rustperiode)<sup>3</sup></al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>n.v.t.</al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>7 kalenderdagen na startdatum rustperiode</al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• Activiteit 6 (bemesten met vaste strorijke mest (ruige stalmest) of het gebruik van een bodemverbeteraar)</al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>n.v.t.</al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Uiterlijk 14 kalenderdagen na uitvoering<sup>4</sup></al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• Activiteit 16 (schoonmaken van watergangen)</al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>14 kalenderdagen na uitvoering<sup>4</sup></al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Uiterlijk 28 kalenderdagen na uitvoering<sup>4</sup></al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• Activiteit 22 (snoeien)</al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>14 kalenderdagen na uitvoering, doch uiterlijk 28 maart (m.b.t. snoeien in de periode 16 juli jaar x-1 tot 15 maart jaar x)<sup>5</sup></al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Uiterlijk 28 kalenderdagen na uitvoering, doch uiterlijk 11 april (m.b.t. snoeien in de periode 16 juli jaar x-1 tot 15 maart jaar x)<sup>5</sup></al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• Activiteit 23 (maaien en/of schonen)</al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>14 kalenderdagen na uitvoering<sup>4</sup></al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Uiterlijk 28 kalenderdagen na uitvoering<sup>4</sup></al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• Activiteit 26 (spuiten van bagger)</al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>n.v.t.</al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Uiterlijk 14 kalenderdagen na uitvoering<sup>4</sup></al>
+          </entry>
+        </row>
+        <row rowsep="1">
+          <entry align="left" colname="col2" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>• Activiteit 30 (onderwerken bodemverbeteraar)</al>
+          </entry>
+          <entry align="left" colname="col3" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>n.v.t.</al>
+          </entry>
+          <entry align="left" colname="col4" colsep="1" morerows="0" rotate="0" valign="top">
+            <al>Uiterlijk 14 kalenderdagen na uitvoering<sup>4</sup></al>
+          </entry>
+        </row>
+      </tbody>
+    </tgroup>
+  </table>
+  <al>
+    <sup>1</sup> Het opvoeren van de startdatum van de rustperiode in het kader van activiteit 5 valt hier niet onder. Een eventuele wijziging van de startdatum wél.</al>
+  <al>
+    <sup>2</sup> Melding is niet nodig indien de periode van aanwezigheid van de gewasresten al gedefinieerd is.</al>
+  <al>
+    <sup>3</sup> Melding is niet nodig indien de startdatum van de rustperiode al gedefinieerd is.</al>
+  <al>
+    <sup>4</sup> Zie <intref doc="jci1.3:c:BWBR0047683&amp;hoofdstuk=2&amp;artikel=2.8a&amp;z=2026-01-01&amp;g=2026-01-01" label-id="16874694" verwijzing-id="3276030" bwb-id="BWBR0047683" bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2.8a">artikel 2.8a</intref>.</al>
+  <al>
+    <sup>5</sup> Het snoeien in de periode 16 juli t/m 31 december 2022 telt niet mee voor het beheerjaar 2023.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="wijziging" soort="Stcrt" urlidentifier="stcrt-2025-41812"><publicatiejaar>2025</publicatiejaar><publicatienr>41812</publicatienr><uitgiftedatum isodatum="2025-12-12">12-12-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-12-11">11-12-2025</ondertekeningsdatum><kenmerk>WJZ/101117858</kenmerk></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="wijziging" soort="Stcrt" urlidentifier="stcrt-2025-41812"><publicatiejaar>2025</publicatiejaar><publicatienr>41812</publicatienr><uitgiftedatum isodatum="2025-12-12">12-12-2025</uitgiftedatum><ondertekeningsdatum isodatum="2025-12-11">11-12-2025</ondertekeningsdatum><kenmerk>WJZ/101117858</kenmerk></publicatie><inwerkingtreding.datum isodatum="2026-01-01">01-01-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0047683&amp;bijlage=2&amp;g=2026-01-01" onderdeel="bijlage=2" korte-verwijzing="1.0:c:BWBR0047683&amp;bijlage=2"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0047683&amp;bijlage=2&amp;z=2026-01-01&amp;g=2026-01-01" onderdeel="bijlage=2" korte-verwijzing="jci1.3:c:BWBR0047683&amp;bijlage=2"/></jcis></meta-data></bijlage></regeling></wetgeving></toestand>

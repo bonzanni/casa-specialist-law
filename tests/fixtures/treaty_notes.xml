@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><toestand xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bwb-ng-vast-deel="http://wetten.overheid.nl/id/BWBV0005653/1959-12-15/0" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-toestand/2016-1/xsd/toestand_2016-1.xsd" bwb-id="BWBV0005653" inwerkingtreding="1959-12-15"><bwb-inputbestand/><bwb-wijzigingen/><redactionele-correcties/><wetgeving dtdversie="2.0" soort="verdrag" verdragnummer="008863" stam-id="10004802453" versie-id="10005104162" id="C10007747641" label-id="10004786144" inwerkingtredingsdatum="1959-12-15">
+  <intitule bwb-ng-variabel-deel="/Intitule" stam-id="10004802473" versie-id="10005104092" id="C10007747571" label-id="10004786074" inwerking="1959-12-15" bron="Trb.1960-4" effect="nieuwe-regeling" publicatie_bron="1960-01-13" publicatie_iwt="1960-01-13" status="goed">Notawisseling tussen de Nederlandse en de Belgische Regering tot uitvoering van het Verdrag van 13 april 1948 nopens de aanwijzing van het Nederlandse kantoor te Veldzigt tot internationaal douanekantoor voor het wegverkeer <meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1959-12-15">15-12-1959</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></intitule>
+  <citeertitel bwb-ng-variabel-deel="/Citeertitel" status="redactioneel" stam-id="10004802483" versie-id="10005104102" id="C10007747581" label-id="10004786084" inwerking="1959-12-15" bron="Trb.1960-4" effect="nieuwe-regeling" publicatie_bron="1960-01-13" publicatie_iwt="1960-01-13">Notawisseling tussen de Nederlandse en de Belgische Regering tot uitvoering van het Verdrag van 13 april 1948 nopens de aanwijzing van het Nederlandse kantoor te Veldzigt tot internationaal douanekantoor voor het wegverkeer <meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1959-12-15">15-12-1959</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></citeertitel>
+  <verdrag bwb-ng-variabel-deel="/Verdrag" tekst="authentiek" xml:lang="nl" stam-id="10004802533" versie-id="10005104152" id="C10007747631" label-id="10004786134" inwerking="1959-12-15" status="goed">
+  <verdragtekst bwb-ng-variabel-deel="/Verdrag/VerdragtekstI" cms-nr="J1" xml:lang="nl" stam-id="10004802503" versie-id="10005104122" id="C10007747601" label-id="10004786104" inwerking="1959-12-15" label="Nr. I[J1]" bron="Trb.1960-4" effect="nieuwe-regeling" publicatie_bron="1960-01-13" publicatie_iwt="1960-01-13" status="goed">
+  <kop>
+    <label>Nr.</label>
+    <nr status="officieel">I</nr>
+  </kop>
+  <vrije-tekst><tekst bwb-ng-variabel-deel="/Verdrag/VerdragtekstI/Tekst" stam-id="10004802493" versie-id="10005104112" id="C10007747591" label-id="10004786094" inwerking="1959-12-15" status="goed">
+  <tussenkop kopopmaak="cur">AMBASSADE VAN BELGIË</tussenkop>
+  <al> No. 172/9955</al>
+  <al>'s-Gravenhage, 14 december 1959.</al>
+  <al>Mijnheer de Minister,</al>
+  <al>Ik heb de eer Uwer Excellentie mede te delen, dat de bevoegde Belgische Ministers kunnen instemmen met de aanwijzing, overeenkomstig artikel 1) van het verdrag nopens de samenvoeging van de douanebehandeling aan de Nederlands-Belgische grens, ondertekend te 's-Gravenhage op 13 april 1948:</al>
+  <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstI/Tekst/Onderdeela">
+      <li.nr>a)</li.nr>
+      <al>Als internationaal douanekantoor voor het wegverkeer: het grenskantoor Veldzigt, op Nederlands grondgebied, dat zal worden genoemd „Veldzigt - Watervliet”.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0005653&amp;o=a&amp;z=1959-12-15&amp;g=1959-12-15" onderdeel="o=a"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/VerdragtekstI/Tekst/Onderdeelb">
+      <li.nr>b)</li.nr>
+      <al>Als internationale douaneweg: de weg van IJzendijke naar Watervliet over een lengte van 200 meter op Nederlands grondgebied en een lengte van 100 meter op Belgisch grondgebied, beide gemeten vanaf het punt alwaar de gemeenschappelijke grens de as van de weg snijdt.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0005653&amp;o=b&amp;z=1959-12-15&amp;g=1959-12-15" onderdeel="o=b"/></jcis></meta-data></li>
+  </lijst>
+  <al>Deze regeling wordt van kracht met ingang van 15 december 1959.</al>
+  <al>Ik zou het op prijs stellen te mogen vernemen of de bevoegde Nederlandse Ministers met de bovenbedoelde aanwijzing kunnen instemmen.</al>
+  <al>Gelief, Mijnheer de Minister, de verzekering mijner zeer bijzondere hoogachting wel te willen aanvaarden.</al>
+  <al>(w.g.) VAN DER STRATEN</al>
+  <al>Ambassadeur van België</al>
+  <al>
+    <nadruk type="cur">Aan Zijne Excellentie</nadruk>
+  </al>
+  <al>
+    <nadruk type="cur"> de Heer Prof. Dr. J. E. de Quay,</nadruk>
+  </al>
+  <al>
+    <nadruk type="cur"> Minister-President,</nadruk>
+  </al>
+  <al>
+    <nadruk type="cur">Minister van Buitenlandse Zaken a.i.,</nadruk>
+  </al>
+  <al>
+    <nadruk type="cur"> te 's-Gravenhage.</nadruk>
+  </al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1959-12-15">15-12-1959</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></tekst></vrije-tekst>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1959-12-15">15-12-1959</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0005653&amp;verdragtekst=I&amp;g=1959-12-15" onderdeel="verdragtekst=I" korte-verwijzing="1.0:c:BWBV0005653&amp;verdragtekst=I"/></jcis></meta-data></verdragtekst>
+  <verdragtekst bwb-ng-variabel-deel="/Verdrag/VerdragtekstII" cms-nr="J2" xml:lang="nl" stam-id="10004802523" versie-id="10005104142" id="C10007747621" label-id="10004786124" inwerking="1959-12-15" label="Nr. II[J2]" bron="Trb.1960-4" effect="nieuwe-regeling" publicatie_bron="1960-01-13" publicatie_iwt="1960-01-13" status="goed">
+  <kop>
+    <label>Nr.</label>
+    <nr status="officieel">II</nr>
+  </kop>
+  <vrije-tekst><tekst bwb-ng-variabel-deel="/Verdrag/VerdragtekstII/Tekst" stam-id="10004802513" versie-id="10005104132" id="C10007747611" label-id="10004786114" inwerking="1959-12-15" status="goed">
+  <tussenkop kopopmaak="cur">MINISTERIE VAN BUITENLANDSE ZAKEN</tussenkop>
+  <al>No. 172222</al>
+  <al>'s-Gravenhage, 14 december 1959.</al>
+  <al> Mijnheer de Ambassadeur,</al>
+  <al>Ik heb de eer Uwer Excellentie de ontvangst te bevestigen van Haar brief van 14 december 1959 No. 172/9955 en moge Haar hierbij mededelen, dat ook de betrokken Nederlandse Ministeries zich akkoord hebben verklaard - overeenkomstig artikel 1 van het verdrag nopens de samenvoeging van de douanebehandeling aan de Belgisch-Nederlandse grens, ondertekend te 's-Gravenhage op 13 april 1948 - met de aanwijzing:</al>
+  <al>
+    <redactie type="extra">(Zoals in nr. I) </redactie>
+  </al>
+  <al>Deze regeling wordt van kracht met ingang van 15 december 1959.</al>
+  <al>Gelief, Mijnheer de Ambassadeur, de verzekering mijner bijzondere hoogachting te willen aanvaarden.</al>
+  <al>(w.g.) J. DE QUAY</al>
+  <al>Minister van Buitenlandse Zaken a.i.</al>
+  <al>
+    <nadruk type="cur">Zijner Excellentie</nadruk>
+  </al>
+  <al>
+    <nadruk type="cur">F. X. J. M. G. Baron van der Straten Waillet,</nadruk>
+  </al>
+  <al>
+    <nadruk type="cur">Ambassadeur van België</nadruk>
+  </al>
+  <al>
+    <nadruk type="cur">te 's-Gravenhage.</nadruk>
+  </al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1959-12-15">15-12-1959</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></tekst></vrije-tekst>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1959-12-15">15-12-1959</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0005653&amp;verdragtekst=II&amp;g=1959-12-15" onderdeel="verdragtekst=II" korte-verwijzing="1.0:c:BWBV0005653&amp;verdragtekst=II"/></jcis></meta-data></verdragtekst>
+</verdrag>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-1960-4"><publicatiejaar>1960</publicatiejaar><publicatienr>4</publicatienr><uitgiftedatum isodatum="1960-01-13">13-01-1960</uitgiftedatum></publicatie><inwerkingtreding.datum isodatum="1959-12-15">15-12-1959</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0005653&amp;g=1959-12-15" onderdeel="wetgeving" korte-verwijzing="1.0:c:BWBV0005653"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0005653&amp;z=1959-12-15&amp;g=1959-12-15" onderdeel="wetgeving" korte-verwijzing="jci1.3:c:BWBV0005653"/></jcis></meta-data></wetgeving></toestand>

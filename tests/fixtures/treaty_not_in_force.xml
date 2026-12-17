@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="UTF-8"?><toestand xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bwb-ng-vast-deel="http://wetten.overheid.nl/id/BWBV0003023/2008-02-05/0" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-toestand/2016-1/xsd/toestand_2016-1.xsd" bwb-id="BWBV0003023" inwerkingtreding="2008-02-05"><bwb-inputbestand/><bwb-wijzigingen/><redactionele-correcties/><wetgeving dtdversie="2.0" soort="verdrag" verdragnummer="010027" stam-id="10003294403" versie-id="10003319272" id="C10008430201" label-id="10003280284">
+  <intitule bwb-ng-variabel-deel="/Intitule" stam-id="10003294423" versie-id="10003318952" id="C10004602331" label-id="10003279964" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">Verdrag tussen het Koninkrijk der Nederlanden ten behoeve van de Nederlandse Antillen en het Koninkrijk België inzake luchtvervoer<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata></meta-data></intitule>
+  <citeertitel bwb-ng-variabel-deel="/Citeertitel" status="redactioneel" stam-id="10003294433" versie-id="10003318962" id="C10004602341" label-id="10003279974" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04">Verdrag tussen het Koninkrijk der Nederlanden ten behoeve van de Nederlandse Antillen en het Koninkrijk België inzake luchtvervoer<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata></meta-data></citeertitel>
+  <verdrag bwb-ng-variabel-deel="/Verdrag" tekst="authentiek" xml:lang="en" stam-id="10003294733" versie-id="10003319262" id="C10004602641" label-id="10003280274" status="nogniet">
+  <verdragtekst bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1" cms-nr="B1" xml:lang="en" stam-id="10003294693" versie-id="10003319222" id="C10004602601" label-id="10003280234" label="[B1]" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <titel status="officieel">Agreement between the Kingdom of the Netherlands in respect of the Netherlands Antilles and the Kingdom of Belgium relating to air transport</titel>
+  </kop><aanhef bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Aanhef" stam-id="10003294443" versie-id="10003318972" id="C10004602351" label-id="10003279984" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <preambule>
+    <al>The Kingdom of the Netherlands,</al>
+    <al>in respect of the Netherlands Antilles,</al>
+    <al>and</al>
+    <al>The Kingdom of Belgium,</al>
+    <al>hereinafter referred to as the “Contracting Parties”;</al>
+    <al>Being parties to the Convention on International Civil Aviation opened for signature at Chicago, on the 7th day of December, 1944;</al>
+    <al>Desiring to conclude an agreement, supplementary to the said Convention, for the purpose of establishing air services between and beyond their respective territories;</al>
+    <al>Desiring to ensure the highest degree of safety and security in international air transport;</al>
+    <al>Have agreed as follows:</al>
+  </preambule>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata></meta-data></aanhef><wettekst><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1" stam-id="10003294453" versie-id="10003318982" id="C10004602361" label-id="10003279994" label="Article 1" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">1</nr>
+    <titel status="officieel">Definitions</titel>
+  </kop>
+  <al>For the purpose of this Agreement, unless the context otherwise requires:</al>
+  <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeela">
+      <li.nr>a)</li.nr>
+      <al>the term “Convention” means the Convention on International Civil Aviation opened for signature at Chicago on the seventh day of December 1944 and includes any Annex adopted under Article 90 of that Convention and any amendment of the annexes or of the Convention under Articles 90 and 94 thereof so far as those Annexes and amendments have been adopted or ratified by both Contracting Parties;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=a&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=a"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeelb">
+      <li.nr>b)</li.nr>
+      <al>the term “Agreement” means this Agreement, the Annex attached thereto, and any modifications to the Agreement or to the Annex;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=b&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=b"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeelc">
+      <li.nr>c)</li.nr>
+      <al>the term “aeronautical authorities” means: in the case of the Kingdom of Belgium, the Ministry of Communications and Infrastructure, and in the case of the Kingdom of the Netherlands, the Minister of Transport and Communications of the Netherlands Antilles or, in both cases, any other authority or person empowered to perform the functions now exercised by the said authorities;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=c&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=c"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeeld">
+      <li.nr>d)</li.nr>
+      <al>the terms “Air Service”, “International Air Service”, “Airline” and “Stop for non-traffic purposes” have the meaning respectively assigned to them in Article 96 of the Convention;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=d&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=d"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeele">
+      <li.nr>e)</li.nr>
+      <al>the term “Territory” in the case of the Kingdom of Belgium means the land areas and the territorial waters adjacent thereto under the sovereignty, suzerainty, protection or mandate of the Kingdom of Belgium and in the case of the Kingdom of the Netherlands the land area of the Netherlands Antilles and the territorial waters adjacent thereto;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=e&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=e"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeelf">
+      <li.nr>f)</li.nr>
+      <al>“Designated airline” means an airline which has been designated and authorised in accordance with Articles 3 and 4 of this Agreement;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=f&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=f"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeelg">
+      <li.nr>g)</li.nr>
+      <al>the term “Agreed services” means scheduled air services on the routes specified in the Annex to this Agreement for the transport of passengers, cargo and mail, separately or in combination;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=g&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=g"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeelh">
+      <li.nr>h)</li.nr>
+      <al>the term “Tariffs” means the prices to be paid for the carriage of passengers, baggage and cargo and the conditions under which those prices apply, including prices and conditions for agency and other ancillary services, but excluding remuneration and conditions for the carriage of mail;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=h&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=h"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeeli">
+      <li.nr>i)</li.nr>
+      <al>the term “Change of gauge” means the operation of one of the agreed services by a designated airline in such a way that one section of the route is flown by aircraft different in capacity from those used on another section;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=i&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=i"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeelj">
+      <li.nr>j)</li.nr>
+      <al>the terms “aircraft equipment”, “ground equipment”, “aircraft stores”, “spare parts” have the meanings respectively assigned to them in Annex 9 of the Convention;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=j&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=j"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeelk">
+      <li.nr>k)</li.nr>
+      <al>the term “nationals of the Kingdom of Belgium” shall be understood as referring to nationals of European Community Member States;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=k&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=k"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel1/Onderdeell">
+      <li.nr>l)</li.nr>
+      <al>the term “airlines of the Kingdom of Belgium” shall be understood as referring to airlines designated by the Kingdom of Belgium.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;o=l&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=l"/></jcis></meta-data></li>
+  </lijst>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=1&amp;g=2008-02-05" onderdeel="artikel=1" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=1"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=1" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=1"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel2" stam-id="10003294463" versie-id="10003318992" id="C10004602371" label-id="10003280004" label="Article 2" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">2</nr>
+    <titel status="officieel">Grant of Rights</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel2/Lid1" label-id="10003280004L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Each Contracting Party grants to the other Contracting Party the following rights for the conduct of international air services by the respective designated airlines:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel2/Lid1/Onderdeela">
+        <li.nr>a)</li.nr>
+        <al>to fly without landing across its territory;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=2&amp;lid=1&amp;o=a&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel2/Lid1/Onderdeelb">
+        <li.nr>b)</li.nr>
+        <al>to make stops in its territory for non-traffic purposes;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=2&amp;lid=1&amp;o=b&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=b"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel2/Lid1/Onderdeelc">
+        <li.nr>c)</li.nr>
+        <al>to make stops in its territory for the purpose of taking up and discharging, while operating the routes specified in the Annex, international traffic in passengers, cargo and mail separately or in combination.</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=2&amp;lid=1&amp;o=c&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=c"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=2&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel2/Lid2" label-id="10003280004L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Nothing in paragraph 1 of this Article shall be deemed to confer on a designated airline of one Contracting Party the privilege of taking up, in the territory of the other Contracting Party, passengers, cargo and mail carried for remuneration or hire and destined for another point in the territory of that other Contracting Party.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=2&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=2&amp;g=2008-02-05" onderdeel="artikel=2" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=2"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=2" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=2"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel3" stam-id="10003294473" versie-id="10003319002" id="C10004602381" label-id="10003280014" label="Article 3" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">3</nr>
+    <titel status="officieel">Designation to operate services</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel3/Lid1" label-id="10003280014L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Each Contracting Party shall have the right to designate, by diplomatic note, to the other Contracting Party, one or more airlines to operate the agreed services on the routes specified in the Annex for such a Contracting Party.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=3&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel3/Lid2" label-id="10003280014L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Each Contracting Party shall have the right to withdraw, by diplomatic note to the other Contracting Party, the designation of any airline and to designate another one.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=3&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=3&amp;g=2008-02-05" onderdeel="artikel=3" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=3"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=3" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=3"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel4" stam-id="10003294483" versie-id="10003319012" id="C10004602391" label-id="10003280024" label="Article 4" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">4</nr>
+    <titel status="officieel">Authorisation to operate services</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel4/Lid1" label-id="10003280024L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Following receipt of a notice of designation by one Contracting Party, the aeronautical authorities of the other Contracting Party shall, consistent with its laws and regulations, grant the designated airlines the appropriate authorisations to operate the agreed services for which those airlines have been designated, provided that:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel4/Lid1/Onderdeela">
+        <li.nr>a)</li.nr>
+        <al>in the case of an airline designated by Belgium:</al>
+        <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+          <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel4/Lid1/Onderdeela/Onderdeeli">
+            <li.nr>(i)</li.nr>
+            <al>it is established in the territory of Belgium under the Treaty establishing the European Community and has a valid Operating Licence in accordance with European Community law; and</al>
+          <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=4&amp;lid=1&amp;o=a&amp;o=i&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=i"/></jcis></meta-data></li>
+          <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel4/Lid1/Onderdeela/Onderdeelii">
+            <li.nr>(ii)</li.nr>
+            <al>effective regulatory control of the airline is exercised and maintained by the European Community Member State responsible for issuing its Air Operator’s Certificate and the relevant aeronautical authority is clearly identified in the designation.</al>
+          <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=4&amp;lid=1&amp;o=a&amp;o=ii&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=ii"/></jcis></meta-data></li>
+        </lijst>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=4&amp;lid=1&amp;o=a&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel4/Lid1/Onderdeelb">
+        <li.nr>b)</li.nr>
+        <al>in the case of an airline designated by the Netherlands Antilles:</al>
+        <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+          <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel4/Lid1/Onderdeelb/Onderdeeli">
+            <li.nr>(i)</li.nr>
+            <al>it is established in the territory of the Netherlands Antilles and has a valid Operating Licence in accordance with the law applicable in the Netherlands Antilles; and</al>
+          <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=4&amp;lid=1&amp;o=b&amp;o=i&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=i"/></jcis></meta-data></li>
+          <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel4/Lid1/Onderdeelb/Onderdeelii">
+            <li.nr>(ii)</li.nr>
+            <al>the Netherlands Antilles is exercising and maintaining effective regulatory control of the airline.</al>
+          <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=4&amp;lid=1&amp;o=b&amp;o=ii&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=ii"/></jcis></meta-data></li>
+        </lijst>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=4&amp;lid=1&amp;o=b&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=b"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=4&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel4/Lid2" label-id="10003280024L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Upon receipt of such authorisations the airlines may begin at any time to operate the agreed services, in whole or in part, provided that the airlines comply with the applicable provisions of this Agreement and that tariffs are established in accordance with the provisions of Article 14 of this Agreement.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=4&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=4&amp;g=2008-02-05" onderdeel="artikel=4" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=4"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=4&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=4" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=4"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5" stam-id="10003294493" versie-id="10003319022" id="C10004602401" label-id="10003280034" label="Article 5" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">5</nr>
+    <titel status="officieel">Revocation or suspension of operating authorisation</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid1" label-id="10003280034L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>The aeronautical authorities of each Contracting Party shall have the right to withhold the authorisations referred to in Article 4 of this Agreement with respect to the airlines designated by the other Contracting Party, to revoke or suspend such authorisation or impose conditions, temporarily or permanently:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid1/Onderdeela">
+        <li.nr>a)</li.nr>
+        <al>in the event of failure by such airlines to satisfy them that they are qualified to fulfil the conditions prescribed under the laws and regulations normally and reasonably applied to the operation of international air services by these authorities in conformity with the Convention;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=1&amp;o=a&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid1/Onderdeelb">
+        <li.nr>b)</li.nr>
+        <al>in the event of failure by such airlines to operate in accordance with the conditions prescribed under this Agreement;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=1&amp;o=b&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=b"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid1/Onderdeelc">
+        <li.nr>c)</li.nr>
+        <al>in the event of failure by such airlines to comply with the laws and regulations of that Contracting Party;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=1&amp;o=c&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=c"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid1/Onderdeeld">
+        <li.nr>d)</li.nr>
+        <al>in the case of an airline designated by Belgium:</al>
+        <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+          <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid1/Onderdeeld/Onderdeeli">
+            <li.nr>(i)</li.nr>
+            <al>if it is not established in the territory of Belgium under the Treaty establishing the European Community or does not have a valid Operating Licence in accordance with European Community law; or</al>
+          <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=1&amp;o=d&amp;o=i&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=i"/></jcis></meta-data></li>
+          <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid1/Onderdeeld/Onderdeelii">
+            <li.nr>(ii)</li.nr>
+            <al>effective regulatory control of the airline is not exercised or not maintained by the European Community Member State responsible for issuing its Air Operator’s Certificate or the relevant aeronautical authority is not clearly identified in the designation.</al>
+          <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=1&amp;o=d&amp;o=ii&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=ii"/></jcis></meta-data></li>
+        </lijst>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=1&amp;o=d&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=d"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid1/Onderdeele">
+        <li.nr>e)</li.nr>
+        <al>in the case of an airline designated by the Netherlands Antilles:</al>
+        <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+          <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid1/Onderdeele/Onderdeeli">
+            <li.nr>(i)</li.nr>
+            <al>if it is not established in the territory of the Netherlands Antilles or does not have a valid Operating Licence in accordance with the law applicable in the Netherlands Antilles; or</al>
+          <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=1&amp;o=e&amp;o=i&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=i"/></jcis></meta-data></li>
+          <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid1/Onderdeele/Onderdeelii">
+            <li.nr>(ii)</li.nr>
+            <al>the Netherlands Antilles is not exercising or not maintaining effective regulatory control of the airline.</al>
+          <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=1&amp;o=e&amp;o=ii&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=ii"/></jcis></meta-data></li>
+        </lijst>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=1&amp;o=e&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=e"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel5/Lid2" label-id="10003280034L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Unless immediate action is essential to prevent infringement of the laws and regulations referred to above, the rights enumerated in paragraph 1 of this Article shall be exercised only after consultations with the aeronautical authorities of the other Contracting Party in conformity with Article 18 of this Agreement.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=5&amp;g=2008-02-05" onderdeel="artikel=5" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=5"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=5" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=5"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel6" stam-id="10003294503" versie-id="10003319032" id="C10004602411" label-id="10003280044" label="Article 6" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">6</nr>
+    <titel status="officieel">Application of laws and regulations</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel6/Lid1" label-id="10003280044L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>The laws and regulations of one Contracting Party relating to the admission to, remaining in, or departure from its territory of aircraft engaged in international air navigation or to the operation and navigation of such aircraft shall be complied with by the designated airlines of the other Contracting Party upon entrance into, departure from and while within the said territory.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=6&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel6/Lid2" label-id="10003280044L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>The laws and regulations of one Contracting Party respecting entry, clearance, transit, immigration, passports, customs, currency, sanitary requirements and quarantine shall be complied with by the designated airlines of the other Contracting Party and by or on behalf of their crews, passengers, cargo and mail upon transit of, admission to, departure from and while within the territory of such Contracting Party.</al>
+    <al>Passengers in transit across the territory of either Contracting Party shall be subject to no more than a simplified control.</al>
+    <al>This provision shall not apply if the passenger is in transit to a destination situated in a State, Party to the Convention in pursuance of the Schengen Agreement of 14 June 1985.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=6&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel6/Lid3" label-id="10003280044L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>Neither of the Contracting Parties shall give preference to its own or any other airline over an airline engaged in similar international air services of the other Contracting Party in the application of its regulations specified in paragraphs 1 and 2 of this Article or in the use of airports, airways, air traffic services and associated facilities under its control.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=6&amp;lid=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=6&amp;g=2008-02-05" onderdeel="artikel=6" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=6"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=6&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=6" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=6"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7" stam-id="10003294513" versie-id="10003319042" id="C10004602421" label-id="10003280054" label="Article 7" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">7</nr>
+    <titel status="officieel">Certificates, licences and safety</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid1" label-id="10003280054L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Certificates of airworthiness, certificates of competency and licences issued or rendered valid by one Contracting Party and still in force, shall be recognised as valid by the other Contracting Party for the purpose of operating the agreed services on the routes specified in the Annex, provided that such certificates or licences were issued or rendered valid pursuant to, and in conformity with, the standards established under the Convention.</al>
+    <al>Each Contracting Party reserves the right, however, to refuse to recognise, for the purpose of flights above its own territory, certificates of competency and licences granted to its own nationals by the other Contracting Party.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid2" label-id="10003280054L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>If the certificates or licences referred to in paragraph 1 of this Article were issued or rendered valid according to requirements different from the standards established under the Convention, and if such difference has been filed with the International Civil Aviation Organisation, the aeronautical authorities of the other Contracting Party may request consultations in accordance with Article 17 of this Agreement with a view to satisfying themselves that the requirements in question are acceptable to them.</al>
+    <al>Failure to reach a satisfactory agreement in matters regarding flight safety will constitute grounds for the application of Article 5 of this Agreement.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid3.1" label-id="10003280054L3">
+    <lidnr status="officieel">3.1</lidnr>
+    <al>Each Contracting Party may request consultations at any time concerning safety standards in any area relating to aircrew, aircraft or their operation adopted by the other Contracting Party. Such consultations shall take place within thirty (30) days of that request.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=3.1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3.1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid3.2" label-id="10003280054L4">
+    <lidnr status="officieel">3.2</lidnr>
+    <al>If, following such consultations, one Contracting Party finds that the other Contracting Party does not effectively maintain and administer safety standards in any such area that are at least equal to the minimum standards established at that time pursuant to the Convention, the first Contracting Party shall notify the other Contracting Party of those findings and the steps considered necessary to conform with those minimum standards, and that other Contracting Party shall take appropriate corrective action. Failure by the other Contracting Party to take appropriate action within fifteen (15) days or such longer period as may be agreed, shall be grounds for the application of Article 5 of this Agreement (revocation, suspension and variation of operating authorisations).</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=3.2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3.2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid3.3" label-id="10003280054L5">
+    <lidnr status="officieel">3.3</lidnr>
+    <al>Notwithstanding the obligation mentioned in Article 33 of the Convention it is agreed that any aircraft operated or, under a lease arrangement, on behalf of the airline of one Party on services to or from the territory of another Contracting Party may, while within the territory of the other Contracting Party, be made the subject of an examination by the authorised representatives of the other Contracting Party, on board and around the aircraft to check both the validity of the aircraft documents and those of its crew and the apparent condition of the aircraft and its equipment (in this Article called “ramp inspection”), provided this does not lead to unreasonable delay.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=3.3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3.3"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid3.4" label-id="10003280054L6">
+    <lidnr status="officieel">3.4</lidnr>
+    <al>If any such ramp inspection or series of ramp inspections gives rise to:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid3.4/Onderdeela">
+        <li.nr>a)</li.nr>
+        <al>serious concerns that an aircraft or the operation of an aircraft does not comply with the minimum standards established at that time pursuant to the Convention, or</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=3.4&amp;o=a&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid3.4/Onderdeelb">
+        <li.nr>b)</li.nr>
+        <al>serious concerns that there is a lack of effective maintenance and administration of safety standards established at that time pursuant to the Convention,</al>
+        <al>the Contracting Party carrying out the inspection shall, for the purposes of Article 33 of the Convention, be free to conclude that the requirements under which the certificate or licences in respect of that aircraft or in respect of the crew of that aircraft had been issued or rendered valid, or that the requirements under which that aircraft is operated, are not equal to or above the minimum standards established pursuant to the Convention.</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=3.4&amp;o=b&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=b"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=3.4&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3.4"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid3.5" label-id="10003280054L7">
+    <lidnr status="officieel">3.5</lidnr>
+    <al>In the event that access for the purpose of undertaking a ramp inspection of an aircraft operated by or on behalf of the airline or airlines of one Contracting Party in accordance with paragraph 3.3 above is denied by the representative of that airline or airlines, the other Contracting Party shall be free to infer that serious concerns of the type referred to in paragraph 3.4 above arise and draw the conclusions referred to in that paragraph.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=3.5&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3.5"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid3.6" label-id="10003280054L8">
+    <lidnr status="officieel">3.6</lidnr>
+    <al>Each Contracting Party reserves the right to suspend or vary the operating authorisation of an airline or airlines of the other Contracting Party immediately in the event the first Contracting Party concludes, whether as a result of a ramp inspection, a series of ramp inspections, a denial of access for ramp inspection, consultation or otherwise, that immediate action is essential to the safety of an airline operation.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=3.6&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3.6"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel7/Lid3.7" label-id="10003280054L9">
+    <lidnr status="officieel">3.7</lidnr>
+    <al>Any action by one Contracting Party in accordance with paragraphs 3.2 or 3.6 above shall be discontinued once the basis for the taking of that action ceases to exist.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;lid=3.7&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3.7"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=7&amp;g=2008-02-05" onderdeel="artikel=7" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=7"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=7" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=7"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel8" stam-id="10003294523" versie-id="10003319052" id="C10004602431" label-id="10003280064" label="Article 8" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">8</nr>
+    <titel status="officieel">Aviation Security</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel8/Lid1" label-id="10003280064L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>The Contracting Parties reaffirm that their obligation to protect, in their mutual relationship, the security of civil aviation against acts of unlawful interference forms an integral part of this Agreement.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=8&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel8/Lid2" label-id="10003280064L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>The Contracting Parties shall provide upon request all necessary assistance to each other to prevent acts of unlawful seizure of aircraft and other unlawful acts against the safety of passengers, crew, aircraft, airports and air navigation facilities and any other threat to aviation security.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=8&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel8/Lid3" label-id="10003280064L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>The Contracting Parties shall act in conformity with the provisions of the Convention on Offences and Certain Other Acts Committed on Board Aircraft, signed at Tokyo on 14 September 1963, the Convention for the Suppression of Unlawful Seizure of Aircraft, signed at The Hague on 16 December 1970 and the Convention for the Suppression of Acts against the Safety of Civil Aviation, signed at Montreal on 23 September 1971, and any other multilateral agreement governing civil aviation security binding upon the Contracting Parties.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=8&amp;lid=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel8/Lid4" label-id="10003280064L4">
+    <lidnr status="officieel">4</lidnr>
+    <al>The Contracting Parties shall, in their mutual relations, act in conformity with the aviation security provisions established by the International Civil Aviation Organisation and designated as annexes to the Convention to the extent that such security provisions are applicable to the Parties; they shall require that operators of aircraft of their registry or operators of aircraft who have their principal place of business or permanent residence in their territory and the operators of airports in their territory act in conformity with such aviation security provisions.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=8&amp;lid=4&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=4"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel8/Lid5" label-id="10003280064L5">
+    <lidnr status="officieel">5</lidnr>
+    <al>Each Contracting Party agrees to observe the security provisions required by the other Contracting Party for entry into, for departure from, and while within the territory of that other Contracting Party and to take adequate measures to protect aircraft and to inspect passengers, crew, their baggage and carry-on items, as well as cargo and aircraft stores, prior to boarding or loading. Each Contracting Party shall also give positive consideration to any request from the other Contracting Party for special security measures for its aircraft or passengers to meet a particular threat.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=8&amp;lid=5&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=5"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel8/Lid6" label-id="10003280064L6">
+    <lidnr status="officieel">6</lidnr>
+    <al>When an incident or threat of an incident of unlawful seizure of aircraft or other unlawful acts against the safety of passengers, crew, aircraft, airports and air navigation facilities occurs, the Contracting Parties shall assist each other by facilitating communications and other appropriate measures intended to terminate rapidly and safely such incident or threat thereof.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=8&amp;lid=6&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=6"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel8/Lid7" label-id="10003280064L7">
+    <lidnr status="officieel">7</lidnr>
+    <al>Should a Contracting Party depart from the aviation security provisions of this Article, the aeronautical authorities of the other Contracting Party may request immediate consultations with the aeronautical authorities of that Party. Failure to reach a satisfactory agreement within thirty (30) days will constitute grounds for application of Article 5 of this Agreement.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=8&amp;lid=7&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=7"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=8&amp;g=2008-02-05" onderdeel="artikel=8" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=8"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=8&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=8" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=8"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel9" stam-id="10003294533" versie-id="10003319062" id="C10004602441" label-id="10003280074" label="Article 9" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">9</nr>
+    <titel status="officieel">User charges</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel9/Lid1" label-id="10003280074L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>The charges imposed in the territory of one Contracting Party on the designated airlines of the other Contracting Party for the use of airports and other aviation facilities by the aircraft of the designated airlines of the other Contracting Party shall not be higher than those imposed on a national airline of the first Contracting Party engaged in similar international services.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=9&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel9/Lid2" label-id="10003280074L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Each Contracting Party shall encourage consultations between its competent charging authorities and the designated airlines using the facilities and services, where practicable, through the airlines' representative organisations. Reasonable notice should be given of any proposal for changes in user charges to enable them to express their views before changes are made.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=9&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=9&amp;g=2008-02-05" onderdeel="artikel=9" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=9"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=9&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=9" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=9"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel10" stam-id="10003294543" versie-id="10003319072" id="C10004602451" label-id="10003280084" label="Article 10" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">10</nr>
+    <titel status="officieel">Ground handling provisions</titel>
+  </kop>
+  <al>Subject to the laws and regulations of each Contracting Party including, in the case of the Kingdom of Belgium, European Community law, each designated airline shall have in the territory of the other Contracting Party the right to perform its own ground handling (“self-handling”) or, at its option, the right to select among competing suppliers that provide for ground handling services in whole or in part.</al>
+  <al>Where such laws and regulations limit or preclude self-handling and where there is no effective competition between suppliers that provide ground handling services, each designated airline shall be treated on a non-discriminatory basis as regards their access to self-handling and ground handling services provided by a supplier or suppliers.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=10&amp;g=2008-02-05" onderdeel="artikel=10" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=10"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=10&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=10" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=10"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel11" stam-id="10003294553" versie-id="10003319082" id="C10004602461" label-id="10003280094" label="Article 11" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">11</nr>
+    <titel status="officieel">Customs and Excise</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel11/Lid1" label-id="10003280094L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Each Contracting Party shall exempt the designated airlines of the other Contracting Party from import restrictions, customs duties, excise taxes, inspection fees and other national, regional or local duties and charges on aircraft, fuel, lubricating oils, consumable technical supplies, spare parts including engines, regular aircraft equipment, ground equipment, aircraft stores and other items intended for use or used solely in connection with the operation or servicing of aircraft of the designated airlines of such other Contracting Party operating the agreed services, as well as printed ticket stock, airway bills, any printed material which bears the insignia of the company printed thereon and usual publicity material distributed without charge by those designated airlines.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel11/Lid2" label-id="10003280094L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>The exemptions granted by this Article shall apply to the items referred to in paragraph 1 of this Article, whether or not such items are used or consumed wholly within the territory of the Contracting Party granting the exemption, provided such items are:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel11/Lid2/Onderdeela">
+        <li.nr>a)</li.nr>
+        <al>introduced into the territory of one Contracting Party by or on behalf of the designated airlines of the other Contracting Party, but not alienated in the territory of the said Contracting Party;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11&amp;lid=2&amp;o=a&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel11/Lid2/Onderdeelb">
+        <li.nr>b)</li.nr>
+        <al>retained on board aircraft of the designated airlines of one Contracting Party upon arriving in or leaving the territory of the other Contracting Party;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11&amp;lid=2&amp;o=b&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=b"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel11/Lid2/Onderdeelc">
+        <li.nr>c)</li.nr>
+        <al>taken on board aircraft of the designated airlines of one Contracting Party in the territory of the other Contracting Party and intended for use in operating the agreed services.</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11&amp;lid=2&amp;o=c&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=c"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel11/Lid3" label-id="10003280094L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>The regular airborne equipment, the ground equipment, as well as the materials and supplies normally retained on board the aircraft of the designated airlines of either Contracting Party, may be unloaded in the territory of the other Contracting Party only with the approval of the Customs authorities of that territory. In such case, they may be placed under the supervision of the said authorities up to such time as they are re-exported or otherwise disposed of in accordance with Customs legislation or regulations.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11&amp;lid=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel11/Lid4" label-id="10003280094L4">
+    <lidnr status="officieel">4</lidnr>
+    <al>Baggage and cargo in direct transit shall be exempt from customs duties and other taxes.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11&amp;lid=4&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=4"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel11/Lid5" label-id="10003280094L5">
+    <lidnr status="officieel">5</lidnr>
+    <al>The exemptions provided for by this Article shall also be available where the designated airlines of one Contracting Party have contracted with another airline, which similarly enjoys such exemptions from the other Contracting Party, for the loan or transfer in the territory of the other Contracting Party of the items specified in paragraph 1 of this Article.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11&amp;lid=5&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=5"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel11/Lid6" label-id="10003280094L6">
+    <lidnr status="officieel">6</lidnr>
+    <al>Nothing in this Agreement shall prevent the Kingdom of Belgium from imposing, on a non-discriminatory basis, taxes, levies, duties, fees or charges on fuel supplied in its territory for use in an aircraft of a designated airlineof the Netherlands Antilles that operates between a point in the territory of the Kingdom of Belgium and another point in the Kingdom of Belgium or in the territory of another European Community Member State.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11&amp;lid=6&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=6"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=11&amp;g=2008-02-05" onderdeel="artikel=11" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=11"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=11" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=11"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel12" stam-id="10003294563" versie-id="10003319092" id="C10004602471" label-id="10003280104" label="Article 12" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">12</nr>
+    <titel status="officieel">Capacity</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel12/Lid1" label-id="10003280104L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>There shall be fair and equal opportunity for the designated airlines of each Contracting Party to operate the agreed services between and beyond their respective territories on the routes specified in the Annex to this Agreement.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=12&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel12/Lid2" label-id="10003280104L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>In operating the agreed services, the designated airlines of each Contracting Party shall take into account the interest of the designated airlines of the other Contracting Party so as not to affect unduly the services which the latter provide on the whole or part of the same route.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=12&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel12/Lid3" label-id="10003280104L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>The agreed services provided by the designated airlines of the Contracting Parties shall bear reasonable relationship to the requirements of the public for transportation on the specified routes and shall have as their primary objective the provision, at a reasonable load factor, of capacity adequate to meet the current and reasonably anticipated requirements for the carriage of passengers, cargo and mail between the territory of the Contracting Party which has designated the airline and the countries of ultimate destination of the traffic.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=12&amp;lid=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel12/Lid4" label-id="10003280104L4">
+    <lidnr status="officieel">4</lidnr>
+    <al>Provision for the carriage of passengers, cargo and mail both taken up and discharged at points on the specified routes in the territories of States other than that designating an airline shall be made in accordance with the general principle that capacity shall be related to:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel12/Lid4/Onderdeela">
+        <li.nr>a)</li.nr>
+        <al>traffic requirements to and from the territory of the Contracting Party which has designated the airline;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=12&amp;lid=4&amp;o=a&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel12/Lid4/Onderdeelb">
+        <li.nr>b)</li.nr>
+        <al>traffic requirements of the area through which the airline passes after taking account of other transport services established by airlines of the States comprising the area;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=12&amp;lid=4&amp;o=b&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=b"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel12/Lid4/Onderdeelc">
+        <li.nr>c)</li.nr>
+        <al>the requirements of long-haul airline operation.</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=12&amp;lid=4&amp;o=c&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=c"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=12&amp;lid=4&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=4"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel12/Lid5" label-id="10003280104L5">
+    <lidnr status="officieel">5</lidnr>
+    <al>The designated airlines shall, not later than thirty (30) days prior to the date of operation of any agreed service, notify their proposed flight programs to the aeronautical authorities of both Contracting Parties. Said flight programs shall include i.a. the type of service, the aircraft to be used, the frequencies and the flight schedules.</al>
+    <al>This shall likewise apply to later changes.</al>
+    <al>In special cases this time limit may be reduced, subject to the consent of the said authorities.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=12&amp;lid=5&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=5"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=12&amp;g=2008-02-05" onderdeel="artikel=12" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=12"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=12&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=12" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=12"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel13" stam-id="10003294573" versie-id="10003319102" id="C10004602481" label-id="10003280114" label="Article 13" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">13</nr>
+    <titel status="officieel">Change of gauge and code-share</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel13/Lid1" label-id="10003280114L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>For any segment, or segments of the respective routes a designated airline may during any one continuous flight, change type of aircraft at any point of the route.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=13&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel13/Lid2" label-id="10003280114L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>In operating the agreed air services on the routes specified in the Annex, each designated airline may enter into code-share arrangements with an airline of any nationality provided the latter airline holds the appropriate route and traffic rights. In respect of any tickets sold, the airline makes it clear to the purchaser at the point of sale which airline will operate each sector of the service and with which airline or airlines the purchaser is entering into a contractual relationship.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=13&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=13&amp;g=2008-02-05" onderdeel="artikel=13" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=13"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=13&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=13" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=13"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel14" stam-id="10003294583" versie-id="10003319112" id="C10004602491" label-id="10003280124" label="Article 14" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">14</nr>
+    <titel status="officieel">Tariffs</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel14/Lid1" label-id="10003280124L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Each Contracting Party shall allow tariffs for air transportation to be established by each designated airline based upon commercial considerations in the marketplace. Intervention by the Contracting Parties shall be limited to:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel14/Lid1/Onderdeela">
+        <li.nr>a)</li.nr>
+        <al>prevention of unreasonably discriminatory tariffs or practices;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=14&amp;lid=1&amp;o=a&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel14/Lid1/Onderdeelb">
+        <li.nr>b)</li.nr>
+        <al>protection of consumers from tariffs that are unreasonably high or restrictive due to the abuse of a dominant position; and</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=14&amp;lid=1&amp;o=b&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=b"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel14/Lid1/Onderdeelc">
+        <li.nr>c)</li.nr>
+        <al>protection of airlines from tariffs that are artificially low due to direct or indirect governmental subsidy or support.</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=14&amp;lid=1&amp;o=c&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=c"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=14&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel14/Lid2" label-id="10003280124L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Each Contracting Party shall require notification to its aeronautical authorities of tariffs to be charged to or from its territory by airlines of the other Contracting Party. Notification by the airlines of both Contracting Parties shall be required no more than thirty (30) days before the proposed date of effectiveness. In individual cases, notification may be permitted on shorter notice than normally required. Neither Contracting Party shall require the notification or filing by airlines of the other Contracting Party of tariffs charged by charterers to the public, except as may be required on a non-discriminatory basis for information purposes.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=14&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel14/Lid3" label-id="10003280124L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>Neither Contracting Party shall take unilateral action to prevent the inauguration or continuation of a tariff proposed to be charged by (1) an airline of either Contracting Party for international air transportation between the territories of the Contracting Parties , or (2) an airline of one Contracting Party for air transportation between the territory of the other Contracting Party and any other country, including in both cases transportation on an interline or intraline basis. If either Contracting Party believes that any such tariff is inconsistent with the considerations set forth in paragraph 1 of this Article, it shall request consultations and notify the other Contracting Party of the reasons for its dissatisfaction as soon as possible. These consultations shall be held not later than thirty (30) days after receipt of the request, and the Contracting Parties shall co-operate in securing information necessary for reasoned resolution of the issue. If the Contracting Parties reach agreement with respect to a tariff for which a notice of dissatisfaction has been given, each Contracting Party shall use its best efforts to put that agreement into effect. Without such mutual agreement, the tariff shall go into effect or continue in effect.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=14&amp;lid=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel14/Lid4" label-id="10003280124L4">
+    <lidnr status="officieel">4</lidnr>
+    <al>Notwithstanding the provisions of paragraphs 1 to 3 of this Article, the tariffs to be charged by the designated airlines of the Netherlands Antilles for carriage within the European Community shall be subject to European Community Law.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=14&amp;lid=4&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=4"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=14&amp;g=2008-02-05" onderdeel="artikel=14" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=14"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=14&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=14" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=14"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel15" stam-id="10003294593" versie-id="10003319122" id="C10004602501" label-id="10003280134" label="Article 15" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">15</nr>
+    <titel status="officieel">Staff requirements</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel15/Lid1" label-id="10003280134L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>The designated airlines of one Contracting Party shall be allowed on the basis of reciprocity, to maintain in the territory of the other Contracting Party their representatives and commercial, operational, technical and other specialist staff as required in connection with the operation of the agreed services.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=15&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel15/Lid2" label-id="10003280134L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>These staff requirements may, at the option of the designated airlines, be satisfied by their own personnel of any nationality or by using the services of any other organisation, company or airline operating in the territory of the other Contracting Party and authorised to perform such services in the territory of that Contracting Party.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=15&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel15/Lid3" label-id="10003280134L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>The representatives and staff shall be subject to the laws and regulations in force of the other Contracting Party. Consistent with such law and regulations, each Contracting Party shall, on the basis of reciprocity and with the minimum of delay, grant the necessary work permits, employment visas or other similar documents to the representatives and staff referred to in paragraph 1 of this Article.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=15&amp;lid=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel15/Lid4" label-id="10003280134L4">
+    <lidnr status="officieel">4</lidnr>
+    <al>To the extent permitted under national law, both Contracting Parties shall dispense with the requirement of work permits or employment visas or other similar documents for personnel performing certain temporary services and duties.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=15&amp;lid=4&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=4"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=15&amp;g=2008-02-05" onderdeel="artikel=15" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=15"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=15&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=15" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=15"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel16" stam-id="10003294603" versie-id="10003319132" id="C10004602511" label-id="10003280144" label="Article 16" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">16</nr>
+    <titel status="officieel">Sales and revenues</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel16/Lid1" label-id="10003280144L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Each designated airline shall be granted the right to engage in the sale of air transportation in the territory of the other Contracting Party directly and, at its discretion, through its agents.</al>
+    <al>Each designated airline shall have the right to sell transportation in the currency of that territory or, at its discretion, in freely convertible currencies of other countries.</al>
+    <al>Any person shall be free to purchase such transportation in currencies accepted for sale by that airline.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=16&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel16/Lid2" label-id="10003280144L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Each Contracting Party grants to the designated airlines of the other Contracting Party the right of free transfer of the excess of receipts over expenditures earned by the designated airline in its territory. Such transfers shall be effected on the basis of the official exchange rates for current payments, or where there are no official exchange rates, at the prevailing foreign exchange market rates for current payments, applicable on the day of the introduction of the request for transfer by the airlines designated by the other Contracting Party and shall not be subject to any charges except normal service charges collected by banks for such transactions.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=16&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel16/Lid3" label-id="10003280144L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>Each Contracting Party shall, on the basis of reciprocity, exempt the designated airlines of the other Contracting Party from any form of taxation on income or profits derived by those airlines in the territory of the first Contracting Party from the operation of international air services, as well as from any tax on turnover or capital.</al>
+    <al>This provision shall not apply if a Convention for the avoidance of double taxation providing for a similar exemption is in force between the Contracting Parties.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=16&amp;lid=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=16&amp;g=2008-02-05" onderdeel="artikel=16" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=16"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=16&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=16" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=16"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel17" stam-id="10003294613" versie-id="10003319142" id="C10004602521" label-id="10003280154" label="Article 17" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">17</nr>
+    <titel status="officieel">Exchange of information</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel17/Lid1" label-id="10003280154L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>The aeronautical authorities of both Contracting Parties shall exchange information, as promptly as possible, concerning the current authorisations extended to their respective designated airlines to render service to, through, and from the territory of the other Contracting Party. This will include copies of current certificates and authorisations for services on specified routes, together with amendments, exemption orders and authorised service patterns.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=17&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel17/Lid2" label-id="10003280154L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Each Contracting Party shall cause its designated airlines to provide to the aeronautical authorities of the other Contracting Party, as long in advance as practicable, copies of tariffs, schedules, including any modification thereof, and all other relevant information concerning the operation of the agreed services, including information about the capacity provided on each of the specified routes and any further information as may be required to satisfy the aeronautical authorities of the other Contracting Party that the requirements of this Agreement are being duly observed.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=17&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel17/Lid3" label-id="10003280154L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>Each Contracting Party shall cause its designated airlines to provide to the aeronautical authorities of the other Contracting Party statistics relating to the traffic carried on the agreed services showing the points of embarkation and disembarkation.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=17&amp;lid=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=17&amp;g=2008-02-05" onderdeel="artikel=17" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=17"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=17&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=17" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=17"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel18" stam-id="10003294623" versie-id="10003319152" id="C10004602531" label-id="10003280164" label="Article 18" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">18</nr>
+    <titel status="officieel">Consultations</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel18/Lid1" label-id="10003280164L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>The aeronautical authorities of the Contracting Parties shall consult each other from time to time with a view to ensuring close co-operation in all matters affecting the implementation of, and satisfactory compliance with, the provisions of this Agreement and of its Annex.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=18&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel18/Lid2" label-id="10003280164L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Such consultations shall begin within a period of sixty (60) days of the date of receipt of such a request, unless otherwise agreed by the Contracting Parties.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=18&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=18&amp;g=2008-02-05" onderdeel="artikel=18" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=18"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=18&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=18" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=18"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel19" stam-id="10003294633" versie-id="10003319162" id="C10004602541" label-id="10003280174" label="Article 19" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">19</nr>
+    <titel status="officieel">Settlement of disputes</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel19/Lid1" label-id="10003280174L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>If any dispute arises between the Contracting Parties relating to the interpretation or application of this Agreement, the Contracting Parties shall in the first place endeavour to settle it by negotiation.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=19&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel19/Lid2" label-id="10003280174L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>If the Contracting Parties fail to reach a settlement by negotiation, they may agree to refer the dispute for decision to some person or body, or either Contracting Party may submit the dispute for decision to a Tribunal of three arbitrators.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=19&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel19/Lid3" label-id="10003280174L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>The arbitral tribunal shall be constituted as follows:</al>
+    <al>Each of the Contracting Parties shall nominate an arbitrator within a period of sixty (60) days from the date of receipt, by one Contracting Party, through diplomatic channels, of a request for arbitration from the other Contracting Party. These two arbitrators shall by agreement appoint a third arbitrator within a further period of sixty (60) days.</al>
+    <al>The third arbitrator shall be a national of a third State, shall act as President of the Tribunal and shall determine the place where arbitration will be held.</al>
+    <al>If either of the Contracting Parties fails to nominate an arbitrator within the period specified, or if the third arbitrator is not appointed within the period specified, the President of the Council of the International Civil Aviation Organisation may be requested by either Contracting Party to appoint an arbitrator or arbitrators as the case requires.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=19&amp;lid=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel19/Lid4" label-id="10003280174L4">
+    <lidnr status="officieel">4</lidnr>
+    <al>The Contracting Parties undertake to comply with any decision or award given under paragraphs 2 and 3 of this Article.</al>
+    <al>If either Contracting Party fails to comply with such decision, the other Contracting Party shall have grounds for the application of Article 5 of this Agreement.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=19&amp;lid=4&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=4"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel19/Lid5" label-id="10003280174L5">
+    <lidnr status="officieel">5</lidnr>
+    <al>The expenses of the arbitral tribunal shall be shared equally between the Contracting Parties.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=19&amp;lid=5&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=5"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=19&amp;g=2008-02-05" onderdeel="artikel=19" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=19"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=19&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=19" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=19"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel20" stam-id="10003294643" versie-id="10003319172" id="C10004602551" label-id="10003280184" label="Article 20" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">20</nr>
+    <titel status="officieel">Modifications</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel20/Lid1" label-id="10003280184L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>If either of the Contracting Parties considers it desirable to modify any provision of this Agreement, it may request consultations with the other Contracting Party. Such consultations, which may be between aeronautical authorities and which may be through discussion or by correspondence, shall begin within a period of sixty (60) days from the date of the request.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=20&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel20/Lid2" label-id="10003280184L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>If a general multilateral air convention comes into force in respect of both Contracting Parties, the provisions of such convention shall prevail. Consultations in accordance with paragraph 1 of this Article may be held with a view to determining the extent to which this Agreement is affected by the provisions of the multilateral convention.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=20&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel20/Lid3" label-id="10003280184L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>Any modification agreed pursuant to such consultations shall come into force when it has been confirmed by an exchange of diplomatic notes.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=20&amp;lid=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=3"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=20&amp;g=2008-02-05" onderdeel="artikel=20" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=20"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=20&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=20" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=20"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel21" stam-id="10003294653" versie-id="10003319182" id="C10004602561" label-id="10003280194" label="Article 21" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">21</nr>
+    <titel status="officieel">Termination</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel21/Lid1" label-id="10003280194L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Either Contracting Party may at any time give notice in writing through diplomatic channels to the other Contracting Party of its decision to terminate this Agreement.</al>
+    <al>Such notice shall be communicated simultaneously to the International Civil Aviation Organisation.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=21&amp;lid=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel21/Lid2" label-id="10003280194L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>The Agreement shall terminate one (1) year after the date of receipt of the notice by the other Contracting Party, unless the notice to terminate is withdrawn by mutual consent before the expiry of this period.</al>
+    <al>In the absence of acknowledgement of receipt by the other Contracting Party, the notice shall be deemed to have been received fourteen (14) days after the receipt of the notice by the International Civil Aviation Organisation.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=21&amp;lid=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=21&amp;g=2008-02-05" onderdeel="artikel=21" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=21"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=21&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=21" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=21"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel22" stam-id="10003294663" versie-id="10003319192" id="C10004602571" label-id="10003280204" label="Article 22" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">22</nr>
+    <titel status="officieel">Registration</titel>
+  </kop>
+  <al>This Agreement and any amendment thereto shall be registered with the International Civil Aviation Organisation.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=22&amp;g=2008-02-05" onderdeel="artikel=22" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=22"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=22&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=22" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=22"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/Artikel23" stam-id="10003294673" versie-id="10003319202" id="C10004602581" label-id="10003280214" label="Article 23" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Article</label>
+    <nr status="officieel">23</nr>
+    <titel status="officieel">Entry into force</titel>
+  </kop>
+  <al>Each of the Contracting Parties shall notify the other Contracting Party through the diplomatic channel of the completion of its constitutional formalities required to bring this Agreement into effect.</al>
+  <al>The Agreement shall come into force on the first day of the month following the date of the last notification.</al>
+  <al>As regards the Kingdom of the Netherlands, this Agreement shall apply to the Netherlands Antilles only.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;artikel=23&amp;g=2008-02-05" onderdeel="artikel=23" korte-verwijzing="1.0:c:BWBV0003023&amp;artikel=23"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;artikel=23&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="artikel=23" korte-verwijzing="jci1.3:c:BWBV0003023&amp;artikel=23"/></jcis></meta-data></artikel></wettekst><wetsluiting bwb-ng-variabel-deel="/Verdrag/Verdragtekst_1/SlotformulierEnOndertekening" stam-id="10003294683" versie-id="10003319212" id="C10004602591" label-id="10003280224" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <slotformulering>
+    <al>IN WITNESS WHEREOF the undersigned, being duly authorised thereto by their respective Governments, have signed the present Agreement.</al>
+    <al>DONE in duplicate at Brussels on this 5<sup>th</sup> day of February 2008 in the English language.</al>
+    <al>For the Kingdom of the Netherlands,in respect of the Netherlands Antilles</al>
+    <al>MAURICE ADRIAENS</al>
+    <al>For the Kingdom of Belgium</al>
+    <al>MICHEL DAMAR</al>
+  </slotformulering>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata></meta-data></wetsluiting><meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata></meta-data></verdragtekst>
+  <verdragtekst bwb-ng-variabel-deel="/Verdrag/Verdragtekst_2" cms-nr="B2" xml:lang="en" stam-id="10003294723" versie-id="10003319252" id="C10004602631" label-id="10003280264" label="Annex[B2]" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <label>Annex</label>
+    <titel status="officieel">Route schedule</titel>
+  </kop>
+  <vrije-tekst><divisie bwb-ng-variabel-deel="/Verdrag/Verdragtekst_2/Divisie_1" opmaak="default" stam-id="10003294703" versie-id="10003319232" id="C10004602611" label-id="10003280244" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <titel status="officieel">Section 1</titel>
+  </kop>
+  <al>Routes to be operated by the designated airline or airlines of the Kingdom of Belgium</al>
+  <al>Points in the Kingdom of Belgium – intermediate points – Points in the Netherlands Antilles – points beyond</al>
+  <tussenkop>Notes:</tussenkop>
+  <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_2/Divisie_1/Onderdeel1">
+      <li.nr>1.</li.nr>
+      <al>Intermediate points or points beyond may be omitted on any flight provided that the service begins or ends in the Kingdom of Belgium.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;o=1&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=1"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_2/Divisie_1/Onderdeel2">
+      <li.nr>2.</li.nr>
+      <al>Services may be operated in either direction.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;o=2&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=2"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_2/Divisie_1/Onderdeel3">
+      <li.nr>3.</li.nr>
+      <al>No traffic may be picked up at an intermediate point to be set down in the territory of the Netherlands Antilles, or picked up in the territory of the Netherlands Antilles to be set down at a beyond point, and vice versa in both cases, except as may from time to time be agreed by the aeronautical authorities of the Contracting Parties.</al>
+      <al>This restriction does not apply to points where an airline of one Contracting Party has entered into a code-sharing agreement with an airline of a third State, provided that the latter airline holds appropriate route and third and fourth freedom rights.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;o=3&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="o=3"/></jcis></meta-data></li>
+  </lijst>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata></meta-data></divisie><divisie bwb-ng-variabel-deel="/Verdrag/Verdragtekst_2/Divisie_2" opmaak="default" stam-id="10003294713" versie-id="10003319242" id="C10004602621" label-id="10003280254" bron="Trb.2008-29" effect="nieuwe-regeling" ondertekening_bron="2008-06-11" publicatie_bron="2008-03-04" status="nogniet">
+  <kop>
+    <titel status="officieel">Section 2</titel>
+  </kop>
+  <al>Routes to be operated by the designated airline or airlines of the Netherlands Antilles</al>
+  <al>Points in the Netherlands Antilles – intermediate points – Points in the Kingdom of Belgium – points beyond</al>
+  <tussenkop>Notes:</tussenkop>
+  <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_2/Divisie_2/Onderdeel1">
+      <li.nr>1.</li.nr>
+      <al>Intermediate points or points beyond may be omitted on any flight provided that the service begins or ends in the Netherlands Antilles.</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_2/Divisie_2/Onderdeel2">
+      <li.nr>2.</li.nr>
+      <al>Services may be operated in either direction.</al>
+    </li>
+    <li bwb-ng-variabel-deel="/Verdrag/Verdragtekst_2/Divisie_2/Onderdeel3">
+      <li.nr>3.</li.nr>
+      <al>No traffic may be picked up at an intermediate point to be set down in the territory of the Kingdom of Belgium, or picked up in the territory of the Kingdom of Belgium to be set down at a beyond point, and vice versa in both cases, except as may from time to time be agreed by the aeronautical authorities of the Contracting Parties.</al>
+      <al>This restriction does not apply to points where an airline of one Contracting Party has entered into a code-sharing agreement with an airline of a third State, provided that the latter airline holds appropriate route and third and fourth freedom rights.</al>
+    </li>
+  </lijst>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata></meta-data></divisie></vrije-tekst>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata></meta-data></verdragtekst>
+</verdrag>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Trb" urlidentifier="trb-2008-29"><publicatiejaar>2008</publicatiejaar><publicatienr>29</publicatienr><uitgiftedatum isodatum="2008-03-04">04-03-2008</uitgiftedatum><ondertekeningsdatum isodatum="2008-06-11">11-06-2008</ondertekeningsdatum></publicatie></oorspronkelijk></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBV0003023&amp;g=2008-02-05" onderdeel="wetgeving" korte-verwijzing="1.0:c:BWBV0003023"/><jci versie="1.3" verwijzing="jci1.3:c:BWBV0003023&amp;z=2008-02-05&amp;g=2008-02-05" onderdeel="wetgeving" korte-verwijzing="jci1.3:c:BWBV0003023"/></jcis></meta-data></wetgeving></toestand>
