@@ -24,8 +24,19 @@ _OMIT = {"meta-data", "intitule", "citeertitel"}
 _PATH = "bwb-ng-variabel-deel"
 
 
+def _start_date(value: str) -> date:
+    # xs:date can include a timezone after the calendar day.
+    try:
+        day = date.fromisoformat(value[:10])
+    except ValueError as exc:
+        raise ParseError("invalid inwerking") from exc
+    if day.isoformat() != value[:10]:
+        raise ParseError("invalid inwerking")
+    return day
+
+
 def standing(status: str, in_force_from: str, on: date) -> str:
-    if status == "nogniet" and in_force_from and in_force_from <= on.isoformat():
+    if status == "nogniet" and in_force_from and _start_date(in_force_from) <= on:
         return "started"
     return status
 
@@ -185,6 +196,8 @@ class _Renderer:
             if tag == "lidnr" and number and not number.endswith("."):
                 number += "."
             return " " + number + (" " if flat else _JOIN)
+        if tag in ("lid", "li") and not flat:
+            body = re.sub(r"\x02[\s\x01]*", " ", body)
         if tag in ("kop", "tussenkop"):
             return line + body + line
         boundary = _BREAK if not flat and tag in ("lid", "li", "al") else " "
@@ -194,7 +207,7 @@ class _Renderer:
         return _collapse(self.contents(e, True, omit_notes=omit_notes))
 
     def text(self, e):
-        raw = re.sub(r"\x02[\s\x01]*", " ", self.contents(e))
+        raw = self.contents(e).replace(_JOIN, " ")
         return "\n".join(filter(None, map(_collapse, raw.replace(_OWN_LINE, _BREAK).split(_BREAK))))
 
 
@@ -217,6 +230,8 @@ def _classify(law):
 
     def visit(e, parent_status, excluded=False):
         status = e.get("status")
+        if "inwerking" in e.attrib:
+            _start_date(e.attrib["inwerking"])
         if e is not law:
             if e.get("stam-id"):
                 if not e.get(_PATH):

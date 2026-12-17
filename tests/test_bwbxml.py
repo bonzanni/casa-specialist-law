@@ -327,3 +327,51 @@ def test_the_parser_revision_follows_the_source_file():
 def test_incomplete_or_foreign_documents_are_refused(data):
     with pytest.raises(x.ParseError):
         x.parse_toestand(data)
+
+
+@pytest.mark.parametrize("start", ["2027-01-01Z", "2027-01-01+01:00"])
+def test_a_zoned_start_keeps_its_spelling_and_starts_on_its_calendar_day(start):
+    data = (FIX / "starts_later.xml").read_bytes()
+    changed = data.replace(b'inwerking="2027-01-01"', f'inwerking="{start}"'.encode())
+    u = unit(x.parse_toestand(changed), stam_id="17624293")
+    assert u.in_force_from == start
+    assert x.standing(u.status, u.in_force_from, date(2026, 12, 31)) == "nogniet"
+    assert x.standing(u.status, u.in_force_from, date(2027, 1, 1)) == "started"
+
+
+def test_an_invalid_start_is_a_document_error():
+    data = (FIX / "starts_later.xml").read_bytes()
+    changed = data.replace(b'inwerking="2027-01-01"', b'inwerking="2027-02-29Z"')
+    with pytest.raises(x.ParseError):
+        x.parse_toestand(changed)
+
+
+def test_a_number_alone_does_not_join_the_next_paragraph(tmp_path):
+    data = (FIX / "bw2_2026_excerpt.xml").read_bytes()
+    end = data.index(b"</lidnr>") + len(b"</lidnr>")
+    changed = data[:end] + data[data.index(b"</lid>", end):]
+    path = tmp_path / "changed.xml"
+    path.write_bytes(changed)
+    p = x.parse_toestand(changed)
+    first = unit(p, stam_id="2918683")
+    joined = dataclasses.replace(first, text=first.text.replace("1.\n2.", "1. 2.", 1))
+    broken = dataclasses.replace(p, units=[joined if u is first else u for u in p.units])
+    assert ("text", first.stam_id) in misread(broken, path)
+    assert first.text.startswith("1.\n2. Andere lichamen")
+    assert misread(p, path) == []
+
+
+@pytest.mark.parametrize(("label", "heading"), [("Artikel 3 Het examen", ""), ("", "Artikel 3 Het examen")])
+def test_the_second_reading_separates_label_and_heading(tmp_path, label, heading):
+    data = (FIX / "bw2_2026_excerpt.xml").read_bytes()
+    nr = b'<nr status="officieel">3</nr>'
+    changed = data.replace(nr, nr + b"<titel>Het examen</titel>", 1)
+    path = tmp_path / "changed.xml"
+    path.write_bytes(changed)
+    p = x.parse_toestand(changed)
+    article = unit(p, path="/Boek2/Titeldeel1/Artikel3")
+    assert (article.label, article.heading) == ("Artikel 3", "Het examen")
+    assert misread(p, path) == []
+    moved = dataclasses.replace(article, label=label, heading=heading)
+    broken = dataclasses.replace(p, units=[moved if u is article else u for u in p.units])
+    assert misread(broken, path) == [("heading", article.stam_id)]

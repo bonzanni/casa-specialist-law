@@ -19,7 +19,7 @@ def keeps(got, want):
 def unaccounted(p, path):
     """The stam-ids whose text in p does not keep the text the file at path holds for them."""
     source = own_text_by_stam(path); units = {u.stam_id: u.text for u in p.units}
-    return sorted(k for k in set(source) | set(units) if not keeps(re.sub(ADDED, "", units.get(k, "")), source.get(k, "")))
+    return sorted(k for k in set(source) | set(units) if not _keeps_lines(re.sub(ADDED, "", units.get(k, "")), source.get(k, "")))
 def misplaced(text, rows):
     """How many of the rows, taken in order, have no line of their own in text that holds each of their cells in the column that cell names."""
     lines = [[c.strip() for c in line.split("|")] for line in text.splitlines()]; start = missing = 0
@@ -38,8 +38,9 @@ def misread(p, path):
     out += [("identity", u.stam_id) for u in p.units if known.get(u.stam_id) != [u.path, u.kind, u.status, u.in_force_from]]
     out += [("text", k) for k in unaccounted(p, path)]
     out += [("heading", k) for k, kop in kop_texts(path).items() if not held(rows[k], kop)]
-    for k, (kop, nr) in heading_by_stam(path).items():           # every unit against the kop it takes its heading from, its own or an enclosing one
-        if k in units and not held(units[k], kop): out.append(("heading", k))
+    for k, (label, heading, nr) in heading_by_stam(path).items():           # every unit against the kop it takes its heading from, its own or an enclosing one
+        if k in units and not (keeps(units[k].label, label) and keeps(units[k].heading, heading)):
+            out.append(("heading", k))
         if k in units and nr is not None and units[k].number != nr: out.append(("number", k))
     for k in sorted(set(units) | set(images)):
         got = units[k].images if k in units else (); named = tuple(re.findall(r"\[afbeelding ([^\]:]+)", units[k].text)) if k in units else ()
@@ -62,7 +63,19 @@ def elements(path):
              e.get("status"), e.get("inwerking", "")) for e in _identified(path)]
 
 
-def _source(e, *, heading=False, number=False):
+def _keeps_lines(got, want):
+    # Compare line ends by source character offset, ignoring added whitespace.
+    if not keeps(got, want.replace("\x01", " ")):
+        return False
+    def ends(text, separator):
+        offset = 0
+        for line in text.split(separator):
+            offset += len("".join(line.split()))
+            yield offset
+    return set(ends(want, "\x01")) <= set(ends(got, "\n"))
+
+
+def _source(e, *, heading=False, number=False, lines=False):
     """Keep the original whitespace, including tails of omitted subtrees."""
     parts = [e.text or ""]
     seen_entry = False
@@ -74,7 +87,9 @@ def _source(e, *, heading=False, number=False):
                 or (tag == "noot.nr" and e.tag == "noot")):
             parts.append(child.tail or "")
             continue
-        value = _source(child, number=number)
+        value = _source(child, number=number, lines=lines and tag not in ("entry", "noot", "kop"))
+        if lines and tag in ("lid", "li"):
+            value += "\x01"
         if tag == "lidnr":
             value = value.strip()
             if value and not value.endswith("."):
@@ -99,7 +114,7 @@ def _source(e, *, heading=False, number=False):
 
 
 def own_text_by_stam(path):
-    return {e.get("stam-id"): _source(e) for e in _identified(path)
+    return {e.get("stam-id"): _source(e, lines=True) for e in _identified(path)
             if e.tag not in ("intitule", "citeertitel")}
 
 
@@ -116,9 +131,12 @@ def heading_by_stam(path):
         if kop is not None:
             nr = kop.find("nr")
             number = None if nr is None else " ".join(_source(nr, number=True).split())
-            heading = _source(kop, heading=True), number
-        if heading and e.get("stam-id"):
-            result[e.get("stam-id")] = heading
+            label = " ".join(_source(c) for c in kop if c.tag in ("label", "nr")).strip()
+            title = " — ".join(_source(c) for c in kop if c.tag in ("titel", "subtitel"))
+            heading = label or e.get("label", "").strip(), title, number
+        if e.get("stam-id"):
+            label, title, number = heading or ("", "", None)
+            result[e.get("stam-id")] = label or e.tag, title, number
         for child in e:
             walk(child, heading)
 
