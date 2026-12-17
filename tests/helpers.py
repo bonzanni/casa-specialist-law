@@ -224,6 +224,9 @@ def with_marks(data, inside):
 
 
 from datetime import date, timedelta
+from dataclasses import replace
+import os
+import tempfile
 from pathlib import Path
 
 from lawcore import bwbxml, schema
@@ -243,11 +246,11 @@ def a_version(label, **overrides):
     return Version(**values)
 
 
-def _put_bw2(conn, valid_to=OPEN_END):
+def _put_bw2(conn, valid_to=OPEN_END, changed=None):
     schema.put_regulation(conn, bwb_id='BWBR0003045', title=BW2.title, kind='wet', authority='',
                           abbreviations=['BW', 'BW Boek 2', 'BW2'],
                           other_titles=['Nieuw Burgerlijk Wetboek Boek 2'], areas=[], ended_on=None)
-    schema.put_version(conn, bwb_id='BWBR0003045', version=a_version('2026-07-01_0', valid_to=valid_to),
+    schema.put_version(conn, bwb_id='BWBR0003045', version=a_version('2026-07-01_0', valid_to=valid_to, **({'changed': changed} if changed is not None else {})),
                        parsed=BW2, text_sha512='ab' * 64)
 
 
@@ -258,19 +261,34 @@ def new_store_with_bw2(tmp_path):
 
 
 def build_store(tmp_path, *, snapshot_date='2026-12-14', built_at=None,
-                extra_future_version=None, extra_version_without_text=None, nested=False):
+                extra_future_version=None, extra_version_without_text=None, nested=False,
+                alike=(), own_versions=None, schema_version=None, changed=None,
+                ended_on=None, spent_on=None, treaty=False, treaty_takes_effect=None,
+                formula=False, starts_later=False, lone_start=False):
+    tmp_path.mkdir(parents=True, exist_ok=True)
     path = tmp_path / 'law.sqlite'
     conn = schema.create_store(path)
+    def make_version(label, **kwargs):
+        if changed is not None:
+            kwargs['changed'] = changed
+        return a_version(label, **kwargs)
+
     extra = extra_future_version or extra_version_without_text
     end = date.fromisoformat(extra[:10]) - timedelta(days=1) if extra else OPEN_END
-    _put_bw2(conn, end)
+    _put_bw2(conn, end, changed)
+    if own_versions is not None:
+        conn.execute("DELETE FROM version WHERE bwb_id='BWBR0003045'")
+        conn.execute("DELETE FROM unit WHERE bwb_id='BWBR0003045'")
+        conn.execute("DELETE FROM outline WHERE bwb_id='BWBR0003045'")
+        for version in own_versions:
+            schema.put_version(conn, bwb_id='BWBR0003045', version=replace(version, changed=changed) if changed is not None else version, parsed=BW2, text_sha512='ab' * 64)
     if extra:
-        schema.put_version(conn, bwb_id='BWBR0003045', version=a_version(extra),
+        schema.put_version(conn, bwb_id='BWBR0003045', version=make_version(extra),
                            parsed=BW2 if extra_future_version else None,
                            text_sha512='ab' * 64 if extra_future_version else '')
     schema.put_regulation(conn, bwb_id='BWBR0031268', title=RULE.title, kind='beleidsregel', authority='',
                           abbreviations=[], other_titles=[], areas=[], ended_on=None)
-    schema.put_version(conn, bwb_id='BWBR0031268', version=a_version('2012-01-01_1'),
+    schema.put_version(conn, bwb_id='BWBR0031268', version=make_version('2012-01-01_1'),
                        parsed=RULE, text_sha512='ab' * 64)
     if nested:
         words = ' '.join(['woord'] * 40)
@@ -282,8 +300,49 @@ def build_store(tmp_path, *, snapshot_date='2026-12-14', built_at=None,
         parsed = bwbxml.parse_toestand(xml)
         schema.put_regulation(conn, bwb_id='BWBR0000021', title='Regeling tegemoetkoming', kind='regeling',
                               authority='', abbreviations=[], other_titles=[], areas=[], ended_on=None)
-        schema.put_version(conn, bwb_id='BWBR0000021', version=a_version('2026-07-01_0'), parsed=parsed, text_sha512='ab' * 64)
+        schema.put_version(conn, bwb_id='BWBR0000021', version=make_version('2026-07-01_0'), parsed=parsed, text_sha512='ab' * 64)
+    def add(identifier, title, kind, parsed, version):
+        schema.put_regulation(conn, bwb_id=identifier, title=title, kind=kind, authority='',
+                              abbreviations=[], other_titles=[], areas=[], ended_on=None)
+        schema.put_version(conn, bwb_id=identifier, version=version, parsed=parsed, text_sha512='ab' * 64)
+
+    for identifier, title, kind in alike:
+        parsed = bwbxml.parse_toestand((_FIXTURES / 'modern_small.xml').read_bytes())
+        add(identifier, title, kind, parsed, make_version('2026-01-01_0'))
+    if treaty:
+        data = (_FIXTURES / 'treaty_not_in_force.xml').read_bytes()
+        parsed = bwbxml.parse_toestand(data)
+        end = date.fromisoformat(treaty_takes_effect) - timedelta(days=1) if treaty_takes_effect else OPEN_END
+        add('BWBV0003023', parsed.title, 'verdrag', parsed, make_version(parsed.version_date + '_0', valid_to=end))
+        if treaty_takes_effect:
+            root = ET.fromstring(data)
+            for element in root.iter():
+                if element.get('status') == 'nogniet':
+                    element.set('status', 'goed')
+            parsed = bwbxml.parse_toestand(ET.tostring(root))
+            schema.put_version(conn, bwb_id='BWBV0003023', version=make_version(treaty_takes_effect + '_0'), parsed=parsed, text_sha512='ab' * 64)
+    for enabled, filename, identifier in ((formula, 'formula_image.xml', 'BWBR0047048'),
+                                          (starts_later, 'starts_later.xml', 'BWBR0051873')):
+        if enabled:
+            parsed = bwbxml.parse_toestand((_FIXTURES / filename).read_bytes())
+            add(identifier, parsed.title, 'regeling', parsed, make_version(parsed.version_date + '_0'))
+    if lone_start:
+        xml = b'<toestand bwb-id="BWBR0000022" inwerkingtreding="2026-01-01"><wetgeving stam-id="1"><artikel stam-id="2" bwb-ng-variabel-deel="/Artikel1" status="nogniet" inwerking="2027-01-01"><kop><label>Artikel</label><nr>1</nr></kop>De regeling begint later.</artikel></wetgeving></toestand>'
+        add('BWBR0000022', 'Regeling later begin', 'regeling', bwbxml.parse_toestand(xml), make_version('2026-01-01_0'))
+    for identifier, day in (ended_on or {}).items():
+        conn.execute('UPDATE regulation SET ended_on=? WHERE bwb_id=?', (day, identifier))
+    for identifier, day in (spent_on or {}).items():
+        conn.execute('UPDATE regulation SET spent_on=? WHERE bwb_id=?', (day, identifier))
     schema.finalize(conn, snapshot_date=snapshot_date, inventory_date=snapshot_date,
                     built_at=built_at or snapshot_date + 'T03:00:00Z', parser_revision=bwbxml.parser_revision())
+    if schema_version is not None:
+        conn.execute("UPDATE meta SET value=? WHERE key='schema_version'", (str(schema_version),))
+        conn.commit()
     conn.close()
     return path
+
+
+def replace_store(tmp_path, **kwargs):
+    with tempfile.TemporaryDirectory(dir=tmp_path) as directory:
+        path = build_store(Path(directory), **kwargs)
+        os.replace(path, tmp_path / 'law.sqlite')
