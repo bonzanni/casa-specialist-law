@@ -208,9 +208,9 @@ def push_repo(tmp_path):
     return repo, deny
 
 
-def push(repo, deny):
+def push(repo, deny, refspec='HEAD:refs/heads/main'):
     return subprocess.run(['git', '-c', f'core.hooksPath={ROOT / ".githooks"}',
-                           'push', 'origin', 'HEAD:refs/heads/main'], cwd=repo,
+                           'push', 'origin', refspec], cwd=repo,
                           env={**os.environ, 'CASA_LAW_DENYLIST': str(deny)},
                           capture_output=True, text=True)
 
@@ -364,3 +364,70 @@ def test_range_scans_unchanged_files_in_selected_commit(tmp_path):
     git_repo(repo, 'commit', '--allow-empty', '-qm', 'update')
     result = sweep_repo(repo, deny, 'range', 'HEAD^..HEAD')
     assert result.returncode == 1 and 'a.md:1:' in result.stdout
+
+
+def tag_repo(tmp_path):
+    require_gitleaks()
+    repo, deny = push_repo(tmp_path)
+    git_repo(repo, 'commit', '--allow-empty', '-qm', 'base')
+    assert push(repo, deny).returncode == 0
+    return repo, deny
+
+
+def test_push_refuses_annotated_tag_with_listed_name(tmp_path):
+    repo, deny = tag_repo(tmp_path)
+    git_repo(repo, 'tag', '-a', 'v1.0', '-m', 'Release\n\nFictieve Firma')
+    short = git_repo(repo, 'rev-parse', '--short', 'v1.0')
+    result = push(repo, deny, 'refs/tags/v1.0')
+    output = result.stdout + result.stderr
+    assert result.returncode != 0 and f'{short}:message:3' in output
+    assert 'Fictieve' not in output and 'Firma' not in output
+
+
+def test_push_refuses_annotated_tag_with_secret(tmp_path):
+    repo, deny = tag_repo(tmp_path)
+    secret = token()
+    git_repo(repo, 'tag', '-a', 'v1.0', '-m', 'Release\n\n' + secret)
+    git_repo(repo, 'tag', '-a', 'outer', 'v1.0', '-m', 'Clean notes')
+    for tag in ('v1.0', 'outer'):
+        result = push(repo, deny, 'refs/tags/' + tag)
+        assert_leak(result)
+        assert secret not in result.stdout + result.stderr
+
+
+def svg_repo(tmp_path):
+    repo, deny = push_repo(tmp_path)
+    (repo / 'diagram.svg').write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg">\n'
+        f'<metadata>https://example.invalid/?token={token()}</metadata>\n</svg>\n')
+    git_repo(repo, 'add', 'diagram.svg')
+    return repo, deny
+
+
+def assert_svg_leak(repo, result, path):
+    assert_leak(result)
+    output = result.stdout + result.stderr
+    assert path in output and git_repo(repo, 'rev-parse', '--short', ':' + path) in output
+    assert token() not in output
+
+
+def test_staged_refuses_svg_secret(tmp_path):
+    repo, _ = svg_repo(tmp_path)
+    (repo / 'diagram.svg').write_text('<svg/>\n')
+    assert_svg_leak(repo, gitleaks(repo, 'staged'), 'diagram.svg')
+
+
+def test_push_refuses_svg_secret(tmp_path):
+    repo, deny = svg_repo(tmp_path)
+    git_repo(repo, 'commit', '-qm', 'diagram')
+    assert_svg_leak(repo, push(repo, deny), 'diagram.svg')
+
+
+def test_push_refuses_renamed_svg_secret(tmp_path):
+    repo, deny = svg_repo(tmp_path)
+    git_repo(repo, 'commit', '-qm', 'diagram')
+    # Seed the remote with the old, unguarded SVG so the update only renames it.
+    git_repo(tmp_path / 'remote.git', 'fetch', str(repo), 'HEAD:refs/heads/main')
+    git_repo(repo, 'mv', 'diagram.svg', 'diagram.txt')
+    git_repo(repo, 'commit', '-qm', 'rename')
+    assert_svg_leak(repo, push(repo, deny), 'diagram.txt')
