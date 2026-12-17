@@ -342,10 +342,13 @@ def build_store(tmp_path, *, snapshot_date='2026-12-14', built_at=None,
     return path
 
 
-def replace_store(tmp_path, **kwargs):
+def replace_store(tmp_path, *, digest=False, **kwargs):
     with tempfile.TemporaryDirectory(dir=tmp_path) as directory:
         path = build_store(Path(directory), **kwargs)
         os.replace(path, tmp_path / 'law.sqlite')
+        if digest:
+            from hashlib import sha256
+            (tmp_path / "law.sqlite.sha256").write_text(sha256((tmp_path / "law.sqlite").read_bytes()).hexdigest())
 
 
 # Reader fixtures
