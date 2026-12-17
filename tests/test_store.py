@@ -209,3 +209,31 @@ def test_version_on_includes_stored_and_withdrawal_end_days(tmp_path):
     assert stored.version_on('BWBR0003045', date(2026, 12, 31)).label == '2026-01-01_0'
     capped = Store(build_store(tmp_path / 'capped', ended_on={'BWBR0003045': '2026-12-31'}))
     assert capped.version_on('BWBR0003045', date(2026, 12, 31)).label == '2026-07-01_0'
+
+
+def test_retry_caches_the_identity_of_the_opened_store(tmp_path, monkeypatch):
+    monkeypatch.setenv('CLAUDE_PLUGIN_DATA', str(tmp_path))
+    build_store(tmp_path, snapshot_date='2026-12-07')
+    check = schema.check_store
+    init = Store.__init__
+    checks = []
+    constructions = []
+
+    def replace_after_check(path):
+        info = check(path)
+        checks.append(1)
+        if len(checks) == 1:
+            replace_store(tmp_path, snapshot_date='2026-12-14')
+        return info
+
+    def counted_init(self, path):
+        constructions.append(1)
+        init(self, path)
+
+    monkeypatch.setattr(schema, 'check_store', replace_after_check)
+    monkeypatch.setattr(Store, '__init__', counted_init)
+    store_mod.reset()
+    opened = store_mod.current()
+    assert opened.info.snapshot_date == '2026-12-14'
+    assert store_mod.current() is opened
+    assert len(constructions) == 1

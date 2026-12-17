@@ -95,6 +95,7 @@ class Store:
                 meta = dict(self.conn.execute('SELECT key, value FROM meta'))
                 after = path.stat()
                 if identity == (after.st_ino, after.st_size, after.st_mtime_ns):
+                    self.identity = identity
                     break
                 self.conn.close()
             else:
@@ -245,5 +246,5 @@ def current() -> Store | None:
     if _store is None or identity != _identity:
         reset()
         _store = Store(path)
-        _identity = identity
+        _identity = _store.identity
     return _store
