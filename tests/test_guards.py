@@ -62,12 +62,12 @@ def test_range_scans_names_removed_by_later_commit(tmp_path):
     base = git_repo(repo, "rev-parse", "HEAD")
     file.write_text("clean\nVoorbeeld Holding\n")
     git_repo(repo, "commit", "-qam", "add")
-    added = git_repo(repo, "rev-parse", "--short", "HEAD")
+    added = git_repo(repo, "rev-parse", "--short", "HEAD:a.md")
     file.write_text("clean\n")
     git_repo(repo, "commit", "-qam", "remove")
     for revision in (base + "..HEAD", "HEAD"):
         result = sweep_repo(repo, deny, "range", revision)
-        assert result.returncode != 0 and f"{added}:a.md:2" in result.stdout
+        assert result.returncode != 0 and f"a.md:2:{added}" in result.stdout
         assert "Voorbeeld Holding" not in result.stdout + result.stderr
 
 
@@ -81,3 +81,101 @@ def test_range_passes_clean_commits(tmp_path):
     file.write_text("clean\nother\n")
     git_repo(repo, "commit", "-qam", "update")
     assert sweep_repo(repo, deny, "range", base + "..HEAD").returncode == 0
+
+
+def test_range_catches_anchored_expression(tmp_path):
+    repo, deny = init_repo(tmp_path)
+    deny.write_text('^Fictieve Firma$\n')
+    (repo / 'a.md').write_text('Fictieve Firma\n')
+    git_repo(repo, 'add', 'a.md')
+    git_repo(repo, 'commit', '-qm', 'add')
+    assert sweep_repo(repo, deny, 'range', 'HEAD').returncode != 0
+
+
+def test_carriage_return_is_content_and_never_reported(tmp_path):
+    repo, deny = init_repo(tmp_path)
+    deny.write_text('Fictieve Firma\n')
+    (repo / 'a.md').write_bytes(b'text\rFictieve Firma\n')
+    git_repo(repo, 'add', 'a.md')
+    staged = sweep_repo(repo, deny, 'staged')
+    git_repo(repo, 'commit', '-qm', 'add')
+    ranged = sweep_repo(repo, deny, 'range', 'HEAD')
+    for result in (staged, ranged):
+        assert result.returncode != 0
+        assert 'a.md:1' in result.stdout
+        assert 'Fictieve' not in result.stdout + result.stderr
+        assert 'Firma' not in result.stdout + result.stderr
+
+
+def test_range_catches_merge_only_content(tmp_path):
+    repo, deny = init_repo(tmp_path)
+    (repo / 'a.md').write_text('base\n')
+    git_repo(repo, 'add', 'a.md')
+    git_repo(repo, 'commit', '-qm', 'base')
+    base = git_repo(repo, 'rev-parse', 'HEAD')
+    git_repo(repo, 'checkout', '-qb', 'side')
+    (repo / 'side').write_text('side\n')
+    git_repo(repo, 'add', 'side')
+    git_repo(repo, 'commit', '-qm', 'side')
+    git_repo(repo, 'checkout', '-q', '--detach', base)
+    (repo / 'main').write_text('main\n')
+    git_repo(repo, 'add', 'main')
+    git_repo(repo, 'commit', '-qm', 'main')
+    git_repo(repo, 'merge', '--no-commit', '--no-ff', 'side')
+    (repo / 'a.md').write_text('Voorbeeld Holding\n')
+    git_repo(repo, 'add', 'a.md')
+    git_repo(repo, 'commit', '-qm', 'merge')
+    assert sweep_repo(repo, deny, 'range', base + '..HEAD').returncode != 0
+
+
+def test_range_accepts_multiple_revision_arguments(tmp_path):
+    repo, deny = init_repo(tmp_path)
+    (repo / 'a.md').write_text('clean\n')
+    git_repo(repo, 'add', 'a.md')
+    git_repo(repo, 'commit', '-qm', 'base')
+    base = git_repo(repo, 'rev-parse', 'HEAD')
+    (repo / 'a.md').write_text('Voorbeeld Holding\n')
+    git_repo(repo, 'commit', '-qam', 'add')
+    result = sweep_repo(repo, deny, 'range', 'HEAD', '--not', base)
+    assert result.returncode != 0 and 'a.md:1' in result.stdout
+
+
+def test_gitleaks_staged_scans_current_repository(tmp_path):
+    import shutil, pytest
+    if not shutil.which('gitleaks'):
+        pytest.skip('gitleaks binary is not installed')
+    repo, _ = init_repo(tmp_path)
+    secret = 'ghp_' + 'aB3dE5gH7jK9mN2pQ4sT6vW8yZ1cD3fG5hJ7'
+    (repo / 'a.md').write_text(secret + '\n')
+    git_repo(repo, 'add', 'a.md')
+    result = subprocess.run([str(ROOT / 'scripts/run-gitleaks.sh'), 'staged'], cwd=repo,
+                            capture_output=True, text=True)
+    assert result.returncode != 0
+
+
+def test_gitleaks_range_catches_merge_only_secret(tmp_path):
+    import shutil, pytest
+    if not shutil.which('gitleaks'):
+        pytest.skip('gitleaks binary is not installed')
+    repo, _ = init_repo(tmp_path)
+    (repo / 'a.md').write_text('base\n')
+    git_repo(repo, 'add', 'a.md')
+    git_repo(repo, 'commit', '-qm', 'base')
+    base = git_repo(repo, 'rev-parse', 'HEAD')
+    git_repo(repo, 'checkout', '-qb', 'side')
+    (repo / 'side').write_text('side\n')
+    git_repo(repo, 'add', 'side')
+    git_repo(repo, 'commit', '-qm', 'side')
+    git_repo(repo, 'checkout', '-q', '--detach', base)
+    (repo / 'main').write_text('main\n')
+    git_repo(repo, 'add', 'main')
+    git_repo(repo, 'commit', '-qm', 'main')
+    git_repo(repo, 'merge', '--no-commit', '--no-ff', 'side')
+    secret = 'ghp_' + 'aB3dE5gH7jK9mN2pQ4sT6vW8yZ1cD3fG5hJ7'
+    (repo / 'a.md').write_text(secret + '\n')
+    git_repo(repo, 'add', 'a.md')
+    git_repo(repo, 'commit', '-qm', 'merge')
+    for args in (('tree',), ('range', base + '..HEAD')):
+        result = subprocess.run([str(ROOT / 'scripts/run-gitleaks.sh'), *args], cwd=repo,
+                                capture_output=True, text=True)
+        assert result.returncode != 0

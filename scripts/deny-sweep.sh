@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 import os
 import pathlib
-import re
 import subprocess
 import sys
 
@@ -19,16 +18,18 @@ def excluded(path):
     return any(part in {".git", ".venv"} for part in pathlib.PurePath(path).parts)
 
 
-def scan(path, data):
+def scan(path, data, blob=None):
     if excluded(path) or b"\0" in data:
         return False
     result = subprocess.run(["grep", "-En", "-f", str(deny)], input=data,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if result.returncode > 1:
         sys.exit("deny-sweep: could not evaluate denylist")
-    for line in result.stdout.splitlines():
+    for line in result.stdout.split(b"\n"):
+        if not line:
+            continue
         number = line.split(b":", 1)[0].decode("ascii")
-        print(f"{path}:{number}")
+        print(f"{path}:{number}" + (f":{blob}" if blob else ""))
     return result.returncode == 0
 
 
@@ -60,45 +61,20 @@ try:
             if raw:
                 path = os.fsdecode(raw)
                 hit |= scan(path, git("show", ":" + path))
-    elif mode == "range" and len(sys.argv) == 3:
-        for commit in git("rev-list", sys.argv[2]).splitlines():
-            commit = commit.decode("ascii")
-            short = git("rev-parse", "--short", commit).decode("ascii").strip()
-            paths = git("diff-tree", "--root", "-m", "--no-commit-id", "--name-only",
-                        "--diff-filter=ACMRT", "--no-renames", "-r", "-z", commit)
-            for raw in set(paths.split(b"\0")) - {b""}:
-                path = os.fsdecode(raw)
-                if excluded(path):
-                    continue
-                patch = git("show", "--format=", "--root", "-m", "--no-renames",
-                            "--unified=0", commit, "--", path)
-                added, numbers = [], []
-                number = 0
-                in_hunk = False
-                for line in patch.splitlines(keepends=True):
-                    match = re.match(rb"@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@", line)
-                    if match:
-                        number = int(match.group(1))
-                        in_hunk = True
-                    elif line.startswith(b"diff --git "):
-                        in_hunk = False
-                    elif in_hunk and line.startswith(b"+"):
-                        added.append(line)
-                        numbers.append(number)
-                        number += 1
-                    elif in_hunk and line.startswith(b" "):
-                        number += 1
-                if added:
-                    result = subprocess.run(["grep", "-En", "-f", str(deny)], input=b"".join(added),
-                                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-                    if result.returncode > 1:
-                        sys.exit("deny-sweep: could not evaluate denylist")
-                    for line in result.stdout.splitlines():
-                        index = int(line.split(b":", 1)[0]) - 1
-                        print(f"{short}:{path}:{numbers[index]}")
-                    hit |= result.returncode == 0
+    elif mode == "range" and len(sys.argv) >= 3:
+        seen = set()
+        for record in git("rev-list", "--objects", *sys.argv[2:]).split(b"\n"):
+            object_id, separator, raw_path = record.partition(b" ")
+            if not separator or object_id in seen:
+                continue
+            seen.add(object_id)
+            if git("cat-file", "-t", os.fsdecode(object_id)).strip() != b"blob":
+                continue
+            path = os.fsdecode(raw_path)
+            short = git("rev-parse", "--short", os.fsdecode(object_id)).decode("ascii").strip()
+            hit |= scan(path, git("cat-file", "blob", os.fsdecode(object_id)), short)
     else:
-        sys.exit("usage: deny-sweep.sh staged | tree [directory] | range revision-range")
+        sys.exit("usage: deny-sweep.sh staged | tree [directory] | range revision [revision ...]")
     sys.exit(1 if hit else 0)
 except (IndexError, OSError, subprocess.CalledProcessError):
     sys.exit("deny-sweep: could not scan requested content")
