@@ -1,6 +1,8 @@
 from datetime import date
+import json
 import re
 import sqlite3
+import subprocess
 import sys
 from types import SimpleNamespace
 
@@ -226,15 +228,15 @@ def test_setup_can_repair_damaged_store(installed, monkeypatch):
     ("update_law", {"install": 1}),
     ("setup_law", {"install": True}),
 ])
-def test_bad_arguments_are_rejected_before_opening_store(name, args, monkeypatch):
-    monkeypatch.setattr(store_mod, "current", lambda: pytest.fail("opened store"))
-    monkeypatch.setitem(sys.modules, "install", None)
+def test_bad_arguments_are_rejected_before_dispatch(name, args, not_installed, monkeypatch):
+    monkeypatch.setattr(srv, "_execute", lambda *a: pytest.fail("dispatched tool"))
+    monkeypatch.setattr(srv, "_install", lambda *a: pytest.fail("called installer"))
     assert call(name, **args)["isError"] is True
 
 
 @pytest.mark.parametrize("name", ["search_law", "get_article", "get_regulation"])
-def test_invalid_date_before_opening_store(name, monkeypatch):
-    monkeypatch.setattr(store_mod, "current", lambda: pytest.fail("opened store"))
+def test_invalid_date_before_dispatch(name, not_installed, monkeypatch):
+    monkeypatch.setattr(srv, "_execute", lambda *a: pytest.fail("dispatched tool"))
     args = {"query": "x"} if name == "search_law" else {"regulation": "BWBR0003045"}
     assert text(name, **args, date="20261216").splitlines()[0] == "date must be YYYY-MM-DD"
 
@@ -250,3 +252,109 @@ def test_invalid_snapshot_date_returns_damage_sentence(installed):
         conn.execute("UPDATE meta SET value='invalid' WHERE key='snapshot_date'")
     conn.close()
     assert "damaged; ask for setup_law" in text("law_info")
+
+
+@pytest.mark.parametrize("name,args", [
+    ("nope", {}), ("get_article", {}), ("search_law", {"query": "x", "date": "bad"}),
+])
+def test_rejected_call_reports_snapshot(installed, name, args):
+    assert text(name, **args).splitlines()[-1] == "law_store: snapshot 2026-12-14, built 2026-12-14T03:00:00Z"
+
+
+def test_unusable_store_lines(installed, monkeypatch):
+    make_newer(installed)
+    assert text("law_info").endswith("\nlaw_store: written by a newer version of the specialist")
+    (installed / "law.sqlite").write_bytes(b"<html>")
+    assert text("get_article").endswith("\nlaw_store: damaged; ask for setup_law")
+
+    def unreadable():
+        raise srv.schema.StoreUnreadable("denied")
+
+    monkeypatch.setattr(store_mod, "current", unreadable)
+    assert text("law_info") == "the law store could not be read: denied\nlaw_store: could not be read"
+
+
+@pytest.mark.parametrize("name", ["setup_law", "update_law"])
+def test_installer_reports_damage_after_action(installed, monkeypatch, name):
+    def action(args, data_dir):
+        with sqlite3.connect(data_dir / "law.sqlite") as conn:
+            conn.execute("UPDATE meta SET value='invalid' WHERE key='snapshot_date'")
+        conn.close()
+        return "kept the snapshot of invalid"
+
+    monkeypatch.setitem(sys.modules, "install", SimpleNamespace(setup=action, update=action))
+    assert text(name) == "kept the snapshot of invalid\nlaw_store: damaged; ask for setup_law"
+
+
+def test_damage_during_search_changes_source_line(installed, monkeypatch):
+    def broken(*args, **kwargs):
+        raise srv.schema.StoreError("broken index")
+
+    monkeypatch.setattr(store_mod.Store, "search", broken)
+    assert text("search_law", query="x").endswith("\nlaw_store: damaged; ask for setup_law")
+
+
+@pytest.mark.parametrize("blank", ["", " \t\n"])
+@pytest.mark.parametrize("name,key", [
+    ("search_law", "query"), ("search_law", "kind"), ("search_law", "authority"),
+    ("get_article", "regulation"), ("get_article", "article"), ("get_article", "stam_id"),
+    ("get_article", "through"), ("get_article", "same"), ("get_regulation", "regulation"),
+    ("get_regulation", "part"), ("get_regulation", "after"), ("get_regulation", "same"),
+])
+def test_blank_content_rejected_before_dispatch(not_installed, monkeypatch, name, key, blank):
+    monkeypatch.setattr(srv, "_execute", lambda *a: pytest.fail("dispatched tool"))
+    args = {"query": "x"} if name == "search_law" else {"regulation": "BWBR0003045"}
+    args[key] = blank
+    result = call(name, **args)
+    assert result["isError"] is True
+    assert result["content"][0]["text"].splitlines()[0] == f"invalid arguments for '{name}'"
+
+
+@pytest.mark.parametrize("query", ["***", "___"])
+def test_wordless_query_is_a_plain_answer(installed, query):
+    result = call("search_law", query=query)
+    assert result["isError"] is False
+    assert result["content"][0]["text"].splitlines() == [
+        "the query holds no word to search for", srv.SEARCH_NOTE,
+        "law_store: snapshot 2026-12-14, built 2026-12-14T03:00:00Z",
+    ]
+
+
+def test_deep_request_does_not_end_stdio_loop(not_installed):
+    nested = "[" * 1100 + "0" + "]" * 1100
+    request = ('{"jsonrpc":"2.0","id":1,"method":"tools/call","params":'
+               '{"name":"search_law","arguments":{"query":' + nested + '}}}')
+    child = subprocess.run(
+        [sys.executable, srv.__file__], capture_output=True, text=True,
+        input=request + '\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n',
+    )
+    assert child.returncode == 0, child.stderr
+    error, reply = map(json.loads, child.stdout.splitlines())
+    assert error["id"] is None and error["error"]["code"] == -32700
+    assert reply["id"] == 2 and len(reply["result"]["tools"]) == 6
+
+
+def test_first_installer_call_imports_install(not_installed):
+    script = """
+import sys
+import law_server as srv
+
+assert "install" not in sys.modules
+srv._tool_call_result({"name": "law_info"})
+assert "install" not in sys.modules
+
+real_import = srv.importlib.import_module
+def offline_import(name):
+    module = real_import(name)
+    if name == "install":
+        module.setup = lambda args, data_dir: "setup complete"
+    return module
+
+srv.importlib.import_module = offline_import
+message, error = srv._tool_call_result({"name": "setup_law"})
+assert "install" in sys.modules
+assert not error and message.startswith("setup complete")
+"""
+    child = subprocess.run([sys.executable, "-c", script], cwd="plugins/law/server",
+                           capture_output=True, text=True)
+    assert child.returncode == 0, child.stderr

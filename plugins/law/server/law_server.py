@@ -35,6 +35,24 @@ def _source(db):
     return line
 
 
+_STORE_ERRORS = (schema.StoreNewer, schema.StoreUnreadable, schema.StoreError, sqlite3.DatabaseError)
+
+
+def _store_state(failure=None):
+    if failure is None:
+        try:
+            db = store.current()
+            return db, _source(db), None
+        except _STORE_ERRORS as exc:
+            failure = exc
+    if isinstance(failure, schema.StoreNewer):
+        return (None, 'law_store: written by a newer version of the specialist',
+                'the installed law store was written by a newer version of the specialist; update the specialist')
+    if isinstance(failure, schema.StoreUnreadable):
+        return None, 'law_store: could not be read', f'the law store could not be read: {failure}'
+    return None, 'law_store: damaged; ask for setup_law', 'the installed law store is damaged; ask for setup_law'
+
+
 def _search(db, args, on):
     lines = ['Regulations by name:']
     filters = {k: args[k] for k in ('kind', 'authority') if k in args}
@@ -125,6 +143,8 @@ def _valid_arguments(spec, args):
         prop = spec['properties'].get(key)
         if prop is None or type(value) is not types[prop['type']]:
             return False
+        if isinstance(value, str) and key != 'date' and not value.strip():
+            return False
         if 'minimum' in prop and value < prop['minimum']:
             return False
         if 'maximum' in prop and value > prop['maximum']:
@@ -135,12 +155,13 @@ def _valid_arguments(spec, args):
 def _tool_call_result(params):
     name = params.get('name', '')
     args = params.get('arguments', {})
-    source = _source(None)
+    source = None
 
     def finish(message, error=False):
         if name == 'search_law':
             message += '\n' + SEARCH_NOTE
-        return f'{message}\n{source}', error
+        line = source if source is not None else _store_state()[1]
+        return f'{message}\n{line}', error
 
     try:
         if not isinstance(name, str) or name not in TOOLS:
@@ -156,23 +177,18 @@ def _tool_call_result(params):
             if on.isoformat() != args['date']:
                 return finish('date must be YYYY-MM-DD')
 
+        if name == 'search_law' and not any(c.isalnum() for c in args['query']):
+            return finish('the query holds no word to search for')
         if name in ('setup_law', 'update_law'):
             # Setup must be able to replace a damaged store. Report the resulting snapshot.
             message = _install(name, args)
-            try:
-                source = _source(store.current())
-            except (schema.StoreNewer, schema.StoreUnreadable, schema.StoreError):
-                pass  # Keep the installer's own explanation when no usable store remains.
         else:
-            db = store.current()
-            source = _source(db)
-            message = _execute(name, args, db, on, today)
-    except schema.StoreNewer:
-        message = 'the installed law store was written by a newer version of the specialist; update the specialist'
-    except schema.StoreUnreadable as exc:
-        message = f'the law store could not be read: {exc}'
-    except (schema.StoreError, sqlite3.DatabaseError):
-        message = 'the installed law store is damaged; ask for setup_law'
+            db, source, failure = _store_state()
+            message = failure or _execute(name, args, db, on, today)
+    except _STORE_ERRORS as exc:
+        _, source, message = _store_state(exc)
+    except RecursionError:
+        raise
     except Exception as exc:
         return finish(f'tool error: {exc}', True)
     return finish(message)
@@ -250,20 +266,18 @@ def main() -> None:
             continue
         try:
             parsed = json.loads(line, parse_constant=_reject_json_constant)
-        except (json.JSONDecodeError, ValueError) as exc:
-            resp = {"jsonrpc": "2.0", "id": None,
-                    "error": {"code": -32700, "message": str(exc)}}
-            sys.stdout.write(json.dumps(resp) + "\n")
-            sys.stdout.flush()
-            continue
-        try:
             resp = _handle(parsed)
+            if resp is None:
+                continue
+            output = json.dumps(resp)
+        except (ValueError, RecursionError) as exc:
+            output = json.dumps({"jsonrpc": "2.0", "id": None,
+                                 "error": {"code": -32700, "message": str(exc)}})
         except Exception as exc:  # noqa: BLE001 -- never crash the stdio loop
-            resp = {"jsonrpc": "2.0", "id": None,
-                    "error": {"code": -32603, "message": str(exc)}}
-        if resp is not None:
-            sys.stdout.write(json.dumps(resp) + "\n")
-            sys.stdout.flush()
+            output = json.dumps({"jsonrpc": "2.0", "id": None,
+                                 "error": {"code": -32603, "message": str(exc)}})
+        sys.stdout.write(output + "\n")
+        sys.stdout.flush()
 
 
 if __name__ == "__main__":
