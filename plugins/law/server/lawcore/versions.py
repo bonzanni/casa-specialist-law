@@ -4,6 +4,7 @@ from hashlib import sha256
 from typing import Iterable, TypeVar
 from xml.etree import ElementTree as ET
 
+from lawcore.reasons import reason
 OPEN_END = date(9999, 12, 31)
 DIGESTS_FROM = "2020-07-01"
 _DAY = timedelta(days=1)
@@ -138,7 +139,7 @@ def parse_manifest(data: bytes) -> tuple[Work, list[Version]]:
             ))
         return work, versions
     except (ET.ParseError, ValueError, TypeError) as exc:
-        raise ManifestError(str(exc)) from exc
+        raise ManifestError(reason(exc)) from exc
 
 
 def _visible(versions: Iterable[Version], today: date) -> list[Version]:

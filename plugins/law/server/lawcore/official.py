@@ -4,6 +4,7 @@ import time
 import urllib.request
 from dataclasses import dataclass
 
+from lawcore.reasons import reason
 from lawcore.versions import Version
 
 HOST = "repository.officiele-overheidspublicaties.nl"
@@ -95,7 +96,7 @@ def _fetch(url: str, cap: int, timeout: float) -> bytes:
     except OfficialError:
         raise
     except Exception as exc:
-        raise OfficialError(str(exc)) from exc
+        raise OfficialError(reason(exc)) from exc
 
 
 def fetch_manifest(bwb_id: str) -> bytes:

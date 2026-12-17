@@ -5,6 +5,7 @@ from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 
 from lawcore import bwbxml, official, versions
+from lawcore.reasons import reason
 from store import RegRow, Store, StoredVersion
 
 MAX_TEXT_CHARS = 12000
@@ -185,7 +186,7 @@ def _read(store, regulation, on, today, now):
             read.parsed = bwbxml.parse_toestand(text.data, bwb_id=regulation,
                                                 version_date=v.label[:10], label=v.label)
         except (official.OfficialError, bwbxml.ParseError, ValueError) as exc:
-            read.outcome = f"the version of {v.label} could not be read from the official source: {exc}"
+            read.outcome = f"the version of {v.label} could not be read from the official source: {reason(exc)}"
             return read
         if not row:
             read.title = read.parsed.title or regulation

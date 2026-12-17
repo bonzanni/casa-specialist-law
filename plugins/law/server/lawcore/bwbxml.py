@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
+from lawcore.reasons import reason
 
 class ParseError(Exception):
     pass
@@ -283,7 +284,7 @@ def parse_toestand(data: bytes, *, bwb_id: str | None = None, version_date: str 
     try:
         root = ET.fromstring(data)
     except (ET.ParseError, LookupError, ValueError) as exc:
-        raise ParseError(str(exc)) from exc
+        raise ParseError(reason(exc)) from exc
     identifier = root.get("bwb-id")
     start = root.get("inwerkingtreding")
     law = root.find("wetgeving")

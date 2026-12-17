@@ -18,6 +18,7 @@ from urllib.parse import urljoin, urlsplit
 
 import store
 from lawcore import schema
+from lawcore.reasons import reason
 from lawcore.schema import SCHEMA_VERSION, StoreInfo, StoreError, StoreNewer, StoreUnreadable
 
 DEFAULT_REPO = "bonzanni/casa-law-data"
@@ -92,14 +93,14 @@ def _open_asset(url: str, deadline: float, accept: str = _OCTET):
             code = exc.code
             exc.close()
             if code not in _REDIRECT_CODES or not location:
-                raise InstallError(f"download failed: HTTP {code}") from None
+                raise InstallError(f"download failed: {reason(exc)}") from None
             # https-only applies to every hop, not just the first: a redirect
             # to http would hand the snapshot and the pinned hash to the same
             # network position.
             current = urljoin(current, location)
             _https_host(current)
         except urllib.error.URLError as exc:
-            raise InstallError(f"download failed: {schema.error_reason(exc.reason)}") from None
+            raise InstallError(f"download failed: {reason(exc)}") from None
     raise InstallError(f"download failed: more than {MAX_REDIRECTS} redirects")
 
 
@@ -181,7 +182,7 @@ def latest_release(repo: str) -> Release:
         manifest = get_json(assets[MANIFEST_NAME]["browser_download_url"])
         return Release(release["tag_name"], asset["browser_download_url"], digest, manifest)
     except (KeyError, TypeError, ValueError, OSError, HTTPException) as exc:
-        raise InstallError(schema.error_reason(exc)) from exc
+        raise InstallError(reason(exc)) from exc
 
 
 @contextmanager
@@ -195,7 +196,7 @@ def _lock(data_dir):
                 raise InstallError("another install is running") from None
             yield
     except OSError as exc:
-        raise InstallError(schema.error_reason(exc)) from exc
+        raise InstallError(reason(exc)) from exc
 
 
 def _sha256(path):
@@ -228,7 +229,7 @@ def _inspect(data_dir, *, deep):
     except FileNotFoundError:
         return None, False
     except OSError as exc:
-        raise StoreUnreadable(schema.error_reason(exc)) from exc
+        raise StoreUnreadable(reason(exc)) from exc
     try:
         return schema.check_store(path), deep
     except StoreError:
@@ -282,7 +283,7 @@ def _stage(release, staging):
     try:
         info = schema.check_store(path, index=True)
     except (StoreError, StoreUnreadable, StoreNewer) as exc:
-        raise InstallError(f"could not verify the downloaded store: {exc}") from exc
+        raise InstallError(f"could not verify the downloaded store: {reason(exc)}") from exc
     if {k: getattr(info, k) for k in ("regulations", "versions", "units")} != m["counts"]:
         raise InstallError("store counts differ from the manifest")
     for key in ("snapshot_date", "built_at"):
@@ -319,7 +320,7 @@ def _check_age(release, data_dir):
                     return f"; this is older than the damaged store it replaced (snapshot of {day})"
                 return ""
     except StoreUnreadable as exc:
-        raise InstallError(f"could not read the installed store: {exc}") from exc
+        raise InstallError(f"could not read the installed store: {reason(exc)}") from exc
     except StoreNewer:
         raise InstallError(_NEWER) from None
 
@@ -343,7 +344,7 @@ def _commit(path, data_dir, release):
             digest.write_text(m["store_sha256"])
             os.replace(digest, data_dir / DIGEST_NAME)
         except OSError as exc:
-            result += f"; the store digest could not be saved: {schema.error_reason(exc)}"
+            result += f"; the store digest could not be saved: {reason(exc)}"
         try:
             fd = os.open(data_dir, os.O_RDONLY | os.O_DIRECTORY)
             try:
@@ -351,7 +352,7 @@ def _commit(path, data_dir, release):
             finally:
                 os.close(fd)
         except OSError as exc:
-            result += f"; the folder could not be synced: {schema.error_reason(exc)}"
+            result += f"; the folder could not be synced: {reason(exc)}"
         return result
     finally:
         store.reset()
@@ -371,9 +372,9 @@ def install_store(release: Release, data_dir: Path) -> str:
         except OSError as exc:
             if result is None:
                 raise
-            result += f"; the staging folder could not be removed: {schema.error_reason(exc)}"
+            result += f"; the staging folder could not be removed: {reason(exc)}"
         except (KeyError, TypeError, ValueError, HTTPException, EOFError, lzma.LZMAError) as exc:
-            raise InstallError(str(exc)) from exc
+            raise InstallError(reason(exc)) from exc
         return result
 
 
@@ -383,9 +384,9 @@ def _run(data_dir, *, setup, install):
     except StoreNewer:
         return _NEWER
     except StoreUnreadable as exc:
-        return f"could not read the installed store: {exc}"
+        return f"could not read the installed store: {reason(exc)}"
     except InstallError as exc:
-        return str(exc)
+        return reason(exc)
     if setup and current:
         return f"kept the snapshot of {current.snapshot_date}"
 
@@ -404,11 +405,11 @@ def _run(data_dir, *, setup, install):
         elif not install:
             return f"no sound store is installed; the latest snapshot is of {day}"
     except (InstallError, OSError, KeyError, TypeError) as exc:
-        return f"could not check for a newer snapshot: {schema.error_reason(exc)}"
+        return f"could not check for a newer snapshot: {reason(exc)}"
     try:
         return install_store(release, data_dir)
     except InstallError as exc:
-        return str(exc)
+        return reason(exc)
 
 
 def setup(args: dict, data_dir: Path) -> str:

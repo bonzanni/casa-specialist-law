@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import read
 import store
 from lawcore import bwbxml, official, schema, versions
+from lawcore.reasons import reason
 
 SEARCH_NOTE = "Search reads the local snapshot: nothing here is checked against the official list today, and what is missing here may still exist. Read a provision with get_article or get_regulation to check it."
 
@@ -49,7 +50,7 @@ def _store_state(failure=None):
         return (None, 'law_store: written by a newer version of the specialist',
                 'the installed law store was written by a newer version of the specialist; update the specialist')
     if isinstance(failure, schema.StoreUnreadable):
-        return None, 'law_store: could not be read', f'the law store could not be read: {failure}'
+        return None, 'law_store: could not be read', f'the law store could not be read: {reason(failure)}'
     return None, 'law_store: damaged; ask for setup_law', 'the installed law store is damaged; ask for setup_law'
 
 
@@ -190,7 +191,7 @@ def _tool_call_result(params):
     except RecursionError:
         raise
     except Exception as exc:
-        return finish(f'tool error: {schema.error_reason(exc)}', True)
+        return finish(f'tool error: {reason(exc)}', True)
     return finish(message)
 
 
@@ -272,10 +273,10 @@ def main() -> None:
             output = json.dumps(resp)
         except (ValueError, RecursionError) as exc:
             output = json.dumps({"jsonrpc": "2.0", "id": None,
-                                 "error": {"code": -32700, "message": str(exc)}})
+                                 "error": {"code": -32700, "message": reason(exc)}})
         except Exception as exc:  # noqa: BLE001 -- never crash the stdio loop
             output = json.dumps({"jsonrpc": "2.0", "id": None,
-                                 "error": {"code": -32603, "message": str(exc)}})
+                                 "error": {"code": -32603, "message": reason(exc)}})
         sys.stdout.write(output + "\n")
         sys.stdout.flush()
 

@@ -3,15 +3,17 @@ import hashlib
 import json
 import re
 import sqlite3
+import ssl
 import subprocess
 import sys
 from types import SimpleNamespace
+from urllib.error import URLError
 
 import pytest
 
 import law_server as srv
 import store as store_mod
-from helpers import BW2, RULE, MANIFEST_LONG, build_long_store, build_store, manifest_for
+from helpers import BW2, FIX, MANIFEST, RULE, MANIFEST_LONG, VERSION_CURRENT, build_long_store, build_store, manifest_for
 from test_read import outline_rows_of, serving
 from test_store import word_only_in
 
@@ -457,3 +459,31 @@ def test_store_stat_hides_path(not_installed, monkeypatch):
     monkeypatch.setattr(type(folder), "stat", stat)
     out = text("law_info")
     assert "Permission denied" in out and "MarkerFolder" not in out
+
+
+@pytest.mark.parametrize("name, args", [
+    ("get_article", {"article": "1"}),
+    ("get_regulation", {}),
+])
+@pytest.mark.parametrize("stage", ["manifest", "version"])
+@pytest.mark.parametrize("kind", ["url", "ssl"])
+def test_official_failure_hides_path(not_installed, serving, name, args, stage, kind):
+    path = str(not_installed / "MARKER" / "x")
+    if kind == "url":
+        expected = "No such file or directory"
+        error = URLError(FileNotFoundError(2, expected, path))
+    else:
+        expected = "SSLError"
+        error = ssl.SSLError(path)
+    if stage == "manifest":
+        serving({MANIFEST: error})
+    else:
+        serving({MANIFEST: (FIX / "manifest_bw2.xml").read_bytes(), VERSION_CURRENT: error})
+
+    result = call(name, regulation="BWBR0003045", **args)
+    assert "MARKER" not in json.dumps(result)
+    out = result["content"][0]["text"]
+    if stage == "manifest":
+        assert "NOT VERIFIED" in out and "the official source could not be reached" in out
+    else:
+        assert f"could not be read from the official source: {expected}" in out

@@ -8,6 +8,7 @@ from typing import Iterable
 
 from lawcore.versions import Version
 from lawcore.bwbxml import Parsed
+from lawcore.reasons import reason
 
 SCHEMA_VERSION = 1
 
@@ -162,17 +163,11 @@ def _readonly(path):
     return sqlite3.connect(Path(path).resolve().as_uri() + '?mode=ro', uri=True)
 
 
-def error_reason(exc):
-    if isinstance(exc, OSError):
-        return exc.strerror or type(exc).__name__
-    return str(exc)
-
-
 def _translate(exc):
     code = getattr(exc, 'sqlite_errorcode', 0) & 255
     if isinstance(exc, OSError) or code in (sqlite3.SQLITE_IOERR, sqlite3.SQLITE_CANTOPEN, sqlite3.SQLITE_PERM, sqlite3.SQLITE_READONLY):
-        raise StoreUnreadable(error_reason(exc)) from exc
-    raise StoreError(str(exc)) from exc
+        raise StoreUnreadable(reason(exc)) from exc
+    raise StoreError(reason(exc)) from exc
 
 
 def valid_day(value) -> bool:
@@ -209,7 +204,7 @@ def identity(path: Path) -> tuple[int, str, str] | None:
     except (OSError, sqlite3.Error) as exc:
         code = getattr(exc, 'sqlite_errorcode', 0) & 255
         if isinstance(exc, OSError) or code in (sqlite3.SQLITE_IOERR, sqlite3.SQLITE_CANTOPEN, sqlite3.SQLITE_PERM, sqlite3.SQLITE_READONLY):
-            raise StoreUnreadable(error_reason(exc)) from exc
+            raise StoreUnreadable(reason(exc)) from exc
         return None
 
 
