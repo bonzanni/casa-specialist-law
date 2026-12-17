@@ -46,17 +46,18 @@ def leak_lines(data):
     return lines
 
 
-# Keep archive magic away from the start of stdin. Each item starts on a new
-# line so a redacted JSON finding can be traced back to its source.
+# Keep archive magic away from the start of stdin. A NUL line breaks
+# whitespace between items so a key cannot consume the next item's value.
 stream = bytearray(b"\n")
+separator = b"\n\0\n"
 ends = []
 sources = []
 
 
 def enqueue(data, kind, oid=None, path=None):
     stream.extend(data)
-    stream.extend(b"\n")
-    ends.append((ends[-1] if ends else 1) + data.count(b"\n") + 1)
+    stream.extend(separator)
+    ends.append((ends[-1] if ends else 1) + data.count(b"\n") + separator.count(b"\n"))
     sources.append((kind, oid, path))
 
 
@@ -65,7 +66,7 @@ def report_leaks():
     for kind, oid, path in findings:
         if kind == "blob":
             raw = os.fsencode(path)
-            private = ("path", None, path) in findings or (deny.is_file() and matches(raw))
+            private = (deny.is_file() and matches(raw)) or leak_lines(b"\n" + raw)
             label = "[redacted]" if private else path
             print(f"{label}:{short_id(oid)}")
         elif oid:

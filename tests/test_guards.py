@@ -492,3 +492,30 @@ def test_push_redacts_secret_path_on_name_hit(tmp_path):
     output = result.stdout + result.stderr
     assert result.returncode != 0 and '[redacted]:1:' in output
     assert token() not in output and 'Fictieve Firma' not in output
+
+
+def push_after_api_key(tmp_path, name, content):
+    require_gitleaks()
+    repo, deny = push_repo(tmp_path)
+    (repo / 'Config.yaml').write_text('api_key:\n')
+    (repo / name).write_text(content)
+    git_repo(repo, 'add', 'Config.yaml', name)
+    git_repo(repo, 'commit', '-qm', 'add')
+    return push(repo, deny)
+
+
+def test_push_refuses_password_path_after_api_key(tmp_path):
+    name = 'production_service_password=' + 'ZebraMountainRoad2026'
+    assert_leak(push_after_api_key(tmp_path, name, 'clean\n'))
+
+
+def test_push_redacts_password_path_after_api_key(tmp_path):
+    name = 'production_service_password=' + 'ZebraMountainRoad2026'
+    result = push_after_api_key(tmp_path, name, token() + '\n')
+    assert_leak(result)
+    assert name not in result.stdout + result.stderr
+
+
+def test_push_accepts_clean_xml_after_api_key(tmp_path):
+    result = push_after_api_key(tmp_path, 'NederlandseWetgeving2026.xml', '<wetten/>')
+    assert result.returncode == 0
