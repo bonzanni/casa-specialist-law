@@ -375,3 +375,21 @@ def test_the_second_reading_separates_label_and_heading(tmp_path, label, heading
     moved = dataclasses.replace(article, label=label, heading=heading)
     broken = dataclasses.replace(p, units=[moved if u is article else u for u in p.units])
     assert misread(broken, path) == [("heading", article.stam_id)]
+
+
+@pytest.mark.parametrize("start", ["2027-01-01bogus", "2027-01-01+15:00"])
+def test_a_start_with_an_invalid_suffix_is_a_document_error(start):
+    data = (FIX / "starts_later.xml").read_bytes()
+    changed = data.replace(b'inwerking="2027-01-01"', f'inwerking="{start}"'.encode())
+    with pytest.raises(x.ParseError):
+        x.parse_toestand(changed)
+
+
+@pytest.mark.parametrize("start", ["2027-01-01Z", "2027-01-01+01:00", "2027-01-01-11:00", "2027-01-01+14:00"])
+def test_a_start_with_a_valid_suffix_keeps_its_spelling(start):
+    data = (FIX / "starts_later.xml").read_bytes()
+    changed = data.replace(b'inwerking="2027-01-01"', f'inwerking="{start}"'.encode())
+    u = unit(x.parse_toestand(changed), stam_id="17624293")
+    assert u.in_force_from == start
+    assert x.standing(u.status, u.in_force_from, date(2026, 12, 31)) == "nogniet"
+    assert x.standing(u.status, u.in_force_from, date(2027, 1, 1)) == "started"

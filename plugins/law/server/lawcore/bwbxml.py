@@ -26,6 +26,8 @@ _PATH = "bwb-ng-variabel-deel"
 
 def _start_date(value: str) -> date:
     # xs:date can include a timezone after the calendar day.
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:Z|[+-](?:(?:0[0-9]|1[0-3]):[0-5][0-9]|14:00))?", value):
+        raise ParseError("invalid inwerking")
     try:
         day = date.fromisoformat(value[:10])
     except ValueError as exc:
