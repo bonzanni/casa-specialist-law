@@ -492,3 +492,67 @@ def test_a_provision_with_an_image_says_first_that_it_is_incomplete(store, servi
     assert "contains 1 image" in out and "the text below is incomplete" in out and "https://wetten.overheid.nl/BWBR0047048/2023-01-01/0" in out
     assert out.index("the text below is incomplete") < out.index("[afbeelding 268888.png]")
     assert "image" not in art(store, article="1")
+
+
+def test_unknown_manifest_encoding_falls_back_to_the_snapshot(store, serving):
+    manifest = (FIX / "manifest_bw2.xml").read_bytes()
+    serving({MANIFEST: manifest.replace(b'encoding="utf-8"', b'encoding="unknown"', 1)})
+    article = art(store, article="1")
+    regulation = r.get_regulation(store, regulation="BWBR0003045", on=T["today"], **T)
+    assert "bezitten rechtspersoonlijkheid" in article and "Algemene bepalingen" in regulation
+    for out in (article, regulation):
+        assert out.endswith("NOT VERIFIED since the snapshot of 2026-12-14: the official source could not be reached")
+
+
+def test_historical_range_compares_each_article_number(store, serving):
+    serving({MANIFEST: manifest_for(store, older="2012-10-01_0"), VERSION_2012: xml_2012_excerpt()})
+    out = art(store, article="335", through="336", on=date(2012, 12, 1))
+    assert "whether article 335 today is this provision was not compared" in out
+    assert "article 336 in the version in force today (2026-07-01_0) is a different provision (stam 2923013)" in out
+
+
+@pytest.mark.parametrize("on, xml, outcome", [
+    (date(2024, 5, 7), True, "has no text of"),
+    (T["today"], True, "could not be read"),
+    (T["today"], False, "offers no text"),
+    (date(2026, 12, 31), True, "was withdrawn"),
+])
+def test_version_dates_without_requested_text(store, serving, on, xml, outcome):
+    rows = [("2024-05-08_0", "2024-05-08", "2026-12-19", "2024-05-08", "9999-12-31"),
+            ("2026-12-20_0", "2026-12-20", "9999-12-31", "2026-12-01", "9999-12-31")]
+    serving({MANIFEST: manifest_rows(rows, xml=xml, withdrawn="2026-12-31"),
+             version_url("2024-05-08_0"): OSError("down")})
+    out = r.get_regulation(store, regulation="BWBR0003045", on=on, **T)
+    assert outcome in out and "provisions:" not in out
+    assert "2024-05-08_0: 2024-05-08 to 2026-12-19" in out
+    assert "2026-12-20_0: 2026-12-20 to 2026-12-30" in out
+
+
+def test_same_day_other_version_is_refused(store, serving):
+    serving({MANIFEST: manifest_rows([("2011-07-01_1", "2011-07-01", "2011-12-31", "2012-01-01", "9999-12-31")]),
+             version_url("2011-07-01_1"): xml_2012_excerpt(label="2011-07-01_0")})
+    out = art(store, article="1", on=date(2011, 8, 1))
+    assert "the version of 2011-07-01_1 could not be read from the official source: another document" in out
+    assert "bezitten rechtspersoonlijkheid" not in out and "Artikel 1" not in out
+
+
+@pytest.mark.parametrize("delta", [-1, 0, 1])
+def test_range_pages_preserve_the_separator(store, serving, monkeypatch, delta):
+    serving({MANIFEST: manifest_for(store)})
+    first, second = (art(store, article=n) for n in ("1", "2"))
+    headers = [out.split("\n", 1)[0] for out in (first, second)]
+    text = body_of(first) + "\n" + body_of(second)
+    limit = len(body_of(first)) + delta
+    monkeypatch.setattr(r, "MAX_TEXT_CHARS", limit)
+    pieces, offset, same = [], 0, None
+    while True:
+        out = art(store, article="1", through="2", offset=offset, same=same)
+        page = out.split("\ncut at ", 1)[0].split("\nversion ", 1)[0]
+        left, right = page.removeprefix(headers[0]).split("\n" + headers[1])
+        pieces.append(left.removeprefix("\n") + right.removeprefix("\n"))
+        assert pieces[-1] == text[offset:offset + limit]
+        cut = re.search(r"offset=(\d+) same=(\S+)", out)
+        if not cut:
+            break
+        offset, same = int(cut.group(1)), cut.group(2)
+    assert "".join(pieces) == text

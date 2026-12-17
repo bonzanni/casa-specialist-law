@@ -152,7 +152,8 @@ def _read(store, regulation, on, today, now):
         work, listed = versions.parse_manifest(official.fetch_manifest(regulation))
         if work.bwb_id != regulation:
             raise versions.ManifestError("another regulation")
-    except (official.OfficialError, versions.ManifestError):
+    except Exception:
+        # XML codecs can raise errors outside the manifest parser's own exceptions.
         _offline(read)
         return read
 
@@ -296,16 +297,18 @@ def get_article(store: Store | None, *, regulation: str, article: str | None, st
 
     lines = versions.cautions(read.work, on) if read.work else read.facts.copy()
     lines.extend(read.notes)
-    if article is not None:
-        lines.extend(_identity(read, selected[0]))
     stop = min(offset + MAX_TEXT_CHARS, total)
     start = 0
-    for unit in selected:
+    for i, unit in enumerate(selected):
+        if article is not None and unit.number:
+            lines.extend(_identity(read, unit))
         end = start + len(unit.text)
+        if i + 1 < len(selected):
+            end += 1  # Include the newline joining this unit to the next.
         lines.extend(_header(read, unit))
         if start < stop and end > offset:
             lines.append(text[max(start, offset):min(end, stop)])
-        start = end + 1
+        start = end
     if stop < total:
         lines.append(f"cut at {stop} of {total} characters; call again with offset={stop} same={token}")
     lines.append(f"version {label}, {read.span}")
@@ -401,7 +404,10 @@ def get_regulation(store: Store | None, *, regulation: str, on: date, today: dat
         lines.append("not in the store")
     lines.extend(read.notes)
     if read.outcome:
-        return read.result([*lines, read.outcome, *read.qualifications])
+        lines.extend([read.outcome, *read.qualifications])
+        if read.work:
+            lines.extend(_version_dates(read))
+        return read.result(lines)
     lines.append(f"version {read.version.label} applies on {on}, {read.span}")
     lines.extend(_counts(read))
     lines.extend(_version_dates(read))
