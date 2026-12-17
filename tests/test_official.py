@@ -1,4 +1,5 @@
 import hashlib
+import http.client
 import io
 import time
 from datetime import date
@@ -107,3 +108,10 @@ def test_failures_are_official_errors_within_the_timeout(monkeypatch, response):
     with pytest.raises(o.OfficialError):
         o.fetch_manifest("BWBR0003045")
     assert time.monotonic() - t < 2
+
+
+@pytest.mark.parametrize("error", [ValueError("malformed redirect"), http.client.IncompleteRead(b"partial")])
+def test_transport_exceptions_are_official_errors(monkeypatch, error):
+    monkeypatch.setattr(o, "_urlopen", raising(error))
+    with pytest.raises(o.OfficialError):
+        o.fetch_manifest("BWBR0003045")

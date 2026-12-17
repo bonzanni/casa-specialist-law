@@ -1,8 +1,6 @@
 import hashlib
-import http.client
 import re
 import time
-import urllib.error
 import urllib.request
 from dataclasses import dataclass
 
@@ -94,7 +92,9 @@ def _fetch(url: str, cap: int, timeout: float) -> bytes:
             if length is not None and size != length:
                 raise OfficialError("content length mismatch")
             return b"".join(chunks)
-    except (OSError, urllib.error.URLError, http.client.HTTPException) as exc:
+    except OfficialError:
+        raise
+    except Exception as exc:
         raise OfficialError(str(exc)) from exc
 
 
