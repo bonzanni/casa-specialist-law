@@ -170,3 +170,42 @@ def test_a_removed_store_is_reported_as_not_installed(tmp_path, monkeypatch):
     store_mod.reset(); assert store_mod.current() is not None
     (tmp_path / "law.sqlite").unlink()
     assert store_mod.current() is None
+
+
+def test_replacement_during_validation_is_checked_before_use(tmp_path, monkeypatch):
+    monkeypatch.setenv('CLAUDE_PLUGIN_DATA', str(tmp_path))
+    build_store(tmp_path, snapshot_date='2026-12-07')
+    check = schema.check_store
+    calls = []
+    def replace_after_check(path):
+        info = check(path)
+        calls.append(1)
+        if len(calls) == 1:
+            replace_store(tmp_path, snapshot_date='2026-12-14')
+        return info
+    monkeypatch.setattr(schema, 'check_store', replace_after_check)
+    store_mod.reset()
+    assert store_mod.current().info.snapshot_date == '2026-12-14'
+    assert len(calls) == 2
+
+
+def test_excluded_version_has_no_units_or_outline(tmp_path):
+    st = Store(build_store(tmp_path, extra_future_version='2027-01-10_0', ended_on={'BWBR0003045': '2026-12-31'}))
+    bwb_id, label = 'BWBR0003045', '2027-01-10_0'
+    assert st.units(bwb_id, label) == []
+    assert st.units_between(bwb_id, label, '2918683', '2918683') == []
+    assert st.outline(bwb_id, label) == []
+    assert st.units(bwb_id, '2026-07-01_0') and st.outline(bwb_id, '2026-07-01_0')
+
+
+@pytest.mark.parametrize('method, query', [('search', 'rechtspersoonlijkheid\x00x'), ('find_regulations', 'BW2\x00x')])
+def test_embedded_nul_is_safe_in_both_searches(store, method, query):
+    lookup = getattr(store, method)
+    assert isinstance(lookup(query, on=ON) if method == 'search' else lookup(query), list)
+
+
+def test_version_on_includes_stored_and_withdrawal_end_days(tmp_path):
+    stored = Store(build_store(tmp_path, own_versions=[a_version('2026-01-01_0', valid_to=date(2026, 12, 31))]))
+    assert stored.version_on('BWBR0003045', date(2026, 12, 31)).label == '2026-01-01_0'
+    capped = Store(build_store(tmp_path / 'capped', ended_on={'BWBR0003045': '2026-12-31'}))
+    assert capped.version_on('BWBR0003045', date(2026, 12, 31)).label == '2026-07-01_0'

@@ -57,7 +57,7 @@ def _date(value):
 def _terms(query):
     terms = []
     for term in query.split():
-        term = term.replace('"', '')
+        term = term.replace('"', '').replace('\x00', '')
         prefix = term.endswith('*')
         term = term[:-1] if prefix else term
         if any(c.isalnum() or c == '_' for c in term):
@@ -84,11 +84,21 @@ def _unit(row):
 
 class Store:
     def __init__(self, path: Path):
-        schema.check_store(path)
         try:
-            self.conn = sqlite3.connect(Path(path).resolve().as_uri() + '?mode=ro', uri=True)
-            self.conn.row_factory = sqlite3.Row
-            meta = dict(self.conn.execute('SELECT key, value FROM meta'))
+            path = Path(path)
+            for _ in range(3):
+                before = path.stat()
+                identity = (before.st_ino, before.st_size, before.st_mtime_ns)
+                schema.check_store(path)
+                self.conn = sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)
+                self.conn.row_factory = sqlite3.Row
+                meta = dict(self.conn.execute('SELECT key, value FROM meta'))
+                after = path.stat()
+                if identity == (after.st_ino, after.st_size, after.st_mtime_ns):
+                    break
+                self.conn.close()
+            else:
+                raise schema.StoreUnreadable('store changed during validation')
             version = int(meta['schema_version'])
             if version > schema.SCHEMA_VERSION:
                 raise schema.StoreNewer(f'newer schema {version}')
@@ -180,8 +190,13 @@ class Store:
         units = self.units(bwb_id, version.label) if version else []
         return bool(units) and all(bwbxml.standing(u.status, u.in_force_from, on) not in ('goed', 'started') for u in units)
 
+    def _eligible_version(self, bwb_id: str, label: str) -> bool:
+        return any(v.label == label for v in self.versions(bwb_id))
+
     def units(self, bwb_id: str, label: str, *, number: str | None = None,
               stam_id: str | None = None) -> list[bwbxml.Unit]:
+        if not self._eligible_version(bwb_id, label):
+            return []
         sql = 'SELECT * FROM unit WHERE bwb_id=? AND label=?'
         args = [bwb_id, label]
         for column, value in (('number', number), ('stam_id', stam_id)):
@@ -197,6 +212,8 @@ class Store:
         return units[first:last + 1] if first is not None and last is not None and first <= last else []
 
     def outline(self, bwb_id: str, label: str) -> list[bwbxml.OutlineRow]:
+        if not self._eligible_version(bwb_id, label):
+            return []
         return [bwbxml.OutlineRow(r['path'], r['depth'], r['row_label'], r['heading'], r['stam_id'])
                 for r in self.conn.execute('SELECT * FROM outline WHERE bwb_id=? AND label=? ORDER BY seq', (bwb_id, label))]
 
