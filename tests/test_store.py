@@ -55,9 +55,9 @@ def test_odd_queries_never_raise(store, query):
 def test_a_broken_index_is_an_error_and_not_an_empty_result(tmp_path):
     path = build_store(tmp_path); assert Store(path).search("rechtspersoonlijkheid", on=ON)
     conn = sqlite3.connect(path); conn.execute("DELETE FROM unit_fts_data"); conn.commit(); conn.close()   # the index's own pages, gone
-    with pytest.raises(schema.StoreError, match="search index"):
+    with pytest.raises(schema.StoreError):  # met when the index is asked or already when the store is opened, depending on the SQLite at hand
         Store(path).search("rechtspersoonlijkheid", on=ON)
-    with pytest.raises(schema.StoreError, match="search index"):
+    with pytest.raises(schema.StoreError):
         Store(path).find_regulations("Burgerlijk Wetboek")
 
 def test_find_regulation_by_title_or_abbreviation(store):
