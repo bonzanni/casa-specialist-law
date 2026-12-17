@@ -449,3 +449,69 @@ def test_update_reports_and_installs_only_when_asked(data_dir, published, latest
 def test_update_says_plainly_when_the_release_cannot_be_read(data_dir, published, latest):
     a, _ = published(); inst.install_store(a, data_dir); latest(OSError("no route"))
     assert "could not check for a newer snapshot" in inst.update({"install": True}, data_dir)
+
+
+@pytest.mark.parametrize("field, value, label", [
+    ("built_at", "2026-12-14T03:00:00.500Z", "build time"),
+    ("built_at", "2026-12-14T03:00:00+00:00", "build time"),
+    ("built_at", "2026-12-14", "build time"),
+    ("snapshot_date", "20261214", "snapshot date"),
+    ("snapshot_date", "2026-02-30", "snapshot date"),
+])
+def test_malformed_release_dates_are_refused_before_comparison(data_dir, published, latest, field, value, label):
+    replace_store(data_dir, digest=True)
+    before = (data_dir / "law.sqlite").read_bytes()
+    values = {"built_at": "2026-12-14T03:00:00Z", field: value}
+    rel, transport = published(**values)
+    latest(rel)
+    message = f"release {rel.tag} has a malformed {label}"
+    with pytest.raises(inst.InstallError) as error:
+        inst.install_store(rel, data_dir)
+    assert str(error.value) == message
+    assert message in inst.update({}, data_dir)
+    assert message in inst.update({"install": True}, data_dir)
+    assert transport.asset_requests == 0
+    assert (data_dir / "law.sqlite").read_bytes() == before
+
+
+def test_installed_fractional_build_time_counts_as_damage(data_dir, published, latest):
+    replace_store(data_dir, built_at="2026-12-14T03:00:00.500Z", digest=True)
+    rel, _ = published()
+    latest(rel)
+    assert "no sound store is installed" in inst.update({}, data_dir)
+    assert "installed the snapshot of 2026-12-14" in inst.update({"install": True}, data_dir)
+    assert inst.installed(data_dir, deep=True).built_at == "2026-12-14T03:00:00Z"
+
+
+@pytest.mark.parametrize("version", [0, schema.SCHEMA_VERSION])
+def test_malformed_installed_build_time_keeps_the_damaged_store_date_warning(data_dir, published, version):
+    replace_store(data_dir, snapshot_date="2026-12-21", built_at="2026-12-21", schema_version=version, digest=True)
+    rel, _ = published()
+    assert "older than the damaged store it replaced (snapshot of 2026-12-21)" in inst.install_store(rel, data_dir)
+
+
+def test_installed_compact_date_counts_as_damage(data_dir, published, latest):
+    replace_store(data_dir, snapshot_date="20261214", built_at="2026-12-14T03:00:00Z", digest=True)
+    latest(published()[0])
+    assert inst.setup({}, data_dir) == "installed the snapshot of 2026-12-14"
+
+
+def test_cleanup_failure_warns_after_install(data_dir, published, latest, monkeypatch):
+    import errno
+
+    replace_store(data_dir, snapshot_date="2026-12-07", digest=True)
+    rel, _ = published()
+    latest(rel)
+    real_unlink = os.unlink
+
+    def fail_asset(path, **kwargs):
+        if Path(path).name == inst.ASSET_NAME:
+            raise OSError(errno.EIO, "Input/output error")
+        return real_unlink(path, **kwargs)
+
+    monkeypatch.setattr(os, "unlink", fail_asset)
+    result = inst.update({"install": True}, data_dir)
+    assert result.startswith("installed the snapshot of 2026-12-14; the staging folder could not be removed")
+    assert "Input/output error" in result
+    assert (data_dir / inst.DIGEST_NAME).read_text().strip() == rel.manifest["store_sha256"]
+    assert inst.installed(data_dir, deep=True).snapshot_date == "2026-12-14"

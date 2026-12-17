@@ -1,6 +1,7 @@
 """Download, verify and atomically install a published law store."""
 from contextlib import contextmanager
 from dataclasses import dataclass
+from datetime import date, datetime
 import fcntl
 import hashlib
 from http.client import HTTPException
@@ -203,6 +204,30 @@ def _sha256(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def _valid_day(value):
+    try:
+        return date.fromisoformat(value).isoformat() == value
+    except (TypeError, ValueError):
+        return False
+
+
+def _valid_build(value):
+    try:
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").isoformat() + "Z" == value
+    except (TypeError, ValueError):
+        return False
+
+
+def _release_dates(release):
+    day = release.manifest.get("snapshot_date")
+    built = release.manifest.get("built_at")
+    if not _valid_day(day):
+        raise InstallError(f"release {release.tag} has a malformed snapshot date")
+    if not _valid_build(built):
+        raise InstallError(f"release {release.tag} has a malformed build time")
+    return day, built
+
+
 def _inspect(data_dir, *, deep):
     """Return the sound store and whether its digest was verified.
 
@@ -220,9 +245,12 @@ def _inspect(data_dir, *, deep):
     except OSError as exc:
         raise StoreUnreadable(str(exc)) from exc
     try:
-        return schema.check_store(path), deep
+        info = schema.check_store(path)
     except StoreError:
         return None, deep
+    if not _valid_day(info.snapshot_date) or not _valid_build(info.built_at):
+        return None, deep
+    return info, deep
 
 
 def installed(data_dir: Path, *, deep: bool = False) -> StoreInfo | None:
@@ -236,6 +264,7 @@ def _check_release(release, data_dir):
     m = release.manifest
     if m["schema_version"] != SCHEMA_VERSION:
         raise InstallError("this snapshot needs a newer version of the specialist")
+    _release_dates(release)
     asset, size = m["asset_bytes"], m["store_bytes"]
     if type(asset) is not int or type(size) is not int or min(asset, size) < 0:
         raise InstallError("invalid snapshot size")
@@ -295,10 +324,10 @@ def _check_age(release, data_dir):
             if identity is None:
                 return ""
             version, day, built = identity
-            if not verified or version >= SCHEMA_VERSION:
-                if not isinstance(day, str) or not isinstance(built, str):
-                    return ""
-                if release.manifest["built_at"] < built or release.manifest["snapshot_date"] < day:
+            valid_day, valid_build = _valid_day(day), _valid_build(built)
+            if not verified or version >= SCHEMA_VERSION or not (valid_day and valid_build):
+                if ((valid_build and release.manifest["built_at"] < built)
+                        or (valid_day and release.manifest["snapshot_date"] < day)):
                     return f"; this is older than the damaged store it replaced (snapshot of {day})"
                 return ""
     except StoreUnreadable as exc:
@@ -345,13 +374,19 @@ def install_store(release: Release, data_dir: Path) -> str:
         for entry in data_dir.iterdir():
             if entry.name.startswith(STAGING_PREFIX) and not entry.is_symlink() and entry.is_dir():
                 shutil.rmtree(entry)
+        result = None
         try:
             _check_release(release, data_dir)
             with tempfile.TemporaryDirectory(dir=data_dir, prefix=STAGING_PREFIX) as staging:
                 path = _stage(release, Path(staging))
-                return _commit(path, data_dir, release)
+                result = _commit(path, data_dir, release)
+        except OSError as exc:
+            if result is None:
+                raise
+            result += f"; the staging folder could not be removed: {exc}"
         except (KeyError, TypeError, ValueError, HTTPException, EOFError, lzma.LZMAError) as exc:
             raise InstallError(str(exc)) from exc
+        return result
 
 
 def _run(data_dir, *, setup, install):
@@ -368,8 +403,7 @@ def _run(data_dir, *, setup, install):
 
     try:
         release = latest_release(os.environ.get(ENV_REPO, DEFAULT_REPO))
-        day = release.manifest["snapshot_date"]
-        built = release.manifest["built_at"]
+        day, built = _release_dates(release)
         if current:
             if day < current.snapshot_date:
                 return "the latest release describes an earlier day than the installed snapshot; not installed"
