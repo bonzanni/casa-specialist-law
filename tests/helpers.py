@@ -203,3 +203,69 @@ def with_marks(data, inside):
 
     visit(root, False)
     return ET.tostring(root, encoding="utf-8")
+
+
+from datetime import date, timedelta
+from pathlib import Path
+
+from lawcore import bwbxml, schema
+from lawcore.versions import Version, OPEN_END
+
+_FIXTURES = Path(__file__).parent / 'fixtures'
+BW2 = bwbxml.parse_toestand((_FIXTURES / 'bw2_2026_excerpt.xml').read_bytes())
+RULE = bwbxml.parse_toestand((_FIXTURES / 'policy_rule.xml').read_bytes())
+
+
+def a_version(label, **overrides):
+    start = date.fromisoformat(label[:10])
+    values = dict(label=label, valid_from=start, valid_to=OPEN_END, seen_from=start,
+                  seen_to=OPEN_END, listed_sha512='ab' * 64, listed_size=10,
+                  changed='2024-01-01T00:00:00+01:00', has_xml=True, deleted=False)
+    values.update(overrides)
+    return Version(**values)
+
+
+def _put_bw2(conn, valid_to=OPEN_END):
+    schema.put_regulation(conn, bwb_id='BWBR0003045', title=BW2.title, kind='wet', authority='',
+                          abbreviations=['BW', 'BW Boek 2', 'BW2'],
+                          other_titles=['Nieuw Burgerlijk Wetboek Boek 2'], areas=[], ended_on=None)
+    schema.put_version(conn, bwb_id='BWBR0003045', version=a_version('2026-07-01_0', valid_to=valid_to),
+                       parsed=BW2, text_sha512='ab' * 64)
+
+
+def new_store_with_bw2(tmp_path):
+    conn = schema.create_store(tmp_path / 'law.sqlite')
+    _put_bw2(conn)
+    return conn
+
+
+def build_store(tmp_path, *, snapshot_date='2026-12-14', built_at=None,
+                extra_future_version=None, extra_version_without_text=None, nested=False):
+    path = tmp_path / 'law.sqlite'
+    conn = schema.create_store(path)
+    extra = extra_future_version or extra_version_without_text
+    end = date.fromisoformat(extra[:10]) - timedelta(days=1) if extra else OPEN_END
+    _put_bw2(conn, end)
+    if extra:
+        schema.put_version(conn, bwb_id='BWBR0003045', version=a_version(extra),
+                           parsed=BW2 if extra_future_version else None,
+                           text_sha512='ab' * 64 if extra_future_version else '')
+    schema.put_regulation(conn, bwb_id='BWBR0031268', title=RULE.title, kind='beleidsregel', authority='',
+                          abbreviations=[], other_titles=[], areas=[], ended_on=None)
+    schema.put_version(conn, bwb_id='BWBR0031268', version=a_version('2012-01-01_1'),
+                       parsed=RULE, text_sha512='ab' * 64)
+    if nested:
+        words = ' '.join(['woord'] * 40)
+        xml = f'''<toestand bwb-id="BWBR0000021" inwerkingtreding="2026-07-01"><wetgeving stam-id="1">
+        <artikel stam-id="2" bwb-ng-variabel-deel="artikel_1" status="goed"><kop><label>Artikel</label><nr>1</nr><titel>Uitsluitend voor minderjarigen</titel></kop>
+        <binnenwet><artikel stam-id="3" bwb-ng-variabel-deel="artikel_1/binnenwet/artikel_1" status="goed"><kop><label>Artikel</label><nr>1</nr></kop>
+        <lid>{words}</lid><lid>{words}</lid><lid>{words}</lid><lid>De vrijstelling bedraagt 500 euro.</lid>
+        </artikel></binnenwet></artikel></wetgeving></toestand>'''.encode()
+        parsed = bwbxml.parse_toestand(xml)
+        schema.put_regulation(conn, bwb_id='BWBR0000021', title='Regeling tegemoetkoming', kind='regeling',
+                              authority='', abbreviations=[], other_titles=[], areas=[], ended_on=None)
+        schema.put_version(conn, bwb_id='BWBR0000021', version=a_version('2026-07-01_0'), parsed=parsed, text_sha512='ab' * 64)
+    schema.finalize(conn, snapshot_date=snapshot_date, inventory_date=snapshot_date,
+                    built_at=built_at or snapshot_date + 'T03:00:00Z', parser_revision=bwbxml.parser_revision())
+    conn.close()
+    return path
