@@ -235,3 +235,32 @@ def test_which_entries_carry_a_usable_digest():
 def test_anything_else_is_a_manifest_error(data):
     with pytest.raises(v.ManifestError):
         v.parse_manifest(data)
+
+def test_empty_withdrawal_date_is_a_manifest_error():
+    data = (FIX / "manifest_withdrawn_open.xml").read_bytes()
+    data = data.replace(b"<datum_intrekking>2020-01-01</datum_intrekking>", b"<datum_intrekking></datum_intrekking>")
+    with pytest.raises(v.ManifestError):
+        v.parse_manifest(data)
+
+
+def test_empty_spent_date_is_a_manifest_error():
+    data = (FIX / "manifest_spent.xml").read_bytes()
+    data = data.replace(b"<datum_materiele_uitwerking>2022-01-01</datum_materiele_uitwerking>", b"<datum_materiele_uitwerking></datum_materiele_uitwerking>")
+    with pytest.raises(v.ManifestError):
+        v.parse_manifest(data)
+
+
+@pytest.mark.parametrize("fixture, field, day", [
+    ("manifest_spent_withdrawn.xml", "datum_inwerkingtreding", "2016-01-13"),
+    ("manifest_spent_withdrawn.xml", "datum_terugwerking_iwt", "2015-01-01"),
+    ("manifest_spent_withdrawn.xml", "datum_terugwerking_int", "2021-01-01"),
+    ("manifest_provisional.xml", "datum_voorlopige_toepassing", "1978-03-31"),
+])
+def test_other_empty_work_dates_are_manifest_errors(fixture, field, day):
+    data = (FIX / fixture).read_bytes()
+    original = f"<{field}>{day}</{field}>".encode()
+    empty = f"<{field}></{field}>".encode()
+    assert original in data
+    data = data.replace(original, empty, 1)
+    with pytest.raises(v.ManifestError):
+        v.parse_manifest(data)

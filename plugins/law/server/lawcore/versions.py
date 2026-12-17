@@ -111,10 +111,10 @@ def parse_manifest(data: bytes) -> tuple[Work, list[Version]]:
             return element.findtext(name, default="") if element is not None else ""
 
         def day(element, name, required=False):
-            text = value(element, name)
-            if not text and not required:
+            found = element.find(name) if element is not None else None
+            if found is None and not required:
                 return None
-            return date.fromisoformat(text)
+            return date.fromisoformat((found.text or "") if found is not None else "")
 
         work = Work(
             root.get("label"), day(metadata, "datum_inwerkingtreding"),
