@@ -143,6 +143,8 @@ def identity(path: Path) -> tuple[int, str, str] | None:
     try:
         with closing(_readonly(path)) as conn:
             meta = dict(conn.execute("SELECT key, value FROM meta WHERE key IN ('schema_version', 'snapshot_date', 'built_at')"))
+            if not meta.get('snapshot_date') or not meta.get('built_at'):
+                return None
             return int(meta['schema_version']), meta['snapshot_date'], meta['built_at']
     except (KeyError, ValueError, TypeError):
         return None
@@ -168,16 +170,29 @@ def check_store(path: Path, *, index: bool = False) -> StoreInfo:
     try:
         if _read_magic(path) != b'SQLite format 3\x00':
             raise StoreError('not a SQLite store')
+        with open(path, 'rb') as f:
+            header = f.read(32)
+            f.seek(0, 2)
+            size = f.tell()
+        if len(header) < 32:
+            raise StoreError('incomplete SQLite header')
+        page_size = int.from_bytes(header[16:18], 'big')
+        if page_size == 1:
+            page_size = 65536
+        page_count = int.from_bytes(header[28:32], 'big')
+        if size != page_size * page_count:
+            raise StoreError('SQLite file size mismatch')
         with closing(_readonly(path)) as conn:
-            meta = dict(conn.execute('SELECT key, value FROM meta'))
             try:
-                schema = int(meta['schema_version'])
-            except (KeyError, ValueError, TypeError) as exc:
+                row = conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
+                schema = int(row[0])
+            except (IndexError, ValueError, TypeError) as exc:
                 raise StoreError('missing or invalid schema version') from exc
             if schema > SCHEMA_VERSION:
                 raise StoreNewer(f'newer schema {schema}')
             if schema != SCHEMA_VERSION:
                 raise StoreError('unsupported schema version')
+            meta = dict(conn.execute('SELECT key, value FROM meta'))
             for table, columns in _COLUMNS.items():
                 row = conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone()
                 if not row:

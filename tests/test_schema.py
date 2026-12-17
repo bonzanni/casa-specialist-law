@@ -118,3 +118,32 @@ def test_a_file_that_cannot_be_read_is_not_called_damaged(tmp_path, monkeypatch)
     monkeypatch.setattr(s, "_read_magic", raising(OSError("Input/output error")))   # the first read check_store makes
     with pytest.raises(s.StoreUnreadable):
         s.check_store(path)
+
+
+@pytest.mark.parametrize('removed', [1, 100])
+@pytest.mark.parametrize('index', [False, True])
+def test_check_refuses_truncated_store(tmp_path, removed, index):
+    path = build_store(tmp_path)
+    data = path.read_bytes()
+    path.write_bytes(data[:-removed])
+    with pytest.raises(s.StoreError):
+        s.check_store(path, index=index)
+
+
+@pytest.mark.parametrize('index', [False, True])
+def test_newer_schema_is_classified_before_other_metadata(tmp_path, index):
+    path = build_store(tmp_path)
+    with sqlite3.connect(path) as conn:
+        conn.execute("UPDATE meta SET value='2' WHERE key='schema_version'")
+        conn.execute("UPDATE meta SET value=CAST(x'80' AS TEXT) WHERE key='parser_revision'")
+    with pytest.raises(s.StoreNewer):
+        s.check_store(path, index=index)
+
+
+@pytest.mark.parametrize('key', ['snapshot_date', 'built_at'])
+@pytest.mark.parametrize('value', [None, ''])
+def test_identity_requires_nonempty_identity_strings(tmp_path, key, value):
+    path = build_store(tmp_path)
+    with sqlite3.connect(path) as conn:
+        conn.execute('UPDATE meta SET value=? WHERE key=?', (value, key))
+    assert s.identity(path) is None
