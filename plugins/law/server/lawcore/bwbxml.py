@@ -260,7 +260,7 @@ def _classify(law):
         below = []
         for child in e:
             own |= bool((child.tail or "").strip())
-            content, units = visit(child, ancestor, identified and child.tag == "kop")
+            content, units = visit(child, ancestor, child.tag == "kop")
             own |= content
             if (identified and e is not law and units and not child.get("stam-id")
                     and child.tag not in ("wettekst", "vrije-tekst")):
@@ -309,11 +309,11 @@ def parse_toestand(data: bytes, *, bwb_id: str | None = None, version_date: str 
         if e.tag in _OMIT:
             return
         has_kop = e.find("kop") is not None
-        if has_kop:
+        if has_kop and e.get("stam-id"):
             owner = e
         is_unit = nested.get(e) == [e]
         if e.get(_PATH) and (has_kop or is_unit):
-            label, number, heading = _heading(e, owner)
+            label, number, heading = _heading(e, e if has_kop else owner)
             stam = e.get("stam-id") if is_unit else None
             outline.append(OutlineRow(e.get(_PATH), depth, label, heading, stam))
             depth += 1

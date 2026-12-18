@@ -56,3 +56,13 @@ def test_every_text_refused_in_the_first_trial_parses():
         bwb_id, label = f.stem.split("_", 1)
         p = x.parse_toestand(f.read_bytes(), bwb_id=bwb_id, version_date=label[:10], label=label)
         assert p.units, f.name
+
+FULL_REFUSED = Path.home() / "Scratch/casa-law-data/2026-12-18-full-snapshot/refused"
+@pytest.mark.skipif(not FULL_REFUSED.is_dir(), reason="full snapshot's refused texts unavailable")
+def test_every_circular_refused_in_the_full_snapshot_parses():
+    files = sorted(FULL_REFUSED.glob("*.xml"))
+    assert len(files) == 5
+    for f in files:
+        bwb_id, label = f.stem.split("_", 1)
+        p = x.parse_toestand(f.read_bytes(), bwb_id=bwb_id, version_date=label[:10], label=label)
+        assert p.units, f.name

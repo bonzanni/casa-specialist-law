@@ -538,6 +538,7 @@ The outline lists, in document order, every element with a `bwb-ng-variabel-deel
 
 As decided by the operator on 2026-12-18 after the first trial over every law, an identified provision keeps its own status and each such contradiction increments `Parsed.status_conflicts`, because the Waterschapswet places working articles in a `vervallen` paragraph.
 As decided by the operator on 2026-12-18 after the first trial over every law, an `ALWAYS_IDENTIFIED` element without a `stam-id` contributes its text in document order to its nearest identified ancestor below `wetgeving` and is still refused without one, because BW Boek 1 includes an unnumbered note in an afdeling and the Awb includes articles without identities in an annex.
+As decided by the operator on 2026-12-18 after the full build refused five circulars, a `kop` on an unidentified part outside any provision counts as no text of its own and passes no heading to the units below it, while any other loose text is still refused.
 
 `parser_revision()` changes whenever this file changes. A store records which parser wrote it (Task 4), and a build made with another one reads every text again (Tasks 11 and 12), so there is no number to remember to raise.
 

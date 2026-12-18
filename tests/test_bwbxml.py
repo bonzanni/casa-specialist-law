@@ -338,6 +338,21 @@ def test_no_element_boundary_joins_two_words(name):
     for u in marked.units:
         assert not re.search("[^\\W_]\u241f+[^\\W_]", u.text), (name, u.stam_id)
 
+def test_only_the_heading_may_stand_outside_the_circulars_provisions():
+    data = (FIX / "circular_excerpt.xml").read_bytes()
+    units = x.parse_toestand(data).units
+    assert [(u.stam_id, u.kind, u.heading) for u in units] == [
+        ("6442333", "circulaire.aanhef", ""), ("6442343", "tekst", "")]
+    assert units[0].text.endswith("Geacht college")
+    assert units[1].text.startswith("Deze circulaire heeft in aanvulling")
+    assert units[1].text.endswith("Andere verzoeken zullen niet worden gehonoreerd.")
+    assert all("Inleiding" not in u.text for u in units)
+
+    # Altered excerpt with a loose paragraph next to the heading.
+    altered = data.replace(b"</kop>", b"</kop><al>Losse tekst.</al>", 1)
+    with pytest.raises(x.ParseError, match="text outside any provision"):
+        x.parse_toestand(altered)
+
 def test_text_outside_any_provision_is_refused():
     doc = (b'<toestand bwb-id="BWBR0000001" inwerkingtreding="2020-01-01"><wetgeving><regeling><regeling-tekst>'
            b'<tekst><al>los</al></tekst></regeling-tekst></regeling></wetgeving></toestand>')
