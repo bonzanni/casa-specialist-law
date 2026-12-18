@@ -1,6 +1,7 @@
 from datetime import date
 # tests/test_bwbxml.py
 from pathlib import Path
+import xml.etree.ElementTree as ET
 import dataclasses, hashlib, re, pytest
 from lawcore import bwbxml as x
 from helpers import keeps, misread, unaccounted, with_marks
@@ -164,14 +165,57 @@ def test_identity_comes_whole_or_the_text_is_refused():
                 '<al>Tekst.</al></artikel></hoofdstuk></regeling-tekst></regeling></wetgeving></toestand>').encode()
     bare = chapter("goed", "goed").replace(b'<artikel stam-id="3" bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1" status="goed">',
                                            b'<artikel bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1">')
-    with pytest.raises(x.ParseError, match="provision without an identity"):       # it would be served as text of the chapter, and "article 1" not found
-        x.parse_toestand(bare)
+    (owner,) = x.parse_toestand(bare).units
+    assert owner.kind == "hoofdstuk" and "Tekst." in owner.text
     assert "artikel" in x.ALWAYS_IDENTIFIED and len(x.ALWAYS_IDENTIFIED) == 22 and not {"divisie", "tekst"} & x.ALWAYS_IDENTIFIED
     for outer, inner in (("nogniet", "goed"), ("vervallen", "goed"), ("nogniet", "vervallen")):
-        with pytest.raises(x.ParseError, match="contradicts the part it stands in"):
-            x.parse_toestand(chapter(outer, inner))
+        p = x.parse_toestand(chapter(outer, inner))
+        assert [u.status for u in p.units] == [inner] and p.status_conflicts == 1
     for outer, inner in (("goed", "nogniet"), ("goed", "vervallen"), ("nogniet", "nogniet")):       # all three occur in the real texts
-        assert [u.status for u in x.parse_toestand(chapter(outer, inner)).units] == [inner]
+        p = x.parse_toestand(chapter(outer, inner))
+        assert [u.status for u in p.units] == [inner] and p.status_conflicts == 0
+
+def test_waterschapswet_articles_keep_their_own_status():
+    p = parsed("waterschapswet_excerpt.xml")
+    a = unit(p, kind="artikel", number="84")
+    assert a.status == "goed"
+    assert "Het dagelijks bestuur is belast met de dagelijkse aangelegenheden van het waterschap." in a.text
+    assert x.standing(a.status, a.in_force_from, date.today()) == "goed"
+    assert unit(p, number="87").status == "vervallen"
+    assert p.status_conflicts == 5
+
+def test_withdrawn_article_keeps_its_notice():
+    p = parsed("wpo_excerpt.xml")
+    a = unit(p, kind="artikel", number="38c")
+    assert a.status == "goed"
+    assert a.text == "Dit artikel treedt niet meer in werking. Het artikel is ingetrokken door Stb. 2022/86."
+
+def test_structuurtekst_needs_an_identified_owner_below_the_law():
+    data = (FIX / "bw1_excerpt.xml").read_bytes()
+    (owner,) = x.parse_toestand(data).units
+    assert (owner.kind, owner.stam_id, owner.status) == ("afdeling", "12633113", "nogniet")
+    assert owner.text == "Dit onderdeel is nog niet inwerking getreden"
+
+    # Invent the refusal by removing the identified parents from a copy of the real excerpt.
+    root = ET.fromstring(data)
+    law = root.find("wetgeving")
+    note = law.find(".//structuurtekst")
+    law[:] = [note]
+    with pytest.raises(x.ParseError, match="provision without an identity"):
+        x.parse_toestand(ET.tostring(root))
+
+def test_awb_articles_in_two_divisions_belong_to_the_annex_in_order():
+    (annex,) = parsed("awb_excerpt.xml").units
+    assert (annex.kind, annex.stam_id, annex.status) == ("bijlage", "12023653", "goed")
+    passages = [
+        "kan geen beroep worden ingesteld.",
+        "kan beroep worden ingesteld bij de Afdeling bestuursrechtspraak van de Raad van State.",
+        "kan beroep worden ingesteld bij de Centrale Raad van Beroep.",
+        "kan beroep worden ingesteld bij het College van Beroep voor het bedrijfsleven.",
+        "kan beroep worden ingesteld bij een gerechtshof.",
+    ]
+    positions = [annex.text.index(sentence) for sentence in passages]
+    assert positions == sorted(positions)
 
 def test_a_footnote_on_a_number_does_not_change_what_the_provision_is_looked_up_by():
     noted = doc("<al>x</al>").replace(b"<nr>1</nr>", b"<nr>4<noot><noot.nr>1</noot.nr><noot.al>Zie overgangsrecht.</noot.al></noot></nr>")

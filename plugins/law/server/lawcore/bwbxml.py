@@ -75,6 +75,7 @@ class Parsed:
     title: str
     units: list[Unit]
     outline: list[OutlineRow]
+    status_conflicts: int = 0
 
 
 def parser_revision() -> str:
@@ -230,8 +231,10 @@ def _heading(e, owner):
 def _classify(law):
     """Map each identified subtree to the first units reached on each branch."""
     nested = {}
+    status_conflicts = 0
 
-    def visit(e, parent_status, excluded=False):
+    def visit(e, parent, excluded=False):
+        nonlocal status_conflicts
         status = e.get("status")
         if "inwerking" in e.attrib:
             _start_date(e.attrib["inwerking"])
@@ -239,24 +242,25 @@ def _classify(law):
             if e.get("stam-id"):
                 if not e.get(_PATH):
                     raise ParseError("provision without a path")
+                parent_status = parent.get("status")
                 if parent_status in ("vervallen", "nogniet") and status != parent_status:
-                    raise ParseError("status contradicts the part it stands in")
-            elif e.tag in ALWAYS_IDENTIFIED:
+                    status_conflicts += 1
+            elif e.tag in ALWAYS_IDENTIFIED and parent is law:
                 raise ParseError("provision without an identity")
             elif status in ("goed", "nogniet", "vervallen"):
                 raise ParseError("status without an identity")
         identified = e is law or bool(e.get("stam-id"))
-        inherited = status if identified else parent_status
+        ancestor = e if identified else parent
         if excluded or e.tag in _OMIT:
             # Identity checks apply even to material omitted from unit text.
             for child in e:
-                visit(child, inherited, True)
+                visit(child, ancestor, True)
             return False, []
         own = bool((e.text or "").strip()) or e.tag in ("illustratie", "omissie", "nootref")
         below = []
         for child in e:
             own |= bool((child.tail or "").strip())
-            content, units = visit(child, inherited, identified and child.tag == "kop")
+            content, units = visit(child, ancestor, identified and child.tag == "kop")
             own |= content
             if (identified and e is not law and units and not child.get("stam-id")
                     and child.tag not in ("wettekst", "vrije-tekst")):
@@ -277,7 +281,7 @@ def _classify(law):
         return False, below
 
     visit(law, None)
-    return nested
+    return nested, status_conflicts
 
 
 def parse_toestand(data: bytes, *, bwb_id: str | None = None, version_date: str | None = None, label: str | None = None) -> Parsed:
@@ -297,7 +301,7 @@ def parse_toestand(data: bytes, *, bwb_id: str | None = None, version_date: str 
         if not match or not root.get("bwb-ng-vast-deel", "").endswith(f"/{identifier}/{match[1]}/{match[2]}"):
             raise ParseError("another document")
 
-    nested = _classify(law)
+    nested, status_conflicts = _classify(law)
     units = []
     outline = []
 
@@ -333,4 +337,4 @@ def parse_toestand(data: bytes, *, bwb_id: str | None = None, version_date: str 
             title = _Renderer({}).inline(element)
             if title:
                 break
-    return Parsed(identifier, start, title, units, outline)
+    return Parsed(identifier, start, title, units, outline, status_conflicts)

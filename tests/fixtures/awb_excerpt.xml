@@ -1,0 +1,1621 @@
+<?xml version="1.0" encoding="UTF-8"?><toestand xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bwb-ng-vast-deel="http://wetten.overheid.nl/id/BWBR0005537/2026-11-10/0" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-toestand/2016-1/xsd/toestand_2016-1.xsd" bwb-id="BWBR0005537" inwerkingtreding="2026-11-10">
+  <wetgeving dtdversie="2.0" soort="wet" xml:lang="nl" stam-id="2866023" versie-id="20012862" id="C28273291" label-id="2816734" inwerkingtredingsdatum="2013-01-01">
+    <intitule bwb-ng-variabel-deel="/Intitule" stam-id="2866053" versie-id="4410552" id="C5056351" label-id="2813884" inwerking="1994-01-01" bron="Stb.1992-315" effect="nieuwe-regeling" ondertekening_bron="1992-06-04" publicatie_bron="1992-06-30" publicatie_iwt="1993-12-23" status="goed">Wet van 4 juni 1992, houdende algemene regels van bestuursrecht (Algemene wet bestuursrecht) <meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier=""><publicatiejaar>1992</publicatiejaar><publicatienr>315</publicatienr><uitgiftedatum isodatum="1992-06-30">30-06-1992</uitgiftedatum><ondertekeningsdatum isodatum="1992-06-04">04-06-1992</ondertekeningsdatum><dossierref dossier="21221">21221</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier=""><publicatiejaar>1993</publicatiejaar><publicatienr>693</publicatienr><uitgiftedatum isodatum="1993-12-23">23-12-1993</uitgiftedatum><ondertekeningsdatum isodatum="1993-12-23">23-12-1993</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="1994-01-01">01-01-1994</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></intitule>
+    <citeertitel bwb-ng-variabel-deel="/Citeertitel" status="officieel" stam-id="2866063" versie-id="4410582" id="C4410581" label-id="2813894" inwerking="1994-01-01" bron="Stb.1992-315" effect="nieuwe-regeling" ondertekening_bron="1992-06-04" publicatie_bron="1992-06-30" publicatie_iwt="1993-12-23">Algemene wet bestuursrecht<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier=""><publicatiejaar>1992</publicatiejaar><publicatienr>315</publicatienr><uitgiftedatum isodatum="1992-06-30">30-06-1992</uitgiftedatum><ondertekeningsdatum isodatum="1992-06-04">04-06-1992</ondertekeningsdatum><dossierref dossier="21221">21221</dossierref></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier=""><publicatiejaar>1993</publicatiejaar><publicatienr>693</publicatienr><uitgiftedatum isodatum="1993-12-23">23-12-1993</uitgiftedatum><ondertekeningsdatum isodatum="1993-12-23">23-12-1993</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="1994-01-01">01-01-1994</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></citeertitel>
+    <wet-besluit>
+      <bijlage bwb-ng-variabel-deel="/Bijlage2" stam-id="12023653" versie-id="31863822" id="C45504261" label-id="11995284" inwerking="2026-11-10" label="Bijlage 2" bron="Stb.2026-330" effect="wijziging" ondertekening_bron="2026-09-30" publicatie_bron="2026-10-21" publicatie_iwt="2026-11-09" status="goed">
+        <kop>
+          <label>Bijlage</label>
+          <nr status="officieel">2</nr>
+          <titel status="officieel">Bevoegdheidsregeling bestuursrechtspraak (<intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.1&amp;afdeling=8.1.1&amp;artikel=8:5&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815614" verwijzing-id="2540817" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.1/Afdeling8.1.1/Artikel8:5">artikelen 8:5</intref>, <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.1&amp;afdeling=8.1.1&amp;artikel=8:6&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815624" verwijzing-id="2540818" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.1/Afdeling8.1.1/Artikel8:6">8:6</intref>, <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.1&amp;afdeling=8.1.1&amp;artikel=8:7&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815634" verwijzing-id="2540819" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.1/Afdeling8.1.1/Artikel8:7">8:7</intref>, <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.5&amp;artikel=8:105&amp;z=2026-11-10&amp;g=2026-11-10" label-id="11994694" verwijzing-id="2540820" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.5/Artikel8:105">8:105</intref> en <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.5&amp;artikel=8:106&amp;z=2026-11-10&amp;g=2026-11-10" label-id="11994704" verwijzing-id="2540821" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.5/Artikel8:106">8:106</intref>) </titel>
+        </kop>
+        <divisie bwb-ng-variabel-deel="/Bijlage2/Divisie1" opmaak="default">
+          <kop>
+            <label>Hoofdstuk</label>
+            <nr status="officieel">1</nr>
+            <titel status="officieel">Van beroep uitgezonderde besluiten (<intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.1&amp;afdeling=8.1.1&amp;artikel=8:5&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815614" verwijzing-id="2550201" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.1/Afdeling8.1.1/Artikel8:5">artikel 8:5</intref>) </titel>
+          </kop>
+          <artikel bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">1</nr>
+              <titel status="officieel">Geen beroep</titel>
+            </kop>
+            <al>Tegen een besluit, genomen op grond van een in dit artikel genoemd voorschrift of anderszins in dit artikel omschreven, kan geen beroep worden ingesteld.</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0007376" label-id="1215304" verwijzing-id="2576169" bwb-id="BWBR0007376">Archiefwet 1995</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_1" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_1/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0007376&amp;artikel=38" label-id="1214754" verwijzing-id="2576170" bwb-id="BWBR0007376">artikel 38</extref>, indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124" label-id="2894214" verwijzing-id="2576171" bwb-id="BWBR0005416">artikel 124 van de Gemeentewet</extref> voor zover het beroep niet wordt ingesteld door het dagelijks bestuur of het algemeen bestuur van een waterschap, en indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124a" label-id="11719794" verwijzing-id="2576172" bwb-id="BWBR0005416">artikel 124a van de Gemeentewet</extref> voor zover het beroep niet wordt ingesteld door gedeputeerde staten</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=a&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=a" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_1/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0007376&amp;artikel=38" label-id="1214754" verwijzing-id="2576173" bwb-id="BWBR0007376">artikel 38</extref>, indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0005416&amp;hoofdstuk=XVII" label-id="2896234" verwijzing-id="2576174" bwb-id="BWBR0005416">hoofdstuk XVII van de Gemeentewet</extref>, voor zover het betreft de weigering om een besluit tot vernietiging te nemen en het niet tijdig nemen van een besluit tot vernietiging en voor zover het betreft de weigering om een voordracht tot vernietiging te doen</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=b&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=b" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0004287" label-id="1218444" verwijzing-id="3071085" bwb-id="BWBR0004287">Bekendmakingswet</extref>: <extref doc="jci1.3:c:BWBR0004287&amp;artikel=21" label-id="15528094" verwijzing-id="3071086" bwb-id="BWBR0004287">artikel 21</extref>, indien overeenkomstige toepassing is gegeven <extref doc="jci1.3:c:BWBR0005645&amp;artikel=121" label-id="2943784" verwijzing-id="3071087" bwb-id="BWBR0005645">artikel 121 van de Provinciewet</extref>, voor zover het beroep niet wordt ingesteld door het dagelijks bestuur of het algemeen bestuur van een waterschap</al>
+            <al> Burgerlijk Wetboek:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_2" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_2/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0002656" label-id="2761264" verwijzing-id="2549968" bwb-id="BWBR0002656">Boek 1</extref>:</al>
+                <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                  <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_2/Onderdeela/Onderdeel1">
+                    <li.nr>1.</li.nr>
+                    <al>
+                      <extref doc="jci1.3:c:BWBR0002656&amp;artikel=7" label-id="2750844" verwijzing-id="2575359" bwb-id="BWBR0002656">artikel 7, eerste en tweede lid</extref>
+                    </al>
+                    <meta-data>
+                      <jcis>
+                        <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=a&amp;o=1&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=1" />
+                      </jcis>
+                    </meta-data>
+                  </li>
+                  <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_2/Onderdeela/Onderdeel2">
+                    <li.nr>2.</li.nr>
+                    <al>
+                      <extref doc="jci1.3:c:BWBR0002656&amp;afdeling=4" label-id="2757694" verwijzing-id="2575360" bwb-id="BWBR0002656">titel 14, afdeling 4</extref>
+                    </al>
+                    <meta-data>
+                      <jcis>
+                        <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=a&amp;o=2&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=2" />
+                      </jcis>
+                    </meta-data>
+                  </li>
+                </lijst>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_2/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003045" label-id="2873674" verwijzing-id="2549969" bwb-id="BWBR0003045">Boek 2</extref>: de <extref doc="jci1.3:c:BWBR0003045&amp;artikel=63d" label-id="2868754" verwijzing-id="2575361" bwb-id="BWBR0003045">artikelen 63d, tweede lid</extref>, <extref doc="jci1.3:c:BWBR0003045&amp;artikel=156" label-id="2870064" verwijzing-id="2575362" bwb-id="BWBR0003045">156</extref> en <extref doc="jci1.3:c:BWBR0003045&amp;artikel=266" label-id="2871404" verwijzing-id="2575363" bwb-id="BWBR0003045">266</extref>, voor zover de aanvraag is toegewezen</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_2/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005290" label-id="2913524" verwijzing-id="2682870" bwb-id="BWBR0005290">Boek 7</extref>: <extref doc="jci1.3:c:BWBR0005290&amp;artikel=671a" label-id="12670184" verwijzing-id="2682875" bwb-id="BWBR0005290">artikel 671a</extref>.</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=c&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=c" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0050714" label-id="17256854" verwijzing-id="3362894" bwb-id="BWBR0050714">Energiewet</extref>: de <extref doc="jci1.3:c:BWBR0050714&amp;artikel=6.1" label-id="17256004" verwijzing-id="3362895" bwb-id="BWBR0050714">artikelen 6.1, derde lid</extref>, en <extref doc="jci1.3:c:BWBR0050714&amp;artikel=6.2" label-id="17256014" verwijzing-id="3362896" bwb-id="BWBR0050714">6.2, tweede lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0001860" label-id="2890854" verwijzing-id="2549971" bwb-id="BWBR0001860">Faillissementswet</extref>: <extref doc="jci1.3:c:BWBR0001860&amp;artikel=285" label-id="2891074" verwijzing-id="2575371" bwb-id="BWBR0001860">artikel 285</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0008290" label-id="186784" verwijzing-id="2550505" bwb-id="BWBR0008290">Financiële-verhoudingswet</extref>: <extref doc="jci1.3:c:BWBR0008290&amp;artikel=9" label-id="186494" verwijzing-id="2575372" bwb-id="BWBR0008290">artikel 9</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005416" label-id="2896654" verwijzing-id="2549973" bwb-id="BWBR0005416">Gemeentewet</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_3" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_3/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=49" label-id="2893384" verwijzing-id="2583129" bwb-id="BWBR0005416">artikel 49</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_3/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=85" label-id="2893764" verwijzing-id="2678113" bwb-id="BWBR0005416">artikel 85, tweede lid</extref>, voor zover het betreft de weigering om een besluit tot vernietiging te nemen en het niet tijdig nemen van een besluit tot vernietiging</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_3/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124" label-id="2894214" verwijzing-id="2583130" bwb-id="BWBR0005416">artikel 124</extref>, voor zover het beroep niet wordt ingesteld door de raad, het college van burgemeester en wethouders, onderscheidenlijk de burgemeester</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_3/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124a" label-id="11719794" verwijzing-id="2583131" bwb-id="BWBR0005416">artikel 124a</extref>, voor zover het beroep niet wordt ingesteld door gedeputeerde staten, onderscheidenlijk de commissaris van de Koning</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=d&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=d" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_3/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0005416&amp;artikel=169" label-id="2894734" verwijzing-id="2583132" bwb-id="BWBR0005416">artikelen 169, derde lid</extref>, <extref doc="jci1.3:c:BWBR0005416&amp;artikel=180" label-id="2894854" verwijzing-id="2583133" bwb-id="BWBR0005416">180, derde lid</extref>, en <extref doc="jci1.3:c:BWBR0005416&amp;artikel=234" label-id="2895644" verwijzing-id="2583134" bwb-id="BWBR0005416">234, tweede lid, onderdeel a</extref></al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=e&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=e" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_3/Onderdeelf">
+                <li.nr>f.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=268" label-id="2896084" verwijzing-id="2583135" bwb-id="BWBR0005416">artikel 268</extref>, voor zover het betreft de weigering om een besluit tot vernietiging te nemen en het niet tijdig nemen van een besluit tot vernietiging</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=f&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=f" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_3/Onderdeelg">
+                <li.nr>g.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=278" label-id="2896184" verwijzing-id="2583136" bwb-id="BWBR0005416">artikel 278</extref>, voor zover het betreft de weigering om een voordracht tot vernietiging te doen</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=g&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=g" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_3/Onderdeelh">
+                <li.nr>h.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0005416&amp;artikel=278a" label-id="11719894" verwijzing-id="2583137" bwb-id="BWBR0005416">artikelen 278a, vierde lid</extref>, en <extref doc="jci1.3:c:BWBR0005416&amp;artikel=281" label-id="2896214" verwijzing-id="2583138" bwb-id="BWBR0005416">281, tweede lid</extref>, indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124" label-id="2894214" verwijzing-id="2583139" bwb-id="BWBR0005416">artikel 124 van de Gemeentewet</extref> voor zover het beroep niet wordt ingesteld door de raad, het college van burgemeester en wethouders, onderscheidenlijk de burgemeester, en indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124a" label-id="11719794" verwijzing-id="2583140" bwb-id="BWBR0005416">artikel 124a van de Gemeentewet</extref> voor zover het beroep niet wordt ingesteld door gedeputeerde staten, onderscheidenlijk de commissaris van de Koning</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=h&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=h" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0021505" label-id="8976374" verwijzing-id="2549974" bwb-id="BWBR0021505">Geneesmiddelenwet</extref>: <extref doc="jci1.3:c:BWBR0021505&amp;artikel=17" label-id="8974914" verwijzing-id="2583141" bwb-id="BWBR0021505">artikel 17, onderdeel a</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0012197" label-id="2572194" verwijzing-id="2549975" bwb-id="BWBR0012197">Gerechtsdeurwaarderswet</extref>: <extref doc="jci1.3:c:BWBR0012197&amp;artikel=3a" label-id="2573214" verwijzing-id="2583142" bwb-id="BWBR0012197">artikel 3a, tweede lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0033043" label-id="12115944" verwijzing-id="2645978" bwb-id="BWBR0033043">Instellingswet Autoriteit Consument en Markt</extref>: <extref doc="jci1.3:c:BWBR0033043&amp;artikel=12h" label-id="12688604" verwijzing-id="2645979" bwb-id="BWBR0033043">artikel 12h, eerste lid</extref>, voor zover de aanvraag is afgewezen</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0043660" label-id="15438384" verwijzing-id="3231365" bwb-id="BWBR0043660">Invoeringswet Omgevingswet</extref>: <extref doc="jci1.3:c:BWBR0043660&amp;artikel=4.45" label-id="15437464" verwijzing-id="3231364" bwb-id="BWBR0043660">artikel 4.45</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0004770" label-id="2911504" verwijzing-id="2549977" bwb-id="BWBR0004770">Invorderingswet 1990</extref>, met uitzondering van de <extref doc="jci1.3:c:BWBR0004770&amp;artikel=30" label-id="2910924" verwijzing-id="2583149" bwb-id="BWBR0004770">artikelen 30</extref>, <extref doc="jci1.3:c:BWBR0004770&amp;artikel=49" label-id="2911174" verwijzing-id="2583150" bwb-id="BWBR0004770">49</extref> en <extref doc="jci1.3:c:BWBR0004770&amp;artikel=62a" label-id="11310904" verwijzing-id="2583151" bwb-id="BWBR0004770">62a</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0034925" label-id="12579084" verwijzing-id="2664792" bwb-id="BWBR0034925">Jeugdwet</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_4" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_4/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0034925&amp;artikel=3.5" label-id="12577264" verwijzing-id="2664795" bwb-id="BWBR0034925">artikel 3.5, eerste lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_4/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0034925&amp;artikel=6.1.5" label-id="12577674" verwijzing-id="2664796" bwb-id="BWBR0034925">artikelen 6.1.5</extref>, <extref doc="jci1.3:c:BWBR0034925&amp;artikel=6.1.6" label-id="12577684" verwijzing-id="2664797" bwb-id="BWBR0034925">6.1.6, tweede en derde lid</extref>, <extref doc="jci1.3:c:BWBR0034925&amp;artikel=6.1.12" label-id="12577744" verwijzing-id="2664798" bwb-id="BWBR0034925">6.1.12, vijfde lid</extref>, <extref doc="jci1.3:c:BWBR0034925&amp;artikel=6.3.2.1" label-id="16677954,16677964,16677974,16677984,16677994,16678004,16678014" verwijzing-id="3270865" bwb-id="BWBR0034925">6.3.2.1 tot en met 6.3.2.7</extref> en <extref doc="jci1.3:c:BWBR0034925&amp;artikel=6.4.1" label-id="12577934" verwijzing-id="3270866" bwb-id="BWBR0034925">6.4.1</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0020495" label-id="8726284" verwijzing-id="2671185" bwb-id="BWBR0020495"> Kaderwet zelfstandige bestuursorganen</extref>: <extref doc="jci1.3:c:BWBR0020495&amp;artikel=21a" label-id="12846824" verwijzing-id="2671186" bwb-id="BWBR0020495">artikel 21a, eerste en tweede lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002645" label-id="1543624" verwijzing-id="2549978" bwb-id="BWBR0002645">Kostenwet invordering rijksbelastingen</extref>, met uitzondering van <extref doc="jci1.3:c:BWBR0002645&amp;artikel=7" label-id="1543544" verwijzing-id="2583156" bwb-id="BWBR0002645">artikel 7</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003403" label-id="1556114" verwijzing-id="2549979" bwb-id="BWBR0003403">Leegstandwet</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_5" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_5/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003403&amp;artikel=15" label-id="1555994" verwijzing-id="2583157" bwb-id="BWBR0003403">artikel 15, eerste lid</extref>, voor zover het betreft een weigering van de vergunning</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_5/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003403&amp;artikel=15" label-id="1555994" verwijzing-id="2583158" bwb-id="BWBR0003403">artikel 15, zesde lid</extref>, voor zover het betreft een afwijzing van het verzoek tot verlenging</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_5/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003403&amp;artikel=16" label-id="1556004" verwijzing-id="2583159" bwb-id="BWBR0003403">artikel 16, tiende lid, eerste volzin, en elfde lid, eerste volzin</extref>
+                </al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0037885" label-id="13456484" verwijzing-id="3230108" bwb-id="BWBR0037885">Omgevingswet</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.8" label-id="13451594" verwijzing-id="3230146" bwb-id="BWBR0037885">artikel 2.8</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.13a" label-id="15302304" verwijzing-id="3235221" bwb-id="BWBR0037885">artikel 2.13a, eerste lid</extref>, voor zover het betreft de eerste vaststelling en daarbij toepassing is gegeven aan op grond van <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.24" label-id="13451844" verwijzing-id="3235222" bwb-id="BWBR0037885">artikel 2.24 van de Omgevingswet</extref> gestelde regels over vaststelling van geluidproductieplafonds op basis van de historische geluidproductie, vermeerderd met 1,5 dB</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.21" label-id="13451794" verwijzing-id="3230109" bwb-id="BWBR0037885">artikel 2.21, eerste lid</extref>, in samenhang met <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.21a" label-id="15433154" verwijzing-id="3230110" bwb-id="BWBR0037885">artikel 2.21a, eerste lid</extref>, voor zover de geometrische begrenzing van het beperkingengebied niet is beperkt of uitgebreid op grond van artikel 2.21, eerste lid, ten opzichte van de afstand, bedoeld in artikel 2.21a, tweede lid</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.32" label-id="13451924" verwijzing-id="3452950" bwb-id="BWBR0037885">artikel 2.32</extref>, voor zover het betreft de verlening of weigering van een ontheffing van een regel die is gesteld over een programma als bedoeld in afdeling 3.2</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.33" label-id="13451944" verwijzing-id="3452951" bwb-id="BWBR0037885">artikelen 2.33, tweede lid, onder e</extref>, en <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.34" label-id="13451954" verwijzing-id="3452952" bwb-id="BWBR0037885">2.34, tweede lid, onder g en h</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelf">
+                <li.nr>f.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.36" label-id="13451984" verwijzing-id="3230111" bwb-id="BWBR0037885">artikel 2.36, tweede lid</extref>, betreffende de toepassing van <extref doc="jci1.3:c:BWBR0005645&amp;artikel=121" label-id="2943784" verwijzing-id="3230112" bwb-id="BWBR0005645">artikel 121 van de Provinciewet</extref>, voor zover het beroep niet wordt ingesteld door het dagelijks bestuur of het algemeen bestuur van een waterschap</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelg">
+                <li.nr>g.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.39" label-id="13452034" verwijzing-id="3230113" bwb-id="BWBR0037885">artikel 2.39</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelh">
+                <li.nr>h.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=3.1" label-id="13452094" verwijzing-id="3230114" bwb-id="BWBR0037885">artikel 3.1</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeeli">
+                <li.nr>i.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0037885&amp;artikel=3.4" label-id="13452134" verwijzing-id="3230115" bwb-id="BWBR0037885">artikelen 3.4</extref>, <extref doc="jci1.3:c:BWBR0037885&amp;artikel=3.10" label-id="13452164,13452174,13452184,13452194,13452204" verwijzing-id="3230116" bwb-id="BWBR0037885">3.6 tot en met 3.10</extref>, <extref doc="jci1.3:c:BWBR0037885&amp;artikel=3.14" label-id="13452254" verwijzing-id="3230117" bwb-id="BWBR0037885">3.14</extref> en <extref doc="jci1.3:c:BWBR0037885&amp;artikel=3.15" label-id="13452274" verwijzing-id="3230118" bwb-id="BWBR0037885">3.15</extref>, voor zover het niet betreft een daarin opgenomen beschrijving van een activiteit als gevolg waarvan de activiteit is toegestaan</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=i&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=i" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelj">
+                <li.nr>j.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=4.13a" label-id="15543644" verwijzing-id="3230119" bwb-id="BWBR0037885">artikel 4.13a</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=j&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=j" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelk">
+                <li.nr>k.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0037885&amp;artikel=4.14" label-id="13452524,13452534,13452544" verwijzing-id="3230120" bwb-id="BWBR0037885">artikelen 4.14 tot en met 4.16</extref></al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=k&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=k" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeell">
+                <li.nr>l.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=5.16" label-id="13452894" verwijzing-id="3230121" bwb-id="BWBR0037885">artikel 5.16, eerste lid</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=l&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=l" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelm">
+                <li.nr>m.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=5.44" label-id="13453224" verwijzing-id="3230122" bwb-id="BWBR0037885">artikel 5.44, tweede lid, derde zin</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=m&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=m" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeeln">
+                <li.nr>n.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=5.44b" label-id="15544454" verwijzing-id="3230123" bwb-id="BWBR0037885">artikel 5.44b, eerste lid</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=n&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=n" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelo">
+                <li.nr>o.</li.nr>
+                <al>een voorkeursbeslissing als bedoeld in <extref doc="jci1.3:c:BWBR0037885&amp;artikel=5.47" label-id="13453264" verwijzing-id="3230124" bwb-id="BWBR0037885">artikel 5.47, eerste lid, onder b</extref></al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=o&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=o" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelp">
+                <li.nr>p.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=5.48" label-id="13453274" verwijzing-id="3230125" bwb-id="BWBR0037885">artikel 5.48, derde lid</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=p&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=p" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelq">
+                <li.nr>q.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=11.3" label-id="15343994" verwijzing-id="3250496" bwb-id="BWBR0037885">artikel 11.3</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=q&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=q" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelr">
+                <li.nr>r.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=15.8" label-id="15544574" verwijzing-id="3230126" bwb-id="BWBR0037885">artikel 15.8, derde lid</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=r&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=r" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeels">
+                <li.nr>s.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=16.77a" label-id="15345824" verwijzing-id="3230127" bwb-id="BWBR0037885">artikel 16.77b, onder c</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=s&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=s" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_6/Onderdeelt">
+                <li.nr>t.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=22.18" label-id="15302494" verwijzing-id="3235223" bwb-id="BWBR0037885">artikel 22.18</extref>, voor zover het niet betreft een onderdeel van een programma dat voor een locatie de maatregelkeuze bevat</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;o=t&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=t" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0015703" label-id="5408634" verwijzing-id="2650125" bwb-id="BWBR0015703">Participatiewet</extref>: de <extref doc="jci1.3:c:BWBR0015703&amp;artikel=52" label-id="5408144" verwijzing-id="2583296" bwb-id="BWBR0015703">artikelen 52</extref> en <extref doc="jci1.3:c:BWBR0015703&amp;artikel=81" label-id="5408554" verwijzing-id="2583297" bwb-id="BWBR0015703">81</extref> en <extref doc="jci1.3:c:BWBR0015703&amp;paragraaf=6.5" label-id="5408304" verwijzing-id="2583155" bwb-id="BWBR0015703">paragraaf 6.5</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0020809" label-id="8803184" verwijzing-id="3240202" bwb-id="BWBR0020809">Pensioenwet</extref>: de artikelen 150m, tweede lid, 150oa, eerste lid, en 150q, tweede lid, voor zover het beroep niet wordt ingesteld door het pensioenfonds</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0031788" label-id="11763994" verwijzing-id="2792106" bwb-id="BWBR0031788">Politiewet 2012</extref>: de <extref doc="jci1.3:c:BWBR0031788&amp;artikel=18" label-id="11763164" verwijzing-id="2792107" bwb-id="BWBR0031788">artikelen 18</extref>, <extref doc="jci1.3:c:BWBR0031788&amp;artikel=20" label-id="11763184" verwijzing-id="2792108" bwb-id="BWBR0031788">20</extref>, <extref doc="jci1.3:c:BWBR0031788&amp;artikel=34" label-id="11763354" verwijzing-id="2792109" bwb-id="BWBR0031788">34</extref>, <extref doc="jci1.3:c:BWBR0031788&amp;artikel=35" label-id="11763364" verwijzing-id="2792110" bwb-id="BWBR0031788">35</extref>, <extref doc="jci1.3:c:BWBR0031788&amp;artikel=36" label-id="11763374" verwijzing-id="2792111" bwb-id="BWBR0031788">36, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0031788&amp;artikel=37" label-id="11763384" verwijzing-id="2792112" bwb-id="BWBR0031788">37, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0031788&amp;artikel=39" label-id="11763444" verwijzing-id="2792113" bwb-id="BWBR0031788">39, derde en vijfde lid</extref>, en <extref doc="jci1.3:c:BWBR0031788&amp;artikel=52" label-id="11763634" verwijzing-id="2792114" bwb-id="BWBR0031788">52</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005645" label-id="2946024" verwijzing-id="2549986" bwb-id="BWBR0005645">Provinciewet</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_7" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_7/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005645&amp;artikel=49" label-id="2942974" verwijzing-id="2583176" bwb-id="BWBR0005645">artikel 49</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_7/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005645&amp;artikel=83" label-id="2943334" verwijzing-id="2678127" bwb-id="BWBR0005645">artikel 83, tweede lid</extref>, voor zover het betreft de weigering om een besluit tot vernietiging te nemen en het niet tijdig nemen van een besluit tot vernietiging</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_7/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005645&amp;artikel=121" label-id="2943784" verwijzing-id="2583177" bwb-id="BWBR0005645">artikel 121</extref>, voor zover het beroep niet wordt ingesteld door gedeputeerde staten, onderscheidenlijk de commissaris van de Koning</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_7/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0005645&amp;artikel=167" label-id="2944394" verwijzing-id="2583178" bwb-id="BWBR0005645">artikelen 167, derde lid</extref>, en <extref doc="jci1.3:c:BWBR0005645&amp;artikel=179" label-id="2944534" verwijzing-id="2583179" bwb-id="BWBR0005645">179, derde lid</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_7/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005645&amp;artikel=261" label-id="2945514" verwijzing-id="2583180" bwb-id="BWBR0005645">artikel 261</extref>, voor zover het betreft de weigering om een besluit tot vernietiging te nemen en het niet tijdig nemen van een besluit tot vernietiging</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_7/Onderdeelf">
+                <li.nr>f.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005645&amp;artikel=271" label-id="2945614" verwijzing-id="2583181" bwb-id="BWBR0005645">artikel 271</extref>, voor zover het betreft de weigering om een voordracht tot vernietiging te doen</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_7/Onderdeelg">
+                <li.nr>g.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0005645&amp;artikel=271" label-id="2945614" verwijzing-id="2583182" bwb-id="BWBR0005645">artikelen 271a, vierde lid</extref>, en <extref doc="jci1.3:c:BWBR0005645&amp;artikel=274" label-id="2945644" verwijzing-id="2583183" bwb-id="BWBR0005645">274, tweede lid</extref>, indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0005645&amp;artikel=121" label-id="2943784" verwijzing-id="2583184" bwb-id="BWBR0005645">artikel 121 van de Provinciewet</extref>, voor zover het beroep niet wordt ingesteld door provinciale staten, gedeputeerde staten, onderscheidenlijk de commissaris van de Koning</al>
+              </li>
+            </lijst>
+            <al> Richtlijn 2008/50/EG van het Europees Parlement en de Raad van 21 mei 2008 betreffende de luchtkwaliteit en schonere lucht voor Europa (PbEU 2008, L 152): een kennisgeving als bedoeld in artikel 22, vierde lid</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0017613" label-id="6480154" verwijzing-id="2549988" bwb-id="BWBR0017613">Rijkswet Onderzoeksraad voor veiligheid</extref>, met uitzondering van beslissingen ten aanzien van de algemeen secretaris en de medewerkers van het bureau</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0009950" label-id="2781714" verwijzing-id="2549989" bwb-id="BWBR0009950">Telecommunicatiewet</extref>: de <extref doc="jci1.3:c:BWBR0009950&amp;artikel=3.5" label-id="2778964" verwijzing-id="2768624" bwb-id="BWBR0009950">artikelen 3.5</extref>, <extref doc="jci1.3:c:BWBR0009950&amp;artikel=3.5a" label-id="13381914" verwijzing-id="2768625" bwb-id="BWBR0009950">3.5a</extref>, <extref doc="jci1.3:c:BWBR0009950&amp;artikel=3.5b" label-id="13381924" verwijzing-id="2768626" bwb-id="BWBR0009950">3.5b</extref>, <extref doc="jci1.3:c:BWBR0009950&amp;artikel=3.22" label-id="12077584" verwijzing-id="2768627" bwb-id="BWBR0009950">3.22</extref> en <extref doc="jci1.3:c:BWBR0009950&amp;artikel=18.9" label-id="2781224" verwijzing-id="2768628" bwb-id="BWBR0009950">18.9, eerste en tweede lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0047212" label-id="16422364" verwijzing-id="3183416" bwb-id="BWBR0047212">Tijdelijke experimentenwet nieuwe stembiljetten</extref>: de <extref doc="jci1.3:c:BWBR0047212&amp;artikel=2" label-id="16422094" verwijzing-id="3183417" bwb-id="BWBR0047212">artikelen 2</extref> en <extref doc="jci1.3:c:BWBR0047212&amp;artikel=4" label-id="16422114" verwijzing-id="3183418" bwb-id="BWBR0047212">4</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0043252" label-id="15303334" verwijzing-id="3239246" bwb-id="BWBR0043252">Tijdelijke wet Groningen</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_8" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_8/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0043252&amp;artikel=13e" label-id="16663144" verwijzing-id="3239247" bwb-id="BWBR0043252">artikel 13e, eerste lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_8/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0043252&amp;artikel=13g" label-id="16663164" verwijzing-id="3239248" bwb-id="BWBR0043252">artikel 13g, eerste lid</extref>
+                </al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002559" label-id="1731674" verwijzing-id="2549991" bwb-id="BWBR0002559">Uitleveringswet</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0014315" label-id="3234944" verwijzing-id="2640888" bwb-id="BWBR0014315">Uitvoeringswet huurprijzen woonruimte</extref>: de <extref doc="jci1.3:c:BWBR0014315&amp;artikel=7" label-id="3234254" verwijzing-id="2640889" bwb-id="BWBR0014315">artikelen 7, tweede, derde, vijfde, achtste en negende lid</extref>, en <extref doc="jci1.3:c:BWBR0014315&amp;artikel=7a" label-id="11475214" verwijzing-id="2640890" bwb-id="BWBR0014315">7a, derde lid</extref></al>
+            <al>
+              <extref doc="32014R0806" label="verordening" reeks="Celex">Verordening (EU) nr. 806/2014</extref> van het Europees Parlement en de Raad van 15 juli 2014 tot vaststelling van eenvormige regels en een eenvormige procedure voor de afwikkeling van kredietinstellingen en bepaalde beleggingsondernemingen in het kader van een gemeenschappelijk afwikkelingsmechanisme en een gemeenschappelijk bankenafwikkelingsfonds en tot wijziging van Verordening (EU) nr. 1093/2010 van het Europees Parlement en de Raad (PbEU 2014, L 225): de artikelen 16, 18 en 21, voor zover het betreft een weigering om een besluit te nemen of het niet tijdig nemen van een besluit;</al>
+            <al>
+              <extref doc="31923R2021" label="verordening" reeks="Celex">Verordening (EU) 2021/23</extref> van het Europees Parlement en de Raad van 16 december 2020 betreffende een kader voor het herstel en de afwikkeling van centrale tegenpartijen en tot wijziging van de <extref doc="32010R1095" label="verordening" reeks="Celex">Verordeningen (EU) nr. 1095/2010</extref>, <extref doc="32012R0648" label="verordening" reeks="Celex">(EU) nr. 648/2012</extref>, <extref doc="32014R0600" label="verordening" reeks="Celex">(EU) nr. 600/2014</extref>, <extref doc="32014R0806" label="verordening" reeks="Celex">(EU) nr. 806/2014</extref> en <extref doc="32365R2015" label="verordening" reeks="Celex">(EU) 2015/2365</extref>, en de <extref doc="32002L0047" label="richtlijn" reeks="Celex">Richtlijnen 2002/47/EG</extref>, <extref doc="32004L0025" label="richtlijn" reeks="Celex">2004/25/EG</extref>, <extref doc="32007L0036" label="richtlijn" reeks="Celex">2007/36/EG</extref>, <extref doc="32014L0059" label="richtlijn" reeks="Celex">2014/59</extref>/EU en (EU) <extref doc="32017L1132" label="richtlijn" reeks="Celex">2017/1132</extref> (PbEU 2021, L 22): de artikelen 21 tot en met 58, voor zover het betreft een weigering om een besluit te nemen of het niet tijdig nemen van een besluit</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005108" label-id="2672124" verwijzing-id="2549992" bwb-id="BWBR0005108">Waterschapswet</extref>: <extref doc="jci1.3:c:BWBR0005108&amp;artikel=156" label-id="2671804" verwijzing-id="2583196" bwb-id="BWBR0005108">artikel 156, eerste lid</extref>, voor zover het betreft de weigering om een vernietiging te bevorderen en het niet tijdig nemen van een besluit tot vernietiging</al>
+            <al>
+              <extref label-id="2959334" verwijzing-id="2549994" bwb-id="BWBR0006622" doc="onbekend">Wegenverkeerswet 1994</extref>: de <extref doc="jci1.3:c:BWBR0006622&amp;artikel=132c" label-id="10575814" verwijzing-id="2583201" bwb-id="BWBR0006622">artikelen 132c, vijfde lid</extref>, en <extref doc="jci1.3:c:BWBR0006622&amp;artikel=132d" label-id="10575824" verwijzing-id="2583202" bwb-id="BWBR0006622">132d, tweede lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0004581" label-id="2699684" verwijzing-id="2549995" bwb-id="BWBR0004581">Wet administratiefrechtelijke handhaving verkeersvoorschriften</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0041548" label-id="14810164" verwijzing-id="2915943" bwb-id="BWBR0041548">Wet bekostiging financieel toezicht 2019</extref>: een besluit omtrent de goedkeuring als bedoeld in de <extref doc="jci1.3:c:BWBR0041548&amp;artikel=6" label-id="14809904" verwijzing-id="2915944" bwb-id="BWBR0041548">artikelen 6</extref> en <extref doc="jci1.3:c:BWBR0041548&amp;artikel=9" label-id="14809944" verwijzing-id="2915945" bwb-id="BWBR0041548">9</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0030733" label-id="11489144" verwijzing-id="2550000" bwb-id="BWBR0030733">Wet College voor de rechten van de mens</extref>, met uitzondering van de <extref doc="jci1.3:c:BWBR0030733&amp;artikel=14" label-id="11488794,11488804,11488814,11488824,11488834,11495244" verwijzing-id="2583152" bwb-id="BWBR0030733">artikelen 14 tot en met 18</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003740" label-id="299994" verwijzing-id="2668437" bwb-id="BWBR0003740">Wet gemeenschappelijke regelingen</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_9" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_9/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003740&amp;artikel=32b" label-id="12725944" verwijzing-id="2680430" bwb-id="BWBR0003740">artikelen 32b</extref> en <extref doc="jci1.3:c:BWBR0003740&amp;artikel=45a" label-id="12726294" verwijzing-id="2680431" bwb-id="BWBR0003740">45a</extref> gelezen in samenhang met artikel 32b, voor zover het beroep niet wordt ingesteld door het bestuur van het openbaar lichaam, het bestuur van de bedrijfsvoeringsorganisatie of het gemeenschappelijk orgaan</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_9/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003740&amp;artikel=32c" label-id="12725954" verwijzing-id="2680432" bwb-id="BWBR0003740">artikel 32c</extref>, voor zover het beroep niet wordt ingesteld door gedeputeerde staten</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_9/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003740&amp;artikel=36" label-id="297584" verwijzing-id="2680433" bwb-id="BWBR0003740">artikelen 36, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0003740&amp;artikel=49" label-id="297754" verwijzing-id="2680434" bwb-id="BWBR0003740">49</extref> gelezen in samenhang met <extref doc="jci1.3:c:BWBR0003740&amp;artikel=36" label-id="297584" verwijzing-id="2680435" bwb-id="BWBR0003740">artikel 36, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0003740&amp;artikel=50h" label-id="297924" verwijzing-id="2680436" bwb-id="BWBR0003740">50h, eerste lid</extref>, voor zover het betreft de weigering om een besluit tot vernietiging te nemen en het niet tijdig nemen van een besluit tot vernietiging</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_9/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003740&amp;artikel=39b" label-id="12726194" verwijzing-id="2680437" bwb-id="BWBR0003740">artikelen 39b</extref> en <extref doc="jci1.3:c:BWBR0003740&amp;artikel=49" label-id="297754" verwijzing-id="2680438" bwb-id="BWBR0003740">49</extref> gelezen in samenhang met artikel 39b, voor zover het betreft de weigering om een voordracht tot vernietiging te doen</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_9/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003740&amp;artikel=39c" label-id="12726204" verwijzing-id="2680439" bwb-id="BWBR0003740">artikelen 39c, vierde lid</extref> en <extref doc="jci1.3:c:BWBR0003740&amp;artikel=39e" label-id="12726224" verwijzing-id="2680440" bwb-id="BWBR0003740">39e, tweede lid</extref>, indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0003740&amp;artikel=32b" label-id="12725944" verwijzing-id="2680441" bwb-id="BWBR0003740">artikel 32b</extref> voor zover het beroep niet wordt ingesteld door het bestuur van het openbaar lichaam, het bestuur van de bedrijfsvoeringsorganisatie of het gemeenschappelijk orgaan, en indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0003740&amp;artikel=32c" label-id="12725954" verwijzing-id="2680442" bwb-id="BWBR0003740">artikel 32c</extref>, voor zover het beroep niet wordt ingesteld door gedeputeerde staten, en <extref doc="jci1.3:c:BWBR0003740&amp;artikel=49" label-id="297754" verwijzing-id="2680443" bwb-id="BWBR0003740">artikel 49</extref> gelezen in samenhang met dit onderdeel</al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0021670" label-id="9017124" verwijzing-id="2550002" bwb-id="BWBR0021670">Wet gewasbeschermingsmiddelen en biociden</extref>: <extref doc="jci1.3:c:BWBR0021670&amp;artikel=108" label-id="9016604" verwijzing-id="2583222" bwb-id="BWBR0021670">artikel 108</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005555" label-id="532704" verwijzing-id="3230128" bwb-id="BWBR0005555">Wet luchtvaart</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_10" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_10/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.25fa" label-id="13659724" verwijzing-id="3230130" bwb-id="BWBR0005555">artikel 8.25fa</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_10/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.43" label-id="9797064" verwijzing-id="3230131" bwb-id="BWBR0005555">artikelen 8.43, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.70" label-id="9797524" verwijzing-id="3230133" bwb-id="BWBR0005555">8.70, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0005555&amp;artikel=10.15" label-id="9796014" verwijzing-id="3230134" bwb-id="BWBR0005555">10.15, eerste lid</extref>, voor zover het betreft een besluit tot wijziging van een luchthavenbesluit die alleen strekt tot aanpassing van dat besluit aan het bepaalde bij of krachtens de <extref doc="jci1.3:c:BWBR0037885" label-id="13456484" verwijzing-id="3230132" bwb-id="BWBR0037885">Omgevingswet</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003026" label-id="564134" verwijzing-id="2550005" bwb-id="BWBR0003026">Wet melding collectief ontslag</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003245" label-id="2998394" verwijzing-id="3230137" bwb-id="BWBR0003245">Wet milieubeheer</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_11" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_11/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003245&amp;artikel=10.3" label-id="2995594" verwijzing-id="3230138" bwb-id="BWBR0003245">artikelen 10.3</extref>, <extref doc="jci1.3:c:BWBR0003245&amp;artikel=11a.2" label-id="11732344" verwijzing-id="3230139" bwb-id="BWBR0003245">11a.2, derde lid, onderdelen b en c</extref>, <extref doc="jci1.3:c:BWBR0003245&amp;artikel=11.5" label-id="11732784" verwijzing-id="3230140" bwb-id="BWBR0003245">11.5</extref>, en <extref doc="jci1.3:c:BWBR0003245&amp;artikel=15.51" label-id="11239184" verwijzing-id="3230142" bwb-id="BWBR0003245">15.51, derde lid</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_11/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003245&amp;artikel=16.24" label-id="6203754" verwijzing-id="3230143" bwb-id="BWBR0003245">artikel 16.24, eerste lid</extref>, met uitzondering van een besluit houdende toewijzing van broeikasgasemissierechten voor een afzonderlijke broeikasgasinstallatie</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_11/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003245&amp;artikel=17.15" label-id="9481244" verwijzing-id="3230144" bwb-id="BWBR0003245">artikel 17.15, tweede lid</extref>, betreffende de toepassing van <extref doc="jci1.3:c:BWBR0005645&amp;artikel=121" label-id="2943784" verwijzing-id="3230145" bwb-id="BWBR0005645">artikel 121 van de Provinciewet</extref>, voor zover het beroep niet wordt ingesteld door het dagelijks bestuur of het algemeen bestuur van een waterschap.</al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0031640" label-id="11725664" verwijzing-id="2550007" bwb-id="BWBR0031640">Wet Naleving Europese regelgeving publieke entiteiten</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_12" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_12/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0031640&amp;artikel=2" label-id="11725534" verwijzing-id="2583247" bwb-id="BWBR0031640">artikel 2, eerste lid</extref>, voor zover het betreft de weigering om een aanwijzing te geven</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_12/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0031640&amp;artikel=3" label-id="11725544" verwijzing-id="2583248" bwb-id="BWBR0031640">artikel 3</extref>, voor zover het betreft de weigering om een aanwijzing te geven</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_12/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0031640&amp;artikel=5" label-id="11725564" verwijzing-id="2583249" bwb-id="BWBR0031640">artikel 5</extref>, voor zover het betreft de weigering om een besluit te nemen</al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003549" label-id="2630144" verwijzing-id="2550008" bwb-id="BWBR0003549">Wet op de expertisecentra</extref>: <extref doc="jci1.3:c:BWBR0003549&amp;artikel=123" label-id="2634084" verwijzing-id="3152163" bwb-id="BWBR0003549">artikel 123, vierde lid</extref>, zolang de gemeenteraad de aanvulling nog niet heeft bekrachtigd</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0001830" label-id="2638084" verwijzing-id="2550010" bwb-id="BWBR0001830">Wet op de rechterlijke organisatie</extref>: de <extref doc="jci1.3:c:BWBR0001830&amp;artikel=46a" label-id="11306464" verwijzing-id="2583258" bwb-id="BWBR0001830">artikelen 46a, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0001830&amp;artikel=62a" label-id="11306894" verwijzing-id="2583259" bwb-id="BWBR0001830">62a, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0001830&amp;artikel=100" label-id="2637914" verwijzing-id="2583260" bwb-id="BWBR0001830">100</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002021" label-id="15024" verwijzing-id="2550011" bwb-id="BWBR0002021">Wet opheffing particuliere banken van leening</extref>: <extref doc="jci1.3:c:BWBR0002021&amp;artikel=2" label-id="14834" verwijzing-id="2583261" bwb-id="BWBR0002021">artikel 2</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0020368" label-id="8664264" verwijzing-id="2550012" bwb-id="BWBR0020368">Wet op het financieel toezicht</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_13" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_13/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>een bindende aanbeveling van een toezichthouder aan de andere toezichthouder</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_13/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0020368&amp;afdeling=3a.1.3" label-id="14867124" verwijzing-id="3264155" bwb-id="BWBR0020368">afdelingen 3A.1.3</extref>, <extref doc="jci1.3:c:BWBR0020368&amp;afdeling=3a.1.4" label-id="14867134" verwijzing-id="3264156" bwb-id="BWBR0020368">3A.1.4</extref>, <extref doc="jci1.3:c:BWBR0020368&amp;afdeling=3a.1.5" label-id="14867224" verwijzing-id="3264157" bwb-id="BWBR0020368">3A.1.5</extref>, <extref doc="jci1.3:c:BWBR0020368&amp;afdeling=3a.2.3" label-id="14867434" verwijzing-id="3264158" bwb-id="BWBR0020368">3A.2.3</extref> en <extref doc="jci1.3:c:BWBR0020368&amp;afdeling=3a.2.4" label-id="14867954" verwijzing-id="3264159" bwb-id="BWBR0020368">3A.2.4</extref> voor zover het betreft een weigering om een besluit te nemen of het niet tijdig nemen van een besluit</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_13/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0020368&amp;artikel=3a:127" label-id="14867834" verwijzing-id="2918306" bwb-id="BWBR0020368">artikel 3A:127</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_13/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0020368&amp;artikel=6:1" label-id="11726314" verwijzing-id="2918307" bwb-id="BWBR0020368">artikelen 6:1</extref> en <extref doc="jci1.3:c:BWBR0020368&amp;artikel=6:2" label-id="11726324" verwijzing-id="2918308" bwb-id="BWBR0020368">6:2</extref>, voor zover het betreft een weigering om een besluit te nemen of het niet tijdig nemen van een besluit</al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003420" label-id="2851954" verwijzing-id="2550014" bwb-id="BWBR0003420">Wet op het primair onderwijs</extref>: <extref doc="jci1.3:c:BWBR0003420&amp;artikel=128" label-id="2865604" verwijzing-id="3152164" bwb-id="BWBR0003420">artikel 128, vierde lid</extref>, zolang de gemeenteraad de aanvulling nog niet heeft bekrachtigd</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0024705" label-id="9744524" verwijzing-id="2550016" bwb-id="BWBR0024705">Wet publieke gezondheid</extref>: de <extref doc="jci1.3:c:BWBR0024705&amp;artikel=31" label-id="9743944" verwijzing-id="2583269" bwb-id="BWBR0024705">artikelen 31</extref> en <extref doc="jci1.3:c:BWBR0024705&amp;artikel=35" label-id="9743984" verwijzing-id="2583270" bwb-id="BWBR0024705">35</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0008365" label-id="196324" verwijzing-id="2550017" bwb-id="BWBR0008365">Wet rechtspositie rechterlijke ambtenaren</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_14" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_14/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>een besluit tot benoeming, plaatsing of aanwijzing als bedoeld in <extref doc="jci1.3:c:BWBR0008365&amp;hoofdstuk=2" label-id="195184" verwijzing-id="2583271" bwb-id="BWBR0008365">hoofdstuk 2</extref>, tenzij het beroep wordt ingesteld door een rechterlijk ambtenaar of rechterlijk ambtenaar in opleiding als zodanig, zijn nagelaten betrekkingen of zijn rechtverkrijgenden</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_14/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>een besluit van de Hoge Raad als bedoeld in <extref doc="jci1.3:c:BWBR0008365&amp;hoofdstuk=6A" label-id="201354" verwijzing-id="2583272" bwb-id="BWBR0008365">hoofdstuk 6A</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_14/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>een vordering als bedoeld in <extref doc="jci1.3:c:BWBR0008365&amp;artikel=46o" label-id="201304" verwijzing-id="2583273" bwb-id="BWBR0008365">artikel 46o</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0037517" label-id="13353974" verwijzing-id="3232881" bwb-id="BWBR0037517">Wet tijdelijke tolheffing Blankenburgverbinding en ViA15</extref>: de <extref doc="jci1.3:c:BWBR0037517&amp;artikel=4" label-id="13353654" verwijzing-id="3232882" bwb-id="BWBR0037517">artikelen 4, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0037517&amp;artikel=8b" label-id="16663334" verwijzing-id="3232915" bwb-id="BWBR0037517">8b, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0037517&amp;artikel=9" label-id="13353714" verwijzing-id="3232883" bwb-id="BWBR0037517">9, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0037517&amp;artikel=16" label-id="13353824" verwijzing-id="3232884" bwb-id="BWBR0037517">16, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0020369" label-id="8704764" verwijzing-id="2550019" bwb-id="BWBR0020369">Wet toezicht financiële verslaggeving</extref>: de <extref doc="jci1.3:c:BWBR0020369&amp;artikel=2" label-id="8704374" verwijzing-id="2583288" bwb-id="BWBR0020369">artikelen 2, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0020369&amp;artikel=3" label-id="8704384" verwijzing-id="2583289" bwb-id="BWBR0020369">3, eerste en tweede lid</extref>, <extref doc="jci1.3:c:BWBR0020369&amp;artikel=4" label-id="8704394" verwijzing-id="2583290" bwb-id="BWBR0020369">4</extref>, <extref doc="jci1.3:c:BWBR0020369&amp;artikel=9" label-id="8704474" verwijzing-id="2583291" bwb-id="BWBR0020369">9</extref>, <extref doc="jci1.3:c:BWBR0020369&amp;artikel=12" label-id="8704504" verwijzing-id="2583292" bwb-id="BWBR0020369">12</extref> en <extref doc="jci1.3:c:BWBR0020369&amp;artikel=30" label-id="8704704" verwijzing-id="2583293" bwb-id="BWBR0020369">30</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0024928" label-id="9792204" verwijzing-id="2550020" bwb-id="BWBR0024928">Wet van 18 december 2008 tot wijziging van de Wet luchtvaart inzake vernieuwing van de regelgeving voor burgerluchthavens en militaire luchthavens en de decentralisatie van bevoegdheden voor burgerluchthavens naar het provinciaal bestuur (Regelgeving burgerluchthavens en militaire luchthavens)</extref> (Stb. 2008, 561): <extref doc="jci1.3:c:BWBR0024928&amp;artikel=X" label-id="9792014" verwijzing-id="2583294" bwb-id="BWBR0024928">artikel X</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0007746" label-id="364814" verwijzing-id="2550021" bwb-id="BWBR0007746">Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen</extref>: <extref doc="jci1.3:c:BWBR0007746&amp;artikel=30" label-id="364484" verwijzing-id="2583295" bwb-id="BWBR0007746">artikel 30, tweede lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0018831" label-id="7456484" verwijzing-id="3240203" bwb-id="BWBR0018831">Wet verplichte beroepspensioenregeling</extref>: de artikelen 145l, tweede lid, 145na, eerste lid, en 145p, tweede lid, voor zover het beroep niet wordt ingesteld door het beroepspensioenfonds</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0040635" label-id="14505844" verwijzing-id="2969847" bwb-id="BWBR0040635">Wet verplichte geestelijke gezondheidszorg</extref>, met uitzondering van de <extref doc="jci1.3:c:BWBR0040635&amp;artikel=5:2" label-id="14503984" verwijzing-id="2969844" bwb-id="BWBR0040635">artikelen 5:2</extref> en <extref doc="jci1.3:c:BWBR0040635&amp;artikel=13:4" label-id="14505384" verwijzing-id="2969845" bwb-id="BWBR0040635">13:4</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0007606" label-id="1902964" verwijzing-id="2694158" bwb-id="BWBR0007606">Wet vervoer gevaarlijke stoffen</extref>: de <extref doc="jci1.3:c:BWBR0007606&amp;artikel=13" label-id="1902334" verwijzing-id="2694159" bwb-id="BWBR0007606">artikelen 13, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0007606&amp;artikel=14" label-id="1902344" verwijzing-id="2694160" bwb-id="BWBR0007606">14, eerste, tweede en vierde lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0044212" label-id="15610054" verwijzing-id="3152213" bwb-id="BWBR0044212">Wet voortgezet onderwijs 2020</extref>: <extref doc="jci1.3:c:BWBR0044212&amp;artikel=5.23" label-id="15607004" verwijzing-id="3152214" bwb-id="BWBR0044212">artikel 5.23, vierde lid</extref>, zolang de gemeenteraad de aanvulling nog niet heeft bekrachtigd</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0047082" label-id="16389574" verwijzing-id="3205505" bwb-id="BWBR0047082">Wet vrachtwagenheffing</extref>: de <extref doc="jci1.3:c:BWBR0047082&amp;artikel=8" label-id="16389174" verwijzing-id="3205502" bwb-id="BWBR0047082">artikelen 8, tweede lid</extref>, <extref doc="jci1.3:c:BWBR0047082&amp;artikel=9" label-id="16389184" verwijzing-id="3205503" bwb-id="BWBR0047082">9, tweede lid</extref>, en <extref doc="jci1.3:c:BWBR0047082&amp;artikel=2" label-id="16389094" verwijzing-id="3205504" bwb-id="BWBR0047082">12, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0036752" label-id="13159254" verwijzing-id="2710023" bwb-id="BWBR0036752">Wet windenergie op zee</extref>: <extref doc="jci1.3:c:BWBR0036752&amp;artikel=9" label-id="13158884" verwijzing-id="2710024" bwb-id="BWBR0036752">artikel 9, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0040632" label-id="14502794" verwijzing-id="2969848" bwb-id="BWBR0040632">Wet zorg en dwang psychogeriatrische en verstandelijk gehandicapte cliënten</extref>, met uitzondering van <extref doc="jci1.3:c:BWBR0040632&amp;artikel=61" label-id="14502524" verwijzing-id="2969846" bwb-id="BWBR0040632">artikel 61</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0018450" label-id="7147974" verwijzing-id="2550024" bwb-id="BWBR0018450">Zorgverzekeringswet</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_15" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_15/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0018450&amp;artikel=9a" label-id="11239234" verwijzing-id="2583299" bwb-id="BWBR0018450">artikel 9a</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie1/Artikel1/Opsomming_15/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0018450&amp;artikel=18f" label-id="10135714" verwijzing-id="2583300" bwb-id="BWBR0018450">artikel 18f, eerste lid</extref>, in samenhang met <extref doc="jci1.3:c:BWBR0018450&amp;artikel=18d" label-id="10135694" verwijzing-id="2583301" bwb-id="BWBR0018450">artikel 18d</extref> of <extref doc="jci1.3:c:BWBR0018450&amp;artikel=18e" label-id="10135704" verwijzing-id="2583302" bwb-id="BWBR0018450">18e</extref>, voor zover een besluit wordt genomen over de verschuldigdheid van de bestuursrechtelijke premie of de hoogte daarvan</al>
+              </li>
+            </lijst>
+            <meta-data>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0005537&amp;artikel=1&amp;g=2026-11-10" onderdeel="artikel=1" korte-verwijzing="1.0:c:BWBR0005537&amp;artikel=1" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;artikel=1&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="artikel=1" korte-verwijzing="jci1.3:c:BWBR0005537&amp;artikel=1" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <meta-data>
+            <jcis>
+              <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=1&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="hoofdstuk=1" korte-verwijzing="jci1.3:c:BWBR0005537&amp;hoofdstuk=1" />
+            </jcis>
+          </meta-data>
+        </divisie>
+        <divisie bwb-ng-variabel-deel="/Bijlage2/Divisie2" opmaak="default">
+          <kop>
+            <label>Hoofdstuk</label>
+            <nr status="officieel">2</nr>
+            <titel status="officieel">Beroep in eerste aanleg bij een bijzondere bestuursrechter (<intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.1&amp;afdeling=8.1.1&amp;artikel=8:4&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815604" verwijzing-id="2576179" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.1/Afdeling8.1.1/Artikel8:4">artikelen 8:4, tweede lid</intref>, en <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.1&amp;afdeling=8.1.1&amp;artikel=8:6&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815624" verwijzing-id="2550202" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.1/Afdeling8.1.1/Artikel8:6">8:6</intref>)</titel>
+          </kop>
+          <artikel bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">2</nr>
+              <titel status="officieel">Beroep bij de Afdeling bestuursrechtspraak van de Raad van State</titel>
+            </kop>
+            <al>Tegen een besluit, genomen op grond van een in dit artikel genoemd voorschrift of anderszins in dit artikel omschreven, kan beroep worden ingesteld bij de Afdeling bestuursrechtspraak van de Raad van State.</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0007376" label-id="1215304" verwijzing-id="2576183" bwb-id="BWBR0007376">Archiefwet 1995</extref>: <extref doc="jci1.3:c:BWBR0007376&amp;artikel=38" label-id="1214754" verwijzing-id="2583355" bwb-id="BWBR0007376">artikel 38</extref>, indien overeenkomstige toepassing is gegeven aan:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_1" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_1/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124" label-id="2894214" verwijzing-id="2576184" bwb-id="BWBR0005416">artikel 124 van de Gemeentewet</extref>, voor zover het beroep wordt ingesteld door het dagelijks bestuur of het algemeen bestuur van een waterschap;</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=a&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=a" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_1/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124a" label-id="11719794" verwijzing-id="2576185" bwb-id="BWBR0005416">artikel 124a van de Gemeentewet</extref>, voor zover het beroep wordt ingesteld door gedeputeerde staten, en</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=b&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=b" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_1/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;hoofdstuk=XVII" label-id="2896234" verwijzing-id="2576186" bwb-id="BWBR0005416">hoofdstuk XVII van de Gemeentewet</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=c&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=c" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0004287" label-id="1218444" verwijzing-id="3071088" bwb-id="BWBR0004287">Bekendmakingswet</extref>: <extref doc="jci1.3:c:BWBR0004287&amp;artikel=21" label-id="15528094" verwijzing-id="3071089" bwb-id="BWBR0004287">artikel 21</extref>, indien overeenkomstige toepassing is gegeven <extref doc="jci1.3:c:BWBR0005645&amp;artikel=121" label-id="2943784" verwijzing-id="3071090" bwb-id="BWBR0005645">artikel 121 van de Provinciewet</extref>, voor zover het beroep wordt ingesteld door het dagelijks bestuur of het algemeen bestuur van een waterschap</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002718" label-id="2613214" verwijzing-id="2550029" bwb-id="BWBR0002718"> Experimentenwet onderwijs</extref>
+            </al>
+            <al> Gedelegeerde Verordening (EU) 2019/331 van de Commissie van 19 december 2018 tot vaststelling van een voor de hele Unie geldende overgangsregeling voor de geharmoniseerde kosteloze toewijzing van emissierechten overeenkomstig artikel 10bis van Richtlijn 2003/87/EG van het Europees Parlement en de Raad (PbEU 2019, L 59): voor zover het besluiten betreft van de Nederlandse emissieautoriteit, genoemd in <extref doc="jci1.3:c:BWBR0003245&amp;artikel=2.1" label-id="2993344" verwijzing-id="3146521" bwb-id="BWBR0003245">artikel 2.1 van de Wet milieubeheer</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005416" label-id="2896654" verwijzing-id="2550031" bwb-id="BWBR0005416">Gemeentewet</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_2" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_2/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=85" label-id="2893764" verwijzing-id="2583367" bwb-id="BWBR0005416">artikel 85, tweede lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_2/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124" label-id="2894214" verwijzing-id="2583369" bwb-id="BWBR0005416">artikel 124</extref>, voor zover het beroep wordt ingesteld door de raad, het college van burgemeester en wethouders, onderscheidenlijk de burgemeester</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_2/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124a" label-id="11719794" verwijzing-id="2583370" bwb-id="BWBR0005416">artikel 124a</extref>, voor zover het beroep wordt ingesteld door gedeputeerde staten, onderscheidenlijk de commissaris van de Koning</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_2/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=125" label-id="2894234" verwijzing-id="2583371" bwb-id="BWBR0005416">artikel 125</extref>, voor zover het besluit betrekking heeft op de handhaving van het bepaalde bij of krachtens de in <extref doc="jci1.3:c:BWBR0003245&amp;artikel=20.3" label-id="2997994" verwijzing-id="2583372" bwb-id="BWBR0003245">artikel 20.3, eerste lid, van de Wet milieubeheer</extref>, bedoelde wetten of wettelijke bepalingen</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=d&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=d" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_2/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005416&amp;artikel=268" label-id="2896084" verwijzing-id="2583374" bwb-id="BWBR0005416">artikel 268, eerste lid</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=e&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=e" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_2/Onderdeelf">
+                <li.nr>f.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0005416&amp;artikel=278a" label-id="11719894" verwijzing-id="2583375" bwb-id="BWBR0005416">artikelen 278a, vierde lid</extref>, en <extref doc="jci1.3:c:BWBR0005416&amp;artikel=281" label-id="2896214" verwijzing-id="2583376" bwb-id="BWBR0005416">281, tweede lid</extref>, indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124" label-id="2894214" verwijzing-id="2576188" bwb-id="BWBR0005416">artikel 124 van de Gemeentewet</extref> voor zover het beroep wordt ingesteld door de raad, het college van burgemeester en wethouders, onderscheidenlijk de burgemeester, en indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0005416&amp;artikel=124a" label-id="11719794" verwijzing-id="2576189" bwb-id="BWBR0005416">artikel 124a van de Gemeentewet</extref> voor zover het beroep wordt ingesteld door gedeputeerde staten, onderscheidenlijk de commissaris van de Koning</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=f&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=f" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0008589" label-id="2702854" verwijzing-id="2550035" bwb-id="BWBR0008589">Kaderwet dienstplicht</extref>: de <extref doc="jci1.3:c:BWBR0008589&amp;artikel=10" label-id="2702044" verwijzing-id="2583383" bwb-id="BWBR0008589">artikelen 10, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0008589&amp;artikel=11" label-id="2702064" verwijzing-id="2583384" bwb-id="BWBR0008589">11</extref> en <extref doc="jci1.3:c:BWBR0008589&amp;artikel=13" label-id="2702094" verwijzing-id="2583385" bwb-id="BWBR0008589">13</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002402" label-id="2067814" verwijzing-id="2550036" bwb-id="BWBR0002402">Kernenergiewet</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0004627" label-id="2072514" verwijzing-id="2550037" bwb-id="BWBR0004627">Kieswet</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_3" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_3/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0004627&amp;artikel=D_7" label-id="2068284" verwijzing-id="2815164" bwb-id="BWBR0004627">artikelen D 7</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=G_1" label-id="2068534,2068544,2068554,2068564,12551464" verwijzing-id="2583308" bwb-id="BWBR0004627">G 1 tot en met G 4</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=I_4" label-id="2068794" verwijzing-id="2583309" bwb-id="BWBR0004627">I 4</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=K_8" label-id="2069544" verwijzing-id="2583310" bwb-id="BWBR0004627">K 8</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=L_11" label-id="2069704" verwijzing-id="2583311" bwb-id="BWBR0004627">L 11</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=M_4" label-id="2069844" verwijzing-id="2583312" bwb-id="BWBR0004627">M 4</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=Q_6" label-id="2079694" verwijzing-id="2583313" bwb-id="BWBR0004627">Q 6</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=S_2" label-id="2070834" verwijzing-id="2583314" bwb-id="BWBR0004627">S 2</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=X_4" label-id="2071684" verwijzing-id="2583315" bwb-id="BWBR0004627">X 4, derde lid</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=X_4a" label-id="12553074" verwijzing-id="2638905" bwb-id="BWBR0004627">X 4a, derde lid</extref><extref doc="jci1.3:c:BWBR0004627&amp;artikel=X_5" label-id="2071694" verwijzing-id="2583316" bwb-id="BWBR0004627">X 5, derde lid</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=X_7" label-id="2071714" verwijzing-id="2583317" bwb-id="BWBR0004627">X 7, vierde lid</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=X_7a" label-id="12553084" verwijzing-id="2638903" bwb-id="BWBR0004627">X 7a, vierde lid</extref>, en <extref doc="jci1.3:c:BWBR0004627&amp;artikel=X_8" label-id="2071724" verwijzing-id="2583318" bwb-id="BWBR0004627">X 8, vierde lid</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_3/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0004627&amp;artikel=Y_2" label-id="2071794" verwijzing-id="2583319" bwb-id="BWBR0004627">artikel Y 2</extref> in samenhang met <extref doc="jci1.3:c:BWBR0004627&amp;artikel=D_7" label-id="2068284" verwijzing-id="2815165" bwb-id="BWBR0004627">artikel D 7</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=G_1" label-id="2068534" verwijzing-id="2583323" bwb-id="BWBR0004627">G 1</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=G_4" label-id="2068564" verwijzing-id="2583324" bwb-id="BWBR0004627">G 4</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=I_4" label-id="2068794" verwijzing-id="2583325" bwb-id="BWBR0004627">I 4</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=K_8" label-id="2069544" verwijzing-id="2583326" bwb-id="BWBR0004627">K 8</extref>, <extref doc="jci1.3:c:BWBR0004627&amp;artikel=L_11" label-id="2069704" verwijzing-id="2583327" bwb-id="BWBR0004627">L 11</extref> of <extref doc="jci1.3:c:BWBR0004627&amp;artikel=M_4" label-id="2069844" verwijzing-id="2583328" bwb-id="BWBR0004627">M 4</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_3/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0004627&amp;artikel=Y_32" label-id="2072114" verwijzing-id="2583329" bwb-id="BWBR0004627">artikelen Y 32</extref> en <extref doc="jci1.3:c:BWBR0004627&amp;artikel=Y_33" label-id="2072124" verwijzing-id="2583330" bwb-id="BWBR0004627">Y 33</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0014168" label-id="3241674" verwijzing-id="2550038" bwb-id="BWBR0014168">Mijnbouwwet</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_4" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_4/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>een besluit dat van toepassing is op het continentaal plat, met uitzondering van een besluit krachtens de <extref doc="jci1.3:c:BWBR0014168&amp;afdeling=5.1.1" label-id="3240164" verwijzing-id="2583386" bwb-id="BWBR0014168">afdelingen 5.1.1</extref>, <extref doc="jci1.3:c:BWBR0014168&amp;afdeling=5.1.2" label-id="3240234" verwijzing-id="2583387" bwb-id="BWBR0014168">5.1.2</extref>, <extref doc="jci1.3:c:BWBR0014168&amp;afdeling=5.3" label-id="3240474" verwijzing-id="2583388" bwb-id="BWBR0014168">5.3</extref>, <extref doc="jci1.3:c:BWBR0014168&amp;afdeling=5.4" label-id="3240494" verwijzing-id="2583389" bwb-id="BWBR0014168">5.4</extref> of <extref doc="jci1.3:c:BWBR0014168&amp;afdeling=5.5" label-id="3240514" verwijzing-id="2583390" bwb-id="BWBR0014168">5.5</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_4/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>instemming met een winningsplan krachtens <extref doc="jci1.3:c:BWBR0014168&amp;artikel=34" label-id="3239664" verwijzing-id="2918328" bwb-id="BWBR0014168">artikel 34</extref>, en instemming met een opslagplan krachtens <extref doc="jci1.3:c:BWBR0014168&amp;artikel=39" label-id="3239714" verwijzing-id="3302132" bwb-id="BWBR0014168">39, eerste lid</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0037885" label-id="13456484" verwijzing-id="3230147" bwb-id="BWBR0037885">Omgevingswet</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.4" label-id="13451554" verwijzing-id="3230148" bwb-id="BWBR0037885">artikel 2.4</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.12a" label-id="15302294" verwijzing-id="3235224" bwb-id="BWBR0037885">artikel 2.12a, eerste lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.13a" label-id="15302304" verwijzing-id="3235225" bwb-id="BWBR0037885">artikel 2.13a, eerste lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.15" label-id="13451704" verwijzing-id="3235226" bwb-id="BWBR0037885">artikel 2.15, tweede lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.32" label-id="13451924" verwijzing-id="3230149" bwb-id="BWBR0037885">artikel 2.32</extref>, voor zover het betreft de weigering om een ontheffing te verlenen van een regel die is gesteld over een besluit waartegen beroep kan worden ingesteld bij de Afdeling bestuursrechtspraak van de Raad van State</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeelf">
+                <li.nr>f.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.33" label-id="13451944" verwijzing-id="3230150" bwb-id="BWBR0037885">artikelen 2.33</extref> en <extref doc="jci1.3:c:BWBR0037885&amp;artikel=2.34" label-id="13451954" verwijzing-id="3230151" bwb-id="BWBR0037885">2.34</extref>, voor zover <extref doc="jci1.3:c:BWBR0037885&amp;artikel=16.85" label-id="13455274" verwijzing-id="3230152" bwb-id="BWBR0037885">artikel 16.85 van de Omgevingswet</extref> niet van toepassing is</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeelg">
+                <li.nr>g.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;afdeling=5.2" label-id="13453384" verwijzing-id="3230153" bwb-id="BWBR0037885">afdeling 5.2</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=g&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=g" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeelh">
+                <li.nr>h.</li.nr>
+                <al>een besluit ter uitvoering van een projectbesluit als bedoeld in <extref doc="jci1.3:c:BWBR0037885&amp;afdeling=5.2" label-id="13453384" verwijzing-id="3230154" bwb-id="BWBR0037885">afdeling 5.2</extref></al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=h&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=h" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeeli">
+                <li.nr>i.</li.nr>
+                <al>een besluit ter uitvoering van een gemeentelijk project van publiek belang waarvoor toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0037885&amp;artikel=5.55" label-id="13453364" verwijzing-id="3230155" bwb-id="BWBR0037885">artikel 5.55</extref></al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=i&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=i" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeelj">
+                <li.nr>j.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=12.7" label-id="13453944" verwijzing-id="3250497" bwb-id="BWBR0037885">artikel 12.7</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=j&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=j" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeelk">
+                <li.nr>k.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=12.18" label-id="15344934" verwijzing-id="3250498" bwb-id="BWBR0037885">artikel 12.18</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=k&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=k" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeell">
+                <li.nr>l.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=16.21" label-id="13454414" verwijzing-id="3230156" bwb-id="BWBR0037885">artikel 16.21</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=l&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=l" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeelm">
+                <li.nr>m.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0037885&amp;artikel=16.72" label-id="13455104" verwijzing-id="3230157" bwb-id="BWBR0037885">artikel 16.72</extref>
+                </al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=m&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=m" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_5/Onderdeeln">
+                <li.nr>n.</li.nr>
+                <al>een besluit dat is aangewezen op grond van <extref doc="jci1.3:c:BWBR0037885&amp;artikel=16.87a" label-id="15562084" verwijzing-id="3452953" bwb-id="BWBR0037885">artikel 16.87a</extref></al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;o=n&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=n" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0015703" label-id="5408634" verwijzing-id="2890104" bwb-id="BWBR0015703">Participatiewet</extref>: <extref doc="jci1.3:c:BWBR0015703&amp;artikel=76" label-id="5408474" verwijzing-id="2890105" bwb-id="BWBR0015703">artikel 76, eerste en tweede lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005645" label-id="2946024" verwijzing-id="2550041" bwb-id="BWBR0005645">Provinciewet</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_6" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_6/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005645&amp;artikel=83" label-id="2943334" verwijzing-id="2583400" bwb-id="BWBR0005645">artikel 83, tweede lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_6/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005645&amp;artikel=121" label-id="2943784" verwijzing-id="2583401" bwb-id="BWBR0005645">artikel 121</extref>, voor zover het beroep wordt ingesteld door gedeputeerde staten, onderscheidenlijk de commissaris van de Koning</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_6/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005645&amp;artikel=122" label-id="2943804" verwijzing-id="2583402" bwb-id="BWBR0005645">artikel 122</extref>, voor zover het besluit betrekking heeft op de handhaving van het bepaalde bij of krachtens de in <extref doc="jci1.3:c:BWBR0003245&amp;artikel=20.3" label-id="2997994" verwijzing-id="2583403" bwb-id="BWBR0003245">artikel 20.3, eerste lid, van de Wet milieubeheer</extref>, bedoelde wetten of wettelijke bepalingen</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_6/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005645&amp;artikel=261" label-id="2945514" verwijzing-id="2583405" bwb-id="BWBR0005645">artikel 261, eerste lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_6/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0005645&amp;artikel=271a" label-id="11719784" verwijzing-id="2583406" bwb-id="BWBR0005645">artikelen 271a, vierde lid</extref>, en <extref doc="jci1.3:c:BWBR0005645&amp;artikel=274" label-id="2945644" verwijzing-id="2583407" bwb-id="BWBR0005645">274, tweede lid</extref>, indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0005645&amp;artikel=121" label-id="2943784" verwijzing-id="2576190" bwb-id="BWBR0005645">artikel 121 van de Provinciewet</extref>, voor zover het beroep wordt ingesteld door provinciale staten, gedeputeerde staten, onderscheidenlijk de commissaris van de Koning</al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0013399" label-id="2798244" verwijzing-id="2550042" bwb-id="BWBR0013399">Reconstructiewet concentratiegebieden</extref>, voor zover het betreft een besluit tot vaststelling, wijziging of uitwerking van het reconstructieplan, alsmede een besluit dat is genomen met toepassing van de <extref doc="jci1.3:c:BWBR0013399&amp;artikel=40" label-id="2797314,2797324,2797334,2797344" verwijzing-id="2583346" bwb-id="BWBR0013399">artikelen 40 tot en met 43</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0047212" label-id="16422364" verwijzing-id="3183419" bwb-id="BWBR0047212">Tijdelijke experimentenwet nieuwe stembiljetten</extref>: de <extref doc="jci1.3:c:BWBR0047212&amp;artikel=5" label-id="16422134,16422144,16422154,16422164,16422174,16422184" verwijzing-id="3183420" bwb-id="BWBR0047212">artikelen 5 tot en met 10</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0010415" label-id="996984" verwijzing-id="2550045" bwb-id="BWBR0010415">Tijdelijke wet aanwijzing bèta-opleidingen</extref>: <extref doc="jci1.3:c:BWBR0010415&amp;artikel=2" label-id="996684" verwijzing-id="2583409" bwb-id="BWBR0010415">artikel 2, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0043252" label-id="15303334" verwijzing-id="3239249" bwb-id="BWBR0043252">Tijdelijke wet Groningen</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_7" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_7/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0043252&amp;artikel=13i" label-id="16663184" verwijzing-id="3239250" bwb-id="BWBR0043252">artikel 13i, tweede en zesde lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_7/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0043252&amp;artikel=13j" label-id="16663214" verwijzing-id="3239251" bwb-id="BWBR0043252">artikel 13j, eerste lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_7/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0043252&amp;artikel=13k" label-id="16663234" verwijzing-id="3239252" bwb-id="BWBR0043252">artikel 13k, eerste en derde lid</extref>
+                </al>
+              </li>
+            </lijst>
+            <al> Uitvoeringsverordening (EU) 2018/2066 van de Commissie van 19 december 2018 inzake de monitoring en rapportage van de emissies van broeikasgassen overeenkomstig Richtlijn 2003/87/EG van het Europees Parlement en de Raad (PbEU 2018, L 334): voor zover het besluiten betreft van de Nederlandse emissieautoriteit, genoemd in <extref doc="jci1.3:c:BWBR0003245&amp;artikel=2.1" label-id="2993344" verwijzing-id="3146522" bwb-id="BWBR0003245">artikel 2.1 van de Wet milieubeheer</extref></al>
+            <al> Uitvoeringsverordening (EU) 2018/2067 van de Commissie van 19 december 2018 inzake de verificatie van gegevens en de accreditatie van verificateurs krachtens Richtlijn 2003/87/EG van het Europees Parlement en de Raad (PbEU 2018, L 334): voor zover het besluiten betreft van de Nederlandse emissieautoriteit, genoemd in <extref doc="jci1.3:c:BWBR0003245&amp;artikel=2.1" label-id="2993344" verwijzing-id="3146523" bwb-id="BWBR0003245">artikel 2.1 van de Wet milieubeheer</extref></al>
+            <al> Uitvoeringsverordening (EU) 2019/1842 van de Commissie van 31 oktober 2019 tot vaststelling van bepalingen ter uitvoering van Richtlijn 2003/87/EG van het Europees Parlement en de Raad wat de verdere regelingen voor de aanpassingen van de kosteloze toewijzing van emissierechten als gevolg van veranderingen in het activiteitsniveau betreft (PbEU 2019, L 282): voor zover het besluiten betreft van de Nederlandse emissieautoriteit, genoemd in <extref doc="jci1.3:c:BWBR0003245&amp;artikel=2.1" label-id="2993344" verwijzing-id="3146524" bwb-id="BWBR0003245">artikel 2.1 van de Wet milieubeheer</extref></al>
+            <al>
+              <extref doc="32024R1157" label="verordening" reeks="Celex">Verordening (EU) 2024/1157</extref> van het Europees Parlement en de Raad van 11 april 2024 betreffende de overbrenging van afvalstoffen, tot wijziging van de <extref doc="32013R1257" label="verordening" reeks="Celex">Verordeningen (EU) nr. 1257/2013</extref> en <extref doc="32020R1056" label="verordening" reeks="Celex">(EU) 2020/1056</extref> en tot intrekking van <extref doc="32006R1013" label="verordening" reeks="Celex">Verordening (EG) nr. 1013/2006</extref> en de op die verordening gebaseerde gedelegeerde handelingen en uitvoeringshandelingen</al>
+            <al> Verordening (EU) nr. 601/2012 van de Commissie van 21 juni 2012 inzake de monitoring en rapportage van de emissies van broeikasgassen overeenkomstig Richtlijn 2003/87/EG van het Europees Parlement en de Raad (PbEU 2012, L181): </al>
+            <al>voor zover het besluiten betreft van de Nederlandse emissieautoriteit, genoemd in <extref doc="jci1.3:c:BWBR0003245&amp;artikel=2.1" label-id="2993344" verwijzing-id="2562049" bwb-id="BWBR0003245">artikel 2.1 van de Wet milieubeheer</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0033716" label-id="12296914" verwijzing-id="2594886" bwb-id="BWBR0033716">Uitvoeringswet verordening Europees burgerinitiatief</extref>: <extref doc="jci1.3:c:BWBR0033716&amp;artikel=2" label-id="12296814" verwijzing-id="2594887" bwb-id="BWBR0033716">artikel 2, aanhef en onder c</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0011823" label-id="1385854" verwijzing-id="2550047" bwb-id="BWBR0011823">Vreemdelingenwet 2000</extref>: de <extref doc="jci1.3:c:BWBR0011823&amp;artikel=43" label-id="1384684" verwijzing-id="2583473" bwb-id="BWBR0011823">artikelen 43</extref> en <extref doc="jci1.3:c:BWBR0011823&amp;artikel=45" label-id="1384724" verwijzing-id="2583474" bwb-id="BWBR0011823">45, vierde lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005108" label-id="2672124" verwijzing-id="2550048" bwb-id="BWBR0005108">Waterschapswet</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_8" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_8/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>een besluit van Onze Minister van Infrastructuur en Waterstaat inzake de goedkeuring van een besluit als bedoeld in <extref doc="jci1.3:c:BWBR0005108&amp;artikel=5" label-id="2669904" verwijzing-id="3368903" bwb-id="BWBR0005108">artikel 5</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_8/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005108&amp;artikel=21" label-id="2670104" verwijzing-id="3368904" bwb-id="BWBR0005108">artikel 21, eerste lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_8/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>een besluit van het algemeen bestuur van een waterschap als bedoeld in <extref doc="jci1.3:c:BWBR0005108&amp;artikel=31" label-id="2670224" verwijzing-id="3368905" bwb-id="BWBR0005108">artikel 31, derde lid</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_8/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>een besluit van het algemeen bestuur van een waterschap als bedoeld in <extref doc="jci1.3:c:BWBR0005108&amp;artikel=33" label-id="2670244" verwijzing-id="3368906" bwb-id="BWBR0005108">artikel 33, vierde lid</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_8/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005108&amp;artikel=61" label-id="2670644" verwijzing-id="3368907" bwb-id="BWBR0005108">artikel 61</extref>, voor zover het besluit betrekking heeft op de handhaving van het bepaalde bij of krachtens de in <extref doc="jci1.3:c:BWBR0003245&amp;artikel=20.3" label-id="2997994" verwijzing-id="3368908" bwb-id="BWBR0003245">artikel 20.3, eerste lid, van de Wet milieubeheer</extref>, bedoelde wetten of wettelijke bepalingen</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_8/Onderdeelf">
+                <li.nr>f.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0005108&amp;artikel=156" label-id="2671804" verwijzing-id="3368909" bwb-id="BWBR0005108">artikel 156, eerste lid</extref>
+                </al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0019516" label-id="8089794" verwijzing-id="2576215" bwb-id="BWBR0019516">Wet aanvullende regels veiligheid wegtunnels</extref>: <extref doc="jci1.3:c:BWBR0019516&amp;artikel=8" label-id="8089624" verwijzing-id="2583486" bwb-id="BWBR0019516">artikel 8, eerste lid</extref>, voor zover het een vergunning betreft voor een tunnel die deel uitmaakt van een projectbesluit als bedoeld in <extref doc="jci1.3:c:BWBR0037885&amp;afdeling=5.2" label-id="13453384" verwijzing-id="3230158" bwb-id="BWBR0037885">afdeling 5.2 van de Omgevingswet</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0009449" label-id="778464" verwijzing-id="2550053" bwb-id="BWBR0009449">Wet bescherming Antarctica</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0007625" label-id="2478204" verwijzing-id="3304576" bwb-id="BWBR0007625">Wet educatie en beroepsonderwijs</extref>: de <extref doc="jci1.3:c:BWBR0007625&amp;artikel=1.4a.1" label-id="2491724" verwijzing-id="3304578" bwb-id="BWBR0007625">artikelen 1.4a.1</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=1.6.1" label-id="2465204" verwijzing-id="3304579" bwb-id="BWBR0007625">1.6.1</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=2.1.2" label-id="2465404" verwijzing-id="3304580" bwb-id="BWBR0007625">2.1.2, eerste lid, onderdeel b</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=2.1.3" label-id="2465424" verwijzing-id="3304581" bwb-id="BWBR0007625">2.1.3, tweede lid</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=2.2.3" label-id="2465624" verwijzing-id="3304582" bwb-id="BWBR0007625">2.2.3, eerste en vierde lid</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=2.5.9" label-id="2467504" verwijzing-id="3304583" bwb-id="BWBR0007625">2.5.9</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=6.1.4" label-id="2470604" verwijzing-id="3304584" bwb-id="BWBR0007625">6.1.4</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=6.1.5" label-id="2470664" verwijzing-id="3304585" bwb-id="BWBR0007625">6.1.5</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=6.1.5a" label-id="3105214" verwijzing-id="3304586" bwb-id="BWBR0007625">6.1.5a</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=6.1.5b" label-id="5791234" verwijzing-id="3304587" bwb-id="BWBR0007625">6.1.5b</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=6.3.2" label-id="2471104" verwijzing-id="3304591" bwb-id="BWBR0007625">6.3.2</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=6.3.3" label-id="2471144" verwijzing-id="3304592" bwb-id="BWBR0007625">6.3.3</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=6.4.2" label-id="2471394" verwijzing-id="3456735" bwb-id="BWBR0007625">6.4.2</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=6a.1.2" label-id="2491754" verwijzing-id="3304594" bwb-id="BWBR0007625">6a.1.2</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=6a.1.3" label-id="2491764" verwijzing-id="3304595" bwb-id="BWBR0007625">6a.1.3</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=10.1" label-id="2475554" verwijzing-id="3456830" bwb-id="BWBR0007625">10.1</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=11.1.1" label-id="17815494" verwijzing-id="3457480" bwb-id="BWBR0007625">11.1.1</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=11.1.8" label-id="17815564" verwijzing-id="3457481" bwb-id="BWBR0007625">11.1.8, tweede lid</extref>, <extref doc="jci1.3:c:BWBR0007625&amp;artikel=11.1.18" label-id="17816154,17816164,17816174,17816184,17816194" verwijzing-id="3457479" bwb-id="BWBR0007625">11.1.18 tot en met 11.1.22</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0017745" label-id="6696284" verwijzing-id="2550056" bwb-id="BWBR0017745">Wet financiering sociale verzekeringen</extref>: <extref doc="jci1.3:c:BWBR0017745&amp;artikel=91" label-id="6695804" verwijzing-id="2583514" bwb-id="BWBR0017745">artikel 91</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003740" label-id="299994" verwijzing-id="2550058" bwb-id="BWBR0003740">Wet gemeenschappelijke regelingen</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_9" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_9/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003740&amp;artikel=25" label-id="297324" verwijzing-id="2680444" bwb-id="BWBR0003740">artikel 25, achtste lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_9/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003740&amp;artikel=32b" label-id="12725944" verwijzing-id="2680445" bwb-id="BWBR0003740">artikelen 32b</extref> en <extref doc="jci1.3:c:BWBR0003740&amp;artikel=45a" label-id="12726294" verwijzing-id="2680446" bwb-id="BWBR0003740">45a</extref> gelezen in samenhang met artikel 32b, voor zover het beroep wordt ingesteld door het bestuur van het openbaar lichaam, het bestuur van de bedrijfsvoeringsorganisatie of het gemeenschappelijk orgaan</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_9/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003740&amp;artikel=32c" label-id="12725954" verwijzing-id="2680447" bwb-id="BWBR0003740">artikel 32c</extref>, voor zover het beroep wordt ingesteld door gedeputeerde staten</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_9/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003740&amp;artikel=36" label-id="297584" verwijzing-id="2680448" bwb-id="BWBR0003740">artikelen 36, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0003740&amp;artikel=49" label-id="297754" verwijzing-id="2680449" bwb-id="BWBR0003740">49</extref> gelezen in samenhang met artikel 36, eerste lid, en <extref doc="jci1.3:c:BWBR0003740&amp;artikel=50h" label-id="297924" verwijzing-id="2680450" bwb-id="BWBR0003740">50h, eerste lid</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_9/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003740&amp;artikel=39c" label-id="12726204" verwijzing-id="2680451" bwb-id="BWBR0003740">artikelen 39c, vierde lid</extref> en <extref doc="jci1.3:c:BWBR0003740&amp;artikel=39e" label-id="12726224" verwijzing-id="2680452" bwb-id="BWBR0003740">39e, tweede lid</extref>, indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0003740&amp;artikel=32b" label-id="12725944" verwijzing-id="2680453" bwb-id="BWBR0003740">artikel 32b</extref> voor zover het beroep wordt ingesteld door het bestuur van het openbaar lichaam, het bestuur van de bedrijfsvoeringsorganisatie of het gemeenschappelijk orgaan, en indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0003740&amp;artikel=32c" label-id="12725954" verwijzing-id="2680454" bwb-id="BWBR0003740">artikel 32c</extref>, voor zover het beroep wordt ingesteld door gedeputeerde staten, en <extref doc="jci1.3:c:BWBR0003740&amp;artikel=49" label-id="297754" verwijzing-id="2680455" bwb-id="BWBR0003740">artikel 49</extref> gelezen in samenhang met dit onderdeel</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_9/Onderdeelf">
+                <li.nr>f.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003740&amp;artikel=99" label-id="298974" verwijzing-id="2680456" bwb-id="BWBR0003740">artikelen 99, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0003740&amp;artikel=100" label-id="299004" verwijzing-id="2680457" bwb-id="BWBR0003740">100, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0003740&amp;artikel=103b" label-id="299054" verwijzing-id="2680458" bwb-id="BWBR0003740">103b</extref>, en <extref doc="jci1.3:c:BWBR0003740&amp;artikel=103c" label-id="299064" verwijzing-id="2680459" bwb-id="BWBR0003740">103c, eerste lid</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002386" label-id="347444" verwijzing-id="2550059" bwb-id="BWBR0002386">Wet gewetensbezwaren militaire dienst</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_10" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_10/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0002386&amp;hoofdstuk=II" label-id="346674" verwijzing-id="2583521" bwb-id="BWBR0002386">hoofdstuk II</extref>, met uitzondering van <extref doc="jci1.3:c:BWBR0002386&amp;artikel=4" label-id="346594" verwijzing-id="2583522" bwb-id="BWBR0002386">artikel 4, tweede lid</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_10/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0002386&amp;artikel=15" label-id="346774" verwijzing-id="2583523" bwb-id="BWBR0002386">artikelen 15</extref> en <extref doc="jci1.3:c:BWBR0002386&amp;artikel=16" label-id="346784" verwijzing-id="2583524" bwb-id="BWBR0002386">16</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0037173" label-id="13267424" verwijzing-id="3067653" bwb-id="BWBR0037173">Wet kwaliteit, klachten en geschillen zorg</extref>: de <extref doc="jci1.3:c:BWBR0037173&amp;artikel=11c" label-id="15575054" verwijzing-id="3067654" bwb-id="BWBR0037173">artikelen 11c, eerste en derde lid</extref>, en <extref doc="jci1.3:c:BWBR0037173&amp;artikel=11d" label-id="15575064" verwijzing-id="3067655" bwb-id="BWBR0037173">11d, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0035917" label-id="12850634" verwijzing-id="2673129" bwb-id="BWBR0035917">Wet langdurige zorg</extref>, voor zover het betreft een besluit van Onze Minister van Volksgezondheid, Welzijn en Sport, met uitzondering van <extref doc="jci1.3:c:BWBR0035917&amp;paragraaf=4" label-id="12849584" verwijzing-id="2673130" bwb-id="BWBR0035917">hoofdstuk 10, § 4</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005555" label-id="532704" verwijzing-id="2566109" bwb-id="BWBR0005555">Wet luchtvaart</extref>: de <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.4" label-id="3251354" verwijzing-id="3366854" bwb-id="BWBR0005555">artikelen 8.4</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.15" label-id="3251494" verwijzing-id="3366855" bwb-id="BWBR0005555">8.15</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.25" label-id="3251624" verwijzing-id="2583531" bwb-id="BWBR0005555">8.25, tweede lid</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.25b" label-id="8491474" verwijzing-id="2584341" bwb-id="BWBR0005555">8.25b</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.25c" label-id="8491484" verwijzing-id="2584342" bwb-id="BWBR0005555">8.25c</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.43" label-id="9797064" verwijzing-id="2583534" bwb-id="BWBR0005555">8.43, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.64" label-id="9797394" verwijzing-id="2583535" bwb-id="BWBR0005555">8.64, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.70" label-id="9797524" verwijzing-id="2583536" bwb-id="BWBR0005555">8.70, eerste en zesde lid</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.77" label-id="9797644" verwijzing-id="2583537" bwb-id="BWBR0005555">8.77, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8a.50a" label-id="10450614" verwijzing-id="2583538" bwb-id="BWBR0005555">8a.50a</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8a.54" label-id="11885834" verwijzing-id="2583539" bwb-id="BWBR0005555">8a.54</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=10.15" label-id="9796014" verwijzing-id="2583540" bwb-id="BWBR0005555">10.15, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=10.27" label-id="9796204" verwijzing-id="3366856" bwb-id="BWBR0005555">10.27, eerste lid</extref>, voor zover het betreft de luchthaven Eindhoven en <extref doc="jci1.3:c:BWBR0005555&amp;artikel=10.39" label-id="9796404" verwijzing-id="2583541" bwb-id="BWBR0005555">10.39</extref>, ook voor zover het besluit kan worden aangemerkt als algemeen verbindend voorschrift als bedoeld in <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.1&amp;afdeling=8.1.1&amp;artikel=8:3&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815594" verwijzing-id="2583542" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.1/Afdeling8.1.1/Artikel8:3">artikel 8:3, eerste lid</intref>, van de Algemene wet bestuursrecht.</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0035362" label-id="12705494" verwijzing-id="2648645" bwb-id="BWBR0035362"> Wet maatschappelijke ondersteuning 2015</extref>: <extref doc="jci1.3:c:BWBR0035362&amp;artikel=2.6.8" label-id="12704374" verwijzing-id="2648646" bwb-id="BWBR0035362">artikel 2.6.8</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003245" label-id="2998394" verwijzing-id="2550063" bwb-id="BWBR0003245">Wet milieubeheer</extref>, met inbegrip van een besluit dat betrekking heeft op handhaving, doch met uitzondering van:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_11" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_11/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>een besluit dat betrekking heeft op de handhaving van het bepaalde krachtens <extref doc="jci1.3:c:BWBR0003245&amp;artikel=8.40" label-id="2995424" verwijzing-id="2583548" bwb-id="BWBR0003245">artikel 8.40</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_11/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003245&amp;artikel=15.50" label-id="9499574" verwijzing-id="2583549" bwb-id="BWBR0003245">artikel 15.50</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_11/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003245&amp;artikel=17.15" label-id="9481244" verwijzing-id="2583550" bwb-id="BWBR0003245">artikel 17.15, tweede lid</extref>, indien overeenkomstige toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0005645&amp;artikel=121" label-id="2943784" verwijzing-id="2576200" bwb-id="BWBR0005645">artikel 121 van de Provinciewet</extref>, voor zover het beroep wordt ingesteld door het dagelijks bestuur of het algemeen bestuur van een waterschap</al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0031640" label-id="11725664" verwijzing-id="2550064" bwb-id="BWBR0031640">Wet Naleving Europese regelgeving publieke entiteiten</extref>: de <extref doc="jci1.3:c:BWBR0031640&amp;artikel=2" label-id="11725534" verwijzing-id="2583551" bwb-id="BWBR0031640">artikelen 2, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0031640&amp;artikel=3" label-id="11725544" verwijzing-id="2583552" bwb-id="BWBR0031640">3</extref> en <extref doc="jci1.3:c:BWBR0031640&amp;artikel=5" label-id="11725564" verwijzing-id="2583553" bwb-id="BWBR0031640">5</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003549" label-id="2630144" verwijzing-id="2550065" bwb-id="BWBR0003549">Wet op de expertisecentra</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_12" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_12/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003549&amp;titeldeel=IV" label-id="2630034" verwijzing-id="3152165" bwb-id="BWBR0003549">titel IV</extref>: de <extref doc="jci1.3:c:BWBR0003549&amp;afdeling=2" label-id="2628914" verwijzing-id="3152196" bwb-id="BWBR0003549">afdelingen 2</extref> en <extref doc="jci1.3:c:BWBR0003549&amp;afdeling=7" label-id="2630024" verwijzing-id="3152197" bwb-id="BWBR0003549">7</extref>, een goedkeuring van rechtswege daaronder begrepen</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_12/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003549&amp;artikel=118" label-id="2634034" verwijzing-id="3152167" bwb-id="BWBR0003549">artikelen 118</extref> en <extref doc="jci1.3:c:BWBR0003549&amp;artikel=169" label-id="2634634" verwijzing-id="3304596" bwb-id="BWBR0003549">169</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0020368" label-id="8664264" verwijzing-id="2550066" bwb-id="BWBR0020368">Wet op het financieel toezicht</extref>: de <extref doc="jci1.3:c:BWBR0020368&amp;artikel=6:1" label-id="11726314" verwijzing-id="2583559" bwb-id="BWBR0020368">artikelen 6:1</extref> en <extref doc="jci1.3:c:BWBR0020368&amp;artikel=6:2" label-id="11726324" verwijzing-id="2583560" bwb-id="BWBR0020368">6:2</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005682" label-id="2885604" verwijzing-id="2550067" bwb-id="BWBR0005682">Wet op het hoger onderwijs en wetenschappelijk onderzoek</extref>: de <extref doc="jci1.3:c:BWBR0005682&amp;artikel=2.9" label-id="2880654" verwijzing-id="2583561" bwb-id="BWBR0005682">artikelen 2.9, derde lid</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=5.8" label-id="14620734" verwijzing-id="2984210" bwb-id="BWBR0005682">5.8, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=5.9" label-id="14620744" verwijzing-id="2984211" bwb-id="BWBR0005682">5.9, eerste en tweede lid</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=5.16" label-id="14620824" verwijzing-id="2984212" bwb-id="BWBR0005682">5.16, eerste en derde lid</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=5.17" label-id="14620834" verwijzing-id="2984213" bwb-id="BWBR0005682">5.17</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=5.18" label-id="14620844" verwijzing-id="2984214" bwb-id="BWBR0005682">5.18</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=5.19" label-id="14620864" verwijzing-id="2984215" bwb-id="BWBR0005682">5.19, eerste, tweede en derde lid</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=5.20" label-id="14620874" verwijzing-id="2984216" bwb-id="BWBR0005682">5.20, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=5.26" label-id="14620954" verwijzing-id="2984217" bwb-id="BWBR0005682">5.26, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=5.27" label-id="14620964" verwijzing-id="2984218" bwb-id="BWBR0005682">5.27, eerste en tweede lid</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=5.29" label-id="14620984" verwijzing-id="2984219" bwb-id="BWBR0005682">5.29, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=6.5" label-id="2881004" verwijzing-id="2984220" bwb-id="BWBR0005682">6.5</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=6.10" label-id="2881064" verwijzing-id="3304597" bwb-id="BWBR0005682">6.10</extref>, <extref doc="jci1.3:c:BWBR0005682&amp;artikel=7.64" label-id="2881954" verwijzing-id="3171411" bwb-id="BWBR0005682">7.64, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0005682&amp;artikel=15.1" label-id="2884494" verwijzing-id="2984221" bwb-id="BWBR0005682">15.1, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003420" label-id="2851954" verwijzing-id="2550068" bwb-id="BWBR0003420">Wet op het primair onderwijs</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_13" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_13/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003420&amp;artikel=22" label-id="2850044" verwijzing-id="2583570" bwb-id="BWBR0003420">artikel 22, vijfde lid</extref>
+                </al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_13/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003420&amp;titeldeel=IV" label-id="2851814" verwijzing-id="3152169" bwb-id="BWBR0003420">titel IV</extref>: de <extref doc="jci1.3:c:BWBR0003420&amp;afdeling=2" label-id="2850634" verwijzing-id="3152179" bwb-id="BWBR0003420">afdelingen 2</extref> en <extref doc="jci1.3:c:BWBR0003420&amp;afdeling=8" label-id="2865894" verwijzing-id="3152194" bwb-id="BWBR0003420">8</extref>, een goedkeuring van rechtswege daaronder begrepen</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_13/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003420&amp;artikel=120" label-id="2865524" verwijzing-id="3152171" bwb-id="BWBR0003420">artikelen 120</extref> en <extref doc="jci1.3:c:BWBR0003420&amp;artikel=190" label-id="12103714" verwijzing-id="3304598" bwb-id="BWBR0003420">190</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_13/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003420&amp;artikel=193" label-id="12103744" verwijzing-id="3152173" bwb-id="BWBR0003420">artikel 193, tweede lid, tweede volzin</extref>, voor zover het betreft een besluit op grond van bepalingen die bij de algemene maatregel van bestuur ingevolge artikel 193, tweede lid, tweede volzin, van overeenkomstige toepassing zijn verklaard, alsmede een besluit op grond van bepalingen van de algemene maatregel van bestuur die daarmee overeenkomen</al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0013060" label-id="1602674" verwijzing-id="2890106" bwb-id="BWBR0013060">Wet structuur uitvoeringsorganisatie werk en inkomen</extref>: <extref doc="jci1.3:c:BWBR0013060&amp;artikel=9" label-id="1601764" verwijzing-id="2890107" bwb-id="BWBR0013060">artikel 9, vijfde lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0037517" label-id="13353974" verwijzing-id="2740234" bwb-id="BWBR0037517">Wet tijdelijke tolheffing Blankenburgverbinding en ViA15</extref>: <extref doc="jci1.3:c:BWBR0037517&amp;artikel=2" label-id="13353634" verwijzing-id="2740235" bwb-id="BWBR0037517">artikel 2, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0018906" label-id="7578204" verwijzing-id="2550071" bwb-id="BWBR0018906">Wet toelating zorginstellingen</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0044212" label-id="15610054" verwijzing-id="3152215" bwb-id="BWBR0044212">Wet voortgezet onderwijs 2020</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_14" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_14/Onderdeela">
+                <li.nr> a.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0044212&amp;hoofdstuk=4" label-id="15606744" verwijzing-id="3152216" bwb-id="BWBR0044212">hoofdstukken 4</extref> en <extref doc="jci1.3:c:BWBR0044212&amp;hoofdstuk=10" label-id="15608814" verwijzing-id="3152217" bwb-id="BWBR0044212">10</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel2/Opsomming_14/Onderdeelb">
+                <li.nr> b.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0044212&amp;artikel=2.95" label-id="15605644" verwijzing-id="3152218" bwb-id="BWBR0044212">artikelen 2.95</extref>, <extref doc="jci1.3:c:BWBR0044212&amp;artikel=5.9" label-id="15606844" verwijzing-id="3152219" bwb-id="BWBR0044212">5.9</extref> en <extref doc="jci1.3:c:BWBR0044212&amp;artikel=5.10" label-id="15606854" verwijzing-id="3152220" bwb-id="BWBR0044212">5.10</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0036752" label-id="13159254" verwijzing-id="2710025" bwb-id="BWBR0036752">Wet windenergie op zee</extref>: <extref doc="jci1.3:c:BWBR0036752&amp;artikel=3" label-id="13158824" verwijzing-id="2710026" bwb-id="BWBR0036752">artikelen 3, eerste lid</extref> en <extref doc="jci1.3:c:BWBR0036752&amp;artikel=11" label-id="13158904" verwijzing-id="2710027" bwb-id="BWBR0036752">11, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005181" label-id="2986364" verwijzing-id="2550072" bwb-id="BWBR0005181">Woningwet</extref>: <extref doc="jci1.3:c:BWBR0005181&amp;artikel=19" label-id="2984674" verwijzing-id="2707685" bwb-id="BWBR0005181">artikel 19</extref>, voor zover het betreft de intrekking van een toelating</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0018450" label-id="7147974" verwijzing-id="2550073" bwb-id="BWBR0018450">Zorgverzekeringswet</extref>: voor zover het betreft een beschikking op grond van <extref doc="jci1.3:c:BWBR0018450&amp;artikel=34a" label-id="10135734" verwijzing-id="2792727" bwb-id="BWBR0018450">artikel 34a</extref> of een besluit van Onze Minister van Volksgezondheid, Welzijn en Sport of van het Zorginstituut Nederland met uitzondering van een beschikking jegens een persoon die behoort tot het personeel van het Zorginstituut Nederland</al>
+            <meta-data>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0005537&amp;artikel=2&amp;g=2026-11-10" onderdeel="artikel=2" korte-verwijzing="1.0:c:BWBR0005537&amp;artikel=2" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=2&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="artikel=2" korte-verwijzing="jci1.3:c:BWBR0005537&amp;artikel=2" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel3">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">3</nr>
+              <titel status="officieel">Beroep bij de Centrale Raad van Beroep</titel>
+            </kop>
+            <al>Tegen een besluit, genomen op grond van een in dit artikel genoemd voorschrift of anderszins in dit artikel omschreven, kan beroep worden ingesteld bij de Centrale Raad van Beroep. Een besluit waarbij de volgende ambtenaren, hun nagelaten betrekkingen of hun rechtverkrijgenden belanghebbende zijn:</al>
+            <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel3/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>een rechterlijk ambtenaar als bedoeld in <extref doc="jci1.3:c:BWBR0001830&amp;artikel=1" label-id="2636424" verwijzing-id="2796281" bwb-id="BWBR0001830">artikel 1, onderdeel b, van de Wet op de rechterlijke organisatie</extref> als zodanig</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=3&amp;o=a&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=a" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel3/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>een lid van de Centrale Raad van Beroep of het College van Beroep voor het bedrijfsleven met rechtspraak belast als zodanig</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=3&amp;o=b&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=b" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel3/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>een senior-gerechtsauditeur of gerechtsauditeur van de Centrale Raad van Beroep of het College van Beroep voor het bedrijfsleven als zodanig</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=3&amp;o=c&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=c" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel3/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>een gewezen ambtenaar als bedoeld in onderdeel a, b of c als zodanig</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=3&amp;o=d&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=d" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002691" label-id="2508094" verwijzing-id="2550074" bwb-id="BWBR0002691">Algemene pensioen- en uitkeringswet politieke ambtsdragers</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002060" label-id="1273354" verwijzing-id="2550075" bwb-id="BWBR0002060">Garantiewet Burgerlijk Overheidspersoneel Indonesië</extref>, voor zover het betreft een besluit op grond van de Algemene oorlogsongevallenregeling</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002553" label-id="1559974" verwijzing-id="2550076" bwb-id="BWBR0002553">Liquidatiewet ongevallenwetten</extref>: <extref doc="jci1.3:c:BWBR0002553&amp;artikel=24" label-id="1559644" verwijzing-id="2583604" bwb-id="BWBR0002553">artikel 24, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0006957" label-id="4657984" verwijzing-id="2550077" bwb-id="BWBR0006957">Tijdelijke vergoedingsregeling psychotherapie na-oorlogse generatie</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002032" label-id="126404" verwijzing-id="2550078" bwb-id="BWBR0002032">Wet buitengewoon pensioen 1940–1945</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003968" label-id="140344" verwijzing-id="2550079" bwb-id="BWBR0003968">Wet buitengewoon pensioen Indisch verzet</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002035" label-id="159784" verwijzing-id="2550080" bwb-id="BWBR0002035">Wet buitengewoon pensioen zeelieden-oorlogsslachtoffers</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003664" label-id="323994" verwijzing-id="2550082" bwb-id="BWBR0003664">Wet uitkeringen burger-oorlogsslachtoffers 1940–1945</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002844" label-id="2733964" verwijzing-id="2550083" bwb-id="BWBR0002844">Wet uitkeringen vervolgingsslachtoffers 1940–1945</extref>
+            </al>
+            <meta-data>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0005537&amp;artikel=3&amp;g=2026-11-10" onderdeel="artikel=3" korte-verwijzing="1.0:c:BWBR0005537&amp;artikel=3" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=3&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="artikel=3" korte-verwijzing="jci1.3:c:BWBR0005537&amp;artikel=3" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">4</nr>
+              <titel status="officieel">Beroep bij het College van Beroep voor het bedrijfsleven</titel>
+            </kop>
+            <al>Tegen een besluit, genomen op grond van een in dit artikel genoemd voorschrift of anderszins in dit artikel omschreven, kan beroep worden ingesteld bij het College van Beroep voor het bedrijfsleven.</al>
+            <al>Een besluit van de Sociaal-Economische Raad of van de Kamer van Koophandel, genoemd in <extref doc="jci1.3:c:BWBR0034331&amp;artikel=2" label-id="12440234" verwijzing-id="2601500" bwb-id="BWBR0034331">artikel 2 van de Wet op de Kamer van Koophandel</extref>, met uitzondering van:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_1" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_1/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>een besluit op grond van de <extref doc="jci1.3:c:BWBR0045754" label-id="16045964" verwijzing-id="3152210" bwb-id="BWBR0045754">Wet open overheid</extref></al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;o=a&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=a" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_1/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>een besluit ten aanzien van een persoon met betrekking tot diens in <extref doc="jci1.3:c:BWBR0001947&amp;artikel=3" label-id="1202734" verwijzing-id="2966771" bwb-id="BWBR0001947">artikel 3 van de Ambtenarenwet 2017</extref> bedoelde hoedanigheid</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;o=b&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=b" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_1/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>een besluit op grond van de Algemene verordening gegevensbescherming</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;o=c&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=c" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0023746" label-id="9453784" verwijzing-id="2550208" bwb-id="BWBR0023746">Algemene douanewet</extref>: een beschikking ter zake van landbouwrestituties</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0009508" label-id="776664" verwijzing-id="2576201" bwb-id="BWBR0009508">Bankwet 1998</extref>: <extref doc="jci1.3:c:BWBR0009508&amp;artikel=12" label-id="776314" verwijzing-id="2583606" bwb-id="BWBR0009508">artikel 12, vierde lid</extref>, voor zover het een schorsing of ontheffing van een directeur betreft</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003045" label-id="2873674" verwijzing-id="2550211" bwb-id="BWBR0003045"> Burgerlijk Wetboek, Boek 2</extref>, voor zover het besluit is bekendgemaakt voor 1 juli 2011:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003045&amp;artikel=64" label-id="2868844" verwijzing-id="2583608" bwb-id="BWBR0003045">artikel 64, derde lid</extref>, tweede volzin, voor zover het betreft een weigering om de in de eerste volzin bedoelde termijn te verlengen</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003045&amp;artikel=68" label-id="2868884" verwijzing-id="2583613" bwb-id="BWBR0003045">artikelen 68, tweede lid</extref>, en <extref doc="jci1.3:c:BWBR0003045&amp;artikel=125" label-id="2869734" verwijzing-id="2583614" bwb-id="BWBR0003045">125, tweede lid</extref>, voor zover het betreft een weigering van een verklaring</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003045&amp;artikel=156" label-id="2870064" verwijzing-id="2583615" bwb-id="BWBR0003045">artikel 156</extref>, voor zover het betreft:</al>
+                <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                  <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2/Onderdeelc/Onderdeel1">
+                    <li.nr>1.</li.nr>
+                    <al>een weigering, wijziging of intrekking van een ontheffing</al>
+                    <meta-data>
+                      <jcis>
+                        <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;o=c&amp;o=1&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=1" />
+                      </jcis>
+                    </meta-data>
+                  </li>
+                  <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2/Onderdeelc/Onderdeel2">
+                    <li.nr>2.</li.nr>
+                    <al>een besluit tot verlening van de ontheffing voor zover daaraan voorschriften zijn verbonden dan wel daarbij beperkingen zijn opgelegd</al>
+                    <meta-data>
+                      <jcis>
+                        <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;o=c&amp;o=2&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=2" />
+                      </jcis>
+                    </meta-data>
+                  </li>
+                </lijst>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003045&amp;artikel=175" label-id="2870304" verwijzing-id="2583616" bwb-id="BWBR0003045">artikel 175, derde lid</extref>, tweede volzin, voor zover het betreft een afwijzing van een verzoek</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;o=d&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=d" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0003045&amp;artikel=179" label-id="2870344" verwijzing-id="2583617" bwb-id="BWBR0003045">artikelen 179, tweede lid</extref>, en <extref doc="jci1.3:c:BWBR0003045&amp;artikel=235" label-id="2871074" verwijzing-id="2583618" bwb-id="BWBR0003045">235, tweede lid</extref>, voor zover het betreft een weigering van een verklaring</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;o=e&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=e" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2/Onderdeelf">
+                <li.nr>f.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0003045&amp;artikel=266" label-id="2871404" verwijzing-id="2583619" bwb-id="BWBR0003045">artikel 266</extref>, voor zover het betreft:</al>
+                <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                  <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2/Onderdeelf/Onderdeel1">
+                    <li.nr>1.</li.nr>
+                    <al>een besluit tot weigering, wijziging of intrekking van de ontheffing</al>
+                    <meta-data>
+                      <jcis>
+                        <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;o=f&amp;o=1&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=1" />
+                      </jcis>
+                    </meta-data>
+                  </li>
+                  <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_2/Onderdeelf/Onderdeel2">
+                    <li.nr>2.</li.nr>
+                    <al>een besluit tot verlening van de ontheffing voor zover daaraan voorschriften zijn verbonden dan wel daarbij beperkingen zijn opgelegd</al>
+                    <meta-data>
+                      <jcis>
+                        <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;o=f&amp;o=2&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=2" />
+                      </jcis>
+                    </meta-data>
+                  </li>
+                </lijst>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;o=f&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="o=f" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0050714" label-id="17256854" verwijzing-id="3362897" bwb-id="BWBR0050714">Energiewet</extref>, met inbegrip van een besluit van de Autoriteit Consument en Markt genomen op grond van <extref doc="jci1.3:c:BWBR0050714&amp;artikel=3.37" label-id="17254184" verwijzing-id="3362898" bwb-id="BWBR0050714">artikel 3.37</extref>, <extref doc="jci1.3:c:BWBR0050714&amp;artikel=3.106" label-id="17255024" verwijzing-id="3362899" bwb-id="BWBR0050714">3.106, tweede lid</extref>, <extref doc="jci1.3:c:BWBR0050714&amp;artikel=3.108" label-id="17255054" verwijzing-id="3362900" bwb-id="BWBR0050714">3.108</extref>, <extref doc="jci1.3:c:BWBR0050714&amp;artikel=3.109" label-id="17255064" verwijzing-id="3362901" bwb-id="BWBR0050714">3.109</extref>, <extref doc="jci1.3:c:BWBR0050714&amp;artikel=3.110" label-id="17255074" verwijzing-id="3362902" bwb-id="BWBR0050714">3.110</extref>, <extref doc="jci1.3:c:BWBR0050714&amp;artikel=3.112" label-id="17255104" verwijzing-id="3362903" bwb-id="BWBR0050714">3.112</extref> en <extref doc="jci1.3:c:BWBR0050714&amp;artikel=3.121" label-id="17255214" verwijzing-id="3362904" bwb-id="BWBR0050714">3.121</extref>, voor zover het besluit kan worden aangemerkt als een algemeen verbindend voorschrift als bedoeld in <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.1&amp;afdeling=8.1.1&amp;artikel=8:3&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815594" verwijzing-id="3362905" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.1/Afdeling8.1.1/Artikel8:3">artikel 8.3, eerste lid</intref>, van de Algemene wet bestuursrecht, en met uitzondering van een besluit op grond van de <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=3&amp;afdeling=3.5&amp;artikel=3:33&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2814604" verwijzing-id="3362906" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk3/Afdeling3.5/Artikel3:33">artikelen 3.33, tweede lid, onderdeel e</intref>, <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=5&amp;titeldeel=5.2&amp;artikel=5:19&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2820064" verwijzing-id="3362908" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk5/Titeldeel5.2/Artikel5:19">5.19</intref>, <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=5&amp;titeldeel=5.3&amp;afdeling=5.3.1&amp;artikel=5:21&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2820094" verwijzing-id="3362909" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk5/Titeldeel5.3/Afdeling5.3.1/Artikel5:21">5.21</intref>, <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=6&amp;afdeling=6.2&amp;artikel=6:21&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815184" verwijzing-id="3362910" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk6/Afdeling6.2/Artikel6:21">6.1, derde lid</intref>, en <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=6&amp;afdeling=6.2&amp;artikel=6:21&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815184" verwijzing-id="3362911" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk6/Afdeling6.2/Artikel6:21">6.2, tweede lid</intref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005416" label-id="2896654" verwijzing-id="2550213" bwb-id="BWBR0005416">Gemeentewet</extref>: <extref doc="jci1.3:c:BWBR0005416&amp;artikel=125" label-id="2894234" verwijzing-id="2583652" bwb-id="BWBR0005416">artikel 125</extref>, voor zover het betreft een besluit dat betrekking heeft op de handhaving van het bepaalde bij of krachtens de <extref doc="jci1.3:c:BWBR0007952" label-id="29084" verwijzing-id="2584365" bwb-id="BWBR0007952">Winkeltijdenwet</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002389" label-id="1336034" verwijzing-id="2550215" bwb-id="BWBR0002389">Hamsterwet</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0046156" label-id="16148984" verwijzing-id="3187812" bwb-id="BWBR0046156">Implementatiewet registratie uiteindelijk belanghebbenden van trusts en soortgelijke juridische constructies</extref>, met uitzondering van de <extref doc="jci1.3:c:BWBR0046156&amp;artikel=22" label-id="16148814" verwijzing-id="3187813" bwb-id="BWBR0046156">artikelen 22</extref> en <extref doc="jci1.3:c:BWBR0046156&amp;artikel=23" label-id="16148824" verwijzing-id="3187814" bwb-id="BWBR0046156">23</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0033043" label-id="12115944" verwijzing-id="3390494" bwb-id="BWBR0033043">Instellingswet Autoriteit Consument en Markt</extref>, <extref doc="jci1.3:c:BWBR0033043&amp;artikel=12w" label-id="12688774" verwijzing-id="3390495" bwb-id="BWBR0033043">artikel 12w</extref>, voor zover het betreft de openbaarmaking van een besluit waartegen beroep kan worden ingesteld bij het College van Beroep voor het bedrijfsleven</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0007919" label-id="1511324" verwijzing-id="3146509" bwb-id="BWBR0007919">Kaderwet EZK- en LNV-subsidies</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002755" label-id="1544644" verwijzing-id="2550218" bwb-id="BWBR0002755">Landbouwkwaliteitswet</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002252" label-id="1546524" verwijzing-id="2550219" bwb-id="BWBR0002252">Landbouwwet</extref>: de <extref doc="jci1.3:c:BWBR0002252&amp;artikel=13" label-id="1545814" verwijzing-id="2583654" bwb-id="BWBR0002252">artikelen 13</extref>, <extref doc="jci1.3:c:BWBR0002252&amp;artikel=15" label-id="1545834" verwijzing-id="2583655" bwb-id="BWBR0002252">15</extref>, <extref doc="jci1.3:c:BWBR0002252&amp;artikel=17" label-id="1545854,1545864,1545874,1545884,1545894,1545904" verwijzing-id="2583609" bwb-id="BWBR0002252">17 tot en met 22</extref> en <extref doc="jci1.3:c:BWBR0002252&amp;artikel=26" label-id="1546034" verwijzing-id="2583656" bwb-id="BWBR0002252">26</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0004365" label-id="1564514" verwijzing-id="2550220" bwb-id="BWBR0004365">Loodsenwet</extref>: de <extref doc="jci1.3:c:BWBR0004365&amp;artikel=21" label-id="1563874" verwijzing-id="2645980" bwb-id="BWBR0004365">artikelen 21, derde lid</extref>, <extref doc="jci1.3:c:BWBR0004365&amp;artikel=27b" label-id="9323584" verwijzing-id="2645981" bwb-id="BWBR0004365">27b, vierde lid</extref>, <extref doc="jci1.3:c:BWBR0004365&amp;artikel=27d" label-id="9323624" verwijzing-id="2645982" bwb-id="BWBR0004365">27d</extref>, <extref doc="jci1.3:c:BWBR0004365&amp;artikel=27f" label-id="9323654" verwijzing-id="2583657" bwb-id="BWBR0004365">27f</extref>, <extref doc="jci1.3:c:BWBR0004365&amp;artikel=27h" label-id="9323674" verwijzing-id="2645984" bwb-id="BWBR0004365">27h</extref> en <extref doc="jci1.3:c:BWBR0004365&amp;artikel=27l" label-id="9323734" verwijzing-id="2645985" bwb-id="BWBR0004365">27l</extref></al>
+            <al> Marktverordening voor het wegvervoer </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0004054" label-id="2644764" verwijzing-id="2550221" bwb-id="BWBR0004054">Meststoffenwet</extref>, met uitzondering van <extref doc="jci1.3:c:BWBR0004054&amp;artikel=51" label-id="2649084" verwijzing-id="2583658" bwb-id="BWBR0004054">artikel 51</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0019517" label-id="8122064" verwijzing-id="2550222" bwb-id="BWBR0019517">Metrologiewet</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002392" label-id="1639564" verwijzing-id="2550223" bwb-id="BWBR0002392">Noodwet voedselvoorziening</extref>: de <extref doc="jci1.3:c:BWBR0002392&amp;artikel=6" label-id="1639134,1639144,1639164,1639174,1639184" verwijzing-id="2583612" bwb-id="BWBR0002392">artikelen 6 tot en met 10</extref> en <extref doc="jci1.3:c:BWBR0002392&amp;artikel=29" label-id="1639454" verwijzing-id="2583659" bwb-id="BWBR0002392">29</extref>, behoudens in geval van toepassing van <extref doc="jci1.3:c:BWBR0002392&amp;artikel=18" label-id="1639304" verwijzing-id="2583660" bwb-id="BWBR0002392">artikel 18</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0043194" label-id="15291914" verwijzing-id="3057024" bwb-id="BWBR0043194"> Plantgezondheidswet</extref>, met uitzondering van <extref doc="jci1.3:c:BWBR0043194&amp;artikel=26" label-id="15291654" verwijzing-id="3057025" bwb-id="BWBR0043194">artikel 26</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0025572" label-id="9934584" verwijzing-id="2597241" bwb-id="BWBR0025572">Postwet 2009</extref>: <extref doc="jci1.3:c:BWBR0025572&amp;hoofdstuk=3a" label-id="12413244" verwijzing-id="2597242" bwb-id="BWBR0025572">hoofdstuk 3A</extref> en <extref doc="jci1.3:c:BWBR0025572&amp;artikel=58" label-id="9934124" verwijzing-id="2645986" bwb-id="BWBR0025572">artikel 58</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003734" label-id="1692524" verwijzing-id="2550225" bwb-id="BWBR0003734">Prijzennoodwet</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0002353" label-id="2099754" verwijzing-id="2550226" bwb-id="BWBR0002353">Prijzenwet </extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0048148" label-id="16660174" verwijzing-id="3373468" bwb-id="BWBR0048148">Rijkswet nationaliteit zeeschepen</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0004364" label-id="1706574" verwijzing-id="2645987" bwb-id="BWBR0004364">Scheepvaartverkeerswet</extref>: de <extref doc="jci1.3:c:BWBR0004364&amp;artikel=14a" label-id="1705984" verwijzing-id="2645988" bwb-id="BWBR0004364">artikelen 14a, tweede lid, eerste volzin</extref>, en <extref doc="jci1.3:c:BWBR0004364&amp;artikel=15ba" label-id="9325084" verwijzing-id="2645989" bwb-id="BWBR0004364">15ba, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0015007" label-id="4859094" verwijzing-id="2645990" bwb-id="BWBR0015007">Spoorwegwet</extref>: <extref doc="jci1.3:c:BWBR0015007&amp;artikel=63" label-id="4858194" verwijzing-id="3231469" bwb-id="BWBR0015007">artikel 63, tweede lid</extref>, <extref doc="jci1.3:c:BWBR0015007&amp;hoofdstuk=5" label-id="4858294" verwijzing-id="2732551" bwb-id="BWBR0015007">hoofdstuk 5</extref>, <extref doc="jci1.3:c:BWBR0015007&amp;paragraaf=2" label-id="4858374" verwijzing-id="2732552" bwb-id="BWBR0015007">paragraaf 2</extref>, en <extref doc="jci1.3:c:BWBR0015007&amp;artikel=71" label-id="4858334" verwijzing-id="2732550" bwb-id="BWBR0015007">artikel 71, tweede lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0009950" label-id="2781714" verwijzing-id="2550228" bwb-id="BWBR0009950">Telecommunicatiewet</extref>, voor zover het betreft een besluit van de Autoriteit Consument en Markt, genomen op grond van:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_3" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_3/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0009950&amp;hoofdstuk=6" label-id="2779804" verwijzing-id="2583661" bwb-id="BWBR0009950">hoofdstuk 6</extref>, tenzij beroep kon worden ingesteld voor de inwerkingtreding van de <extref doc="jci1.3:c:BWBR0016635" label-id="5842644" verwijzing-id="2583662" bwb-id="BWBR0016635">Wet implementatie Europees regelgevingskader voor de elektronische communicatiesector 2002</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_3/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0009950&amp;hoofdstuk=5a" label-id="14520974" verwijzing-id="3144800" bwb-id="BWBR0009950">hoofdstukken 5a</extref>, <extref doc="jci1.3:c:BWBR0009950&amp;hoofdstuk=5c" label-id="16198164" verwijzing-id="3144839" bwb-id="BWBR0009950">5c</extref>, <extref doc="jci1.3:c:BWBR0009950&amp;hoofdstuk=6a" label-id="5844144" verwijzing-id="3144801" bwb-id="BWBR0009950">6a</extref>, <extref doc="jci1.3:c:BWBR0009950&amp;hoofdstuk=6b" label-id="5844214" verwijzing-id="3144802" bwb-id="BWBR0009950">6b</extref> en <extref doc="jci1.3:c:BWBR0009950&amp;hoofdstuk=12" label-id="2780744" verwijzing-id="3144803" bwb-id="BWBR0009950">12</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_3/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0009950&amp;hoofdstuk=15" label-id="2781094" verwijzing-id="2583666" bwb-id="BWBR0009950">hoofdstuk 15</extref>, met uitzondering van de <extref doc="jci1.3:c:BWBR0009950&amp;artikel=15.2" label-id="2780924" verwijzing-id="2645992" bwb-id="BWBR0009950">artikelen 15.2</extref>, <extref doc="jci1.3:c:BWBR0009950&amp;artikel=15.2a" label-id="5844784" verwijzing-id="2583667" bwb-id="BWBR0009950">15.2a</extref> en <extref doc="jci1.3:c:BWBR0009950&amp;artikel=15.4" label-id="2780954" verwijzing-id="2583668" bwb-id="BWBR0009950">15.4</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0046840" label-id="16328304" verwijzing-id="3168020" bwb-id="BWBR0046840">Tijdelijke wet Nationaal Groeifonds</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0044856" label-id="15793934" verwijzing-id="3056575" bwb-id="BWBR0044856">Uitvoeringswet EU-zeehavenverordening</extref>: <extref doc="jci1.3:c:BWBR0044856&amp;artikel=7" label-id="15793844" verwijzing-id="3056576" bwb-id="BWBR0044856">artikel 7</extref>, voor zover het betreft een besluit van de Autoriteit Consument en Markt</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0020302" label-id="8579334" verwijzing-id="2550229" bwb-id="BWBR0020302">Uitvoeringswet verordening Europese coöperatieve vennootschap</extref>: het verzet, bedoeld in de <extref doc="jci1.3:c:BWBR0020302&amp;artikel=6" label-id="8579084" verwijzing-id="2583669" bwb-id="BWBR0020302">artikelen 6, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0020302&amp;artikel=9" label-id="8579114" verwijzing-id="2583689" bwb-id="BWBR0020302">9</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0018114" label-id="6878544" verwijzing-id="2550230" bwb-id="BWBR0018114">Uitvoeringswet verordening Europese vennootschap</extref>: het verzet, bedoeld in de <extref doc="jci1.3:c:BWBR0018114&amp;artikel=5" label-id="6878274" verwijzing-id="2583670" bwb-id="BWBR0018114">artikelen 5, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0018114&amp;artikel=7" label-id="6878294" verwijzing-id="2583671" bwb-id="BWBR0018114">7</extref></al>
+            <al> Verordening (EG) nr. 1435/2003 van de Raad van 22 juli 2003 betreffende het statuut voor een Europese Coöperatieve Vennootschap (SCE) (PbEU 2003, L 207): artikel 7, veertiende lid, tweede alinea</al>
+            <al> Verordening (EG) nr. 2157/2001 van de Raad van 8 oktober 2001 betreffende het statuut van de Europese vennootschap (SE) (PbEG 2001, L 294): artikel 8, veertiende lid, tweede alinea</al>
+            <al>Verordening (EU) nr. 806/2014 van het Europees parlement en de Raad van 15 juli 2014 tot vaststelling van eenvormige regels en een eenvormige procedure voor de afwikkeling van kredietinstellingen en bepaalde beleggingsondernemingen in het kader van een gemeenschappelijk afwikkelingsmechanisme en een gemeenschappelijk bankenafwikkelingsfonds en tot wijziging van Verordening (EU) nr. 1093/2010 van het Europees parlement en de Raad (PbEU 2014, L 225): de artikelen 16, 18 en 21</al>
+            <al>Verordening (EU) nr. 2017/1129 van het Europees Parlement en de Raad van 14 juni 2017 betreffende het prospectus dat moet worden gepubliceerd wanneer effecten aan het publiek worden aangeboden of tot de handel op een gereglementeerde markt worden toegelaten en tot intrekking van <extref doc="32003L0071" label="richtlijn" reeks="Celex">Richtlijn 2003/71/EG</extref> (PbEU 2017, L 168): de artikelen 20, eerste en vijfde lid, en 23, eerste lid</al>
+            <al>
+              <extref doc="31923R2021" label="verordening" reeks="Celex">Verordening (EU) 2021/23</extref> van het Europees Parlement en de Raad van 16 december 2020 betreffende een kader voor het herstel en de afwikkeling van centrale tegenpartijen en tot wijziging van de <extref doc="32010R1095" label="verordening" reeks="Celex">Verordeningen (EU) nr. 1095/2010</extref>, <extref doc="32012R0648" label="verordening" reeks="Celex">(EU) nr. 648/2012</extref>, <extref doc="32014R0600" label="verordening" reeks="Celex">(EU) nr. 600/2014</extref>, <extref doc="32014R0806" label="verordening" reeks="Celex">(EU) nr. 806/2014</extref> en <extref doc="32365R2015" label="verordening" reeks="Celex">(EU) 2015/2365</extref>, en de <extref doc="32002L0047" label="richtlijn" reeks="Celex">Richtlijnen 2002/47/EG</extref>, <extref doc="32004L0025" label="richtlijn" reeks="Celex">2004/25/EG</extref>, <extref doc="32007L0036" label="richtlijn" reeks="Celex">2007/36/EG</extref>, <extref doc="32014L0059" label="richtlijn" reeks="Celex">2014/59</extref>/EU en (EU) <extref doc="32017L1132" label="richtlijn" reeks="Celex">2017/1132</extref> (PbEU 2021, L 22): de artikelen 21 tot en met 58</al>
+            <al>
+              <extref doc="32022R2065" label="verordening" reeks="Celex">Verordening (EU) 2022/2065</extref> van het Europees Parlement en de Raad van 19 oktober 2022 betreffende een eengemaakte markt voor digitale diensten en tot wijziging van <extref doc="32000L0031" label="richtlijn" reeks="Celex">Richtlijn 2000/31/EG</extref> (digitaledienstenverordening) (PbEU 2022, L 277): de artikelen 21, derde en zevende lid, 22, tweede, zesde en zevende lid, 40, achtste en tiende lid</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0042284" label-id="15040504" verwijzing-id="3007313" bwb-id="BWBR0042284">Waarborgwet 2019</extref>, met uitzondering van <extref doc="jci1.3:c:BWBR0042284&amp;artikel=38" label-id="15040324" verwijzing-id="3007314" bwb-id="BWBR0042284">artikel 38</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0033729" label-id="12300484" verwijzing-id="2587265" bwb-id="BWBR0033729">Warmtewet</extref>, met inbegrip van een op grond van <extref doc="jci1.3:c:BWBR0033729&amp;artikel=5" label-id="12299934" verwijzing-id="2587266" bwb-id="BWBR0033729">artikel 5, eerste lid</extref>, genomen besluit tot vaststelling van een maximumprijs, en met uitzondering van <extref doc="jci1.3:c:BWBR0033729&amp;artikel=18" label-id="12300084" verwijzing-id="2587267" bwb-id="BWBR0033729">artikel 18</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003104" label-id="1756154" verwijzing-id="2550232" bwb-id="BWBR0003104">Wedervergeldingswet zeescheepvaart</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_4" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_4/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>een verlening of weigering van een vergunning of een ontheffing</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_4/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>een intrekking van een vergunning of een ontheffing krachtens <extref doc="jci1.3:c:BWBR0003104&amp;artikel=7" label-id="1755974" verwijzing-id="2584366" bwb-id="BWBR0003104">artikel 7</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_4/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>een oplegging van een heffing</al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0012950" label-id="1587294" verwijzing-id="2550233" bwb-id="BWBR0012950">Wet capaciteitsbeheersing binnenvaartvloot</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0030250" label-id="11366934" verwijzing-id="2550234" bwb-id="BWBR0030250">Wet dieren</extref>, met uitzondering van een besluit op grond van <extref doc="jci1.3:c:BWBR0030250&amp;artikel=8.7" label-id="11365984" verwijzing-id="2583672" bwb-id="BWBR0030250">artikel 8.7</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0007867" label-id="345324" verwijzing-id="2550235" bwb-id="BWBR0007867">Wet geneesmiddelenprijzen</extref>, met uitzondering van <extref doc="jci1.3:c:BWBR0007867&amp;artikel=11" label-id="345214" verwijzing-id="2583673" bwb-id="BWBR0007867">artikel 11</extref> en met inbegrip van een besluit tot vaststelling van een maximumprijs</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0021670" label-id="9017124" verwijzing-id="2550236" bwb-id="BWBR0021670">Wet gewasbeschermingsmiddelen en biociden</extref>, met uitzondering van de <extref doc="jci1.3:c:BWBR0021670&amp;artikel=90" label-id="9016394" verwijzing-id="2583674" bwb-id="BWBR0021670">artikelen 90</extref> en <extref doc="jci1.3:c:BWBR0021670&amp;artikel=108" label-id="9016604" verwijzing-id="2583675" bwb-id="BWBR0021670">108</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0029672" label-id="11233984" verwijzing-id="2550237" bwb-id="BWBR0029672">Wet uitvoering EU-handelingen energie-efficiëntie</extref>, met uitzondering van de <extref doc="jci1.3:c:BWBR0029672&amp;artikel=21" label-id="11233674" verwijzing-id="2583676" bwb-id="BWBR0029672">artikelen 21</extref> en <extref doc="jci1.3:c:BWBR0029672&amp;artikel=22" label-id="11233684" verwijzing-id="2583677" bwb-id="BWBR0029672">22</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0011353" label-id="2787014" verwijzing-id="2550238" bwb-id="BWBR0011353">Wet inkomstenbelasting 2001</extref>:</al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_5" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_5/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0011353&amp;artikel=3.31" label-id="2782424" verwijzing-id="3348914" bwb-id="BWBR0011353">artikelen 3.31, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0011353&amp;artikel=3.42a" label-id="2793134" verwijzing-id="3348915" bwb-id="BWBR0011353">3.42a, eerste lid</extref>, voor zover het betreft een besluit van Onze Minister van Infrastructuur en Waterstaat</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_5/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0011353&amp;artikel=3.37" label-id="2782484" verwijzing-id="2618530" bwb-id="BWBR0011353">artikelen 3.37, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0011353&amp;artikel=3.42" label-id="2782534" verwijzing-id="2618531" bwb-id="BWBR0011353">3.42, eerste lid</extref>, voor zover het betreft een besluit van Onze Minister van Economische Zaken en Klimaat</al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0035917" label-id="12850634" verwijzing-id="2792728" bwb-id="BWBR0035917"> Wet langdurige zorg</extref>: <extref doc="jci1.3:c:BWBR0035917&amp;artikel=11.4.1" label-id="12849914" verwijzing-id="2792729" bwb-id="BWBR0035917">artikel 11.4.1</extref> en <extref doc="jci1.3:c:BWBR0035917&amp;artikel=11.4.2" label-id="12849924" verwijzing-id="2792730" bwb-id="BWBR0035917">artikel 11.4.2</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0005555" label-id="532704" verwijzing-id="3041783" bwb-id="BWBR0005555">Wet luchtvaart</extref>: de <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.25ea" label-id="11223064" verwijzing-id="3041784" bwb-id="BWBR0005555">artikelen 8.25ea, vierde lid</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.25f" label-id="8491514" verwijzing-id="3041785" bwb-id="BWBR0005555">8.25f, tweede, vierde en vijfde lid</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.25g" label-id="8491524" verwijzing-id="3041786" bwb-id="BWBR0005555">8.25g, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.40f" label-id="14529464" verwijzing-id="3041787" bwb-id="BWBR0005555">8.40f, vierde lid</extref>, en <extref doc="jci1.3:c:BWBR0005555&amp;artikel=8.40g" label-id="14529474" verwijzing-id="3041788" bwb-id="BWBR0005555">8.40g, tweede, vierde en vijfde lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0020078" label-id="8576874" verwijzing-id="2550239" bwb-id="BWBR0020078">Wet marktordening gezondheidszorg</extref>, met uitzondering van beschikkingen van de Nederlandse Zorgautoriteit als bedoeld in <extref doc="jci1.3:c:BWBR0020078&amp;paragraaf=6.4" label-id="8576544" verwijzing-id="2583690" bwb-id="BWBR0020078">paragraaf 4 van hoofdstuk 6</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0001995" label-id="558204" verwijzing-id="2550240" bwb-id="BWBR0001995">Wet medewerking verdedigingsvoorbereiding</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0004189" label-id="1055304" verwijzing-id="2550242" bwb-id="BWBR0004189">Wet op de architectentitel</extref>, met inbegrip van een besluit inzake een aanwijzing als bedoeld in de <extref doc="jci1.3:c:BWBR0004189&amp;artikel=9" label-id="1054904" verwijzing-id="2583691" bwb-id="BWBR0004189">artikelen 9, eerste lid, onderdeel j</extref>, <extref doc="jci1.3:c:BWBR0004189&amp;artikel=10" label-id="1054914" verwijzing-id="2583692" bwb-id="BWBR0004189">10, eerste lid, onderdeel f</extref>, <extref doc="jci1.3:c:BWBR0004189&amp;artikel=11" label-id="1054924" verwijzing-id="2583693" bwb-id="BWBR0004189">11, eerste lid, onderdeel f</extref>, en <extref doc="jci1.3:c:BWBR0004189&amp;artikel=12" label-id="1054934" verwijzing-id="2583694" bwb-id="BWBR0004189">12, eerste lid, onderdeel f</extref>, dat kan worden aangemerkt als algemeen verbindend voorschrift als bedoeld in <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.1&amp;afdeling=8.1.1&amp;artikel=8:3&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815594" verwijzing-id="2583695" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.1/Afdeling8.1.1/Artikel8:3">artikel 8:3, eerste lid</intref>, van de Algemene wet bestuursrecht, tenzij het betreft een besluit als bedoeld in <intref doc="jci1.3:c:BWBR0005537&amp;hoofdstuk=8&amp;titeldeel=8.1&amp;afdeling=8.1.1&amp;artikel=8:4&amp;z=2026-11-10&amp;g=2026-11-10" label-id="2815604" verwijzing-id="2583696" bwb-id="BWBR0005537" bwb-ng-variabel-deel="/Hoofdstuk8/Titeldeel8.1/Afdeling8.1.1/Artikel8:4">artikel 8:4, derde lid, onderdeel b</intref>, van de Algemene wet bestuursrecht</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0032573" label-id="11960764" verwijzing-id="2550243" bwb-id="BWBR0032573">Wet op het accountantsberoep</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0020368" label-id="8664264" verwijzing-id="2550244" bwb-id="BWBR0020368">Wet op het financieel toezicht</extref>: </al>
+            <lijst bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_6" level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_6/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0020368&amp;artikel=1:26" label-id="8654764" verwijzing-id="2583697" bwb-id="BWBR0020368">artikel 1:26, eerste en tweede lid</extref>, de <extref doc="jci1.3:c:BWBR0020368&amp;afdeling=3a.1.3" label-id="14867124" verwijzing-id="3264160" bwb-id="BWBR0020368">afdelingen 3A.1.3</extref>, <extref doc="jci1.3:c:BWBR0020368&amp;afdeling=3a.1.4" label-id="14867134" verwijzing-id="3264162" bwb-id="BWBR0020368">3A.1.4</extref>, <extref doc="jci1.3:c:BWBR0020368&amp;afdeling=3a.1.5" label-id="14867224" verwijzing-id="3264163" bwb-id="BWBR0020368">3A.1.5</extref>, <extref doc="jci1.3:c:BWBR0020368&amp;afdeling=3a.2.3" label-id="14867434" verwijzing-id="3264164" bwb-id="BWBR0020368">3A.2.3</extref> en <extref doc="jci1.3:c:BWBR0020368&amp;afdeling=3a.2.4" label-id="14867954" verwijzing-id="3264165" bwb-id="BWBR0020368">3A.2.4</extref> en de <extref doc="jci1.3:c:BWBR0020368&amp;artikel=5:77" label-id="9093114" verwijzing-id="2583699" bwb-id="BWBR0020368">artikelen 5:77, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0020368&amp;artikel=5:81" label-id="9093184" verwijzing-id="2583700" bwb-id="BWBR0020368">5:81, derde lid</extref></al>
+              </li>
+              <li bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel4/Opsomming_6/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>een besluit ter zake van het ingevolge <extref doc="jci1.3:c:BWBR0020368&amp;artikel=5:76" label-id="9093104" verwijzing-id="2583701" bwb-id="BWBR0020368">artikel 5:76, tweede lid</extref>, of <extref doc="jci1.3:c:BWBR0020368&amp;artikel=5:80b" label-id="9093174" verwijzing-id="2583702" bwb-id="BWBR0020368">5:80b, vijfde lid</extref>, bepaalde, met uitzondering van een besluit tot het opleggen van een bestuurlijke boete als bedoeld in <extref doc="jci1.3:c:BWBR0020368&amp;artikel=1:80" label-id="8655454" verwijzing-id="2583703" bwb-id="BWBR0020368">artikel 1:80</extref></al>
+              </li>
+            </lijst>
+            <al>
+              <extref doc="jci1.3:c:BWBR0011470" label-id="2849424" verwijzing-id="2550245" bwb-id="BWBR0011470">Wet personenvervoer 2000</extref>, met uitzondering van de <extref doc="jci1.3:c:BWBR0011470&amp;artikel=56" label-id="2848354" verwijzing-id="2583704" bwb-id="BWBR0011470">artikelen 56, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0011470&amp;artikel=59" label-id="2848384" verwijzing-id="2583705" bwb-id="BWBR0011470">59, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0011470&amp;artikel=94" label-id="2848834" verwijzing-id="2583706" bwb-id="BWBR0011470">94, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0011470&amp;artikel=96" label-id="2848854" verwijzing-id="2583707" bwb-id="BWBR0011470">96, eerste lid</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0040718" label-id="14521354" verwijzing-id="2886754" bwb-id="BWBR0040718">Wet terugvordering staatssteun</extref>: <extref doc="jci1.3:c:BWBR0040718&amp;artikel=3" label-id="14521194" verwijzing-id="2877841" bwb-id="BWBR0040718">artikel 3</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003235" label-id="353474" verwijzing-id="2550247" bwb-id="BWBR0003235">Wet uitvoering Internationaal Energieprogramma</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0032739" label-id="12011884" verwijzing-id="2550590" bwb-id="BWBR0032739">Wet verbod pelsdierhouderij</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0007746" label-id="364814" verwijzing-id="2550249" bwb-id="BWBR0007746">Wet vermindering afdracht loonbelasting en premie voor de volksverzekeringen</extref>: een besluit genomen door een van de in <extref doc="jci1.3:c:BWBR0007746&amp;artikel=30" label-id="364484" verwijzing-id="2583709" bwb-id="BWBR0007746">artikel 30, eerste lid</extref>, genoemde bestuursorganen, tenzij toepassing of mede toepassing is gegeven aan <extref doc="jci1.3:c:BWBR0007746&amp;artikel=26" label-id="364424" verwijzing-id="2583710" bwb-id="BWBR0007746">artikel 26</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0003528" label-id="422804" verwijzing-id="2550250" bwb-id="BWBR0003528">Wet vervoer over zee</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0032775" label-id="12033734" verwijzing-id="2558081" bwb-id="BWBR0032775">Wet voorraadvorming aardolieproducten 2012</extref>, met uitzondering van <extref doc="jci1.3:c:BWBR0032775&amp;artikel=26" label-id="12033554" verwijzing-id="2583711" bwb-id="BWBR0032775">artikel 26</extref> en met inbegrip van een besluit van Onze Minister van Economische Zaken en Klimaat dat is genomen op grond van een bilateraal akkoord en betrekking heeft op het niet in Nederland aanhouden van een wettelijke voorraad</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0024800" label-id="9763954" verwijzing-id="2550252" bwb-id="BWBR0024800">Wet wegvervoer goederen</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0036752" label-id="13159254" verwijzing-id="2710028" bwb-id="BWBR0036752">Wet windenergie op zee</extref>: <extref doc="jci1.3:c:BWBR0036752&amp;artikel=15" label-id="13158954" verwijzing-id="2710029" bwb-id="BWBR0036752">artikelen 15, vierde lid</extref>, <extref doc="jci1.3:c:BWBR0036752&amp;artikel=16" label-id="13158964" verwijzing-id="2710030" bwb-id="BWBR0036752">16</extref>, <extref doc="jci1.3:c:BWBR0036752&amp;artikel=17" label-id="13158974" verwijzing-id="2710031" bwb-id="BWBR0036752">17</extref>, <extref doc="jci1.3:c:BWBR0036752&amp;artikel=21" label-id="13159024" verwijzing-id="2710032" bwb-id="BWBR0036752">21, tweede lid</extref>, en <extref doc="jci1.3:c:BWBR0036752&amp;artikel=25" label-id="13159074" verwijzing-id="2710033" bwb-id="BWBR0036752">25</extref></al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0007952" label-id="29084" verwijzing-id="2550254" bwb-id="BWBR0007952">Winkeltijdenwet</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0018040" label-id="6898504" verwijzing-id="2550255" bwb-id="BWBR0018040">Zaaizaad- en plantgoedwet 2005</extref>
+            </al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0018450" label-id="7147974" verwijzing-id="2550256" bwb-id="BWBR0018450">Zorgverzekeringswet</extref>: <extref doc="jci1.3:c:BWBR0018450&amp;artikel=122a" label-id="9769204" verwijzing-id="2583713" bwb-id="BWBR0018450">artikel 122a</extref></al>
+            <meta-data>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0005537&amp;artikel=4&amp;g=2026-11-10" onderdeel="artikel=4" korte-verwijzing="1.0:c:BWBR0005537&amp;artikel=4" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=4&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="artikel=4" korte-verwijzing="jci1.3:c:BWBR0005537&amp;artikel=4" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Bijlage2/Divisie2/Artikel5">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">5</nr>
+              <titel status="officieel">Beroep bij een gerechtshof</titel>
+            </kop>
+            <al>Tegen een besluit, genomen op grond van een in dit artikel genoemd voorschrift of anderszins in dit artikel omschreven, kan beroep worden ingesteld bij een gerechtshof.</al>
+            <al>
+              <extref doc="jci1.3:c:BWBR0017745" label-id="6696284" verwijzing-id="2550257" bwb-id="BWBR0017745">Wet financiering sociale verzekeringen</extref>: een uitspraak op bezwaar als bedoeld in de <extref doc="jci1.3:c:BWBR0017745&amp;artikel=95" label-id="6695864" verwijzing-id="2583714" bwb-id="BWBR0017745">artikelen 95</extref> en <extref doc="jci1.3:c:BWBR0017745&amp;artikel=97" label-id="6695884" verwijzing-id="2583715" bwb-id="BWBR0017745">97</extref></al>
+            <meta-data>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0005537&amp;artikel=5&amp;g=2026-11-10" onderdeel="artikel=5" korte-verwijzing="1.0:c:BWBR0005537&amp;artikel=5" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;artikel=5&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="artikel=5" korte-verwijzing="jci1.3:c:BWBR0005537&amp;artikel=5" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <meta-data>
+            <jcis>
+              <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;hoofdstuk=2&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="hoofdstuk=2" korte-verwijzing="jci1.3:c:BWBR0005537&amp;hoofdstuk=2" />
+            </jcis>
+          </meta-data>
+        </divisie>
+        <meta-data>
+          <brondata>
+            <oorspronkelijk>
+              <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2026-330">
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienr>330</publicatienr>
+                <uitgiftedatum isodatum="2026-10-21">21-10-2026</uitgiftedatum>
+                <ondertekeningsdatum isodatum="2026-09-30">30-09-2026</ondertekeningsdatum>
+                <dossierref dossier="36880">36880</dossierref>
+              </publicatie>
+            </oorspronkelijk>
+            <inwerkingtreding>
+              <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2026-374">
+                <publicatiejaar>2026</publicatiejaar>
+                <publicatienr>374</publicatienr>
+                <uitgiftedatum isodatum="2026-11-09">09-11-2026</uitgiftedatum>
+                <ondertekeningsdatum isodatum="2026-10-26">26-10-2026</ondertekeningsdatum>
+              </publicatie>
+              <inwerkingtreding.datum isodatum="2026-11-10">10-11-2026</inwerkingtreding.datum>
+              <terugwerkend.datum datum-scope="tot-en-met" isodatum="2026-05-21">21-05-2026</terugwerkend.datum>
+            </inwerkingtreding>
+            <opmerkingen-inhoud>
+              <al>Artikel V van Stb. 2026/330 bevat overgangsrecht m.b.t. deze wijziging.</al>
+            </opmerkingen-inhoud>
+          </brondata>
+          <jcis>
+            <jci versie="1.0" verwijzing="1.0:c:BWBR0005537&amp;bijlage=2&amp;g=2026-11-10" onderdeel="bijlage=2" korte-verwijzing="1.0:c:BWBR0005537&amp;bijlage=2" />
+            <jci versie="1.3" verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2&amp;z=2026-11-10&amp;g=2026-11-10" onderdeel="bijlage=2" korte-verwijzing="jci1.3:c:BWBR0005537&amp;bijlage=2" />
+          </jcis>
+        </meta-data>
+      </bijlage>
+      </wet-besluit>
+    </wetgeving>
+</toestand>

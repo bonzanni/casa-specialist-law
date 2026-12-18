@@ -46,3 +46,13 @@ def test_every_sampled_real_text_parses_whole():
             assert "10 ≤ p < 20 | 0,11%" in unit(p, stam_id="16785573").text        # the bracket a percentage falls in
         if bwb_id == "BWBV0004033":
             assert "versterkingsfactor groter is dan 10^{5} en" in unit(p, stam_id="10003837483").text      # a threshold of 100,000, not 105
+
+REFUSED = os.environ.get("CASA_LAW_REFUSED")
+@pytest.mark.skipif(not REFUSED or not Path(REFUSED).is_dir(), reason="set CASA_LAW_REFUSED to the first trial's refused texts")
+def test_every_text_refused_in_the_first_trial_parses():
+    files = sorted(Path(REFUSED).glob("*.xml"))
+    assert len(files) == 13
+    for f in files:
+        bwb_id, label = f.stem.split("_", 1)
+        p = x.parse_toestand(f.read_bytes(), bwb_id=bwb_id, version_date=label[:10], label=label)
+        assert p.units, f.name
