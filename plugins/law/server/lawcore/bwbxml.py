@@ -228,6 +228,16 @@ def _heading(e, owner):
     return label, number, heading
 
 
+def _bare_heading(kop):
+    def inline(e):
+        return all(child.tag in THROUGH | {"sup", "inf"}
+                   and not (child.tail or "").strip() and inline(child) for child in e)
+
+    return (not (kop.text or "").strip()
+            and all(child.tag in ("label", "nr", "titel", "subtitel")
+                    and not (child.tail or "").strip() and inline(child) for child in kop))
+
+
 def _classify(law):
     """Map each identified subtree to the first units reached on each branch."""
     nested = {}
@@ -260,6 +270,8 @@ def _classify(law):
         below = []
         for child in e:
             own |= bool((child.tail or "").strip())
+            if child.tag == "kop" and not identified and not _bare_heading(child):
+                own = True
             content, units = visit(child, ancestor, child.tag == "kop")
             own |= content
             if (identified and e is not law and units and not child.get("stam-id")

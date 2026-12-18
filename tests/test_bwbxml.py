@@ -353,6 +353,21 @@ def test_only_the_heading_may_stand_outside_the_circulars_provisions():
     with pytest.raises(x.ParseError, match="text outside any provision"):
         x.parse_toestand(altered)
 
+@pytest.mark.parametrize("extra", [
+    b'<noot><noot.nr>1</noot.nr><al>Voorbehoud.</al></noot>',
+    b'<table><tgroup cols="1"><tbody><row><entry>Voorbehoud.</entry></row></tbody></tgroup></table>',
+    b'Losse tekst.',
+    b'<al>Losse tekst.</al>',
+    b'<titel><noot><al>Voorbehoud.</al></noot></titel>',
+])
+def test_non_bare_heading_outside_a_provision_is_refused(extra):
+    data = (FIX / "circular_excerpt.xml").read_bytes()
+    altered = data.replace(b'<kop><titel>Inleiding</titel></kop>',
+                           b'<kop><titel>Inleiding</titel>' + extra + b'</kop>', 1)
+    assert altered != data
+    with pytest.raises(x.ParseError, match="text outside any provision"):
+        x.parse_toestand(altered)
+
 def test_text_outside_any_provision_is_refused():
     doc = (b'<toestand bwb-id="BWBR0000001" inwerkingtreding="2020-01-01"><wetgeving><regeling><regeling-tekst>'
            b'<tekst><al>los</al></tekst></regeling-tekst></regeling></wetgeving></toestand>')
