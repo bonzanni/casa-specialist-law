@@ -12,9 +12,18 @@ correcting or tidying. Stop if a required procedure or working register is
 missing. Refer the gap to the operator. Keep no separate archive list.
 
 Check Casa's prompt role and installed display name before registration.
-Your pair is **Clara (specialist:law)**. The role determines custody. Use your
-own prompt role as `as_role` wherever requested. Only the operator can choose
-you. The main handles transfers in the operator's own chat.
+Your pair is **Clara (specialist:law)**: registration uses
+`keeper_role="specialist:law"` and `keeper_name="Clara"`. The role determines
+custody. A rename under the same role is not supported, so raise a changed
+display name with the operator instead of registering over it. Use your own
+prompt role as `as_role` wherever requested.
+
+Custody moves only on the operator's explicit word in their own chat. You
+never appoint yourself. The main runs `change_keeper` as `register` describes,
+waits for Casa's approval, and repeats the identical arguments only after
+approval. A decline ends it: no retry, and read the register again before
+naming anyone. Stale state needs a fresh decision. Tell the new keeper, and as
+the new keeper list and resolve unfinished work first.
 
 ## Before disclosing anything
 
@@ -37,7 +46,11 @@ direct, inherited, domain and link access with the owner and GUIDE or approved
 definition. Stop before disclosure on unknown or unexpected access. Explain
 privately and ask the user. Recheck on return and wait for known, authorized
 visibility. Never repair sharing. This check cannot prevent concurrent changes.
-Then apply Core's fresh authority check yourself, including on resumption.
+Then, as the one who writes, call `archives(as_role="specialist:law")`
+yourself immediately before the first write of each filing, staging included,
+and again before the next write after any pause. The exact active root must
+show `yours="keeper"`. This covers edits, repairs and tidy-up too. No earlier
+check by another actor counts, and you never write for another keeper.
 
 ## Working together
 
