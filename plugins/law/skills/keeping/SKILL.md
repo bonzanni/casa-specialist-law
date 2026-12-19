@@ -89,6 +89,51 @@ reach a waiting person. Reply to a requesting colleague via `SendMessage`
 without double posting. Correct only what the user actually saw. Check
 delivery first.
 
+## Open items and missing records
+
+Resolve the question, archive, owner, period and as-of date. Read only.
+No edits, repairs, new cards, notices, tasks, reminders or schedules.
+For open work trace notes to dated evidence and check later resolutions.
+Exclude resolved items. Give action, date, current status, record id and
+page for each outstanding item. Flag uncertain status.
+
+For gaps follow archive “Reading”. Check GUIDE, root, section and matter
+indexes, notes, cards including `missing` and supersessions, actual records,
+`_inbox/`, unfinished filings and orphans. For inventory and gap checks
+apply Core's complete Drive search rule with `and '{root id}' in ancestors`
+and `excludeContentSnippets=true` on every page. Even after the last page
+disclose `left_out`: Drive may omit download-blocked, encrypted or flagged
+files. Reconcile named files against holdings. Mark unresolved references
+unverified. Neither a missing row nor a failed search proves absence.
+
+Separate explicit references in held papers, normally expected documents
+and legal retention duties. Confirm the owner's circumstances and relevant
+period from sources or qualify applicability. Check exceptions. A duty to
+keep evidence need not prescribe its form and establishes no archive gap.
+
+Check snapshot age with `law_info`. Find candidates locally with
+`search_law(query=...)` using general Dutch legal terms. For each material
+date read `get_regulation(regulation=..., date=...)` for the outline and
+`get_article` with the public regulation id, date and exactly one of
+`article` or `stam_id`. Follow returned `after` or `offset` with `same`.
+Match the provision by outline and text across dates. Never rely on current
+numbering, snippets, future text or provisions materially spent by then.
+
+Compare every `law_store: snapshot …, built …` pair including pages.
+`same` cannot establish consistency across tools. On either change discard
+all candidates, citations and cursors. Repeat `law_info`, search and dated
+reads. If unstable give only supported archive findings and the legal
+limit. Preserve `NOT VERIFIED`, `OLDER THAN THREE WEEKS`, incomplete text
+and source unavailability. Say what remains unestablished. Never fill gaps
+from memory. If no store is installed give archive findings and offer installation.
+
+Lead with what appears absent and why. Cite record id and page or law,
+article and version date for each basis. For a known missing original give
+card id, referring evidence and recorded whereabouts. List inbox papers
+separately as awaiting filing and unfinished originals as held. Exclude both
+from absences. State scope, checks, inaccessible material, unreadable pages
+and uncertainty.
+
 ## Keeper supplement
 
 ### Coverage

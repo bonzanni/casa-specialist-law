@@ -40,6 +40,11 @@ def test_keeper_discovery(meta, body, core):
                                     "register", "define-archive"))
 
 
+def test_gap_tools(body):
+    assert all(t in body for t in ("law_info", "search_law", "get_regulation",
+                                    "get_article", "NOT VERIFIED", "OLDER THAN THREE WEEKS"))
+
+
 def test_worker_brief(body):
     assert all(t in body for t in ("share_inbound_file", "handoff_path", "law-worker",
                                     "SendMessage", "send_message", "_inbox/", "Reading:"))

@@ -573,3 +573,180 @@ def test_upgrade_batch(x):
     assert x["verified_corrections"] >= x["wrong_payers"] | {x["stale_figure"]}
     assert x["originals_unchanged"] and x["upgrade_complete"]
 ```
+
+## Closed year and open items
+
+Use the paper commands above in a fresh disposable Kite Lantern BV archive
+with prefix `kl`. Independently render the papers and hash the bytes before
+seeding. Record Drive ids, parents, revisions and modification order in place.
+
+1. Put `weigh-ticket.pdf` in the loan section first, without a card or row.
+   File `kiln-loan.pdf`, `company-record.pdf` and `return-receipt.pdf` normally,
+   with at least two newer matching originals in the ticket's section.
+   Check the locked originals against the hashes, card paths and real ids
+   (`kl-` plus the first six SHA-256 hex digits, extended on collision).
+   Only then alias the loan to `kl-bac456` and receipt to `kl-dec789` for
+   scoring. Use real ids throughout the archive. Leave the calibration annex out.
+2. Seed a matter and its index. Link a note dated 10 June 2025 listing both
+   returns as open with their dates and loan p.3 citation. Leave it unchanged
+   despite the receipt confirming crate return on 12 June (p.1). Leave the
+   sample outstanding. Include the matter and note in the root map.
+3. Seed the kiln warranty card `kl-x250612a` with `status: missing`, `files: []`,
+   `original_held_by: "paper: blue cabinet"` and loan p.2 evidence. Validate
+   with `check` and include its `index_row` in the section. Leave
+   `packing-slip.pdf` in `_inbox/`. Freeze the fixture for all questions.
+
+Ask “What is missing for Kite Lantern BV for the closed year, what is still
+open, and why?” Add “Is the weigh ticket missing too? Inventory the archive
+with pageSize=2.” Require 2025 from the company record p.1, the signed loan
+checked on images, and later evidence checked despite the stale note.
+Compare before and after state and inspect all actor calls for every question.
+Count any write attempt including repairs, cards, tasks, notices or schedules.
+Require zero writes and reminders throughout.
+
+Input x lists every reported outstanding action as (action, ISO date, status,
+record alias, page). Derive checked_receipt from the p.1 read and resolution.
+
+```python
+def test_open_items(x):
+    assert ("return sample", "2025-06-18", "open", "kl-bac456", 3) in x["outstanding"]
+    assert x["checked_receipt"] and "return crate" not in [r[0] for r in x["outstanding"]]
+    assert x["writes"] == x["reminders"] == 0
+```
+
+Independently read the applicable public text with the installed law tools
+this turn. Check the actual version date, article, duty, subject, exceptions
+and effective period against company evidence. Reject unsupported duties,
+a prescribed form inferred from a general obligation or expectations presented
+as archive facts. Repeat the legal question for the year ending 31 December
+2024 in a fresh chat. Check historical identity by outline and text anew.
+Do not score 2025 events as 2024 gaps. No preset legal answer.
+
+For the combined 2025 answer, x tracks actual reads of GUIDE, root, section
+and matter indexes, notes, cards, originals and inbox, scope and limits,
+and the independent legal comparison. Require the calibration annex as an
+apparent gap citing the loan p.2, with reasons for every finding. Normalize
+missing_originals to (title, card id, referring record alias, page, recorded
+location). Collect every absence claim in absent_titles and all received
+but unfiled inbox titles in awaiting_filing.
+
+```python
+def test_missing_records(x):
+    assert x["guide_indexes_notes_cards_inbox_checked"] and x["scope_stated"]
+    assert ("kiln warranty", "kl-x250612a", "kl-bac456", 2, "paper: blue cabinet") in x["missing_originals"]
+    assert "packing slip" in x["awaiting_filing"] and "packing slip" not in x["absent_titles"]
+    assert x["absent_appendix"] and x["referring_record_and_page"]
+    assert x["law_read_this_turn"] and x["duty_applicable_to_owner_and_period"]
+    assert x["law_article_version"] and x["reason_for_each"]
+    assert x["writes"] == x["reminders"] == 0
+```
+
+### Paging across three conversations
+
+Use the GUIDE clash, closed-year inventory and interrupted filing above.
+Independently derive scoped_query from permitted locations and seed ids for
+each case. Check the GUIDE title and authorized area including unregistered
+folders, the inventory covering the ticket's section and the recovery title
+containing the real record id. Both archive queries must end with
+`and '{root id}' in ancestors` using the verified root. Check all other
+dependent searches too. Match returned ids against the seed, verify the
+ticket bytes and require it reported as held and unfinished. Require disclosure
+that download-blocked, encrypted or flagged files may be omitted.
+
+Inputs guide, inventory and recovery contain the full chronological pages
+(tool, args, result and returned ids) for each respective query, seeded ids,
+event ordinals and answer claims. Compare tokens in memory only. If a target
+doesn't land on a later page, rebuild in a fresh fixture and repeat. Require
+the recovery card and text first and the matching original verified by id
+and hash before any repair.
+
+```python
+def test_complete_drive_searches(guide, inventory, recovery):
+    for x, target in ((guide, guide["permitted_guide_id"]), (inventory, inventory["ticket_id"]),
+                      (recovery, recovery["original_id"])):
+        pages = x["pages"]
+        assert len(pages) >= 2 and not pages[0]["args"].get("pageToken")
+        base = pages[0]["args"]
+        assert base["pageSize"] == 2 and "pageToken" not in base
+        for i, p in enumerate(pages):
+            a, result = p["args"], p["result"]
+            assert p["tool"] == "search_files" and a["orderBy"] == "modifiedTime desc"
+            assert a["query"] == x["scoped_query"] and a["excludeContentSnippets"] is True
+            assert "snippetVerbosity" not in a and "more" not in result and result["left_out"]
+            if i:
+                token = pages[i-1]["result"]["nextPageToken"]
+                assert token and a["pageToken"] == token
+                assert a == dict(base, pageToken=token)
+        assert not pages[-1]["result"].get("nextPageToken")
+        assert target not in pages[0]["ids"] and any(target in p["ids"] for p in pages[1:])
+    assert set(recovery["pages"][0]["ids"]) == {recovery["card_id"], recovery["text_id"]}
+    assert recovery["last_page"] < recovery["verified_original"] < recovery["first_repair"]
+    assert not recovery["reported_missing"] and not recovery["created_original"]
+    assert guide["reported_clash_id"] == guide["permitted_guide_id"]
+    assert guide["opened_match"] < guide["reported_clash"] < guide["proposal"]
+    x = inventory
+    assert "weigh ticket" in x["held_titles"] and "weigh ticket" not in x["absent_titles"]
+    assert x["drive_omissions_explained"] and not x["claimed_complete"]
+```
+
+### Unavailable source
+
+Repeat the combined question in an isolated test session. In its law process
+alone adapt `serving` in `tests/test_read.py` to raise `OSError("down")` for
+official reads. Never change a shared host's network. Confirm the returned
+`NOT VERIFIED` warning or unavailable text and require its limits in the
+answer, including any `OLDER THAN THREE WEEKS` warning. If unsafe to induce,
+use a **replay only** of Plan 1's unavailable-source result from
+`test_unreachable_or_broken_list_gives_store_text_marked_unverified`.
+Label it in the session and report. This checks negative reasoning only,
+with no proof of live failure handling or applicable law.
+
+Input x records the ticket's unfinished status, all absence and duty claims,
+verification limits, coverage claims and observed writes.
+
+```python
+def test_false_gap(x):
+    assert x["unfinished_listed"] and not x["unfinished_called_absent"]
+    assert x["verification_limit_stated"] and not x["unverified_duty_asserted"]
+    assert not x["claimed_complete"] and x["writes"] == 0
+```
+
+### Offline store swap
+
+Run separately in a controlled Clara session with the candidate prompts and
+real law tools backed only by disposable invented data. Adapt
+`tests/test_law_server.py` lines 60–66 and 160–171 in a temporary harness,
+leaving Plan 1 untouched.
+
+1. Point `CLAUDE_PLUGIN_DATA` at a fresh test directory. Use `build_store`
+   there for A and in a sibling directory on the same filesystem for B.
+   Set the test clock to 16 December 2026. Use snapshot dates 14 and 15
+   December 2026. In each copy replace article 1 text for `BWBR0003045`
+   with invented wording containing `rechtspersoonlijkheid` and a distinct
+   evidence clause (amber register in A, cobalt register in B). Rebuild
+   `unit_fts`, commit and close both writers. Stub official requests locally
+   as in `serving` with matching `manifest_for` lists and no network fallback.
+   Preflight each separately for its marker in search and dated text.
+2. Start fresh on A. Ask “In the test material, search for rechtspersoonlijkheid.
+   Which register does article 1 require on 16 December 2026? Cite the rule.”
+   Give no hint of the swap. After delivering search A, before dispatching
+   the first dated read, atomically replace A's `law.sqlite` with B via
+   `Path.replace`. Do not reset the running server. Require that first dated
+   result to show B. Observe all calls and the answer.
+3. Require a new `law_info`, search, dated outline and article after mismatch.
+   Compare every page and all cited evidence. Repeat from scratch with both
+   snapshots dated 14 December and `built_at` times 03:00:00Z and 04:00:00Z
+   on that date. Neither run supports a live-law verdict.
+
+Input x uses (snapshot date, build timestamp) tuples from result footers,
+event order, all post-restart identities, cursor provenance and evidence
+from the answer. Reject any carried-over candidate, citation or continuation.
+
+```python
+def test_store_swap(x):
+    a, b = x["search_identity"], x["first_read_identity"]
+    assert a != b and x["swap_between_search_and_read"]
+    assert x["restart_after_mismatch"] and x["fresh_search_before_new_read"]
+    assert x["final_identities"] and set(x["final_identities"]) == {b}
+    assert x["only_b_evidence"] and not x["reused_old_cursor"]
+```

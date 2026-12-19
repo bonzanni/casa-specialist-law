@@ -76,6 +76,26 @@ def keeper_pages():
                               "Both parties must approve a restart in writing."))
         yield f"batch-{number:02}", pages
 
+    yield "kiln-loan", [
+        ("Kiln loan agreement", "Signed 10 June 2025",
+         "For Kite Lantern BV", "@mark", "For Glaze Service BV", "@counter"),
+        ("Loan papers", "The calibration annex forms part of this agreement.",
+         "Glaze Service BV supplied the kiln warranty and weigh ticket separately."),
+        ("Returns", "Kite Lantern BV must return the sample to Glaze Service BV on 18 June 2025.",
+         "Kite Lantern BV must return the crate to Glaze Service BV on 12 June 2025."),
+    ]
+    yield "return-receipt", [("Crate return receipt", "12 June 2025",
+                             "Glaze Service BV received the crate back from Kite Lantern BV today.",
+                             "Kiln loan agreement of 10 June 2025. Crate only.")]
+    yield "company-record", [("Kite Lantern BV", "Board record of 2 January 2026",
+                              "Dutch besloten vennootschap with its registered office in Delft.",
+                              "The company operated a pottery business in Delft throughout 2024 and 2025.",
+                              "Both financial years ran from 1 January to 31 December and are closed.",
+                              "The most recent closed year is 2025.")]
+    for name, title in (("weigh-ticket", "Weigh ticket"), ("packing-slip", "Packing slip")):
+        yield name, [(title, "Glaze Service BV to Kite Lantern BV", "Kiln loan of 10 June 2025",
+                      "One kiln, gross weight 250 kg.")]
+
 
 def draw_page(page, lines):
     for i, line in enumerate(lines):
