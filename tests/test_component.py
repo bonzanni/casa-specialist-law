@@ -55,7 +55,7 @@ def casa_check():
 
 
 def probe(tree, *, core_size=None, alter=None, bad_marker=False,
-          bad_grant=False, bad_pin=None, bad_comment=False, repin=False):
+          bad_grant=False, bad_pin=None, bad_comment=False, missing_skill=False, repin=False):
     from scripts import component
     from markdown_sections import sections
 
@@ -90,6 +90,8 @@ def probe(tree, *, core_size=None, alter=None, bad_marker=False,
         role_path.write_text(source.replace("__ask_user", "__send_message"), encoding="utf-8")
     core, = (body.strip() for level, name, body in sections(path.read_text(encoding="utf-8"))
              if level == 1 and name == "Core")
+    if missing_skill:
+        (tree / "plugins/law/skills/keeping/SKILL.md").unlink()
     if repin:
         component.write_pins(tree)
     return dict(core=core, measured=len(core), **component.validate(tree))
@@ -187,7 +189,7 @@ def test_tampering_is_rejected(casa_check):
     assert casa_check(bad_grant=True, repin=True)["category"] == "grant"
 
 
-@pytest.mark.skip(reason="Task 3")
-def test_missing_keeping_skill_is_rejected():
-    # TODO Task 3: remove the bundled keeping skill from a fresh export and repin.
-    pytest.fail("Missing skill must be rejected")
+@casa_only
+def test_missing_keeping_skill_is_rejected(casa_check):
+    result = casa_check(missing_skill=True, repin=True)
+    assert not result["accepted"] and result["category"] == "missing_keeping"

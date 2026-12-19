@@ -28,7 +28,9 @@ GENERATED = ("persona/manifest.json", "manifest.json")
 COMPONENT = ("role/role.yaml", "role/doctrine.md", "config-schema.json")
 PACK = ("persona.md", "persona.yaml")
 PLUGIN = "plugins/law"
+KEEPING = "skills/keeping/SKILL.md"
 PLUGIN_FILES = (
+    KEEPING,
     ".claude-plugin/plugin.json", ".mcp.json", "__init__.py",
     "server/__init__.py", "server/install.py", "server/law_server.py",
     "server/read.py", "server/store.py", "server/lawcore/__init__.py",
@@ -132,6 +134,8 @@ def projections(component, persona):
 def validate(tree):
     """Run Casa's local admission gates on a disposable export, never an install."""
     try:
+        if not (tree / PLUGIN / KEEPING).is_file():
+            return dict(accepted=False, category="missing_keeping", detail=KEEPING)
         persona = load_persona_pack(tree / "persona/pack", tree / "persona/manifest.json")
         component = load_specialist_component(tree, tree / "manifest.json")
         if component.slug != "law":
