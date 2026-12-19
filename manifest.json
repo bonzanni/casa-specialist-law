@@ -1,0 +1,26 @@
+{
+  "api_version": "casa.specialist-component/v1",
+  "component_id": "casa/law",
+  "version": "0.1.0",
+  "default_persona": {
+    "ref": "casa/clara@0.1.0",
+    "checksum": "sha256:b1c2978449c2c2af070fe5f4c7a427b17494b66e05b6776ddf2f6af26b82ae3e"
+  },
+  "dependencies": [
+    {
+      "kind": "persona",
+      "identifier": "casa/clara@0.1.0",
+      "digest": "sha256:b1c2978449c2c2af070fe5f4c7a427b17494b66e05b6776ddf2f6af26b82ae3e"
+    },
+    {
+      "kind": "plugin/implementation",
+      "identifier": "law",
+      "digest": "sha256:38e0e7048463e1fd3406bdf82c2fb7fbeb6b0d408f690f4e5af8ff42e55c507d",
+      "source": {
+        "type": "bundled",
+        "path": "plugins/law"
+      }
+    }
+  ],
+  "checksum": "sha256:27a4d9c8b52c59c75df0cec3f27b00e30937010c7ed5eadbd6d737d1dc63ebad"
+}

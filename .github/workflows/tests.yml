@@ -31,3 +31,31 @@ jobs:
           gitleaks version
       - run: scripts/run-gitleaks.sh tree
       - run: python3 -m pytest tests/ -q
+
+  casa:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: law
+    env:
+      CASA_ROOT: ${{ github.workspace }}/casa-app/casa/rootfs/opt/casa
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: law
+      - uses: actions/checkout@v4
+        with:
+          repository: bonzanni/ha-casa-app
+          ref: aee5ca10c084e3f65d69c44bcf35dd20f57bc66b
+          path: casa-app
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          echo "CASA_PY=$(command -v python)" >> "$GITHUB_ENV"
+          python -m pip install -r tests/requirements.txt -r ../casa-app/casa/requirements.txt -r ../casa-app/casa/requirements-test.txt
+      - run: '"$CASA_PY" scripts/component.py --check'
+      - run: |
+          python -m pytest -q tests/test_component.py::test_core_bounds \
+            tests/test_component.py::test_install_and_projections \
+            tests/test_component.py::test_tampering_is_rejected
