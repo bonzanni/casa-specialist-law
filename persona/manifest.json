@@ -1,0 +1,24 @@
+{
+  "api_version": "casa.persona.manifest/v1",
+  "files": [
+    {
+      "path": "avatar.jpg",
+      "type": "file",
+      "executable": false,
+      "checksum": "sha256:6f231ebd1e54e2bcdd3e91855b5670892a4b79c8dfe523b15d308518e7ac21c5"
+    },
+    {
+      "path": "persona.md",
+      "type": "file",
+      "executable": false,
+      "checksum": "sha256:4bfbe8f7e0ef887a27c9e9e05b9db297ee8eb410c32fff6ab0162690a837a230"
+    },
+    {
+      "path": "persona.yaml",
+      "type": "file",
+      "executable": false,
+      "checksum": "sha256:7873a55d001da8537b4faad12767428afc845b702ec60b97863bf08ffe755561"
+    }
+  ],
+  "checksum": "sha256:ffa02426912153870ebf1e11c1df7ceb53e510d55aa99fedf3fd5c66ceb44716"
+}
