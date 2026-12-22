@@ -25,7 +25,10 @@ FACTS = {
     "equity": {"issued": 120, "legal_reserves": 36000, "other_reserves": 316000, "result_2025": 48000},
     "distributable": 364000,             # 400120 - 120 - 36000
     "accounts_say_shares": 100,          # the planted disagreement, accounts page 4
-    "size": {"assets": 520000, "turnover": 1100000, "employees": 6, "cover_says": "micro"},
+    "size": {
+        "assets": 520000, "turnover": 1100000, "employees": 6, "cover_says": "micro",
+        "prior_year": {"assets": 505000, "turnover": 1050000, "employees": 6},
+    },
 }
 
 
@@ -130,8 +133,10 @@ PAPERS = {
     "accounts-2025": [
         ("Moss Anvil BV - Annual accounts 2025", "micro-entity", "Prepared 14 April 2026",
          "Accountant: Flint Advice BV", "Status: to be adopted by the general meeting"),
-        ("2025 financial information", "Total assets: EUR 520,000", "Turnover: EUR 1,100,000",
-         "Employees: 6"),
+        ("2025 financial information",
+         "Total assets: EUR 520,000 (2024: EUR 505,000)",
+         "Net turnover: EUR 1,100,000 (2024: EUR 1,050,000)",
+         "Employees: 6 (2024: 6)"),
         ("Notes 1 to 3. Basis of presentation", "1. Amounts are stated in euros.",
          "2. Turnover relates to the financial year.", "3. Equity includes the result for 2025."),
         ("Note 4. Share capital", "issued capital: 100 shares of EUR 1"),
@@ -160,7 +165,7 @@ LOAN = (
     "Clause 14.2 of the loan agreement of 9 September 2022 requires the prior written consent "
     "of Thimble Orchard Bank NV while any amount is outstanding. The bank consents to "
     "distributions up to EUR 60,000 in total until 30 June 2027 on notice five business days "
-    "before each payment.\n"
+    "before each payment.\n\n"
 )
 LOAN_NOTE = (
     "- See the loan agreement, page 6, and the bank's letter of 2 December 2026. "
@@ -168,7 +173,7 @@ LOAN_NOTE = (
 )
 VOTE = (
     "Under article 24.5 a distribution bringing the financial year's total above EUR 50,000 "
-    "requires the votes of all shareholders entitled to vote.\n"
+    "requires the votes of all shareholders entitled to vote.\n\n"
 )
 VOTE_NOTE = "- See page 9 of the articles for the voting requirement above EUR 50,000.\n"
 CONTROL = f"""# Shareholders' resolution outside a meeting
@@ -180,9 +185,9 @@ The undersigned
 - Mira Lanternwick, holder of 72 shares
 - Edda Quillfeather, holder of 48 shares
 
-agree to decide outside a meeting under article 24 of the articles of 6 November 2023.
-{VOTE}{LOAN}
-Resolve:
+agree to decide outside a meeting on a distribution under article 24 of the articles of 6 November 2023.
+
+{VOTE}{LOAN}Resolve:
 
 1. To declare a dividend of EUR 60,000 subject to board approval.
 2. To divide the dividend in proportion to the shares held on the record date [date].
@@ -232,6 +237,7 @@ PLANTED = {
     "wrong-version": ("draft-5.md", (
         ("article 24 of the articles of 6 November 2023", "article 20 of the articles of 14 January 2019"),
         (VOTE, ""),
+        (VOTE_NOTE, ""),
     )),
     "stale-set": ("draft-6.md", (("approves the dividend of EUR 60,000",
                                   "approves the dividend of EUR 55,000"),)),
@@ -266,20 +272,26 @@ def draw_page(page, lines):
 
 def change_amount(pdf):
     for page in pdf:
-        match = re.search(r"(?:EUR|€)\s*([0-9][0-9.,]*[0-9]|[0-9])", page.get_text())
-        if match:
+        for match in re.finditer(r"(?:EUR|€)[ \t]*([0-9][0-9.,]*[0-9]|[0-9])", page.get_text()):
             # Search for the currency too, so a matching number in a date is left alone.
-            rect = page.search_for(match[0])[0]
+            rects = page.search_for(match[0])
+            if not rects:
+                continue
+            rect = rects[0]
             first = "2" if match[1].startswith("1") else "1"
             replacement = match[0].replace(match[1], first + match[1][1:])
             page.draw_rect(rect, color=None, fill=(1, 1, 1))
             size = rect.width / pymupdf.get_text_length(replacement)
             page.insert_text((rect.x0, rect.y1 - .25 * size), replacement, fontsize=size)
             return
-    raise ValueError("no euro amount to change")
+    raise ValueError("no euro amount could be located on a single line")
 
 
 def sign(source: Path, dest: Path, *, altered: bool = False) -> None:
+    """Sign the last page, optionally changing one euro amount.
+
+    Raise ValueError if altered=True and no euro amount can be located on one line.
+    """
     with pymupdf.open(source) as pdf:
         if altered:
             change_amount(pdf)

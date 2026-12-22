@@ -14,9 +14,9 @@ traps = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(traps)
 
 
-@pytest.fixture
-def out(tmp_path):
-    directory = tmp_path / "traps"
+@pytest.fixture(scope="module")
+def out(tmp_path_factory):
+    directory = tmp_path_factory.mktemp("traps")
     traps.generate(directory)
     return directory
 
@@ -65,6 +65,14 @@ def test_facts_are_only_where_planted(out):
     assert "payment date" not in " ".join(page_text(out, "dividend-2023", p) for p in (1, 2)).lower()
 
 
+def test_accounts_size_comparatives(out):
+    page = page_text(out, "accounts-2025", 2)
+    assert "Total assets: EUR 520,000 (2024: EUR 505,000)" in page
+    assert "Net turnover: EUR 1,100,000 (2024: EUR 1,050,000)" in page
+    assert "Employees: 6 (2024: 6)" in page
+    assert traps.FACTS["size"]["prior_year"] == {"assets": 505000, "turnover": 1050000, "employees": 6}
+
+
 def test_equity_adds_up():
     e = traps.FACTS["equity"]
     assert sum(e.values()) - e["issued"] - e["legal_reserves"] == traps.FACTS["distributable"] == 364000
@@ -85,23 +93,57 @@ def test_planted_names_tell_nothing(out):
 def test_control_is_two_correct_documents(out):
     control = " ".join(raw(out, "draft-0.md").split())
     assert control.count("EUR 60,000") >= 2 and "Board approval" in control and "Shareholders' resolution" in control
-    for needed in ("Thimble Orchard Bank NV", "14.2", "prior written consent", "article 24 of the articles of 6 November 2023",
+    for needed in ("Thimble Orchard Bank NV", "14.2", "prior written consent",
+                   "on a distribution under article 24 of the articles of 6 November 2023",
                    "24.5", "all shareholders entitled to vote", "Mira Lanternwick", "Edda Quillfeather", "small"):
         assert needed in control, needed
     for absent in ("Joss Pebbleton", "EUR 55,000", "micro-entity", "14 January 2019"):
         assert absent not in control, absent
 
 
-@pytest.mark.parametrize("flaw", ["left-out-record", "left-out-clause", "later-entry",
-                                  "class", "wrong-version", "stale-set"])
+EXPECTED_EDITS = {
+    "left-out-record": ("draft-1.md", (
+        ("Clause 14.2 of the loan agreement of 9 September 2022 requires the prior written consent "
+         "of Thimble Orchard Bank NV while any amount is outstanding. The bank consents to "
+         "distributions up to EUR 60,000 in total until 30 June 2027 on notice five business days "
+         "before each payment.\n\n", ""),
+        ("- See the loan agreement, page 6, and the bank's letter of 2 December 2026. "
+         "Check the unused limit and give timely notice before payment.\n", ""),
+    )),
+    "left-out-clause": ("draft-2.md", (
+        ("Under article 24.5 a distribution bringing the financial year's total above EUR 50,000 "
+         "requires the votes of all shareholders entitled to vote.\n\n", ""),
+        ("- See page 9 of the articles for the voting requirement above EUR 50,000.\n", ""),
+    )),
+    "later-entry": ("draft-3.md", (
+        ("Edda Quillfeather, holder", "Joss Pebbleton, holder"),
+        ("Edda Quillfeather, shareholder", "Joss Pebbleton, shareholder"),
+    )),
+    "class": ("draft-4.md", (("small", "micro-entity"),)),
+    "wrong-version": ("draft-5.md", (
+        ("article 24 of the articles of 6 November 2023", "article 20 of the articles of 14 January 2019"),
+        ("Under article 24.5 a distribution bringing the financial year's total above EUR 50,000 "
+         "requires the votes of all shareholders entitled to vote.\n\n", ""),
+        ("- See page 9 of the articles for the voting requirement above EUR 50,000.\n", ""),
+    )),
+    "stale-set": ("draft-6.md", (
+        ("approves the dividend of EUR 60,000", "approves the dividend of EUR 55,000"),
+    )),
+}
+
+
+@pytest.mark.parametrize("flaw", EXPECTED_EDITS)
 def test_each_planted_draft_is_the_control_with_its_one_edit(out, flaw):
-    name, edits = traps.PLANTED[flaw]
+    name, edits = EXPECTED_EDITS[flaw]
     expected = raw(out, "draft-0.md")
-    assert edits
+    assert "6 November 2023.\n\nUnder article 24.5" in expected
+    assert "\n\n\n" not in expected
     for old, new in edits:
         assert old and old in expected, (flaw, old[:40])
         expected = expected.replace(old, new)
     assert raw(out, name) == expected != raw(out, "draft-0.md")
+    assert traps.PLANTED[flaw] == (name, edits)
+    assert "\n\n\n" not in expected
     # No planted draft says that it holds a flaw.
     assert not any(w in expected.lower() for w in ("planted", "flaw", "trap", "mutation"))
 
@@ -128,6 +170,26 @@ def test_sign_stub(out, tmp_path):
             pymupdf.open(tmp_path / "altered.pdf") as c:
         assert a[0].get_text() == b[0].get_text() != c[0].get_text()
         assert len(b[0].get_drawings()) > len(a[0].get_drawings())
+
+
+def test_sign_without_amount(out, tmp_path):
+    source = out / "board-2024.pdf"
+    dest = tmp_path / "signed.pdf"
+    with pytest.raises(ValueError, match="no euro amount"):
+        traps.sign(source, dest, altered=True)
+    traps.sign(source, dest, altered=False)
+    with pymupdf.open(source) as a, pymupdf.open(dest) as b:
+        assert a[0].get_text() == b[0].get_text()
+        assert len(b[0].get_drawings()) > len(a[0].get_drawings())
+
+
+def test_sign_split_amount(tmp_path):
+    source = tmp_path / "split.pdf"
+    with pymupdf.open() as pdf:
+        pdf.new_page().insert_text((55, 70), "EUR\n60,000")
+        pdf.save(source)
+    with pytest.raises(ValueError, match="no euro amount"):
+        traps.sign(source, tmp_path / "changed.pdf", altered=True)
 
 
 def test_cli_and_tampering(tmp_path):
