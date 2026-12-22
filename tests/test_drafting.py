@@ -99,6 +99,10 @@ DRAFTING_ONLY = (
     "Make no folder for drafts before the user has said yes to where drafts live",
     "Write no document for what cannot be done as asked before the user has chosen an option",
     "A tracked change of your own that your summary or notes name holds no document back; a suggestion of the user's, or one whose origin you cannot establish, does",
+    # Design amendment 1: no source file. What now protects a signed document's draft and the user's posts in it.
+    "A paper handed over is not yet a paper filed, and nothing is binned on a handover",
+    "As the last thing before you bin its working draft, read that draft again: its text against the filed signed text, and its comments and suggestions",
+    "The copy for signing goes before its working draft; while a copy stays, its working draft stays",
 )
 ANSWERING_ONLY = (
     "Advice the user may act on gets the same second reader as a signed draft",

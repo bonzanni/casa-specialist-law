@@ -84,7 +84,7 @@ def test_worker_decisions(body):
 
 
 ADDITIONS = ("coverage", "reading", "unsigned", "anomalies", "preflight", "shared")
-GENERAL = ("deeds", "scope", "draft", "changes", "fuller", "short", "credentials", "notes", "doubts", "source")
+GENERAL = ("deeds", "scope", "draft", "changes", "fuller", "short", "credentials", "notes", "doubts")
 Check = namedtuple("Check", "required example")
 FLAGS = re.I | re.S
 
@@ -114,7 +114,12 @@ def checks():
                         "trash_file.*only that reading copy if unfiled",
                         "return misdirected papers to the sender.*ask the operator with a proposed destination.*never file elsewhere"), "affiliate.*lease.*return"),
         "draft": Check(("leave out without asking only credentials, drafts whose final is held here and exact duplicates here",
-                        "partly signed paper is no draft", "evidenced location.*final card"), "April.*tender.*revisions"),
+                        "partly signed paper is no draft", "evidenced location.*final card",
+                        # No source file is filed with a signed paper that was drafted here (design amendment 1).
+                        "signed paper that you or main drafted is filed like any other paper, with nothing beside it",
+                        "meets in `_inbox/` a signed paper that answers to a draft of yours tells main before it files it",
+                        "says was signed and has not handed over is recorded as `missing`, with where the original is"),
+                       "April.*tender.*revisions"),
         "changes": Check(("follow `corrections` for moves, renames, card corrections and joins without asking",
                           "without asking, bin only a verified byte duplicate of an original staying here",
                           "History on each affected card and one log line",
@@ -146,11 +151,6 @@ def checks():
         "notes": Check(("each timeline or other note.*record and page",
                         "gap only when a held paper refers to the absent one", "legal expectations separate"),
                        "kl-bac456.*6.*missing test schedule"),
-        "source": Check(("signed paper you drafted", r"export.*working draft.*`source`",
-                         r"`\{base\}\.docx`.*beside the original", r'text_status: "none"',
-                         "only when the signed text is the working draft's",
-                         "differs.*no `source`.*ask", r"signed.*not handed over.*`missing`.*where the original is"),
-                        r"dividend.*\.docx.*signed"),
         "doubts": Check(("unresolved readings.*choice and basis.*`Reading:`", "never ask to confirm a reading",
                          "leave doubtful items at source.*operator drops in `_inbox/` stay there",
                          "never bring .* to wait.*no holding folder or reminder",

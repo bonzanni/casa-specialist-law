@@ -180,21 +180,10 @@ good practice for that kind. Take the format from the first of these that
 applies:
 
 1. what the user asks for this time;
-2. the `source` file of the owner's latest record of the same kind: make the new
-   document from a copy of it, outside the archive, and rewrite its content, so
-   the look stays;
-3. the latest signed record of that kind, where it has no `source`: follow its
-   structure, order, numbering, wording, language and signature block;
-4. the standard layout for that kind under “Kinds of document”.
-
-A `source` is a file in the archive: download it and make the new document from
-that file in the drafts folder, and never edit or move the `source` itself.
-Measured on a Google Doc made from a Word `source` (`create_file` with
-`convertToGoogleType: true`): headings, numbering and notes are kept. Last
-year's notes come along and are last year's sources, so none of them stays:
-resolve each comment, delete each footnote, and write this year's. If your tool
-does not keep the look, follow the source's structure as you would a signed
-PDF's.
+2. the latest signed record of that kind: follow its structure, order,
+   numbering, wording, language and signature block, and its look as well as you
+   can;
+3. the standard layout for that kind under “Kinds of document”.
 
 A model gives the format and never a fact: every name, number, date and article
 in the new document is read again from the current records and the law.
@@ -225,8 +214,9 @@ where your tool makes comments, a footnote only where it does not. The first
 note in each document you make gives that document's own id: that is how the
 file is later shown to be yours (“Where drafts live and how they end”). When a
 passage changes, write its new note and resolve the old one. Your notes stay
-open as long as the document lives: an export keeps open comments and loses
-resolved threads, and the record's `source` must hold your notes.
+open as long as the document lives: the working draft keeps showing how each
+passage came about until the document is signed and filed, and the note with the
+file's id must stay readable.
 
 **The summary** is a few plain sentences in chat. It always says:
 
@@ -304,14 +294,16 @@ nor advice nor options, before step 6 is done.
 
 **After a correction of substance** both checks are made again: a corrected fact
 in one document can leave another wrong. The second reader compares the whole
-set again, the unchanged documents included, with its notes. A colleague gets
-again every passage and calculation that rests on their figures and that the
-correction touched, also when its result stayed the same, with its notes and no
-more. A tracked change alters nothing in the text until it is settled, so while
-changes are pending each is given the exact text as it will read with them
-accepted; if you cannot establish that text, stop and say so. Once the changes
-are settled, compare the accepted set with the checked text: where they differ
-in substance, both checks are made again before anything is released.
+set again, the unchanged documents included, with its notes. After any later
+change, of substance or not, a colleague gets again every passage and
+calculation that rests on their figures and that the change touched, also when
+its result stayed the same, with its notes and no more. A tracked change alters
+nothing in the text until it is settled, so while changes are pending each is
+given the exact text as it will read with them accepted. The drafter writes out
+that exact text for main. If you cannot establish that text, stop and say so.
+Once the changes are settled, compare the accepted set with the checked text:
+where they differ in substance, both checks are made again before anything is
+released.
 
 **A check holds until you next wait.** Step 6 is the last thing done before
 anything checked leaves your hands: before advice, options or a summary reach
@@ -407,9 +399,10 @@ tracked change and resolve every thread of the conversation; your own notes on
 the passages stay open. The user's word that a draft is accepted, or is to be
 made ready to sign, covers the user's suggestions and your own. The conversation
 is the user's comments, your questions and the replies. An answer of yours that
-the record should keep goes into a note of its own before its thread is
-resolved, because a resolved thread is lost in the export. Three things you do
-not sweep along, and name in chat instead:
+the notes should keep goes into a note of its own before its thread is resolved;
+and where the user replied in the thread of a note of yours, write that note
+again as a new one first, so the passage keeps its note. Three things you do not
+sweep along, and name in chat instead:
 
 - a suggestion of the user's that you said does not hold;
 - a comment of the user's you have not dealt with: answer it first, then resolve
@@ -483,10 +476,9 @@ hold, each on its own:
 - leave: the GUIDE's line is on record, or the user gave their word for these
   files;
 - a ground: the whole set unchanged for the GUIDE's number of days; or the
-  signed paper filed with a `source` that you read back and found to hold the
-  draft; or the user's word to drop these drafts;
-- nothing of the user's left open in the document, unless that `source` holds
-  it.
+  signed paper filed and its text the working draft's; or the user's word to
+  drop these drafts;
+- nothing of the user's left open in the document.
 
 Age alone bins nothing that was made ready and has not come back, or that waits
 on an answer or a check: such a document stays, and you ask. The user's word to
@@ -494,18 +486,31 @@ drop drafts is a word about those drafts by name: a word about something else,
 such as “ignore it” said of a record, bins nothing.
 
 A document with a comment of the user's you have not dealt with, or a pending
-suggestion, stays: say what is there and ask. Only where a filed `source` holds
-what is open may it go, and then you tell the user of the comment. A tracked
-change of your own that your summary or notes name holds no document back; a
-suggestion of the user's, or one whose origin you cannot establish, does. Your
-own open notes hold nothing back, and neither does a comment of the user's that
-you answered and resolved. Tell the user in one line what went. Binned files
-stay in the bin for 30 days, and only the user can restore them.
+suggestion, stays: say what is there and ask. A tracked change of your own that
+your summary or notes name holds no document back; a suggestion of the user's,
+or one whose origin you cannot establish, does. Your own open notes hold nothing
+back, and neither does a comment of the user's that you answered and resolved.
 
-One limit is accepted. A sentence the user typed straight into a draft looks
-like your own text. Such a draft counts as yours and goes after the GUIDE's
-number of days: the user was told how drafts end, and the one line names what
-went.
+For a signed document, “filed” means that the keeper's filing is complete and
+gave a record id: where you keep the archive, by `keeping`'s rules; where
+another keeper does, by that keeper's word with the record id. A paper handed
+over is not yet a paper filed, and nothing is binned on a handover. As the last
+thing before you bin its working draft, read that draft again: its text against
+the filed signed text, and its comments and suggestions. When you bin in a later
+run than the filing, first establish that the record still holds the paper you
+compared, by reading it or asking its keeper. A difference, a record that is
+gone or replaced, or a look you cannot make holds both files back, and you ask.
+The copy for signing goes before its working draft; while a copy stays, its
+working draft stays.
+
+Tell the user in one line what went. Binned files stay in the bin for 30 days,
+and only the user can restore them.
+
+Two limits are accepted. A sentence the user typed straight into a draft looks
+like your own text: such a draft counts as yours and goes after the GUIDE's
+number of days, since the user was told how drafts end and the one line names
+what went. And a pending suggestion of formatting alone you cannot see, so this
+check cannot protect it.
 
 **Each document of a set ends on its own.** Filing one ends that one only.
 Revise the same document, so its link stays; there are no numbered copies. A
@@ -513,35 +518,26 @@ document never to be signed, as a note of tax steps or written-up advice, ends
 with the rest of its set by the rule for binning; the user can have it as a PDF
 before that.
 
-| Stage | What happens to that document |
-|---|---|
-| Signed, and its text is the working draft's | It is filed as the record, with the exported working draft as its `source`. The working draft and the copy for signing are binned once the `source` is read back. |
-| Signed, and its text differs | It is filed as the record with no `source`. You say what differs and ask. Nothing is binned. |
-| Signed by some of the signers | It is filed as `keeping` files a partly signed paper, with no `source`. You say that a signature is missing. Nothing is binned. |
-
 **When a signed paper comes back**, by chat or by the archive's `_inbox/`:
 
 1. Make the look for a signed document (“Second reader”) and tell the user of
    anything that bears on it.
 2. Compare its text with the working draft as it now reads, every change
-   accepted. Signatures and blanks filled in at signing are no difference.
+   accepted. Settle nothing for the comparison: a suggestion pending now came
+   after the copy was made; say that it is there and ask. Signatures and blanks
+   filled in at signing are no difference.
 3. Read the signatures from the page images, as `keeping` requires. A paper that
    others still have to sign is partly signed: file it so, say that a signature
    is missing, and where the page does not show whose, name the signers and ask
-   who has not signed. Call it signed only when every signer has signed.
-4. Signed by all, with the same text: file the PDF as the record, with the
-   working draft exported to a file as its `source`, as `keeping` says under
-   Source. Then read the `source` back from the archive: its text, your notes,
-   and every comment of the user's still open in the draft. Where the read of
-   the exported file does not show the comments, make a temporary document from
-   it, read that and bin it again. Tell the user of any comment of theirs you
-   had not answered. Only when the `source` holds what the working draft held do
-   you bin that document's working draft and copy for signing. When it does not,
-   or you cannot establish it, both stay and you ask.
+   who has not signed. Call it signed only when every signer has signed. Nothing
+   is binned.
+4. Signed by all, with the same text: it is filed like any other paper, with
+   nothing beside it. Its working draft and its copy for signing then end by the
+   rule for binning, leave and the last look included.
 5. With a different text (the copy was changed before signing, or the working
-   draft after the copy was made): say what differs, file the PDF as the record
-   with no `source`, and ask which file the PDF was made from and what to do
-   with your draft. Bin nothing.
+   draft after the copy was made): it is filed as `keeping` says; say what
+   differs, and ask which file it was made from and what to do with your draft.
+   Bin nothing.
 
 **A copy for signing that does not come back.** The paper may have been signed
 without returning. When the GUIDE's number of days have passed since the copy
@@ -558,12 +554,11 @@ GUIDE's line, the filing and the record of an expected paper are its keeper's to
 write. Ask the keeper for each through main, under the conditions `keeping` sets
 for passing a paper to another keeper: the destination confirmed, the passing
 authorised, the keeper reachable. Compare the signed text with your working
-draft first: when they are the same, hand over the signed PDF with the exported
-working draft; when they differ, the PDF alone with what differs, and your draft
-waits for the user's answer. When a condition fails, give the files back to the
-user, name the keeper, and say plainly what is now recorded nowhere. A drafts
-folder that no GUIDE names you tidy only in a piece of work you do in that
-folder, and there you ask before you bin.
+draft first, and hand over the signed paper, with what differs when it differs;
+your drafts then wait as the rule for binning says. When a condition fails, give
+the paper back to the user, name the keeper, and say plainly what is now
+recorded nowhere. A drafts folder that no GUIDE names you tidy only in a piece
+of work you do in that folder, and there you ask before you bin.
 
 A draft is never a source of fact, for you or for a colleague: an old draft in
 the folder gives at most its look.
@@ -718,8 +713,8 @@ says.
 
 For each kind: the records to look for first, the rule to read, and the layout
 to use when the archive holds no model. The basis names each item of the list,
-also where the look found nothing. Nothing here says what the law says: read the
-rule each time, as step 3 of the method says.
+also where the look found nothing. Nothing here says what the law says: find the
+rule with `search_law`, confirm it in the dated outline and read it each time.
 
 **A set.** Work out which documents the request needs from the law and the
 owner's governing documents as you read them now, and say what the set is and
@@ -756,9 +751,10 @@ note of those steps and dates belongs to the set.
   accounts, and the current figures from the colleague who holds them.
 - Read: in Book 2 of the Civil Code, the rules on the board's task and on the
   subject of the decision; in the owner's articles, the provisions on the same.
-- Layout with no model: as for a shareholders' resolution, with the directors in
-  place of the shareholders and, where the decision rests on a test, the figures
-  and the calculation it rests on.
+- Layout with no model: as for a shareholders' resolution, but name the decision
+  and the company in the title, list the directors without shareholdings and
+  give each director a signature block. Where the decision rests on a test, give
+  the figures and the calculation it rests on.
 
 **Letter.**
 
