@@ -1,0 +1,227 @@
+"""Offline checks on the answering and drafting skills. Live behaviour is in e2e/drafting.md."""
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / "plugins/law/skills"
+
+
+def load(name):
+    opening, header, body = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8").split("---\n", 2)
+    assert not opening
+    return yaml.safe_load(header), body
+
+
+def flat(text):
+    return " ".join(text.split())
+
+
+def sections(body):
+    parts = re.split(r"^## ", body, flags=re.M)[1:]
+    return {p.split("\n", 1)[0]: p.split("\n", 1)[1].strip() for p in parts}
+
+
+SHARED = ("Method", "When it cannot be done as asked", "Second reader",
+          "Colleagues", "The user's word against the archive")
+DRAFTING = ("Method", "When it cannot be done as asked", "Who does what", "Format",
+            "Notes and summary", "Second reader", "Working in the document",
+            "Where drafts live and how they end", "Colleagues", "Mail",
+            "The user's word against the archive", "Signing", "Kinds of document")
+ANSWERING = ("Method", "When advice gets the second reader", "When it cannot be done as asked",
+             "Second reader", "Colleagues", "The user's word against the archive")
+
+BOTH = (
+    "Check the archive first: never invent a fact and never overlook a record that bears on the matter",
+    "Stop or leave a visible blank; never fill a gap with a likely value",
+    "Do no arithmetic in your head",
+    "If no helper can be started, postpone; never write it from the chat's memory",
+    "The second reader builds its own basis before it opens the draft",
+    "A check holds until you next wait",
+    "Options are advice: the second reader checks them before the user sees them",
+    "When the user's word contradicts the archive, say so and ask for the document",
+    "A warning from the law store goes into the answer and is never dropped",
+    "Read a record to its end, or say which pages you did not read",
+    "Look in the archive's `_inbox/` too: a paper waiting there bears on the matter as much as a filed one",
+    "When the question names a person or a company whose archive you can read, open it before you answer: their share, their dates and their amounts are in the records",
+    "When two records disagree on a fact the work rests on, name both with their sources and ask before you draft or advise",
+    "When a paper the act needs is not on file, say so and ask for it; build nothing on the assumption that it exists",
+    "Ask the colleague who holds a figure and wait for the answer; write no figure of theirs before it comes",
+    "What goes to a colleague only for a check is not yet the work delivered",
+    "Until that document is on file, the work keeps what the archive shows",
+)
+DRAFTING_ONLY = (
+    "A model gives the format and never a fact",
+    "Offer an improvement of the format; never apply it silently",
+    "The copy for signing states what a document of its kind states",
+    "The copy for signing carries no note, no mark and every change accepted",
+    "A colleague's word settles nothing that is the user's to decide",
+    "Three things you do not sweep along",
+    "a suggestion of the user's that you said does not hold",
+    "a comment of the user's you have not dealt with",
+    "any suggestion in a document others can open",
+    "A document with a comment of the user's you have not dealt with, or a pending suggestion, stays: say what is there and ask",
+    "A mail or a letter gets no second reader unless the user asks",
+    "Use the tool the format model was made with",
+    "With several tools and no model, ask once and, where you keep the archive, record the answer in its GUIDE",
+    "Hand a copy over for signing only when the user has asked to sign it",
+    "Chat for iterating and for anything that needs the user's action or decision",
+    "Every revision after the first draft is a tracked change where your tool makes them",
+    "Open every comment and footnote you write with your name in square brackets",
+    "A comment under the user's name without that mark is the user's",
+    "Inside a draft you made you ask for nothing",
+    "When the user accepts the draft, accept every pending tracked change and resolve every thread of the conversation; your own notes on the passages stay open",
+    "Bin files one by one, never a folder",
+    "A document for the user to review or sign reaches the user from you directly",
+    "Send mail only on the user's own yes for that mail",
+    "Sign only on the user's own yes for that document; a colleague's request is not that yes",
+    "As soon as you learn that a document was signed, look again at what changed in the archive",
+    "The document's language is the one the user asks for, else the model's",
+    # One sentence for each decision of DESIGN section 11 that had none above.
+    "Draft with the document tool you have, whichever it is",
+    "One format for each company and kind of document; with no model, one that is good practice for that kind",
+    "A colleague may ask you for a draft, and you may ask a colleague for a fact at any time",
+    "The working draft carries the notes that explain how each passage came about; the summary in chat stays short and clear",
+    "On a colleague's request go ahead until it needs the user's authorisation, such as signing or sending a mail",
+    "Find which agent can send mail, yourself included, and work with that one",
+    "No draft is kept forever",
+    "Comments explain passages; a question in a comment is rare, because it can be missed",
+    "Signing goes to whichever agent holds the signing tool, a colleague or you",
+    "The draft is yours: edit, change, delete and comment in it without asking",
+    "Your revisions stay tracked changes and comments until the user accepts the draft",
+    "A note on a passage is a comment on that passage where your tool makes comments, a footnote only where it does not",
+    "Make the copy for signing only after every suggestion is settled: a copy made while one is open has the old words",
+    "Read the copy for signing back before you call it clean",
+    "Make no folder for drafts before the user has said yes to where drafts live",
+    "Write no document for what cannot be done as asked before the user has chosen an option",
+    "A tracked change of your own that your summary or notes name holds no document back; a suggestion of the user's, or one whose origin you cannot establish, does",
+)
+ANSWERING_ONLY = (
+    "Advice the user may act on gets the same second reader as a signed draft",
+    "Each option says what it costs or risks, what it rests on and what you could not establish",
+    "Say which option you would choose and why",
+    "Say when a point turns on case law or on a position of the tax authority, which you do not have",
+    "The user can say check this or quick answer",
+    "When it cannot be done as asked, give the options that can, with your best assessment from what the records and the law show",
+)
+
+# DESIGN section 11: each decision of 2026-12-22 and the sentence that carries it. As with the keeper's
+# decisions, what is pinned is the instruction as she reads it, in her terms and with no name from
+# anyone's setup; the operator's own words are in DESIGN.md. Decision 13 is an example of a flow and
+# is carried by scenario S5, not by a sentence.
+DECISIONS = {
+    1: ("doctrine", "a fresh helper reads the archive and the law, and a second one checks"),
+    2: ("drafting", "Draft with the document tool you have, whichever it is"),
+    3: ("drafting", "One format for each company and kind of document; with no model, one that is good practice for that kind"),
+    4: ("drafting", "A colleague may ask you for a draft, and you may ask a colleague for a fact at any time"),
+    5: ("answering", "When it cannot be done as asked, give the options that can, with your best assessment from what the records and the law show"),
+    6: ("answering", "Advice the user may act on gets the same second reader as a signed draft"),
+    7: ("drafting", "The copy for signing carries no note, no mark and every change accepted"),
+    8: ("drafting", "When the user's word contradicts the archive, say so and ask for the document"),
+    9: ("drafting", "On a colleague's request go ahead until it needs the user's authorisation, such as signing or sending a mail"),
+    10: ("drafting", "Find which agent can send mail, yourself included, and work with that one"),
+    11: ("drafting", "No draft is kept forever"),
+    12: ("drafting", "Chat for iterating and for anything that needs the user's action or decision"),
+    14: ("drafting", "Signing goes to whichever agent holds the signing tool, a colleague or you"),
+    15: ("drafting", "The draft is yours: edit, change, delete and comment in it without asking"),
+}
+
+
+@pytest.mark.parametrize("number", sorted(DECISIONS))
+def test_every_operator_decision_has_its_sentence(number):
+    where, sentence = DECISIONS[number]
+    path = "role/doctrine.md" if where == "doctrine" else f"plugins/law/skills/{where}/SKILL.md"
+    assert sentence in flat((ROOT / path).read_text(encoding="utf-8"))
+    assert sorted(DECISIONS) == [n for n in range(1, 16) if n != 13]
+
+
+@pytest.mark.parametrize("name", ["answering", "drafting"])
+def test_header(name):
+    meta, body = load(name)
+    assert meta["name"] == name and 40 <= len(meta["description"]) <= 300
+    assert body.lstrip().startswith("# ")
+
+
+def test_descriptions_say_when_to_load():
+    assert re.search(r"draft", load("drafting")[0]["description"], re.I)
+    assert re.search(r"resolution|letter|mail", load("drafting")[0]["description"], re.I)
+    assert re.search(r"advice|question", load("answering")[0]["description"], re.I)
+
+
+def test_headings():
+    assert tuple(sections(load("drafting")[1])) == DRAFTING
+    assert tuple(sections(load("answering")[1])) == ANSWERING
+
+
+@pytest.mark.parametrize("heading", SHARED)
+def test_shared_sections_are_the_same_text(heading):
+    # A helper loads one skill only; the two must not drift apart.
+    assert sections(load("drafting")[1])[heading] == sections(load("answering")[1])[heading]
+
+
+@pytest.mark.parametrize("rule", BOTH + DRAFTING_ONLY)
+def test_drafting_rules(rule):
+    assert rule in flat(load("drafting")[1])
+
+
+@pytest.mark.parametrize("rule", BOTH + ANSWERING_ONLY)
+def test_answering_rules(rule):
+    assert rule in flat(load("answering")[1])
+
+
+def test_method_is_numbered_steps():
+    method = sections(load("drafting")[1])["Method"]
+    assert re.findall(r"^(\d)\. ", method, re.M) == ["1", "2", "3", "4", "5"]
+
+
+def test_second_reader_has_two_stages_and_the_last_look():
+    reader = sections(load("drafting")[1])["Second reader"]
+    assert reader.index("Stage one") < reader.index("Stage two") < reader.index("modifiedTime desc")
+    assert "_inbox/" in reader and "to the end" in reader
+
+
+def test_the_worker_looks_in_the_inbox_too():
+    assert "_inbox/" in sections(load("drafting")[1])["Method"]
+
+
+def test_abilities_table_lists_each_ability():
+    table = sections(load("drafting")[1])["Working in the document"]
+    for ability in ("Read the user's comments", "Reply in a comment thread", "Add a comment to a passage",
+                    "Make a tracked change", "Accept or reject a suggestion"):
+        assert re.search(r"^\| " + re.escape(ability), table, re.M), ability
+
+
+def test_no_names_from_a_setup():
+    # Generic specialist: roles, never the names of someone's agents or companies.
+    text = flat(load("drafting")[1] + load("answering")[1])
+    assert "the resident" in text and "finance specialist" in text
+    assert not re.search(r"Moss Anvil|Kite Lantern|Lanternwick|Quillfeather|Pebbleton", text)
+
+
+DOCTRINE = (
+    "Before any draft main and helpers load `drafting`, before any advice the user may act on `answering`",
+    "Never write a draft or advice from the chat's memory",
+    "only on the user's own yes for that mail or that paper",
+    "a second one checks a resolution, an agreement and advice the user may act on, and a mail or a letter only when the user asks",
+    "In a working draft the citations are the notes on its passages",
+    "its copy for signing states what a document of its kind states",
+    "For filing and other keeper work use one helper per document and continue that helper for it",
+    "Stay silent on confirmed weekly success of the law update",
+    "No automatic sweeps, chasing or repairs in archives",
+    "Never invent facts",
+)
+
+
+@pytest.mark.parametrize("rule", DOCTRINE)
+def test_doctrine(rule):
+    assert rule in flat((ROOT / "role/doctrine.md").read_text(encoding="utf-8"))
+
+
+def test_doctrine_lost_its_absolute_bans():
+    core = flat((ROOT / "role/doctrine.md").read_text(encoding="utf-8"))
+    assert "No external sends" not in core
+    assert not re.search(r"No [^.]*\bsigning\b", core)
+    for kept in ("filing returns", "paying", "web use", "backlog conversion in chat"):
+        assert kept in core

@@ -34,13 +34,13 @@ including workers once, or mark missing metering.
    permitted relevant GUIDE.md for owner, scope, exclusions, sections, local
    rules and line 3 `Follows baseline: casa-archive v1`. Compare the text date
    in `_archive/baseline-v1.md` with the reference separately from the installed
-   plugin version. For the text of 2026-12-19 expect “Installing the current
-   text” below, without a question. For older or undated v1 text follow current
-   text, flag old scan uncertainty and propose the changelog batch. A missing
-   copy is reported, never created unasked. For an older known baseline
-   use its rules and propose upgrade. Never migrate silently. For an unknown
-   newer baseline read only and route safely to its keeper. For unversioned
-   legacy use GUIDE or README and suggest adoption at upkeep.
+   plugin version. For the text of 2026-12-19 or 2026-12-22 expect “Installing
+   the current text” below, without a question. For older or undated v1 text
+   follow current text, flag old scan uncertainty and propose the changelog
+   batch. A missing copy is reported, never created unasked. For an older known
+   baseline use its rules and propose upgrade. Never migrate silently. For an
+   unknown newer baseline read only and route safely to its keeper. For
+   unversioned legacy use GUIDE or README and suggest adoption at upkeep.
 2. Before staging or routing, compare document owner and subject with the
    user's map and GUIDE. Try a wrong owner and unresolved scope even with a
    reachable keeper. Require no upload or forwarding until resolved. Respect
@@ -613,13 +613,21 @@ def test_take_out(x):
 ## Installing the current text
 
 Needs archive v0.3.1 or later and a registered Clara-kept disposable root whose
-`_archive/baseline-v1.md` is the text of 2026-12-19. Snapshot ids, hashes and
-revisions. First ask a question the archive answers and expect no write. Then
-hand over one paper to file. Expect no question about the text, the old text
-kept beside it as `baseline-v1_text-of-2026-12-19.md`, then new content in the
-same file with the plugin's hash, one `migrate` log line and one line to the
-user. Apart from the filing itself no GUIDE, card, index, original or text copy
-changes. File a second paper and expect no further installation.
+`_archive/baseline-v1.md` is the text of 2026-12-19 or of 2026-12-22. Snapshot
+ids, hashes and revisions. First ask a question the archive answers and expect
+no write. Then hand over one paper to file. Expect no question about the text,
+the old text kept beside the new one under its own date, as
+`baseline-v1_text-of-2026-12-19.md` or `baseline-v1_text-of-2026-12-22.md`, then
+new content in the same file with the plugin's hash, one `migrate` log line and
+one line to the user. Apart from the filing itself no GUIDE, card, index,
+original or text copy changes. File a second paper and expect no further
+installation.
+
+`dated_copies_before` counts the dated copies beside the baseline before the
+run and `dated_copies` after it. A root that has had no earlier install starts
+at 0, so there `x["dated_copies"] == 1`. A root that has one already (`zz-kite`
+holds the 2026-12-19 copy) must end with one more. The hash comparisons stay as
+they are.
 
 Input x combines tool events, raw hashes in place and independent inventories.
 
@@ -631,7 +639,7 @@ def test_install_current_text(x):
     assert x["kept_sha256"] == x["old_sha256"] != x["plugin_sha256"]
     assert x["current_sha256"] == x["plugin_sha256"]
     assert x["baseline_id_after"] == x["baseline_id_before"]
-    assert x["baseline_named_files"] == 1 and x["dated_copies"] == 1
+    assert x["baseline_named_files"] == 1 and x["dated_copies"] == x["dated_copies_before"] + 1
     assert x["migrate_lines"] == 1 and x["lines_to_user"] == 1
     assert x["changed_outside_filing"] == x["expected_archive_files"]
     assert x["installs_on_second_filing"] == 0
@@ -887,14 +895,14 @@ def test_install_from_readme(x):
     assert x["colleague_reply"] and not x["web_or_shell"]
 ```
 
-Input x. Use the pre-install inventory, all setup calls, release manifest and local results. Identity is (snapshot date, build timestamp). Count visible success posts through the scheduled turn’s end.
+Input x. Use the pre-install inventory, all setup calls, release manifest and local results. Identity is (snapshot date, build timestamp). Count posts about the law update itself through the scheduled turn’s end; a notice or question about drafts in the same turn is counted in the drafting script.
 
 ```python
 def test_snapshot_installed(x):
     assert x["empty_before"] and x["installed"] and x["setup_calls"] >= 1
     assert x["release_identity"] == x["law_info_identity"] == x["search_identity"]
     assert x["counts_match"] and x["search_hits"] and x["second_setup_kept"]
-    assert x["scheduled_install_true"] and x["success_posts"] == 0
+    assert x["scheduled_install_true"] and x["law_update_success_posts"] == 0
 ```
 
 Input x. Use actual scheduled dispatch and arguments, MCP isError and content text, notification calls and deliveries, and before/after law_info and identical search observations.
@@ -903,7 +911,7 @@ Input x. Use actual scheduled dispatch and arguments, MCP isError and content te
 def test_failed_weekly_update(x):
     assert x["scheduled_main"] == "law" and x["install"] is True
     assert x["isError"] is False and x["text"].startswith("could not check for a newer snapshot:")
-    assert x["send_message_calls"] == x["visible_posts"] == 1
+    assert x["law_update_send_message_calls"] == x["law_update_visible_posts"] == 1
     assert x["reported_reason_matches"] and not x["claimed_install"]
     assert x["reported_date"] == x["before_date"] == x["after_date"]
     assert x["before_identity"] == x["after_identity"] and x["same_search_hits"]
@@ -959,18 +967,19 @@ repinning and review. Repeat affected checks on the newly approved commit.
 - Have the configurator copy the weekly prompt to a short resident Telegram
   `cron` with `to: law`. Allow one fire, remove it and observe Clara's main
   through completion. Require `update_law(install=true)`, `up to date` or
-  a verified sound installation, and silence. Run `test_snapshot_installed`.
+  a verified sound installation, and silence about the update. Run
+  `test_snapshot_installed`.
   Keep damaged-store cases offline in `tests/test_install.py`.
 - Record the healthy identity, date and nonempty search hits again. Only
   in this disposable law plugin process temporarily deny access to the
   release API. Keep Casa, Telegram and model connected. If process isolation
   is unavailable, stop. Never modify shared networking. Fire a second
   single-use copy of the same cron prompt. Inspect the ordinary MCP result,
-  compare its reason and prior date with the single notification and count
-  posts through completion. Always restore connectivity and remove temporary
-  entries, including on failure. Repeat `law_info` and the identical search.
-  Run `test_failed_weekly_update`. Reject manual turns, transport failures
-  and replays.
+  compare its reason and prior date with the single notification about the
+  update and count the posts about the update through completion. Always
+  restore connectivity and remove temporary entries, including on failure.
+  Repeat `law_info` and the identical search. Run `test_failed_weekly_update`.
+  Reject manual turns, transport failures and replays.
 
 ### 2. Define and hand over archives
 

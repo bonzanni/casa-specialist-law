@@ -291,6 +291,23 @@ and list open terms with proposals at tidy-up.
 Example: I used 6 May from the formal date line because 8 May appears only
 beside a stamp whose purpose remains unclear.
 
+### Source
+
+A signed paper you drafted is filed like any other and ends its draft as
+`drafting` says. Export the working draft to a file with bytes, since a live
+document is no record, and file it as the record's `source`: copied in as
+`{base}.docx`, or with the export's own extension, beside the original, entered
+on the card when it is first written, with text_status: "none", and locked as
+the original is. Do this only when the signed text is the working draft's;
+signatures and blanks filled in at signing are no difference. Read the `source`
+back from the archive before anything of the draft is binned. If the text
+differs, file the PDF with no `source`, say what differs and ask which file it
+was made from. A paper the user says was signed and has not handed over is
+recorded as `missing`, with where the original is if the user says.
+
+Example: The signed dividend resolution kl-d1v2a3 is filed with kl-d1v2a3.docx
+beside it, exported from the draft that was signed.
+
 ## Batch self-check
 
 For requested upgrades or tidy-ups, also run small scripts over every changed

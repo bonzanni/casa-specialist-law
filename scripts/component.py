@@ -29,9 +29,9 @@ COMPONENT = ("role/role.yaml", "role/doctrine.md", "config-schema.json")
 PACK = ("avatar.jpg", "persona.md", "persona.yaml")
 AVATAR = "avatar.jpg"
 PLUGIN = "plugins/law"
-KEEPING = "skills/keeping/SKILL.md"
+SKILLS = ("keeping", "answering", "drafting")
 PLUGIN_FILES = (
-    KEEPING,
+    *(f"skills/{name}/SKILL.md" for name in SKILLS),
     ".claude-plugin/plugin.json", ".mcp.json", "__init__.py",
     "server/__init__.py", "server/install.py", "server/law_server.py",
     "server/read.py", "server/store.py", "server/lawcore/__init__.py",
@@ -83,7 +83,7 @@ def persona_manifest(tree):
 def component_manifest(tree, persona_pin):
     ref = "casa/clara@0.2.0"
     return dict(
-        api_version="casa.specialist-component/v1", component_id="casa/law", version="0.1.0",
+        api_version="casa.specialist-component/v1", component_id="casa/law", version="0.2.0",
         default_persona=dict(ref=ref, checksum=persona_pin),
         dependencies=[
             dict(kind="persona", identifier=ref, digest=persona_pin),
@@ -136,8 +136,9 @@ def projections(component, persona):
 def validate(tree):
     """Run Casa's local admission gates on a disposable export, never an install."""
     try:
-        if not (tree / PLUGIN / KEEPING).is_file():
-            return dict(accepted=False, category="missing_keeping", detail=KEEPING)
+        for name in SKILLS:
+            if not (tree / PLUGIN / f"skills/{name}/SKILL.md").is_file():
+                return dict(accepted=False, category=f"missing_{name}", detail=f"skills/{name}/SKILL.md")
         persona = load_persona_pack(tree / "persona/pack", tree / "persona/manifest.json")
         component = load_specialist_component(tree, tree / "manifest.json")
         if component.slug != "law":

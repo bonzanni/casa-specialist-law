@@ -46,6 +46,9 @@ OPERATOR_DECISIONS = (
     # Live miss, 2026-12-21: a gap answer skipped the law although a held paper showed a BV's closed year.
     ("plugins/law/skills/keeping/SKILL.md", "the legal check below is part of every gap answer, not an extra to offer"),
     ("plugins/law/skills/keeping/SKILL.md", "A held paper showing a company and its year is grounds enough"),
+    ("plugins/law/skills/drafting/SKILL.md", "Check the archive first: never invent a fact and never overlook a record that bears on the matter"),
+    ("plugins/law/skills/drafting/SKILL.md", "Inside a draft you made you ask for nothing"),
+    ("plugins/law/skills/drafting/SKILL.md", "Chat for iterating and for anything that needs the user's action or decision"),
 )
 
 
@@ -81,7 +84,7 @@ def test_worker_decisions(body):
 
 
 ADDITIONS = ("coverage", "reading", "unsigned", "anomalies", "preflight", "shared")
-GENERAL = ("deeds", "scope", "draft", "changes", "fuller", "short", "credentials", "notes", "doubts")
+GENERAL = ("deeds", "scope", "draft", "changes", "fuller", "short", "credentials", "notes", "doubts", "source")
 Check = namedtuple("Check", "required example")
 FLAGS = re.I | re.S
 
@@ -143,6 +146,11 @@ def checks():
         "notes": Check(("each timeline or other note.*record and page",
                         "gap only when a held paper refers to the absent one", "legal expectations separate"),
                        "kl-bac456.*6.*missing test schedule"),
+        "source": Check(("signed paper you drafted", r"export.*working draft.*`source`",
+                         r"`\{base\}\.docx`.*beside the original", r'text_status: "none"',
+                         "only when the signed text is the working draft's",
+                         "differs.*no `source`.*ask", r"signed.*not handed over.*`missing`.*where the original is"),
+                        r"dividend.*\.docx.*signed"),
         "doubts": Check(("unresolved readings.*choice and basis.*`Reading:`", "never ask to confirm a reading",
                          "leave doubtful items at source.*operator drops in `_inbox/` stay there",
                          "never bring .* to wait.*no holding folder or reminder",

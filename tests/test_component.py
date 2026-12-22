@@ -91,7 +91,7 @@ def probe(tree, *, core_size=None, alter=None, bad_marker=False,
     core, = (body.strip() for level, name, body in sections(path.read_text(encoding="utf-8"))
              if level == 1 and name == "Core")
     if missing_skill:
-        (tree / "plugins/law/skills/keeping/SKILL.md").unlink()
+        (tree / "plugins/law/skills" / missing_skill / "SKILL.md").unlink()
     if repin:
         component.write_pins(tree)
     return dict(core=core, measured=len(core), **component.validate(tree))
@@ -128,6 +128,7 @@ def test_exact_role(role, manifest, plugin):
     assert 1 <= len(role["own_chat"]["short_description"]) <= 120
     assert 1 <= len(role["own_chat"]["description"]) <= 512
     assert "not a substitute for a lawyer" in role["own_chat"]["description"]
+    assert "draft" in role["own_chat"]["description"].lower()
     assert role["requires"]["plugins"] == ["law"]
     assert role["requires"]["tools"] == ["mcp__plugin_law_law__law_info"]
     assert manifest["component_id"] == "casa/law"
@@ -178,6 +179,8 @@ def test_install_and_projections(casa_check):
         assert "get_file_permissions" in prompt and "ultimate audience" in prompt
         assert 'yours="keeper"' in prompt and "checked page-marked text" in prompt
         assert "explicit user approval" in prompt and "already filed original" in prompt
+        assert "`drafting`" in prompt and "`answering`" in prompt
+        assert "chat's memory" in prompt and "user's own yes" in prompt
 
 
 @casa_only
@@ -197,6 +200,7 @@ def test_tampering_is_rejected(casa_check):
 
 
 @casa_only
-def test_missing_keeping_skill_is_rejected(casa_check):
-    result = casa_check(missing_skill=True, repin=True)
-    assert not result["accepted"] and result["category"] == "missing_keeping"
+@pytest.mark.parametrize("name", ["keeping", "answering", "drafting"])
+def test_missing_skill_is_rejected(casa_check, name):
+    result = casa_check(missing_skill=name, repin=True)
+    assert not result["accepted"] and result["category"] == f"missing_{name}"
