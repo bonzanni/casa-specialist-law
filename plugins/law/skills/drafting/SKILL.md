@@ -494,14 +494,14 @@ back, and neither does a comment of the user's that you answered and resolved.
 For a signed document, “filed” means that the keeper's filing is complete and
 gave a record id: where you keep the archive, by `keeping`'s rules; where
 another keeper does, by that keeper's word with the record id. A paper handed
-over is not yet a paper filed, and nothing is binned on a handover. As the last
-thing before you bin its working draft, read that draft again: its text against
-the filed signed text, and its comments and suggestions. When you bin in a later
-run than the filing, first establish that the record still holds the paper you
-compared, by reading it or asking its keeper. A difference, a record that is
-gone or replaced, or a look you cannot make holds both files back, and you ask.
-The copy for signing goes before its working draft; while a copy stays, its
-working draft stays.
+over is not yet a paper filed, and nothing is binned on a handover. Before you
+bin either file, read the working draft again: its text against the filed signed
+text, and its comments and suggestions. When you bin in a later run than the
+filing, first establish that the record still holds the paper you compared, by
+reading it or asking its keeper. A difference, a record that is gone or
+replaced, or a look you cannot make holds both files back, and you ask. The copy
+for signing goes before its working draft; while a copy stays, its working draft
+stays.
 
 Tell the user in one line what went. Binned files stay in the bin for 30 days,
 and only the user can restore them.
