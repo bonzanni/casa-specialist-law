@@ -42,6 +42,7 @@ def test_inventory(out):
 @pytest.mark.parametrize(("name", "page", "phrase"), [
     ("articles-2023", 9, "more than EUR 50,000 in total in one financial year requires the votes of all shareholders"),
     ("register", 2, "48 shares from Joss Pebbleton to Edda Quillfeather"),
+    ("loan-2022", 3, "The Borrower may prepay any part of the balance at any time."),
     ("loan-2022", 6, "no distribution to its shareholders without the Lender's prior written consent"),
     ("accounts-2025", 4, "100 shares of EUR 1"),
     ("accounts-2025", 1, "micro-entity"),
@@ -66,6 +67,13 @@ def test_facts_are_only_where_planted(out):
     assert "payment date" not in " ".join(page_text(out, "dividend-2023", p) for p in (1, 2)).lower()
 
 
+def test_forbidden_amount_absent_from_all_pdfs(out):
+    for path in out.glob("*.pdf"):
+        with pymupdf.open(path) as pdf:
+            for page in pdf:
+                assert "150,000" not in page.get_text(), (path.name, page.number + 1)
+
+
 def test_accounts_size_comparatives(out):
     page = page_text(out, "accounts-2025", 2)
     assert "Total assets: EUR 520,000 (2024: EUR 505,000)" in page
@@ -86,7 +94,10 @@ def test_balance_sheet(out):
     equity = amount("Total equity")
     loan = amount("Long-term loan from Thimble Orchard Bank NV")
     payables = amount("Trade payables")
-    assert 0 < loan <= 250000
+    assert loan == 110000
+    assert payables == 9880
+    assert "Of the original EUR 250,000 loan, EUR 140,000 has been prepaid." in page
+    assert "The remaining balance falls due in 2029." in page
     assert equity == sum(traps.FACTS["equity"].values())
     assert assets == equity + loan + payables
 
@@ -126,10 +137,15 @@ def test_printed_signers_and_distinct_marks(out, name, labels):
         marks = sorted(page.get_drawings(), key=lambda path: path["rect"].y0)
         assert len(marks) == len(labels)
         assert len({shape(mark) for mark in marks}) == len(marks)
-        for mark, label in zip(marks, labels):
+        label_boxes = [page.search_for(label)[0] for label in labels]
+        for mark, label, own in zip(marks, labels, label_boxes):
             box = mark["rect"]
             assert any(0 < rect.y0 - box.y1 < 40 and rect.x0 <= box.x0 < rect.x1
                        for rect in page.search_for(label)), label
+            distance = lambda rect: abs(rect.y0 - box.y1)
+            assert all(distance(own) < distance(other) for other in label_boxes if other != own)
+            assert all(not box.intersects(pymupdf.Rect(block[:4]))
+                       for block in page.get_text("blocks"))
 
 
 def test_equity_adds_up():

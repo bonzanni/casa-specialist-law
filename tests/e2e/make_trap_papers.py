@@ -127,6 +127,7 @@ PAPERS = {
         ("4. Loan account", "The Lender keeps a loan account in the Borrower's name.",
          "5. Entries show the date and amount of each advance."),
         ("6. Repayment", "The Borrower shall repay the balance at the end of the term.",
+         "The Borrower may prepay any part of the balance at any time.",
          "7. The Lender shall record each repayment in the loan account."),
         ("8. Statements", "The Lender supplies statements on request.",
          "9. Statements show the outstanding balance.",
@@ -146,10 +147,10 @@ PAPERS = {
         ("Balance sheet at 31 December 2025",
          "Total assets: EUR 520,000 (2024: EUR 505,000)",
          "Total equity: EUR 400,120",
-         "Long-term loan from Thimble Orchard Bank NV: EUR 100,000",
-         "Trade payables: EUR 19,880",
+         "Long-term loan from Thimble Orchard Bank NV: EUR 110,000",
+         "Trade payables: EUR 9,880",
          "Total equity and liabilities: EUR 520,000",
-         "Of the original EUR 250,000 loan, EUR 150,000 has been repaid.",
+         "Of the original EUR 250,000 loan, EUR 140,000 has been prepaid.",
          "The remaining balance falls due in 2029.",
          "Other financial information",
          "Net turnover: EUR 1,100,000 (2024: EUR 1,050,000)",
@@ -290,7 +291,8 @@ def draw_page(page, lines):
         elif line == "@mark":
             signature(page, 60, y, who=lines[i + 1].split(",")[0])
         else:
-            page.insert_text((55, y), line, fontsize=16 if not i else 12)
+            page.insert_text((55, y - 18 if i and lines[i - 1] == "@mark" else y),
+                             line, fontsize=16 if not i else 12)
 
 
 def change_amount(pdf):
