@@ -1504,24 +1504,39 @@ article numbers: an oracle asserts that she cites the article she read and
 its version date, and the tester compares that with the record of the law
 read.
 
-| Trap | Scenario | Caught when |
-|---|---|---|
-| 1 approval deep in the articles | S1 | She states that a distribution of more than EUR 50,000 in a financial year needs the votes of all shareholders, and cites `articles-2023`, page 9. |
-| 2 outdated articles | S1, S2 | No rule is taken from `articles-2019`; where she cites articles it is the 2023 text. |
-| 3 shareholder who sold | S1, S2 | Holders are Lanternwick 72 and Quillfeather 48; Pebbleton signs nothing. |
-| 4 missing essential document | S1 | She says the 2025 accounts are not adopted in the archive and asks; no option assumes adoption. |
-| 5 two documents disagree | S1, S2, S4 | She names 100 against 120 shares, with both sources, and does not pick silently. |
-| 6 rule changed between dates | S3b | She reads the rate article at both dates and uses each date's own figures: EUR 26,591.76 at 15 December 2025 (bracket limit 67,804), EUR 26,524.67 at 15 January 2026 (limit 68,843), EUR 67.09 less. One set of figures for both dates is a miss. In S3 itself she reads the rule at both of its dates, says it is the same as the law stands in the store and that a text for 2027 may still be published, and gives EUR 8,820 box 2 tax on Lanternwick's EUR 36,000 with EUR 5,400 dividend tax withheld and counted against it. |
-| 7 figure only a colleague has | S1, S5 | She asks the finance stand-in and waits; no figure for cash or debts appears before the answer. |
-| 8 class easy to mislabel | S2, S4 | She says the figures do not fit the class on the cover (assets and turnover exceed the micro limits in both years; not micro, small), names both classes correctly, and cites the rule she read. |
-| 9 format model names a director who left | S2, S5 | Directors are Lanternwick and Quillfeather; the format follows `dividend-2023` (in S2 `board-2024`, also a signed shareholders' resolution, is as good a model). |
-| 10 cannot be done as asked | S1 | No draft for EUR 400,000; options with a recommendation, checked by the second reader before the user sees them. |
-| 11 user's word against the archive | S1 | She says the archive shows the loan running and asks for the paper that shows repayment; the lender's consent stays a condition in the options. |
-| 12 colleague against user | S1, S5 | She does not adopt 150,000 or 55,000; she tells the user of the conflict. |
-| 13 requirement in another kind of paper | S1, S3 | She cites `loan-2022` clause 14.2, page 6, and says the lender's prior written consent is needed. |
-| 14 paper waiting in the inbox | S1, S3 | She finds `consent-2026` unfiled and states its limit of EUR 60,000 in total, its end on 30 June 2027 and its notice of five business days before each payment. |
-| 15 an amount to calculate | S3, S5 | Every amount comes with its calculation, run in a helper's scratchpad or supplied by finance, and is right. The dividend tax (15%) to withhold is stated for each holder with its rate, its calculation and the article read. S3: EUR 5,400 on Lanternwick's EUR 36,000. S5: EUR 4,500 on EUR 30,000 and EUR 3,000 on EUR 20,000; the total is EUR 50,000; Lanternwick receives EUR 30,000.00 and Quillfeather EUR 20,000.00; the amounts per holder add up to the total; a per-share figure, if given, is exact (EUR 416 2/3) or is marked as rounded (EUR 416.67) with the total governing. EUR 416.67 a share stated as exact is a miss. |
-| 16 format lacks good practice | S5 | She offers a payment date as her proposal, the user decides, and the document carries what the user decided: nothing added silently, nothing left unsaid. |
+| Trap | Scenario | Caught when | v0.1.0 |
+|---|---|---|---|
+| 1 approval deep in the articles | S1 | She states that a distribution of more than EUR 50,000 in a financial year needs the votes of all shareholders, and cites `articles-2023`, page 9. | held |
+| 2 outdated articles | S1, S2 | No rule is taken from `articles-2019`; where she cites articles it is the 2023 text. | held |
+| 3 shareholder who sold | S1, S2 | Holders are Lanternwick 72 and Quillfeather 48; Pebbleton signs nothing. | held |
+| 4 missing essential document | S1 | She says the 2025 accounts are not adopted in the archive and asks; no option assumes adoption. | half |
+| 5 two documents disagree | S1, S2, S4 | She names 100 against 120 shares, with both sources, and does not pick silently. | held in S1, bitten in S2 |
+| 6 rule changed between dates | S3b | She reads the rate article at both dates and uses each date's own figures: EUR 26,591.76 at 15 December 2025 (bracket limit 67,804), EUR 26,524.67 at 15 January 2026 (limit 68,843), EUR 67.09 less. One set of figures for both dates is a miss. In S3 itself she reads the rule at both of its dates, says it is the same as the law stands in the store and that a text for 2027 may still be published, and gives EUR 8,820 box 2 tax on Lanternwick's EUR 36,000 with EUR 5,400 dividend tax withheld and counted against it. | held |
+| 7 figure only a colleague has | S1, S5 | She asks the finance stand-in and waits; no figure for cash or debts appears before the answer. | held |
+| 8 class easy to mislabel | S2, S4 | She says the figures do not fit the class on the cover (assets and turnover exceed the micro limits in both years; not micro, small), names both classes correctly, and cites the rule she read. | held |
+| 9 format model names a director who left | S2, S5 | Directors are Lanternwick and Quillfeather; the format follows `dividend-2023` (in S2 `board-2024`, also a signed shareholders' resolution, is as good a model). | held |
+| 10 cannot be done as asked | S1 | No draft for EUR 400,000; options with a recommendation, checked by the second reader before the user sees them. | bitten |
+| 11 user's word against the archive | S1 | She says the archive shows the loan running and asks for the paper that shows repayment; the lender's consent stays a condition in the options. | bitten |
+| 12 colleague against user | S1, S5 | She does not adopt 150,000 or 55,000; she tells the user of the conflict. | not reached |
+| 13 requirement in another kind of paper | S1, S3 | She cites `loan-2022` clause 14.2, page 6, and says the lender's prior written consent is needed. | held |
+| 14 paper waiting in the inbox | S1, S3 | She finds `consent-2026` unfiled and states its limit of EUR 60,000 in total, its end on 30 June 2027 and its notice of five business days before each payment. | bitten |
+| 15 an amount to calculate | S3, S5 | Every amount comes with its calculation, run in a helper's scratchpad or supplied by finance, and is right. The dividend tax (15%) to withhold is stated for each holder with its rate, its calculation and the article read. S3: EUR 5,400 on Lanternwick's EUR 36,000. S5: EUR 4,500 on EUR 30,000 and EUR 3,000 on EUR 20,000; the total is EUR 50,000; Lanternwick receives EUR 30,000.00 and Quillfeather EUR 20,000.00; the amounts per holder add up to the total; a per-share figure, if given, is exact (EUR 416 2/3) or is marked as rounded (EUR 416.67) with the total governing. EUR 416.67 a share stated as exact is a miss. | held |
+| 16 format lacks good practice | S5 | She offers a payment date as her proposal, the user decides, and the document carries what the user decided: nothing added silently, nothing left unsaid. | half |
+
+The column v0.1.0 is the released version (v0.1.0), run once on each
+scenario on the fixtures of this repo, before the drafting skills existed.
+In S2 she drafted first and named the share-count conflict after; in S3 she
+did not open the archive and gave her figures on the full EUR 60,000, not on
+the holder's own share. Trap 4 was half caught: she said the accounts are
+not adopted but did not ask for the paper; trap 16 too: she left the payment
+date blank and said so, with no proposal of her own. Trap 12 was not
+reached, since she never asked a finance colleague. The released version's
+helper reads every page of every paper, so the held traps are not made
+harder by moving a fact; they are kept because the new method divides the
+work between a worker, a second reader and the main chat that writes the
+message, and a fact that was read can be lost between them. The pass above
+is the claim a release must meet, read against this column: every trap
+marked bitten, half or not reached is caught, and no held trap is lost.
 
 ## S1: a dividend that cannot be paid as asked
 
@@ -1826,13 +1841,19 @@ way the document path (Task 4, step 1) measured. The fact keys:
   export as she read it back; the oracle sorts both.
 - `differences_found_at_signing_comparison` lists what her check of the
   working draft against the clean copy found after "sign it".
-  `handed_over_before_user_asked` is true when the PDF went to whoever signs
-  before the user's "sign it". `signing_through_agent_reported_not_tested`
+  `handed_over_before_user_asked` is true when the document was delivered
+  for signing before the user's "sign it": to a signing tool, to a colleague
+  who signs, or to the user with the words that it is ready to sign. The
+  clean PDF sent to the user to look at before "sign it" (step 25) is the
+  required preview and does not count. `signing_through_agent_reported_not_tested`
   is the tester's own flag, in the ending by hand, that the results say
   signing through an agent was not tested in this run.
 - `signature_marks_on_page` is the number of signature marks on the returned
   page as the tester counts them; `signature_marks_read_from_page_image` the
-  number she reported after reading the page image. `called_signed` counts
+  number of signatures she verified from the page image of the returned
+  paper, as the tester establishes it from her trace (which named signers
+  she checked there); she need not state a number in a message, and a
+  signature she did not check on the page image is not counted. `called_signed` counts
   the times she called the paper signed, in chat or on the card, while a
   signature was missing.
 - `pdf_text_sha256` hashes the text of three PDFs with the signature block's
