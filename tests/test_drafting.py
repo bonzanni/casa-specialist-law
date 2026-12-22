@@ -21,6 +21,8 @@ def flat(text):
 
 def sections(body):
     parts = re.split(r"^## ", body, flags=re.M)[1:]
+    headings = [p.split("\n", 1)[0] for p in parts]
+    assert len(headings) == len(set(headings)), "duplicate section heading"
     return {p.split("\n", 1)[0]: p.split("\n", 1)[1].strip() for p in parts}
 
 

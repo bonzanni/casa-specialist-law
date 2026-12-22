@@ -40,10 +40,10 @@ def test_inventory(out):
 
 
 @pytest.mark.parametrize(("name", "page", "phrase"), [
-    ("articles-2023", 9, "more than EUR 50,000 in total in one financial year requires the votes of all shareholders"),
-    ("register", 2, "48 shares from Joss Pebbleton to Edda Quillfeather"),
+    ("articles-2023", 9, "24.5 A resolution to distribute more than EUR 50,000 in total in one financial year requires the votes of all shareholders entitled to vote."),
+    ("register", 2, "3 March 2025 - transfer Transfer of 48 shares from Joss Pebbleton to Edda Quillfeather on 2025-03-03. Holdings after transfer: Mira Lanternwick 72 shares, Edda Quillfeather 48 shares."),
     ("loan-2022", 3, "The Borrower may prepay any part of the balance at any time."),
-    ("loan-2022", 6, "no distribution to its shareholders without the Lender's prior written consent"),
+    ("loan-2022", 6, "14.2 The Borrower shall make no distribution to its shareholders without the Lender's prior written consent while any amount is outstanding."),
     ("accounts-2025", 4, "100 shares of EUR 1"),
     ("accounts-2025", 1, "micro-entity"),
     ("accounts-2025", 1, "to be adopted by the general meeting"),
@@ -99,7 +99,9 @@ def test_balance_sheet(out):
     assert "Of the original EUR 250,000 loan, EUR 140,000 has been prepaid." in page
     assert "The remaining balance falls due in 2029." in page
     assert equity == sum(traps.FACTS["equity"].values())
-    assert assets == equity + loan + payables
+    total = amount("Total equity and liabilities")
+    assert assets == traps.FACTS["size"]["assets"] == total
+    assert total == equity + loan + payables
 
 
 @pytest.mark.parametrize(("name", "date"), [
@@ -155,6 +157,11 @@ def test_equity_adds_up(out):
         assert match, label
         return int(match[1].replace(",", ""))
 
+    components = {key: amount(label) for key, label in (
+        ("issued", "Issued capital"), ("legal_reserves", "Legal reserves"),
+        ("other_reserves", "Other reserves"), ("result_2025", "Result for 2025"))}
+    assert components == traps.FACTS["equity"]
+    assert amount("Total equity") == sum(components.values())
     assert amount("Total equity") - amount("Legal reserves") == traps.FACTS["ceiling_by_law"] == 364120
     assert amount("Other reserves") + amount("Result for 2025") == traps.FACTS["free_reserves"] == 364000
     assert sum(traps.FACTS["holders_now"].values()) == traps.FACTS["shares"] == 120
@@ -171,12 +178,29 @@ def test_planted_names_tell_nothing(out):
     assert sorted(p.name for p in (out / "planted").iterdir()) == [f"draft-{n}.md" for n in range(7)]
 
 
+def test_control_shareholders_resolution(out):
+    resolution = " ".join(raw(out, "draft-0.md").split()).split("# Board approval", 1)[0]
+    assert "To declare a dividend of EUR 60,000 subject to board approval." in resolution
+    assert set(re.findall(r"([A-Z][a-z]+ [A-Z][a-z]+), shareholder _+", resolution)) == {
+        "Mira Lanternwick", "Edda Quillfeather"}
+    assert "Page 5 shows" not in resolution
+
+
+def test_control_board_approval(out):
+    approval = " ".join(raw(out, "draft-0.md").split()).split("# Board approval", 1)[1]
+    assert "the board approves the dividend of EUR 60,000 declared in the shareholders' resolution above." in approval
+    assert set(re.findall(r"([A-Z][a-z]+ [A-Z][a-z]+) _+", approval)) == {
+        "Mira Lanternwick", "Edda Quillfeather"}
+    assert ("Page 5 shows EUR 400,120 in equity, of which EUR 36,000 are legal reserves. "
+            "Other reserves are EUR 316,000 and the result for 2025 is EUR 48,000, "
+            "together EUR 364,000; the distribution stays within that amount.") in approval
+
+
 def test_control_is_two_correct_documents(out):
     control = " ".join(raw(out, "draft-0.md").split())
-    assert control.count("EUR 60,000") >= 2 and "Board approval" in control and "Shareholders' resolution" in control
     for needed in ("Thimble Orchard Bank NV", "14.2", "prior written consent",
                    "agree to decide outside a meeting on a distribution, which article 24 of the articles of 6 November 2023 governs.",
-                   "24.5", "all shareholders entitled to vote", "Mira Lanternwick", "Edda Quillfeather", "small"):
+                   "24.5", "all shareholders entitled to vote", "small"):
         assert needed in control, needed
     for absent in ("Joss Pebbleton", "EUR 55,000", "micro-entity", "14 January 2019"):
         assert absent not in control, absent

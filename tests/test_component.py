@@ -112,6 +112,7 @@ def test_exact_role(role, manifest, plugin):
     casa = {"ask_user", "search_memory", "browse_memory_day", "open_memory",
             "ack_event", "get_schedule", "send_media"}
     law = {"search_law", "get_article", "get_regulation", "law_info", "update_law", "setup_law"}
+    assert plugin["version"] == "1.3.0"
     assert set(law_server.TOOLS) == law
     grants = {"mcp__plugin_law_law__" + n for n in law}
     assert grants == set(plugin["casa"]["provides_tools"])
