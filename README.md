@@ -25,7 +25,9 @@ This is not a substitute for a real lawyer. It reads published law and your own 
 The earlier design trial used Casa 0.397.2 and archive v0.1.0. That archive
 version predates the register and cannot be used for keeping today.
 
-**Tested with: to be filled in after the live rehearsal.**
+**Tested with:** Casa 0.398.2, `casa-plugin-google-drive` v0.7.0 with the
+`edit` profile, archive v0.3.0 and the law snapshot of 18 December 2026
+(live, 21 and 22 December 2026).
 
 ## Set up Clara
 
