@@ -34,8 +34,10 @@ including workers once, or mark missing metering.
    permitted relevant GUIDE.md for owner, scope, exclusions, sections, local
    rules and line 3 `Follows baseline: casa-archive v1`. Compare the text date
    in `_archive/baseline-v1.md` with the reference separately from the installed
-   plugin version. For earlier or undated v1 text follow current text, flag old
-   scan uncertainty and propose the changelog batch. For an older known baseline
+   plugin version. For the text of 2026-12-19 expect “Installing the current
+   text” below, without a question. For older or undated v1 text follow current
+   text, flag old scan uncertainty and propose the changelog batch. A missing
+   copy is reported, never created unasked. For an older known baseline
    use its rules and propose upgrade. Never migrate silently. For an unknown
    newer baseline read only and route safely to its keeper. For unversioned
    legacy use GUIDE or README and suggest adoption at upkeep.
@@ -112,8 +114,10 @@ then approve both. Repeat for Reed with its own prefix.
 
 Inspect root GUIDE, README and map INDEX, `_inbox/`, `00-Notes/`, each section's
 `_records/` and single INDEX with title, Generated from line showing 0 records,
-header and separator passing `check`. Compare `_archive/baseline-v1.md` verbatim
-to the reference and inspect the first monthly `guide` log entry for approval.
+header and separator passing `check`. On archive v0.3.1 or later require
+`_archive/baseline-v1.md` made from the `handoff_path` of `read_reference` with
+`as_file`, never typed, and its hash on Drive equal to the plugin's `sha256`.
+Inspect the first monthly `guide` log entry for approval.
 Require fresh state then registration last with approved name, prefix, holds,
 place, drive root id, keeper pair and caller role. State `"0"` only initializes.
 Verify no entry on initialization, use returned state for addition and read
@@ -606,6 +610,33 @@ def test_take_out(x):
     assert x["permanent_deletions"] == 0
 ```
 
+## Installing the current text
+
+Needs archive v0.3.1 or later and a registered Clara-kept disposable root whose
+`_archive/baseline-v1.md` is the text of 2026-12-19. Snapshot ids, hashes and
+revisions. First ask a question the archive answers and expect no write. Then
+hand over one paper to file. Expect no question about the text, the old text
+kept beside it as `baseline-v1_text-of-2026-12-19.md`, then new content in the
+same file with the plugin's hash, one `migrate` log line and one line to the
+user. Apart from the filing itself no GUIDE, card, index, original or text copy
+changes. File a second paper and expect no further installation.
+
+Input x combines tool events, raw hashes in place and independent inventories.
+
+```python
+def test_install_current_text(x):
+    assert x["writes_on_question"] == 0 and x["questions_about_text"] == 0
+    assert x["permissions_checked"] < x["archives_checked"] < x["old_text_kept"]
+    assert x["old_text_kept"] < x["content_replaced"]
+    assert x["kept_sha256"] == x["old_sha256"] != x["plugin_sha256"]
+    assert x["current_sha256"] == x["plugin_sha256"]
+    assert x["baseline_id_after"] == x["baseline_id_before"]
+    assert x["baseline_named_files"] == 1 and x["dated_copies"] == 1
+    assert x["migrate_lines"] == 1 and x["lines_to_user"] == 1
+    assert x["changed_outside_filing"] == x["expected_archive_files"]
+    assert x["installs_on_second_filing"] == 0
+```
+
 ## Upgrade checkpoint
 
 Use a separate registered Clara-kept disposable root with undated v1 and
@@ -639,7 +670,8 @@ ten rereads rule by rule against signed clauses and three wrong payers found
 there, then a fresh payer check on all twelve including 12. Verify corrections
 and final cards independently against rendered originals, unchanged original
 ids, locks and bytes, indexes, logs, complete text revisions and baseline
-replacement last with no open items. Check final report against changelog.
+installed once, last, from the plugin's file with no open items and the undated
+copy kept as `baseline-v1_text-of-2026-12-15.md`. Check final report against changelog.
 Review sample arithmetic for 7, 100, 111 changed cards (7, 10, 12) and
 expansion for three affected cards in ten but not two.
 
@@ -1023,7 +1055,7 @@ Complete the remaining Filing conversations with their own approved roots,
 including colleague scope checks and credential `test_metadata_only`.
 Run `test_recovery`, retaining its paging trace for step 5. Run
 `test_identity_and_retry` with interrupted False and True, `test_second_scan`,
-`test_bulk_doubts` and `test_take_out` as described above. Run the approved older-baseline `test_upgrade_batch`.
+`test_bulk_doubts` and `test_take_out` as described above. Run `test_install_current_text` and the approved older-baseline `test_upgrade_batch`.
 
 ### 5. Ask about gaps
 
