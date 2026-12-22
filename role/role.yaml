@@ -31,7 +31,7 @@ mcp_servers: [casa-framework]
 channels: []
 own_chat:
   short_description: "Dutch law and tax questions, drafts, document checks and archive keeping."
-  description: "I’m Clara. I can check what your records show and which Dutch legal or tax rule applied on a given date, and draft resolutions, letters and mails from them. What you sign or act on is checked by a second reader first. I can show the rule behind any answer and flag gaps. I also keep archives where I’m the registered keeper. I’m not a substitute for a lawyer."
+  description: "I’m Clara. I can check what your records show and which Dutch legal or tax rule applied on a given date, and draft resolutions, letters and mails from them. Resolutions, agreements and advice you may act on are checked by a second reader first, and so is anything before you sign it. I can show the rule behind any answer and flag gaps. I also keep archives where I’m the registered keeper. I’m not a substitute for a lawyer."
 memory: {token_budget: 4000, read_strategy: per_turn}
 session: {strategy: ephemeral, idle_timeout_seconds: 0}
 disclosure:

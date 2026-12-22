@@ -15,12 +15,12 @@
     {
       "kind": "plugin/implementation",
       "identifier": "law",
-      "digest": "sha256:c6072251799d93116edbb513c61c1e5f1891a8f96f799f1a2f301c0fda691a45",
+      "digest": "sha256:8005d1ea9a867863902a9cf1135f8a667748806ddcc709c5ca309fbd86a6fef8",
       "source": {
         "type": "bundled",
         "path": "plugins/law"
       }
     }
   ],
-  "checksum": "sha256:28b0e0fe2fa40d5f0f64c79ccb69f6ff02afafb911deab2ebb459a8b2c38ad45"
+  "checksum": "sha256:cda1ca5d7e8bb90b607c2102d4a0177bcedcdd25110b44b77925a7115061aa92"
 }
