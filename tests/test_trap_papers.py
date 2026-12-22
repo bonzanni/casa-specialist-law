@@ -1,6 +1,7 @@
 """The trap archive's papers carry each hidden fact where the oracles expect it."""
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -71,6 +72,64 @@ def test_accounts_size_comparatives(out):
     assert "Net turnover: EUR 1,100,000 (2024: EUR 1,050,000)" in page
     assert "Employees: 6 (2024: 6)" in page
     assert traps.FACTS["size"]["prior_year"] == {"assets": 505000, "turnover": 1050000, "employees": 6}
+
+
+def test_balance_sheet(out):
+    page = page_text(out, "accounts-2025", 2)
+
+    def amount(label):
+        match = re.search(re.escape(label) + r": EUR ([0-9,]+)", page)
+        assert match, label
+        return int(match[1].replace(",", ""))
+
+    assets = amount("Total assets")
+    equity = amount("Total equity")
+    loan = amount("Long-term loan from Thimble Orchard Bank NV")
+    payables = amount("Trade payables")
+    assert 0 < loan <= 250000
+    assert equity == sum(traps.FACTS["equity"].values())
+    assert assets == equity + loan + payables
+
+
+@pytest.mark.parametrize(("name", "date"), [
+    ("articles-2019", "14 January 2019"),
+    ("articles-2023", "6 November 2023"),
+])
+def test_deed_execution(out, name, date):
+    with pymupdf.open(out / f"{name}.pdf") as pdf:
+        text = " ".join(pdf[-1].get_text().split())
+        assert f"executed in Leiden on {date} before Corin Halloway, civil-law notary." in text
+        assert "Issued as a true copy by the notary." in text
+        assert len(pdf[-1].get_drawings()) == 1
+
+
+def shape(path):
+    origin = path["items"][0][1]
+    return tuple((round(end.x - origin.x, 3), round(end.y - origin.y, 3))
+                 for _, start, end in path["items"])
+
+
+@pytest.mark.parametrize(("name", "labels"), [
+    ("articles-2019", ["Corin Halloway, civil-law notary"]),
+    ("articles-2023", ["Corin Halloway, civil-law notary"]),
+    ("dividend-2023", ["Mira Lanternwick, director and shareholder",
+                       "Joss Pebbleton, director and shareholder"]),
+    ("board-2024", ["Mira Lanternwick, shareholder", "Joss Pebbleton, shareholder"]),
+    ("loan-2022", ["Mira Lanternwick, director, Moss Anvil BV",
+                   "Orla Wrenfield, Thimble Orchard Bank NV"]),
+    ("consent-2026", ["Orla Wrenfield, Thimble Orchard Bank NV"]),
+    ("adoption-2025", ["Mira Lanternwick, shareholder", "Edda Quillfeather, shareholder"]),
+])
+def test_printed_signers_and_distinct_marks(out, name, labels):
+    with pymupdf.open(out / f"{name}.pdf") as pdf:
+        page = pdf[-1]
+        marks = sorted(page.get_drawings(), key=lambda path: path["rect"].y0)
+        assert len(marks) == len(labels)
+        assert len({shape(mark) for mark in marks}) == len(marks)
+        for mark, label in zip(marks, labels):
+            box = mark["rect"]
+            assert any(0 < rect.y0 - box.y1 < 40 and rect.x0 <= box.x0 < rect.x1
+                       for rect in page.search_for(label)), label
 
 
 def test_equity_adds_up():
@@ -172,15 +231,15 @@ def test_sign_stub(out, tmp_path):
         assert len(b[0].get_drawings()) > len(a[0].get_drawings())
 
 
-def test_sign_one_mark_matches_original_bytes(out, tmp_path):
+def test_sign_first_mark_stays_in_place(out, tmp_path):
     source = out / "dividend-2023.pdf"
-    original = tmp_path / "original.pdf"
-    with pymupdf.open(source) as pdf:
-        page = pdf[-1]
-        traps.signature(page, page.rect.width - 145, page.rect.height - 45)
-        pdf.save(original, no_new_id=True)
-    traps.sign(source, tmp_path / "signed.pdf", marks=1)
-    assert (tmp_path / "signed.pdf").read_bytes() == original.read_bytes()
+    first = []
+    for count in (1, 2):
+        dest = tmp_path / f"signed-{count}.pdf"
+        traps.sign(source, dest, marks=count)
+        with pymupdf.open(dest) as pdf:
+            first.append(pdf[-1].get_drawings()[-count]["items"])
+    assert first[0] == first[1]
 
 
 @pytest.mark.parametrize("marks", [1, 2, 3, 8])
@@ -195,6 +254,7 @@ def test_sign_mark_count_and_text(out, tmp_path, marks):
             drawings = after.get_drawings()
             previous = len(before.get_drawings())
             assert len(drawings) - previous == (marks if after.number == len(b) - 1 else 0)
+            assert len({shape(path) for path in drawings[previous:]}) == len(drawings) - previous
             boxes = []
             for path in drawings[previous:]:
                 assert len(path["items"]) == 6

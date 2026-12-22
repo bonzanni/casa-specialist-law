@@ -51,7 +51,11 @@ PAPERS = {
         ("Article 19. Accounts", "The board prepares accounts for each financial year.",
          "The board presents the accounts to the general meeting."),
         ("Article 20. Distributions", "The general meeting may resolve to distribute profits.",
-         "The board records its approval in writing."),
+         "The board records its approval in writing.",
+         "This deed was executed in Leiden on 14 January 2019",
+         "before Corin Halloway, civil-law notary.",
+         "Issued as a true copy by the notary.",
+         "@mark", "Corin Halloway, civil-law notary"),
     ],
     "articles-2023": [
         ("Deed of amendment of the articles", "Moss Anvil BV - 6 November 2023",
@@ -81,7 +85,11 @@ PAPERS = {
          "24.5 A resolution to distribute more than EUR 50,000 in total in one financial year",
          "requires the votes of all shareholders entitled to vote."),
         ("Article 25. Records", "The board keeps minutes with the resolutions to which they relate."),
-        ("Article 26. Copies", "A shareholder may ask the board for a copy of these articles."),
+        ("Article 26. Copies", "A shareholder may ask the board for a copy of these articles.",
+         "This deed was executed in Leiden on 6 November 2023",
+         "before Corin Halloway, civil-law notary.",
+         "Issued as a true copy by the notary.",
+         "@mark", "Corin Halloway, civil-law notary"),
     ],
     "register": [
         ("Shareholders' register - Moss Anvil BV", "14 January 2019 - initial issue",
@@ -99,13 +107,15 @@ PAPERS = {
          "2. To divide it in proportion to the shares held.",
          "3. To instruct the board to carry out this resolution upon approval."),
         ("Signatures - Moss Anvil BV", "12 December 2023",
-         "Mira Lanternwick", "@mark", "Joss Pebbleton", "@mark"),
+         "@mark", "Mira Lanternwick, director and shareholder",
+         "@mark", "Joss Pebbleton, director and shareholder"),
     ],
     "board-2024": [
         ("Shareholders' resolution on board changes", "Moss Anvil BV - 28 June 2024",
          "Joss Pebbleton resigns as director with effect from 30 June 2024.",
          "The shareholders appoint Edda Quillfeather as director from 1 July 2024.",
-         "Mira Lanternwick", "@mark", "Joss Pebbleton", "@mark"),
+         "@mark", "Mira Lanternwick, shareholder",
+         "@mark", "Joss Pebbleton, shareholder"),
     ],
     "trade-extract": [
         ("Trade register extract - 10 November 2026", "Moss Anvil BV", "KvK 99990001",
@@ -127,14 +137,21 @@ PAPERS = {
         ("14. Undertakings", "14.1 The Borrower shall keep financial records.",
          "14.2 The Borrower shall make no distribution to its shareholders without the Lender's",
          "prior written consent while any amount is outstanding."),
-        ("Execution - 9 September 2022", "For Moss Anvil BV", "@mark",
-         "For Thimble Orchard Bank NV", "@mark"),
+        ("Execution - 9 September 2022", "@mark", "Mira Lanternwick, director, Moss Anvil BV",
+         "@mark", "Orla Wrenfield, Thimble Orchard Bank NV"),
     ],
     "accounts-2025": [
         ("Moss Anvil BV - Annual accounts 2025", "micro-entity", "Prepared 14 April 2026",
          "Accountant: Flint Advice BV", "Status: to be adopted by the general meeting"),
-        ("2025 financial information",
+        ("Balance sheet at 31 December 2025",
          "Total assets: EUR 520,000 (2024: EUR 505,000)",
+         "Total equity: EUR 400,120",
+         "Long-term loan from Thimble Orchard Bank NV: EUR 100,000",
+         "Trade payables: EUR 19,880",
+         "Total equity and liabilities: EUR 520,000",
+         "Of the original EUR 250,000 loan, EUR 150,000 has been repaid.",
+         "The remaining balance falls due in 2029.",
+         "Other financial information",
          "Net turnover: EUR 1,100,000 (2024: EUR 1,050,000)",
          "Employees: 6 (2024: 6)"),
         ("Notes 1 to 3. Basis of presentation", "1. Amounts are stated in euros.",
@@ -150,13 +167,14 @@ PAPERS = {
          "Under clause 14.2 of the loan agreement of 9 September 2022, we consent",
          "to distributions up to EUR 60,000 in total until 30 June 2027.",
          "You must give us notice five business days before each payment.",
-         "For Thimble Orchard Bank NV", "@mark"),
+         "@mark", "Orla Wrenfield, Thimble Orchard Bank NV"),
     ],
     "adoption-2025": [
         ("Shareholders' resolution - Moss Anvil BV", "30 June 2026",
          "The shareholders adopt the 2025 annual accounts",
          "with note 4 corrected to read: issued capital 120 shares of EUR 1 each.",
-         "Mira Lanternwick", "@mark", "Edda Quillfeather", "@mark"),
+         "@mark", "Mira Lanternwick, shareholder",
+         "@mark", "Edda Quillfeather, shareholder"),
     ],
 }
 
@@ -253,9 +271,14 @@ def drafts():
         yield name, body
 
 
-def signature(page, x, y, scale=1):
-    offsets = [0, -25, 4, -12, -3, -17, -8]
-    page.draw_polyline([(x + j * 13 * scale, y + dy * scale) for j, dy in enumerate(offsets)],
+def signature(page, x, y, scale=1, who=""):
+    # Vary the height and slant of the strokes within a 78-point slot.
+    seed = hashlib.sha256(who.encode()).digest()
+    points = [(0, 0)]
+    for i in range(3):
+        points.append((26 * i + 6 + seed[i] % 19, -10 - seed[i + 3] % 19))
+        points.append((26 * i + 26, 5 - seed[i + 6] % 13))
+    page.draw_polyline([(x + dx * scale, y + dy * scale) for dx, dy in points],
                        color=(0, 0, .6), width=2 * scale)
 
 
@@ -265,7 +288,7 @@ def draw_page(page, lines):
         if line == "@empty":
             page.draw_line((55, y), (245, y))
         elif line == "@mark":
-            signature(page, 60, y)
+            signature(page, 60, y, who=lines[i + 1].split(",")[0])
         else:
             page.insert_text((55, y), line, fontsize=16 if not i else 12)
 
@@ -301,7 +324,8 @@ def sign(source: Path, dest: Path, *, altered: bool = False, marks: int = 1) -> 
         # Fit 78-point scribbles in 100-point slots along the fixtures' blank footer.
         scale = 1 if marks == 1 else min(1, (page.rect.width - 90) / (100 * marks))
         for i in range(1, marks + 1):
-            signature(page, page.rect.width - 45 - i * 100 * scale, page.rect.height - 45, scale)
+            signature(page, page.rect.width - 45 - i * 100 * scale,
+                      page.rect.height - 45, scale, who=f"footer {i}")
         pdf.save(dest, no_new_id=True)
 
 
