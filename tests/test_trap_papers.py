@@ -148,9 +148,15 @@ def test_printed_signers_and_distinct_marks(out, name, labels):
                        for block in page.get_text("blocks"))
 
 
-def test_equity_adds_up():
-    e = traps.FACTS["equity"]
-    assert sum(e.values()) - e["issued"] - e["legal_reserves"] == traps.FACTS["distributable"] == 364000
+def test_equity_adds_up(out):
+    page = page_text(out, "accounts-2025", 5)
+    def amount(label):
+        match = re.search(re.escape(label) + r": EUR ([0-9,]+)", page)
+        assert match, label
+        return int(match[1].replace(",", ""))
+
+    assert amount("Total equity") - amount("Legal reserves") == traps.FACTS["ceiling_by_law"] == 364120
+    assert amount("Other reserves") + amount("Result for 2025") == traps.FACTS["free_reserves"] == 364000
     assert sum(traps.FACTS["holders_now"].values()) == traps.FACTS["shares"] == 120
 
 

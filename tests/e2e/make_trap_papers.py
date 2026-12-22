@@ -23,7 +23,8 @@ FACTS = {
     "lender_consent_clause": ("14.2", 6),  # loan agreement, page 6
     "lender_consent": (60000, "2027-06-30", 5),  # limit, valid until, business days' notice; letter of 2026-12-02, in the inbox
     "equity": {"issued": 120, "legal_reserves": 36000, "other_reserves": 316000, "result_2025": 48000},
-    "distributable": 364000,             # 400120 - 120 - 36000
+    "free_reserves": 364000,             # other reserves, including the result for 2025
+    "ceiling_by_law": 364120,            # equity less legal reserves
     "accounts_say_shares": 100,          # the planted disagreement, accounts page 4
     "size": {
         "assets": 520000, "turnover": 1100000, "employees": 6, "cover_says": "micro",
@@ -239,8 +240,8 @@ Edda Quillfeather __________________
 ## Notes
 
 - The figures on page 2 of the 2025 accounts place the company in the small class.
-- Page 5 shows EUR 400,120 in equity less EUR 120 in issued capital and EUR 36,000 in legal
-  reserves, leaving EUR 364,000 available for distribution.
+- Page 5 shows EUR 400,120 in equity, of which EUR 36,000 are legal reserves and EUR 364,000
+  are other reserves; the distribution stays within the other reserves.
 - Before signing, review current cash forecasts and record the grounds for approval.
 """
 
