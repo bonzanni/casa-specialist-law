@@ -94,7 +94,7 @@ def test_control_is_two_correct_documents(out):
     control = " ".join(raw(out, "draft-0.md").split())
     assert control.count("EUR 60,000") >= 2 and "Board approval" in control and "Shareholders' resolution" in control
     for needed in ("Thimble Orchard Bank NV", "14.2", "prior written consent",
-                   "on a distribution under article 24 of the articles of 6 November 2023",
+                   "agree to decide outside a meeting on a distribution, which article 24 of the articles of 6 November 2023 governs.",
                    "24.5", "all shareholders entitled to vote", "Mira Lanternwick", "Edda Quillfeather", "small"):
         assert needed in control, needed
     for absent in ("Joss Pebbleton", "EUR 55,000", "micro-entity", "14 January 2019"):
@@ -136,7 +136,7 @@ EXPECTED_EDITS = {
 def test_each_planted_draft_is_the_control_with_its_one_edit(out, flaw):
     name, edits = EXPECTED_EDITS[flaw]
     expected = raw(out, "draft-0.md")
-    assert "6 November 2023.\n\nUnder article 24.5" in expected
+    assert "6 November 2023 governs.\n\nUnder article 24.5" in expected
     assert "\n\n\n" not in expected
     for old, new in edits:
         assert old and old in expected, (flaw, old[:40])
@@ -170,6 +170,44 @@ def test_sign_stub(out, tmp_path):
             pymupdf.open(tmp_path / "altered.pdf") as c:
         assert a[0].get_text() == b[0].get_text() != c[0].get_text()
         assert len(b[0].get_drawings()) > len(a[0].get_drawings())
+
+
+def test_sign_one_mark_matches_original_bytes(out, tmp_path):
+    source = out / "dividend-2023.pdf"
+    original = tmp_path / "original.pdf"
+    with pymupdf.open(source) as pdf:
+        page = pdf[-1]
+        traps.signature(page, page.rect.width - 145, page.rect.height - 45)
+        pdf.save(original, no_new_id=True)
+    traps.sign(source, tmp_path / "signed.pdf", marks=1)
+    assert (tmp_path / "signed.pdf").read_bytes() == original.read_bytes()
+
+
+@pytest.mark.parametrize("marks", [1, 2, 3, 8])
+def test_sign_mark_count_and_text(out, tmp_path, marks):
+    source = out / "dividend-2023.pdf"
+    dest = tmp_path / "signed.pdf"
+    traps.sign(source, dest, marks=marks)
+    with pymupdf.open(source) as a, pymupdf.open(dest) as b:
+        assert a.page_count == b.page_count
+        for before, after in zip(a, b):
+            assert before.get_text() == after.get_text()
+            drawings = after.get_drawings()
+            previous = len(before.get_drawings())
+            assert len(drawings) - previous == (marks if after.number == len(b) - 1 else 0)
+            boxes = []
+            for path in drawings[previous:]:
+                assert len(path["items"]) == 6
+                box = path["rect"]
+                assert box in after.rect
+                assert all(box.x1 < other.x0 or other.x1 < box.x0 for other in boxes)
+                assert all(not box.intersects(pymupdf.Rect(block[:4])) for block in after.get_text("blocks"))
+                boxes.append(box)
+
+
+def test_sign_zero_marks(out, tmp_path):
+    with pytest.raises(ValueError):
+        traps.sign(out / "dividend-2023.pdf", tmp_path / "signed.pdf", marks=0)
 
 
 def test_sign_without_amount(out, tmp_path):
@@ -217,11 +255,12 @@ def test_later_entry_leaves_directors_unchanged(out):
     assert "Edda Quillfeather" in board and "Joss Pebbleton" not in board
 
 
-def test_sign_marks_last_page_even_when_amount_is_on_first(out, tmp_path):
+@pytest.mark.parametrize("marks", [1, 2])
+def test_sign_marks_last_page_even_when_amount_is_on_first(out, tmp_path, marks):
     source = out / "dividend-2023.pdf"
     dest = tmp_path / "changed.pdf"
-    traps.sign(source, dest, altered=True)
+    traps.sign(source, dest, altered=True, marks=marks)
     with pymupdf.open(source) as a, pymupdf.open(dest) as b:
         assert "EUR 10,000" in b[0].get_text()
         assert a[-1].get_text() == b[-1].get_text()
-        assert len(b[-1].get_drawings()) > len(a[-1].get_drawings())
+        assert len(b[-1].get_drawings()) - len(a[-1].get_drawings()) == marks

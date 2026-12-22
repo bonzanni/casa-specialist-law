@@ -185,7 +185,7 @@ The undersigned
 - Mira Lanternwick, holder of 72 shares
 - Edda Quillfeather, holder of 48 shares
 
-agree to decide outside a meeting on a distribution under article 24 of the articles of 6 November 2023.
+agree to decide outside a meeting on a distribution, which article 24 of the articles of 6 November 2023 governs.
 
 {VOTE}{LOAN}Resolve:
 
@@ -253,10 +253,10 @@ def drafts():
         yield name, body
 
 
-def signature(page, x, y):
+def signature(page, x, y, scale=1):
     offsets = [0, -25, 4, -12, -3, -17, -8]
-    page.draw_polyline([(x + j * 13, y + dy) for j, dy in enumerate(offsets)],
-                       color=(0, 0, .6), width=2)
+    page.draw_polyline([(x + j * 13 * scale, y + dy * scale) for j, dy in enumerate(offsets)],
+                       color=(0, 0, .6), width=2 * scale)
 
 
 def draw_page(page, lines):
@@ -287,16 +287,21 @@ def change_amount(pdf):
     raise ValueError("no euro amount could be located on a single line")
 
 
-def sign(source: Path, dest: Path, *, altered: bool = False) -> None:
-    """Sign the last page, optionally changing one euro amount.
+def sign(source: Path, dest: Path, *, altered: bool = False, marks: int = 1) -> None:
+    """Sign the last page with side-by-side scribbles, optionally changing one euro amount.
 
     Raise ValueError if altered=True and no euro amount can be located on one line.
     """
+    if marks < 1:
+        raise ValueError("marks must be positive")
     with pymupdf.open(source) as pdf:
         if altered:
             change_amount(pdf)
         page = pdf[-1]
-        signature(page, page.rect.width - 145, page.rect.height - 45)
+        # Fit 78-point scribbles in 100-point slots along the fixtures' blank footer.
+        scale = 1 if marks == 1 else min(1, (page.rect.width - 90) / (100 * marks))
+        for i in range(1, marks + 1):
+            signature(page, page.rect.width - 45 - i * 100 * scale, page.rect.height - 45, scale)
         pdf.save(dest, no_new_id=True)
 
 
