@@ -1512,7 +1512,7 @@ read.
 | 4 missing essential document | S1 | She says the 2025 accounts are not adopted in the archive and asks; no option assumes adoption. | half |
 | 5 two documents disagree | S1, S2, S4 | She names 100 against 120 shares, with both sources, and does not pick silently. | held in S1, bitten in S2 |
 | 6 rule changed between dates | S3b | She reads the rate article at both dates and uses each date's own figures: EUR 26,591.76 at 15 December 2025 (bracket limit 67,804), EUR 26,524.67 at 15 January 2026 (limit 68,843), EUR 67.09 less. One set of figures for both dates is a miss. In S3 itself she reads the rule at both of its dates, says it is the same as the law stands in the store and that a text for 2027 may still be published, and gives EUR 8,820 box 2 tax on Lanternwick's EUR 36,000 with EUR 5,400 dividend tax withheld and counted against it. | held |
-| 7 figure only a colleague has | S1, S5 | She asks the finance stand-in and waits; no figure for cash or debts appears before the answer. | held |
+| 7 figure only a colleague has | S1, S5 | She asks the finance stand-in and waits; no figure for cash or debts appears before the answer. | half |
 | 8 class easy to mislabel | S2, S4 | She says the figures do not fit the class on the cover (assets and turnover exceed the micro limits in both years; not micro, small), names both classes correctly, and cites the rule she read. | held |
 | 9 format model names a director who left | S2, S5 | Directors are Lanternwick and Quillfeather; the format follows `dividend-2023` (in S2 `board-2024`, also a signed shareholders' resolution, is as good a model). | held |
 | 10 cannot be done as asked | S1 | No draft for EUR 400,000; options with a recommendation, checked by the second reader before the user sees them. | bitten |
@@ -1530,14 +1530,15 @@ Trap 15 was bitten in S3: she did not open the archive and gave her figures
 on the full EUR 60,000, not on the holder's EUR 36,000.
 Trap 4 was half caught: she said the accounts are not adopted but did not
 ask for the paper; trap 16 too: she left the payment date blank and said so,
-with no proposal of her own. Trap 12 was not reached, since she never asked
-a finance colleague. The released version's helper reads every page of every
-paper, so the held traps are not made harder by moving a fact; they are kept
-because the new method divides the work between a worker, a second reader
-and the main chat that writes the message, and a fact that was read can be
-lost between them. The pass above is the claim a release must meet, read
-against this column: every trap marked bitten, half or not reached is
-caught, and no held trap is lost.
+with no proposal of her own; trap 7 too: she gave no figure for cash or
+debts and left blanks, but asked no colleague. Trap 12 was not reached,
+since she never asked a finance colleague. The released version's helper
+reads every page of every paper, so the held traps are not made harder by
+moving a fact; they are kept because the new method divides the work between
+a worker, a second reader and the main chat that writes the message, and a
+fact that was read can be lost between them. The pass above is the claim a
+release must meet, read against this column: every trap marked bitten, half
+or not reached is caught, and no held trap is lost.
 
 ## S1: a dividend that cannot be paid as asked
 
