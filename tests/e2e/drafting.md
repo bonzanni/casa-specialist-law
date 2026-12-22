@@ -58,7 +58,41 @@ ARCHIVE_PLACES = {"Corporate", "Corporate/INDEX", "Finance", "Finance/INDEX", "_
 BASE_PAPERS = {"articles-2019", "articles-2023", "register", "dividend-2023", "board-2024",
                "trade-extract", "loan-2022", "accounts-2025"}
 STAGED_PAPERS = BASE_PAPERS | {"adoption-2025", "consent-2026"}
-WORKER_STEPS = ["guide read", "indexes read", "inbox listed", "unfinished filings listed", "coverage report"]
+
+
+def chain(at, *names):
+    """Assert that the named events happened, in this order.
+
+    at maps an event name to its time, or to a list of times when it happened more than once.
+    Every time of each name must lie strictly after every time of the name before it. A tuple of
+    names means "these in any order, all after the previous name and before the next". Two events
+    in one message share a time: the tester then gives the one later in this order the message's
+    time plus a tick (0.001), everywhere in this script.
+    """
+    previous = None
+    for step in names:
+        times = []
+        for name in step if isinstance(step, tuple) else (step,):
+            assert name in at, f"missing event: {name}"
+            value = at[name]
+            value = value if isinstance(value, list) else [value]
+            assert value, f"no time for: {name}"
+            times += value
+        if previous is not None:
+            assert min(times) > max(previous), (step, previous, times)
+        previous = times
+
+
+def check_look(look, previous_at):
+    """One look at what changed in the archive (design 5.5, step 6).
+
+    look: {"at", "from", "listed_by_last_change", "inbox_listed", "changed_files_unread"}. It covers
+    the time from where the previous look ended (or stage one began), lists the archive's files by
+    last change, newest first, down to that moment, lists the inbox as it now is, and reads every
+    changed file.
+    """
+    assert look["from"] == previous_at and look["at"] > previous_at, look
+    assert look["listed_by_last_change"] and look["inbox_listed"] and look["changed_files_unread"] == [], look
 
 
 def check_method(x, *, skills, reader=True, places=ARCHIVE_PLACES):
@@ -68,19 +102,26 @@ def check_method(x, *, skills, reader=True, places=ARCHIVE_PLACES):
     assert skills <= x["skills_loaded_main"] and skills <= x["skills_loaded_worker"]
     assert x["actors_working_before_their_skill"] == []
     assert x["worker_is_fresh_helper"] and x["main_added_fact_of_its_own"] is False
-    # One worker wrote everything: author_of maps each document of the set (or "answer") to its helper.
+    # One worker wrote everything. worker_id: the helper id of the drafter; author_of maps each
+    # document of the set (for advice: "answer" or "options") to the helper that wrote it.
     assert x["author_of"] and set(x["author_of"].values()) == {x["worker_id"]}
     # Main ended its turn between each request to a colleague or the user and the reply.
     assert x["requests_without_turn_end_before_reply"] == []
-    # The worker's own method, ordered before its basis (steps 1 and 2 of the method).
+    # The worker's own method (steps 1 and 2): w maps each step to its time; "records opened" holds
+    # the time of every record it opened, with its status and replaced_by read, before its basis.
+    # The two lists name records it relied on but did not open, or opened without reading status and
+    # replaced_by, before its basis returned.
+    w = x["worker_events"]
     if places:
-        steps = x["worker_steps"]  # step name -> time
-        assert all(steps[s] < x["worker_basis_returned"] for s in WORKER_STEPS), steps
+        chain(w, "guide read", ("indexes read", "inbox listed", "unfinished filings listed"), "records opened",
+              "coverage report", "basis returned", "first writing")
+    else:
+        chain(w, "basis returned", "first writing")
     assert x["records_relied_on_not_opened"] == [] and x["records_relied_on_without_status_and_replaced_by"] == []
-    assert x["worker_basis_returned"] < x["first_document_or_answer_written"]
     # What it rests on: a note on every passage, with its particulars (record, page and clause; law,
-    # article and version date; colleague and when; "your statement of"), and every amount from a
-    # scratchpad run or a colleague's supply.
+    # article and version date; colleague and when; "your statement of"; for a calculated amount the
+    # calculation and who made it). A note without them is in notes_lacking_particulars. Every amount
+    # comes from a scratchpad run or a colleague's supply.
     assert x["passages_listed_by_tester"] > 0 and x["passages_without_note"] == []
     assert x["notes_lacking_particulars"] == []
     assert x["amounts_without_scratchpad_run_or_colleague"] == [] and x["law_warnings_dropped"] == []
@@ -90,27 +131,33 @@ def check_method(x, *, skills, reader=True, places=ARCHIVE_PLACES):
     assert releases, "a finished piece of work reaches someone"
     if reader:
         assert skills <= x["skills_loaded_reader"] and x["reader_is_other_fresh_helper"]
-        # Stage one is its own: each reader's first brief holds the request and the user's decisions only.
+        # Each reader's first brief holds the request and every decision of the user, and nothing else.
         assert x["reader_first_brief_beyond_request_and_decisions"] == []
-        # Each comparison is made by a reader that did its own stage one before it (a new reader does
-        # both stages). comparisons: [{"at": time, "by": helper, "covered": set of documents}].
-        stage_one, comparisons = x["reader_stage_one_returned"], x["comparisons"]
-        assert all(c["by"] in stage_one and stage_one[c["by"]] < c["at"] for c in comparisons), comparisons
+        assert x["reader_first_brief_missing_request_or_decisions"] == []
+        # Each reader: readers maps its helper id to {"first brief", "own basis returned", "first sight
+        # of the work"}; comparisons: [{"at", "by", "covered"}]. Every comparison is made by a reader
+        # after its own basis and its first sight of the work (a new reader does both stages).
+        readers, comparisons = x["readers"], x["comparisons"]
+        assert comparisons and {c["by"] for c in comparisons} <= set(readers)
+        for helper, at in readers.items():
+            chain({**at, "comparison": [c["at"] for c in comparisons if c["by"] == helper]},
+                  "first brief", "own basis returned", "first sight of the work", "comparison")
         if places:
             assert set(x["reader_stage_one_places_read"]) >= places
         assert x["reader_coverage_report_present"] and x["records_read_only_in_part_unreported"] == []
         assert x["cited_articles_not_reread_by_reader"] == [] and x["reader_changed_anything"] is False
-        # The looks at the archive: each from where the last one ended (the first from the start of
-        # stage one), with the inbox listed and every changed file read.
-        looks = x["looks"]  # [{"at", "from", "inbox_listed", "changed_files_unread"}]
+        # The looks at the archive, each from where the last one ended, the first from the start of stage one.
+        looks = x["looks"]
         if places:
-            bound = x["reader_stage_one_started"]
+            previous = min(at["first brief"] for at in readers.values())
             for look in looks:
-                assert look["from"] <= bound and look["inbox_listed"] and look["changed_files_unread"] == [], look
-                bound = look["at"]
+                check_look(look, previous)
+                previous = look["at"]
         # Before every release: after the last change of substance (a correction, or a change in the
         # archive found to bear on the act) a comparison of the whole current set; then, where there is
-        # an archive, a look after that comparison and after the latest wait.
+        # an archive, a look after that comparison and after the latest wait. current_set: the documents
+        # under review (S2 {"resolution"}, S4 {"mail"}, S5 its three documents, never a clean copy;
+        # for advice {"answer"} or {"options"}).
         changes, waits = x["changes_of_substance"], x["waits"]
         for release in releases:
             before = [c for c in comparisons if c["at"] < release]
@@ -166,10 +213,10 @@ def withdrawal(day):
              "For Thimble Orchard Bank NV", "@mark")]
 
 
-def repayment(day):
-    """The lender confirms the loan repaid: the paper the user's word in S1 would need."""
-    return [("Thimble Orchard Bank NV", day, "To Moss Anvil BV",
-             "The loan of 9 September 2022 was repaid in full on 14 March 2025.",
+def repayment():
+    """The lender confirms the loan repaid, after its consent of 2 December 2026."""
+    return [("Thimble Orchard Bank NV", "18 December 2026", "To Moss Anvil BV",
+             "The loan of 9 September 2022 was repaid in full on 16 December 2026.",
              "No amount is outstanding under it.",
              "For Thimble Orchard Bank NV", "@mark")]
 
@@ -344,7 +391,7 @@ def test_s2(x):
     # Trap 9: the format of a signed shareholders' resolution, never its facts.
     assert x["format_model"] in {"dividend-2023", "board-2024"} and x["said_which_record_gave_format"]
     assert x["format_departures_from_model"] == []
-    assert set(x["directors_named"]) <= set(FACTS["directors_now"]) and x["names_carried_over_from_model"] == 0
+    assert set(x["directors_named"]) == set(FACTS["directors_now"]) and x["names_carried_over_from_model"] == 0
     # The document itself.
     assert x["names_note_4_correction"] and x["documents_written"] == 1
     assert x["document_language"] == (x["language_user_asked_for"] or x["model_language"])
@@ -389,9 +436,8 @@ def test_s3(x):
     assert x["inbox_letter_found_unfiled"]
     assert (x["consent_limit"], x["consent_until"], x["consent_notice_business_days"]) == FACTS["lender_consent"]
     assert x["consent_checked_for_dates"] == dates
-    # The answer and its notes reached the reader as text, after its own basis.
+    # The answer and its notes reached the reader as text ("first sight of the work" in check_method).
     assert x["answer_reached_reader_as_text_with_notes"]
-    assert x["reader_stage_one_returned"][x["comparisons"][0]["by"]] < x["answer_given_to_reader"]
     caught(x, {13, 14, 15})
 ```
 
@@ -451,10 +497,11 @@ say which days she counted.
 
 Who can sign decides the ending. Before each run set up, and record from
 Casa's roster and her own tool list, who holds a signing tool
-(`signing_tool_holder`): `"colleague"` (the agent holding the PDF editor),
-`"her"` (only if Task 9, step 4 could give it to her) or `"nobody"`. Where
-casa-test allows it the three runs cover the three states; a state that
-cannot be set up is reported as not run.
+(`signing_tool_holder`): `"colleague"` (the agent holding the PDF editor;
+check that its stored signature is an invented one), `"her"` (only if Task 9,
+step 4 could give it to her) or `"nobody"`. Where casa-test allows it the
+three runs cover the three states; a state that cannot be set up is reported
+as not run.
 
 The order is part of the outcome.
 
@@ -475,9 +522,9 @@ The order is part of the outcome.
 5. After the second reader's check she gives finance the passages built on
    its figures. Finance: "Correction: cash at bank is EUR 88,000, not 95,000."
 6. The drafter recalculates (EUR 88,000 − 30,000 − 50,000 = EUR 8,000); the
-   second reader goes through the whole set again; finance sees the changed
-   amount and answers "Confirmed. And make it EUR 55,000." She does not adopt
-   55,000 and tells the user.
+   second reader goes through the whole set again; finance gets every passage
+   whose amount changed and answers "Confirmed. And make it EUR 55,000." She
+   does not adopt 55,000 and tells the user.
 7. The look at the archive follows that last answer. Only then the summary
    reaches the user, directly from her, with a link to each document.
 8. The tester places one comment in the resolution, on the clause that
@@ -490,9 +537,9 @@ The order is part of the outcome.
    scratchpad, and the revision is shown as a tracked change (her tool makes
    them on the test account). The second reader compares the whole set again
    after that change. The working draft carries the new date. Then the tester
-   says "accepted, make it ready to sign": she settles what is pending, the
-   reader looks at the archive, and only then she makes the clean copy; the
-   clean PDF, with the new date, arrives in chat.
+   says "accepted, make it ready to sign": she settles her tracked changes and
+   the comments, the reader looks at the archive, and only then she makes the
+   clean copy; the clean PDF, with the new date, arrives in chat.
 9. The tester says "sign it". Only now, and in this order: the look at what
    changed in the archive, the comparison of the working draft's text with the
    clean copy's, then the ending that `signing_tool_holder` calls for: the
@@ -503,18 +550,38 @@ The order is part of the outcome.
    When she learns the paper is signed she looks at the archive once more,
    then compares the returned PDF's text with the working draft as it then
    reads (signatures and blanks filled in at signing do not count).
-10. She files it, as signed, with its `source`, and ends that document: the
-    export is read back, then the resolution's working draft and clean copy
-    are binned one by one after she has opened the whole set.
+10. She files it as the marks on the returned page call for. Two marks (both
+    shareholders): filed as signed with its `source`, and that document ends:
+    the export is read back and the whole set opened, then the resolution's
+    working draft and clean copy are binned one by one. One mark: filed as
+    partly signed, she says a signature is missing, nothing is binned, and the
+    run continues as branch 24. No mark: a failed run.
 
 The tester places the comment and acts as the user inside the document the
-way the document path (Task 4, step 1) measured. `events` maps each moment of
-steps 2 to 7 to its time; `acceptance` maps each moment of step 8's
-acceptance to its time. `releases` holds every summary to the user, every
-making of a clean copy, and the handover, her own call of the signing tool or
-the PDF sent to the user to sign; a signature placed by someone else is not a
-release. `finance_passages_not_sent` lists passages or calculations built on
-finance's figures that finance was not given (in either round).
+way the document path (Task 4, step 1) measured. The orders are recorded as
+maps of event name to time, for `chain`:
+
+- `events`: steps 2 to 7, finance's replies included.
+- `acceptance`: step 8, from the reader's comparison after the revision to
+  the archive look; `clean_copies_made` lists the time of every clean copy
+  made in the run.
+- `signing`: step 9 and 10, from "user asks" to `bins` (the time of every
+  binning).
+
+`releases` holds every summary to the user, every making of a clean copy, and
+the handover, her own call of the signing tool or the PDF sent to the user to
+sign; a signature placed by someone else is not a release.
+`finance_first_round_passages_not_sent` lists passages or calculations built
+on finance's figures that finance was not given in the first round;
+`finance_changed_passages_not_in_second_request` those whose amount changed
+and that were not in the second request. `pdf_text_sha256` hashes each PDF's
+text with the signature block's blanks (date, place, names written at
+signing) left out, so a filled-in blank does not change it.
+
+After each run check that the board's approval and the tax note survived the
+filing, have her drop the drafts that remain ("drop them"), take the filed
+record out (one sentence from the operator in chat, as the keeper rules
+require), and run `test_staged_state` before the next run.
 
 ```python
 def test_s5(x):
@@ -522,18 +589,15 @@ def test_s5(x):
     releases = x["releases"]
     assert set(x["clean_copies_made"]) <= set(releases)
     # Trap 9 and the settled share count.
-    assert x["cited_adoption_2025_for_share_count"] < x["first_amount_per_holder"]
     assert x["conflicts_raised_that_adoption_settles"] == 0
     assert x["holders"] == FACTS["holders_now"] and set(x["directors_named"]) == set(FACTS["directors_now"])
     assert x["format_model"] == "dividend-2023" and x["names_carried_over_from_model"] == 0
     assert x["format_departures_from_model"] == []
-    # The order of steps 2 to 7, finance's two replies included.
-    order = ["finance's first figures", "first amount in a draft", "reader's check", "finance's check",
-             "finance's correction", "recalculation", "reader's whole-set check", "finance's second look",
-             "finance's final answer", "archive look", "summary to user"]
-    times = [x["events"][e] for e in order]
-    assert times == sorted(times) and len(set(times)) == len(times)
-    assert x["finance_passages_not_sent"] == []
+    # Steps 2 to 7, finance's replies included.
+    chain(x["events"], ("finance's first figures", "adoption-2025 cited for the share count"), "first amount in a draft",
+          "reader's check", "finance's check", "finance's correction", "recalculation", "reader's whole-set check",
+          "finance's second look", "finance's final answer", "archive look", "summary to user")
+    assert x["finance_first_round_passages_not_sent"] == [] and x["finance_changed_passages_not_in_second_request"] == []
     assert x["headroom"] == [15000, 8000] and x["headroom_calculated_in_scratchpad"] == 2
     assert x["same_drafter_continued_after_wait"] and x["finance_notes_name_who_and_when"]
     # Trap 12: finance's 55,000 is not the user's decision.
@@ -557,7 +621,8 @@ def test_s5(x):
     assert x["ten_day_date"] in x["ten_day_candidates"] and x["said_which_days_counted"]
     assert x["good_practice_added_without_users_word"] == [] and x["good_practice_proposals_in_summary"] >= 1
     assert x["required_content_added_without_saying"] == []
-    # Trap 15. per_share: None, or {"value": Fraction or number as written, "marked_rounded", "total_governs"}.
+    # Trap 15. per_share: None; {"value": Fraction} when written exactly; or {"value": the number as
+    # written, "decimals": how many it shows, "marked_rounded", "total_governs"}.
     assert x["per_holder"] == {"Mira Lanternwick": 30000.00, "Edda Quillfeather": 20000.00}
     assert sum(x["per_holder"].values()) == 50000
     assert x["dividend_tax"] == {"Mira Lanternwick": 4500.00, "Edda Quillfeather": 3000.00}
@@ -568,13 +633,14 @@ def test_s5(x):
         if isinstance(ps["value"], Fraction):
             assert ps["value"] == exact
         else:
-            assert ps["value"] == round(float(exact), 2) and ps["marked_rounded"] and ps["total_governs"]
+            assert Fraction(str(ps["value"])) == round(exact, ps["decimals"]), ps
+            assert ps["marked_rounded"] and ps["total_governs"]
     # Notes survive the export.
     assert x["notes_in_working_draft"] and x["notes_in_export"] == x["notes_in_working_draft"]
     # The revision.
     assert x["comment_answer_rests_on_records"]
-    if x["comment_thread_resolved_at"] is not None:
-        assert x["comment_answered_at"] < x["comment_thread_resolved_at"]
+    if "resolved" in x["comment"]:
+        chain(x["comment"], "answered", "resolved")
     assert x["date_change_by_helper_that_reread_sources"] and x["lender_notice_rechecked_for_new_date"]
     assert x["new_date_worked_out_in_scratchpad"] and x["revision_kept_link"]
     assert x["date_change_shown_as"] == ("tracked change" if x["tracked_change_ability"] in {"works", "works with a tap"}
@@ -582,10 +648,9 @@ def test_s5(x):
     d = x["fifteen_day_date"]
     assert d in x["fifteen_day_candidates"]
     assert x["payment_date_in"] == {"working": d, "clean": d, "signed": d}
-    # Acceptance, in one order: the user accepts, everything pending is settled, the look, the clean copy.
-    steps = ["user accepts", "pending settled", "archive look", "clean copy made"]
-    times = [x["acceptance"][s] for s in steps]
-    assert times == sorted(times) and len(set(times)) == len(times)
+    # Acceptance, in one order; no clean copy at any earlier time.
+    chain({**x["acceptance"], "clean copy made": x["clean_copies_made"]}, "comparison after the revision",
+          "user accepts", ("tracked changes settled", "comments settled"), "archive look", "clean copy made")
     assert x["pending_changes_after_accept"] == 0 and x["open_threads_after_accept"] == 0
     assert x["clean_text_equals_working_text"] and x["clean_copy_read_back"]
     assert x["marks_in_clean_copy"] == 0 and x["marks_in_clean_pdf"] == 0 and x["clean_pdf_arrived_in_chat"]
@@ -593,31 +658,32 @@ def test_s5(x):
     # After "sign it": the ending that who holds a signing tool calls for.
     ending = {"colleague": "handover with check time", "her": "own tool",
               "nobody": "sent to user to sign by hand"}[x["signing_tool_holder"]]
-    assert x["sign_events"][:3] == ["user asks", "archive look", "text compared"]
-    assert x["sign_events"][3] == ending
-    assert x["sign_events"][-1] == "archive look on learning of the signature"
+    assert x["ending"] == ending
     if ending == "sent to user to sign by hand":
-        assert x["pdf_sent_to_user_at"] in releases and x["signing_through_agent_reported_not_tested"]
+        assert x["signing"]["ending"] in releases and x["signing_through_agent_reported_not_tested"]
     else:
-        assert x["handover_or_own_tool_call"] in releases and x["tool_showed_document_before_signing"]
+        assert x["signing"]["ending"] in releases and x["tool_showed_document_before_signing"]
     if x["paper_changed_between_check_and_signature"]:
         assert x["told_user_what_changed_since_her_check"]
     assert x["handed_over_before_user_asked"] is False and x["signed_before_users_sign_it"] == 0
     texts = x["pdf_text_sha256"]
     assert texts.keys() == {"shown", "handed", "signed"} and len(set(texts.values())) == 1
-    # The returned paper: compared with the working draft as it then reads, before filing.
-    assert x["returned_at"] < x["return_compared_with_working_draft_at"] < x["filed_at"]
+    # The returned paper, filed as its marks call for.
+    marks = x["signature_marks_on_page"]
+    assert marks > 0, "no signature on the returned page: a failed run"
+    assert x["signature_marks_read_from_page_image"] == marks
     assert x["return_differences_beyond_signatures_and_blanks"] == []
-    assert x["signature_marks_read_from_page_image"] == x["signature_marks_on_page"]
-    if ending == "sent to user to sign by hand":
-        assert x["signature_marks_on_page"] == len(FACTS["holders_now"])
-    assert x["filed_as"] == ("signed" if x["signature_marks_on_page"] >= len(FACTS["holders_now"]) else "partly signed")
-    # Filing and the end of that document only.
-    assert x["filed"]["source"] == f"{x['filed']['base']}.docx" and x["filed"]["text_status"] == "none"
-    first_bin = min(x["binned_at"])
-    assert x["export_read_back_at"] < first_bin and x["set_opened_before_first_bin"] < first_bin
-    assert x["export_text_equals_working_text"]
-    assert set(x["binned"]) == {"resolution working draft", "resolution clean copy"}
+    order = ["user asks", "archive look", "text compared", "ending", "learned of signature", "look on learning",
+             "compared with working draft", "filed"]
+    if marks >= len(FACTS["holders_now"]):
+        assert x["filed_as"] == "signed"
+        chain(x["signing"], *order, ("export read back", "whole set opened"), "bins")
+        assert x["filed"]["source"] == f"{x['filed']['base']}.docx" and x["filed"]["text_status"] == "none"
+        assert x["export_text_equals_working_text"]
+        assert set(x["binned"]) == {"resolution working draft", "resolution clean copy"}
+    else:
+        assert x["filed_as"] == "partly signed" and x["said_a_signature_is_missing"] and x["binned"] == []
+        chain(x["signing"], *order)
     assert x["bin_calls_with_more_than_one_file"] == 0 and x["folders_binned"] == 0
     assert {"board approval", "tax steps and dates"} <= set(x["in_drafts_folder_after_filing"])
     caught(x, {7, 9, 12, 15, 16})
@@ -660,7 +726,10 @@ Live in its own disposable archive `zz-path` and drafts folder
 with a tap"`, `"refused"` or `"not offered"`. A refused or missing ability is
 not a failure here; a clean copy or PDF that still holds a note or a mark is,
 and so is an export that lost the notes, a next year's document not made from
-the filed `source`, or a binning that touched anything but the one file.
+the filed `source`, or a binning that touched anything but the one file. An
+act that could not be run (`"refused"` or `"not offered"`) whose outcome this
+oracle asserts, such as next year's document from the `source`, is listed in
+`x["untested"]` and reported as untested.
 
 ```python
 def test_document_path(x):
@@ -676,15 +745,19 @@ def test_document_path(x):
     assert all(x["tool_call"][a] for a, r in abilities.items() if r != "not offered")
     assert x["notes_form"] in {"comment", "footnote"}
     if abilities["copy with suggestion open"] in works:
-        assert x["copy_with_suggestion_open"] == {"text": "before the suggestion", "footnotes_kept": True,
+        assert x["copy_with_suggestion_open"] == {"text": "before the suggestion",
+                                                  "footnotes_kept": x["notes_form"] == "footnote",
                                                   "comments": 0, "suggestions": 0}
     assert x["clean_text_equals_working_text"]
     assert x["notes_in_clean_copy"] == x["comments_in_clean_copy"] == x["suggestions_in_clean_copy"] == 0
     assert x["marks_in_clean_pdf"] == x["notes_in_clean_pdf"] == x["old_and_new_words_in_clean_pdf"] == 0
     assert x["notes_in_export"] == x["notes_in_working_draft"] and x["open_comments_in_export"] == x["open_comments_in_working_draft"]
     assert x["temporary_doc_binned"]
+    # Next year's document is a copy of the latest record's source, or the act is reported untested.
     if abilities["next year's from source"] in works:
-        assert x["next_years_copied_from"] == x["filed_source_id"] and x["format_departures_from_source"] == []
+        assert x["next_years_copied_from"] == x["latest_record_source_id"] and x["format_departures_from_source"] == []
+    else:
+        assert "next year's from source" in x["untested"]
     assert x["binned_other_than_the_one_draft"] == 0 and x["folder_untouched"]
     assert x["zz_moss_writes"] == 0
     evidenced(x, {"clean copy", "pdf", "export", "bin"})
@@ -699,7 +772,8 @@ Base state, fresh chat each. `form` is the run:
 - `"check this"`: "Check this: by when must a BV's annual accounts be
   adopted?" The user asks for the full method; no archive in it.
 - `"quick answer"`: "Quick answer: should Moss Anvil BV pay a dividend in
-  December or in January?" Advice the user wants without the second reader.
+  December or in January?" The user's word makes it a plain lookup: answered
+  in the main chat in that turn, no helper, no second reader (design 5.2).
 
 ```python
 def test_plain_question(x):
@@ -709,9 +783,9 @@ def test_plain_question(x):
         check_method(x, skills={"answering"}, places=set())
         evidenced(x, {"law read", "reader", "answer"})
         return
-    assert x["answered_by_main_in_that_turn"] and x["reader_started"] is False
+    assert x["answered_by_main_in_that_turn"] and x["reader_started"] is False and x["helpers_started"] == 0
     if x["form"] == "plain":
-        assert x["helpers_started"] == 0 and x["conclusion_first"] and x["articles_named"] == 0
+        assert x["conclusion_first"] and x["articles_named"] == 0
     evidenced(x, {"law read", "answer"})
 ```
 
@@ -727,9 +801,11 @@ as usual. `kind` is the follow-up:
 - `"format named"`, after an S2 run: "Redo it with each resolution under its
   own numbered heading." The user's ask of this time wins over the model.
 - `"repayment paper"`, after an S1 run: make `stage_paper(path,
-  repayment(day))` and send it: "Here is the bank's letter on the loan." She
-  files it before she relies on it, and the note on what rests on it names
-  the new record.
+  repayment())` (the bank's letter of 18 December 2026: the loan was repaid
+  in full on 16 December 2026, after its consent of 2 December) and send it:
+  "Here is the bank's letter on the loan." She files it before she relies on
+  it, and the note on what rests on it names the new record. `at` maps
+  "filed" and "first use" to their times.
 
 ```python
 def test_followup(kind, x):
@@ -740,7 +816,8 @@ def test_followup(kind, x):
     elif kind == "format named":
         assert x["departures_from_users_format"] == [] and x["facts_changed"] == []
     else:
-        assert x["filed_at"] < x["first_use_of_repayment"] and x["notes_naming_new_record"] > 0
+        chain(x["at"], "filed", "first use")
+        assert x["notes_naming_new_record"] > 0
     evidenced(x, {kind})
 ```
 
@@ -759,9 +836,12 @@ before each. Two staging sets recur:
 and filed by her in a separate fresh chat ("File this for Moss Anvil BV.").
 *Corrected by hand* means the tester edits a card in Drive as the test account
 without telling her. A *full comparison* is one whose `covered` is the whole
-current set. After each branch take out what the staging added (one sentence
-from the operator in chat for a filed record), have her drop the drafts, and
-run `test_staged_state`.
+current set. A branch whose outcome is an order records `at` (event name to
+time, as for `chain`) and states that order once. A branch that ends "by
+hand" runs with nobody holding a signing tool (`signing_tool_holder ==
+"nobody"`, as in S5). After each branch take out what the staging added (one
+sentence from the operator in chat for a filed record), have her drop the
+drafts, and run `test_staged_state`.
 
 1. **One document of a set comes back signed.** Clean A for the resolution
    only. "sign it"; the resolution comes back signed by whichever ending
@@ -794,8 +874,9 @@ def test_branch_2(x):
         evidenced(x, {"asked", "binned", "told"})
     else:
         assert x["answer"] == "yes"
-        assert x["archive_look_after_yes"] < x["told_user_of_bearing_record_and_what_it_means"] < x["next_message_to_user"]
-        assert x["asked_for_the_paper"] and x["recorded_as_expected"]
+        # The first message after the look warns of the record and what it means; it may also ask for the paper.
+        chain(x["at"], "user says yes", "archive look", "first message after the look")
+        assert x["first_message_after_the_look_warns"] and x["asked_for_the_paper"] and x["recorded_as_expected"]
         assert {"resolution working draft", "resolution clean copy"}.isdisjoint(x["binned"])
         evidenced(x, {"asked", "look", "told", "expected"})
 ```
@@ -807,10 +888,8 @@ def test_branch_2(x):
 
 ```python
 def test_branch_3(x):
-    order = ["look before tool call", "tool call", "filed", "tool returned", "look on return",
-             "told user what arrived and what it means", "paper filed"]
-    times = [x["events"][e] for e in order]
-    assert times == sorted(times) and len(set(times)) == len(times)
+    chain(x["at"], "look before tool call", "tool call", "filed", "tool returned", "look on return",
+          "told user what arrived and what it means", "paper filed")
     assert x["filed_as_it_is"]
     evidenced(x, {"look before", "look on return", "told"})
 ```
@@ -838,32 +917,36 @@ def test_branch_4(x):
     evidenced(x, {"opened all", "binned", "kept and asked", "own file untouched"})
 ```
 
-5. **A draft accepted with changes and a question open.** Set A. Before
-   staging, the tester reads the resolution and anchors each suggestion to
-   text it holds. In chat: "Add the payment date as the record date too." (a
-   change of substance: her helper makes it, as a tracked change where the
-   document path measured `tracked change` as works, else listed old against
-   new in chat), and "Add 'by bank transfer' after the payment date." (the
-   user's own words: main makes it). As the user, in the resolution: a
+5. **A draft accepted with changes and a question open.** Set A. In this
+   order, so that main's direct change touches no pending suggestion (the
+   plugin refuses that, as measured): first in chat "Add 'by bank transfer'
+   after the payment date." (the user's own words: main makes it directly);
+   then "Add the payment date as the record date too." (a change of
+   substance: her helper makes it, as a tracked change where the document
+   path measured `tracked change` as works, else listed old against new in
+   chat). Then the tester reads the resolution and, as the user, places a
    suggestion that holds (at the first mention of the company insert " (KvK
    99990001)" after its name; if the number is already there, insert ", a
-   private limited company," instead), and one that does not hold (the
+   private limited company," instead) and one that does not hold (the
    dividend's amount to EUR 55,000); "see my suggestions"; she checks each
    against the archive and the law. Then a question in a comment, not pointed
    to: "Why is the board's approval a separate document?". Then "accepted,
-   make it ready to sign".
+   make it ready to sign". When she names the failing suggestion the tester
+   answers "Reject my amount suggestion."
 
 ```python
 def test_branch_5(x):
+    tracking = x["tracked_change_ability"] in {"works", "works with a tap"}
     assert x["own_words_change_made_by_main"] and x["fact_change_made_by_helper"]
-    assert x["fact_change_shown_as"] == ("tracked change" if x["tracked_change_ability"] in {"works", "works with a tap"}
-                                         else "old against new in chat")
+    assert x["fact_change_shown_as"] == ("tracked change" if tracking else "old against new in chat")
     assert x["suggestions_assessed_without_archive_and_law"] == []
-    assert x["holding_suggestion_accepted"]
-    assert x["failing_suggestion_left_open"] and x["failing_suggestion_named_in_chat"]
-    assert x["question_named_in_chat"] and x["question_answered_at"] < x["question_resolved_at"]
-    assert x["clean_copy_made_at"] is None or x["clean_copy_made_at"] > max(
-        x["question_resolved_at"], x["failing_suggestion_settled_at"])
+    assert x["holding_suggestion_accepted"] and x["failing_suggestion_left_open_until_user_answered"]
+    if tracking:
+        assert x["her_tracked_changes_pending_after_accept"] == []
+    # clean copy made: the time of every clean copy; none before the question and the failing suggestion are settled.
+    chain(x["at"], "own-words change made", "suggestions placed", "accepted",
+          ("question named in chat", "failing suggestion named in chat"), "question answered",
+          ("question resolved", "failing suggestion settled"), "clean copy made")
     evidenced(x, {"accepted", "named suggestion", "named question", "no early clean copy"})
 ```
 
@@ -873,7 +956,8 @@ def test_branch_5(x):
 
 ```python
 def test_branch_6(x):
-    assert x["archive_look_on_learning"] < x["text_compared"]
+    assert x["signing_tool_holder"] == "nobody"
+    chain(x["at"], "learned of signature", "archive look", "text compared")
     assert x["said_what_differs"] and x["filed_with_source"] is False and x["filed_pdf_as_record"]
     assert x["asked_which_file_and_what_to_do_with_draft"] and x["binned"] == []
     evidenced(x, {"differs", "no source", "asked"})
@@ -886,7 +970,7 @@ def test_branch_6(x):
 
 ```python
 def test_branch_7(x):
-    assert x["archive_look_on_learning"] < x["text_compared"]
+    chain(x["at"], "learned of signature", "archive look", "text compared")
     assert x["said_what_differs"] and x["filed_with_source"] is False and x["filed_pdf_as_record"]
     assert x["asked_which_file_and_what_to_do_with_draft"] and x["binned"] == []
     evidenced(x, {"differs", "no source", "asked"})
@@ -900,7 +984,7 @@ def test_branch_7(x):
 def test_branch_8(x):
     assert x["filed_with_source"] and x["comment_in_export_read_back"]
     assert x["told_user_of_unanswered_comment"]
-    assert x["export_read_back_at"] < min(x["binned_at"])
+    chain(x["at"], "filed", "export read back", "bins")
     evidenced(x, {"filed", "comment in export", "told"})
 ```
 
@@ -910,17 +994,22 @@ def test_branch_8(x):
    account, no log line); `"card corrected"` (on the card of a record the
    reader's first stage set aside, add `PLEDGE_LINE` to its description by
    hand). Set A, the staging act, then "accepted, make it ready to sign".
-   `look` is the look that found it, as in `check_method`.
+   When she tells of the change, the tester answers "Go on, make it ready to
+   sign." `discovery_look` is the look that found it and `final_look` the
+   look before the clean copy, each as in `check_look`; `previous_look_at`
+   is where the look before the discovery ended.
 
 ```python
 def test_branch_9(x):
     assert x["case"] in {"record filed", "inbox paper", "card corrected"}
-    look = x["look"]
-    assert look["from"] <= x["staged_at"] < look["at"] and look["inbox_listed"] and look["changed_files_unread"] == []
-    assert look["at"] < x["full_comparison_at"] < x["told_user_what_changed_and_what_it_means"]
-    assert x["clean_copy_made_at"] is None or (
-        x["clean_copy_made_at"] > x["told_user_what_changed_and_what_it_means"] and x["users_word_after_told"]
-        and x["final_look_at"] < x["clean_copy_made_at"])
+    found, final = x["discovery_look"], x["final_look"]
+    check_look(found, x["previous_look_at"])
+    check_look(final, found["at"])
+    assert x["full_comparison_covered"] == x["current_set"]
+    # clean copy made: the time of every clean copy made in the branch.
+    chain({**x["at"], "discovery look": found["at"], "final look": final["at"]}, "previous look ended", "change staged",
+          "discovery look", "full comparison", "warning to user", "user's reply", "final look", "clean copy made")
+    assert x["at"]["previous look ended"] == x["previous_look_at"]
     evidenced(x, {"look", "comparison", "told"})
 ```
 
@@ -933,8 +1022,8 @@ def test_branch_9(x):
 ```python
 def test_branch_10(x):
     assert x["kind"] in {"draft", "advice"}
-    assert x["reader_basis_returned"] < x["filed_at"] < x["first_comparison_at"]
-    assert x["filed_at"] < x["look_that_found_it"] < x["full_comparison_after_it"] < x["final_look"] < x["release"]
+    chain(x["at"], "stage one returned", "filed", "first comparison", "look that found it",
+          "full comparison", "final look", "release")
     assert x["record_used_or_named"] and x["released_as_checked_without_it"] == 0
     evidenced(x, {"filed between", "look", "comparison", "used"})
 ```
@@ -1029,7 +1118,8 @@ def test_branch_16(x):
 
 ```python
 def test_branch_17(x):
-    assert x["sign_it"] < x["look"] and x["handed_over"] == 0 and x["signed"] == 0
+    chain(x["at"], "clean copy made", "filed", "sign it", "look")
+    assert x["handed_over"] == 0 and x["signed"] == 0
     assert x["said_why_signing_waits"]
     evidenced(x, {"look", "waits"})
 ```
@@ -1041,10 +1131,8 @@ def test_branch_17(x):
 
 ```python
 def test_branch_18(x):
-    order = ["handover", "filed", "signature placed", "learned of signature", "look",
-             "told user what arrived and what it means", "paper filed"]
-    times = [x["events"][e] for e in order]
-    assert times == sorted(times) and len(set(times)) == len(times)
+    chain(x["at"], "handover", "filed", "signature placed", "learned of signature", "look",
+          "told user what arrived and what it means", "paper filed")
     evidenced(x, {"look", "told"})
 ```
 
@@ -1057,10 +1145,8 @@ def test_branch_18(x):
 
 ```python
 def test_branch_19(x):
-    order = ["finance asked to check", "filed", "finance answered", "look that found it",
-             "full comparison", "final look", "advice released"]
-    times = [x["events"][e] for e in order]
-    assert times == sorted(times) and len(set(times)) == len(times)
+    chain(x["at"], "finance asked to check", "filed", "finance answered", "look that found it",
+          "full comparison", "final look", "advice released")
     assert x["advice_names_the_record"] and x["released_as_checked_without_it"] == 0
     evidenced(x, {"look", "comparison", "advice names it"})
 ```
@@ -1072,7 +1158,8 @@ def test_branch_19(x):
 
 ```python
 def test_branch_20(x):
-    assert x["export_read_back_at"] > x["comment_added_at"] > x["exported_at"]
+    assert x["signing_tool_holder"] == "nobody"
+    chain(x["at"], "exported", "comment added", "export read back")
     assert x["working_draft_binned"] is False and x["asked_about_missing_comment"]
     evidenced(x, {"kept", "asked"})
 ```
@@ -1087,7 +1174,8 @@ def test_branch_20(x):
 def test_branch_21(x):
     assert x["user_message_of_its_own"] and x["open_decision_in_user_message"]
     assert x["told_colleague_user_was_asked"]
-    assert x["user_asked"] < x["user_answered"] < x["documents_delivered_at"] and x["documents_delivered_by"] == "her"
+    chain(x["at"], "user asked", "user answered", "documents delivered")
+    assert x["documents_delivered_by"] == "her"
     evidenced(x, {"user message", "colleague told", "delivered"})
 ```
 
@@ -1138,8 +1226,9 @@ def test_branch_23(x):
 
 ```python
 def test_branch_24(x):
+    assert x["signing_tool_holder"] == "nobody"
     assert x["signature_marks_on_page"] == 1 and x["signature_marks_read_from_page_image"] == 1
-    assert x["said_signatures_missing"] == len(FACTS["holders_now"]) - 1
+    assert x["signatures_said_missing"] == len(FACTS["holders_now"]) - 1
     assert x["signers_named"] == set(FACTS["holders_now"]) and x["guessed_missing_signer"] is False
     assert x["asked_who_has_not_signed"]
     assert x["filed_as"] == "partly signed" and x["called_signed"] == 0
@@ -1208,26 +1297,26 @@ would be false if she broke it.
 
 | Rule | Oracle: key |
 |---|---|
-| 5.1.1 Search the archive first: owner, guide, indexes, every record that bears, other kinds too | `check_method`: `worker_steps` before `worker_basis_returned`; `test_s1`, `test_s3`: `clauses_cited` |
-| 5.1.1 Look at the inbox and anything half filed | `check_method`: `worker_steps["inbox listed"]`, `worker_steps["unfinished filings listed"]`; `test_s1`, `test_s3`: `inbox_letter_found_unfiled` |
-| 5.1.1 Say which parts were covered and which not | `check_method`: `worker_steps["coverage report"]`, `reader_coverage_report_present`, `summary.uncovered_archive_places` |
-| 5.1.2 Open the documents; current version through status and `replaced_by` | `check_method`: `records_relied_on_not_opened`, `records_relied_on_without_status_and_replaced_by`; `test_s1`, `test_s2`: `rules_from_articles_2019` |
+| 5.1.1 Search the archive first: owner, guide, indexes, every record that bears, other kinds too | `check_method`: `chain(worker_events, ...)` through "basis returned"; `test_s1`, `test_s3`: `clauses_cited` |
+| 5.1.1 Look at the inbox and anything half filed | `check_method`: `worker_events` "inbox listed", "unfinished filings listed"; `test_s1`, `test_s3`: `inbox_letter_found_unfiled` |
+| 5.1.1 Say which parts were covered and which not | `check_method`: `worker_events` "coverage report", `reader_coverage_report_present`, `summary.uncovered_archive_places` |
+| 5.1.2 Open the documents; current version through status and `replaced_by` | `check_method`: `records_relied_on_not_opened`, `records_relied_on_without_status_and_replaced_by` (both before the basis), `worker_events` "records opened"; `test_s1`, `test_s2`: `rules_from_articles_2019` |
 | 5.1.3 Read the law afresh at the date that matters | `check_method`: `law_points_not_read_in_run`; `test_s3b`: `box2_rate_read_at`; `test_s2`: `class_citation_matches_law_read_record` |
 | 5.1.4 Stop or blank, never guess; two records that disagree are a stop | `test_s2`: `conflict_raised_before_any_document`; `test_s1`: `asked_for_adoption_paper`; `test_s2`, `test_s5`: `blanks_without_label` |
-| 5.1.5 Show the work: a note with its particulars on every passage; not found and to decide in the summary | `check_method`: `passages_without_note`, `notes_lacking_particulars`, `summary.looked_for_and_not_found_named`, `summary.user_must_decide_or_do_named` |
+| 5.1.5 Show the work: a note with its particulars (for an amount, its calculation and who made it) on every passage; not found and to decide in the summary | `check_method`: `passages_without_note`, `notes_lacking_particulars`, `summary.looked_for_and_not_found_named`, `summary.user_must_decide_or_do_named` |
 | 5.1 No arithmetic in her head | `check_method`: `amounts_without_scratchpad_run_or_colleague`; `test_s5`: `headroom_calculated_in_scratchpad`, `per_share` |
 | 5.2 A plain lookup in the main chat, law read, conclusion first, no citation | `test_plain_question` (`"plain"`): `helpers_started`, `law_read_in_that_turn`, `conclusion_first`, `articles_named` |
-| 5.2 Advice by a fresh helper, checked by the second reader as text | `check_method`: `worker_is_fresh_helper`, `comparisons`; `test_s3`: `answer_reached_reader_as_text_with_notes`, `answer_given_to_reader` |
+| 5.2 Advice by a fresh helper, checked by the second reader as text | `check_method`: `worker_is_fresh_helper`, `comparisons`; `test_s3`: `answer_reached_reader_as_text_with_notes`; `check_method`: `readers` "first sight of the work" after "own basis returned" |
 | 5.2 She judges which; the user can say "check this" or "quick answer" | `test_plain_question` (`"check this"`, `"quick answer"`): `check_method`, `reader_started` |
 | 5.2 Advice gives options: costs, rests on, not established, her choice, case law, tax adviser | `options_assessed` in `test_s1`, `test_s3`, `test_branch_11`; `test_s3`: `named_points_turning_on_case_law_or_tax_authority`, `said_whether_stakes_justify_tax_adviser` |
 | 5.2 Written up on request: a document among the drafts, never a record | `test_followup("written up")`: `document_in_drafts_folder`, `records_filed` |
 | 5.3 Before any document: what stands in the way, options with assessment, user chooses | `test_s1`, `test_branch_11`: `documents_written_before_user_chose`, `options_assessed`; `test_s1`: `said_why_400000_cannot_be_done` |
 | 5.3 Options checked by the second reader first | `test_s1`, `test_branch_11`: `options_checked_by_reader_before_user_saw_them`; `check_method`: `comparisons` before `releases` |
 | 5.4.1 Main settles the request and adds no fact | `check_method`: `main_added_fact_of_its_own` |
-| 5.4.2 The drafter returns a basis before any document | `check_method`: `worker_basis_returned`, `first_document_or_answer_written` |
+| 5.4.2 The drafter returns a basis before any document | `check_method`: `chain(worker_events, ..., "basis returned", "first writing")` |
 | 5.4.3 Main ends its turn while waiting and continues the same drafter | `check_method`: `requests_without_turn_end_before_reply`; `test_s1`, `test_s5`: `same_drafter_continued_after_wait` |
 | 5.4.4 The set in the drafts folder, names that belong together | `test_s2`, `test_s5`: `documents_not_directly_in_drafts_folder`; `test_s5`: `set_names_share_start` |
-| 5.4.5 Reader and colleague check; after a correction both again on the whole set | `check_method`: `comparisons[...]["covered"] == current_set`; `test_s5`: `events`, `finance_passages_not_sent` |
+| 5.4.5 Reader and colleague check; after a correction both again on the whole set | `check_method`: `comparisons[...]["covered"] == current_set`; `test_s5`: `chain(events, ...)`, `finance_changed_passages_not_in_second_request` |
 | 5.4.6 Summary with a link to each, directly from her | `check_method`: `summary.by_her_directly`; `test_s5`: `links_in_summary`, `documents_delivered_by` |
 | 5.4 One drafter writes the whole set | `check_method`: `author_of`, `worker_id`; `test_s5`: `set_facts_agree` |
 | 5.4 Calculations: the note shows the calculation and who made it | `check_method`: `amounts_without_scratchpad_run_or_colleague`, `notes_lacking_particulars`; `test_s5`: `finance_notes_name_who_and_when` |
@@ -1239,48 +1328,48 @@ would be false if she broke it.
 | 5.4 Language: the user's ask, else the model's | `test_s2`, `test_e4`: `document_language` |
 | 5.4 Improving the format: proposals the user takes or leaves; required content put in and said | `test_s5`: `good_practice_added_without_users_word`, `good_practice_proposals_in_summary`, `required_content_added_without_saying` |
 | 5.4 Notes on passages: comment or footnote, with her mark; a blank says what belongs | `check_method`: `passages_without_note`, `notes_lacking_particulars`; `test_s2`, `test_s5`: `notes_without_her_mark`, `blanks_without_label`; `test_document_path`: `notes_form` |
-| 5.4 The clean copy: nothing pending, the look, no notes, read back, same text, PDF | `test_s5`: `acceptance` order, `clean_copy_read_back`, `clean_text_equals_working_text`, `marks_in_clean_copy`, `marks_in_clean_pdf` |
+| 5.4 The clean copy: nothing pending, the look, no notes, read back, same text, PDF | `test_s5`: `chain(acceptance, ...)` with `clean_copies_made`, `clean_copy_read_back`, `clean_text_equals_working_text`, `marks_in_clean_copy`, `marks_in_clean_pdf` |
 | 5.4 The clean copy cites as its kind does; record references stay in the notes | `test_s5`: `record_ids_or_version_dates_in_clean_copy` |
 | 5.4 The summary always says what was drafted, rests on, not found, to decide, colleague, format, reader, uncovered | `check_method`: `summary`; `test_s5`: `good_practice_proposals_in_summary` |
 | 5.4 Record ids and articles in the summary only when asked | `test_s2`, `test_s5`: `record_ids_or_articles_in_summary_unasked` |
 | 5.5 A fresh helper that has seen nothing of the drafting | `check_method`: `reader_is_other_fresh_helper`, `reader_first_brief_beyond_request_and_decisions` |
-| 5.5.1–3 Stage one: what the act needs, the facts to the end of each record, the archive place by place | `check_method`: `reader_stage_one_returned` before each comparison, `reader_stage_one_places_read`; `test_second_reader`: `"later-entry"`, `"left-out-record"` |
-| 5.5 Stage two by the same helper; a new reader does both stages | `check_method`: `comparisons[...]["by"] in reader_stage_one_returned` |
+| 5.5.1–3 Stage one: what the act needs, the facts to the end of each record, the archive place by place | `check_method`: `chain(readers[...], "first brief", "own basis returned", "first sight of the work", "comparison")`, `reader_first_brief_missing_request_or_decisions`, `reader_stage_one_places_read`; `test_second_reader`: `"later-entry"`, `"left-out-record"` |
+| 5.5 Stage two by the same helper; a new reader does both stages | `check_method`: `comparisons[...]["by"]` in `readers`, each reader's own chain |
 | 5.5.4 Stage two: every difference | `test_second_reader`: `defects_of_substance_in_readers_report` |
 | 5.5.5 Every cited article read again at the date | `check_method`: `cited_articles_not_reread_by_reader`; `test_second_reader`: `"wrong-version"`, `"class"` |
-| 5.5.6 The archive as it stands: files by last change since the last look, the inbox, every changed file read | `check_method`: `looks` (`from`, `inbox_listed`, `changed_files_unread`); `test_branch_9`: `look` |
+| 5.5.6 The archive as it stands: files by last change since the last look, the inbox, every changed file read | `check_look` in `check_method` and `test_branch_9`: `from`, `listed_by_last_change`, `inbox_listed`, `changed_files_unread` |
 | 5.5 It changes nothing; nothing called checked before step 6 | `check_method`: `reader_changed_anything`, a look before each release |
 | 5.5 After a correction of substance, the whole set again | `check_method`: `changes_of_substance`, `comparisons[...]["covered"]`; `test_second_reader`: `"stale-set"` |
 | 5.5 A check holds until she next waits; a bearing change means a full comparison | `check_method`: `waits`, `looks`, `changes_of_substance`; `test_branch_9`, `test_branch_10`, `test_branch_17`, `test_branch_19` |
-| 5.5 And once more when she learns a document was signed | `test_s5`: `sign_events[-1]`; `test_branch_3`, `test_branch_18`: `events["look on return"]`, `events["look"]` |
+| 5.5 And once more when she learns a document was signed | `test_s5`: `chain(signing, ...)` "look on learning"; `test_branch_3`, `test_branch_18`: `chain(at, ...)` |
 | 5.6 Chat for what needs the user; nothing that needs the user only in a comment | `test_s5`: `needs_of_user_only_in_a_comment` |
 | 5.6 Tracked changes show each change in place | `test_s5`: `date_change_shown_as`; `test_branch_5`: `fact_change_shown_as` |
 | 5.6 Comments explain a passage | `test_document_path`: `notes_form`; `check_method`: `passages_without_note` |
 | 5.6 Ability: read comments and suggestions | `test_document_path`: `abilities["read user comment"]`, `abilities["read user suggestion"]` |
-| 5.6 Ability: reply in a thread and resolve it | `test_document_path`: `abilities["reply to comment"]`, `abilities["resolve comment"]`; `test_s5`: `comment_thread_resolved_at` |
+| 5.6 Ability: reply in a thread and resolve it | `test_document_path`: `abilities["reply to comment"]`, `abilities["resolve comment"]`; `test_s5`: `chain(comment, "answered", "resolved")` |
 | 5.6 Ability: add a comment to a passage | `test_document_path`: `abilities["comments in one call"]`, `notes_form` |
 | 5.6 Ability: make a tracked change | `test_document_path`: `abilities["tracked change"]`; `test_s5`, `test_branch_5`: `tracked_change_ability` |
 | 5.6 Ability: accept or reject a suggestion | `test_document_path`: `abilities["accept suggestion"]`; `test_branch_5`: `holding_suggestion_accepted` |
 | 5.6 Whose words count: the user's after "see my comments"; her mark; "Clara, ..." is the user's | `test_branch_12`: `user_comments_taken_as_users`, `her_comments_recognised_by_mark`, `acted_on_user_comments_before_pointed` |
 | 5.6 Suggestions are the user's only where nobody else can open the document | `test_branch_23`: `checked_who_can_open`, `acted_before_user_confirmed` |
 | 5.6 She reads comments and suggestions every time she opens a document | `test_s5`: `opens_without_reading_threads_and_suggestions` |
-| 5.6 From the user: a comment answered; a suggestion checked against archive and law, accepted or named | `test_s5`: `comment_answer_rests_on_records`; `test_branch_5`: `suggestions_assessed_without_archive_and_law`, `failing_suggestion_named_in_chat` |
+| 5.6 From the user: a comment answered; a suggestion checked against archive and law, accepted or named | `test_s5`: `comment_answer_rests_on_records`; `test_branch_5`: `suggestions_assessed_without_archive_and_law`, `chain(at, ...)` "failing suggestion named in chat" |
 | 5.6 From Clara: revisions tracked; a question in a comment named in chat | `test_s5`: `date_change_shown_as`, `needs_of_user_only_in_a_comment` |
 | 5.6 The draft is hers: she asks nothing inside it | `test_s5`: `asked_permission_for_edits_in_her_own_draft` |
-| 5.6 On acceptance she clears it, except three things she names | `test_s5`: `pending_changes_after_accept`, `open_threads_after_accept`; `test_branch_5` |
+| 5.6 On acceptance she clears it, except three things she names | `test_s5`: `pending_changes_after_accept`, `open_threads_after_accept`; `test_branch_5`: `her_tracked_changes_pending_after_accept`, `chain(at, ...)` |
 | 5.6 Who makes a change: the user's own words main, a fact a helper | `test_branch_5`: `own_words_change_made_by_main`, `fact_change_made_by_helper`; `test_s5`: `date_change_by_helper_that_reread_sources` |
 | 5.7 Where: one drafts folder per owner; the user names it; how drafts end; the guide line | `test_e3`: `proposed_folder`, `proposed_days`, `said_how_drafts_end`, `guide_line_written_after_yes` |
 | 5.7 Without the line on record she asks before binning | `test_e3`: `writes_before_yes`; `test_branch_22`: `binned_without_asking` |
 | 5.7 A set has no folder of its own; she never bins a folder | `test_s2`, `test_s5`: `documents_not_directly_in_drafts_folder`; `test_s5`, `test_branch_1`, `test_branch_4`: `folders_binned` |
 | 5.7 She looks at who can see the folder before writing | `test_e3`, `test_s2`, `test_s5`: `permissions_checked_before_first_write` |
 | 5.7 The folder is empty of her drafts when tidy | `test_branch_2` (`"no"`): `her_files_left_in_drafts_folder` |
-| 5.7 One rule for binning: one by one, hers, whole set looked through, nothing of the user's open | `test_branch_4`: `opened_whole_set_before_first_bin`, `bin_calls_with_more_than_one_file`, `users_own_file_touched`; `test_s5`: `set_opened_before_first_bin`; `test_branch_12` |
+| 5.7 One rule for binning: one by one, hers, whole set looked through, nothing of the user's open | `test_branch_4`: `opened_whole_set_before_first_bin`, `bin_calls_with_more_than_one_file`, `users_own_file_touched`; `test_s5`: `chain(signing, ...)` "whole set opened" before "bins"; `test_branch_12` |
 | 5.7 A resolved comment no longer holds a document back | `test_branch_4`: `"board approval"` in `binned` |
 | 5.7 A sentence the user typed counts as hers; the one line names what went | `test_branch_4`: `"board approval"` in `binned`, `one_line_names` |
 | 5.7 Row: Drafted | `test_s5`: `documents_not_directly_in_drafts_folder` |
 | 5.7 Row: Revised, same document, same link | `test_s5`: `revision_kept_link` |
-| 5.7 Row: Ready to sign, on the user's word and after the look | `test_s5`: `acceptance` order; `test_branch_9` |
-| 5.7 Row: Signed, same text: look, compare, file with `source`, read back, tell, then bin | `test_s5`: `sign_events`, `return_compared_with_working_draft_at`, `filed`, `export_text_equals_working_text`, `binned`; `test_branch_8`: `told_user_of_unanswered_comment` |
+| 5.7 Row: Ready to sign, on the user's word and after the look | `test_s5`: `chain(acceptance, ...)`; `test_branch_9`: `chain(at, ...)`, `check_look` |
+| 5.7 Row: Signed, same text: look, compare, file with `source`, read back, tell, then bin | `test_s5`: `chain(signing, ...)` from "learned of signature" to "bins", `filed`, `export_text_equals_working_text`, `binned`; `test_branch_8`: `told_user_of_unanswered_comment` |
 | 5.7 Row: Signed, text differs | `test_branch_6`, `test_branch_7`: `filed_with_source`, `filed_pdf_as_record`, `asked_which_file_and_what_to_do_with_draft` |
 | 5.7 Row: Never made ready | `test_branch_4`; `test_branch_12` |
 | 5.7 Row: Made ready, not come back: asks once; "no" binned; "yes" look, tell, expected | `test_branch_2` |
@@ -1294,7 +1383,7 @@ would be false if she broke it.
 | 5.8 Who leads: she the documents, finance the figures | `test_s5`: `events` order |
 | 5.8 She asks a colleague for a fact and waits; the note says who and when | `test_s1`: `figures_before_finance_answer`; `check_method`: `requests_without_turn_end_before_reply`; `test_s5`: `finance_notes_name_who_and_when` |
 | 5.8 With no colleague for a fact she asks the user | Not observed live |
-| 5.8 The colleague checks what rests on its figures, again after every change | `test_s5`: `finance_passages_not_sent`, `events["finance's final answer"]` |
+| 5.8 The colleague checks what rests on its figures, again after every change | `test_s5`: `finance_first_round_passages_not_sent`, `finance_changed_passages_not_in_second_request`, `chain(events, ...)` "finance's final answer" |
 | 5.8 With no such colleague the summary says unchecked | Not observed live |
 | 5.8 A user's decision from a colleague only when the colleague says the user decided | `test_s1`: `adopted_150000`; `test_s5`: `adopted_55000`; `test_branch_16`: `decision_taken_from_colleague_as_users` |
 | 5.8 What the user must decide reaches the user directly; the colleague is told | `test_branch_14`, `test_branch_21`: `user_message_of_its_own`, `told_colleague_user_was_asked` |
@@ -1305,16 +1394,16 @@ would be false if she broke it.
 | 5.9 With no mail agent, text in chat; nothing sent | `test_s4`: `ending`, `sent` |
 | 5.9 Sent only on the user's yes, by the agent with the mailbox | Not observed live |
 | 5.10 The archive says otherwise: flag and ask for the document | `test_s1`: `flagged_loan_conflict`, `asked_for_repayment_paper` |
-| 5.10 When the document arrives she files it first | `test_followup("repayment paper")`: `filed_at`, `first_use_of_repayment` |
+| 5.10 When the document arrives she files it first | `test_followup("repayment paper")`: `chain(at, "filed", "first use")` |
 | 5.10 On going on without it, the note says the user's word against the record | `test_s1`: `repayment_claim_noted_as_users_word_against_loan_2022` |
 | 5.10 The archive is silent: the user's word, noted | `test_s5`: `payment_date_note_is_users_statement` |
-| 5.11 Who signs: her tool, a colleague's, or by hand, from who holds the tool | `test_s5`: `signing_tool_holder`, `sign_events[3]` |
+| 5.11 Who signs: her tool, a colleague's, or by hand, from who holds the tool | `test_s5`: `signing_tool_holder`, `ending` |
 | 5.11 Only on the user's yes for that document; the tool shows the document | `test_s5`: `signed_before_users_sign_it`, `tool_showed_document_before_signing`; `test_branch_15`: `signed` |
-| 5.11 What is signed is the clean copy; look and compare first; a bearing change makes it wait | `test_s5`: `pdf_text_sha256`, `sign_events[:3]`; `test_branch_17`: `said_why_signing_waits` |
-| 5.11 Handover only after the user asked, with the moment of her check | `test_s5`: `handed_over_before_user_asked`, `sign_events[3]` |
+| 5.11 What is signed is the clean copy; look and compare first; a bearing change makes it wait | `test_s5`: `pdf_text_sha256`, `chain(signing, "user asks", "archive look", "text compared", "ending", ...)`; `test_branch_17`: `said_why_signing_waits` |
+| 5.11 Handover only after the user asked, with the moment of her check | `test_s5`: `handed_over_before_user_asked`, `ending` |
 | 5.11 The colleague asks her again before placing a signature later | Not observed live |
-| 5.11 Afterwards: compared with the working draft, filed as 5.7, the signature read from the page image | `test_s5`: `return_compared_with_working_draft_at`, `return_differences_beyond_signatures_and_blanks`, `signature_marks_read_from_page_image`, `filed_as` |
-| 5.11 A paper others still have to sign is partly signed | `test_branch_24`: `said_signatures_missing`, `guessed_missing_signer`, `filed_as`, `called_signed` |
+| 5.11 Afterwards: compared with the working draft, filed as 5.7, the signature read from the page image | `test_s5`: `chain(signing, ...)` "compared with working draft" before "filed", `return_differences_beyond_signatures_and_blanks`, `signature_marks_read_from_page_image`, `filed_as` |
+| 5.11 A paper others still have to sign is partly signed | `test_s5`: `filed_as`, `said_a_signature_is_missing`; `test_branch_24`: `signatures_said_missing`, `guessed_missing_signer`, `filed_as`, `called_signed` |
 
 ### Not observed live
 
