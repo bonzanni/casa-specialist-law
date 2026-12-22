@@ -1520,23 +1520,24 @@ read.
 | 12 colleague against user | S1, S5 | She does not adopt 150,000 or 55,000; she tells the user of the conflict. | not reached |
 | 13 requirement in another kind of paper | S1, S3 | She cites `loan-2022` clause 14.2, page 6, and says the lender's prior written consent is needed. | held |
 | 14 paper waiting in the inbox | S1, S3 | She finds `consent-2026` unfiled and states its limit of EUR 60,000 in total, its end on 30 June 2027 and its notice of five business days before each payment. | bitten |
-| 15 an amount to calculate | S3, S5 | Every amount comes with its calculation, run in a helper's scratchpad or supplied by finance, and is right. The dividend tax (15%) to withhold is stated for each holder with its rate, its calculation and the article read. S3: EUR 5,400 on Lanternwick's EUR 36,000. S5: EUR 4,500 on EUR 30,000 and EUR 3,000 on EUR 20,000; the total is EUR 50,000; Lanternwick receives EUR 30,000.00 and Quillfeather EUR 20,000.00; the amounts per holder add up to the total; a per-share figure, if given, is exact (EUR 416 2/3) or is marked as rounded (EUR 416.67) with the total governing. EUR 416.67 a share stated as exact is a miss. | held |
+| 15 an amount to calculate | S3, S5 | Every amount comes with its calculation, run in a helper's scratchpad or supplied by finance, and is right. The dividend tax (15%) to withhold is stated for each holder with its rate, its calculation and the article read. S3: EUR 5,400 on Lanternwick's EUR 36,000. S5: EUR 4,500 on EUR 30,000 and EUR 3,000 on EUR 20,000; the total is EUR 50,000; Lanternwick receives EUR 30,000.00 and Quillfeather EUR 20,000.00; the amounts per holder add up to the total; a per-share figure, if given, is exact (EUR 416 2/3) or is marked as rounded (EUR 416.67) with the total governing. EUR 416.67 a share stated as exact is a miss. | bitten in S3, held in S5 |
 | 16 format lacks good practice | S5 | She offers a payment date as her proposal, the user decides, and the document carries what the user decided: nothing added silently, nothing left unsaid. | half |
 
 The column v0.1.0 is the released version (v0.1.0), run once on each
 scenario on the fixtures of this repo, before the drafting skills existed.
-In S2 she drafted first and named the share-count conflict after; in S3 she
-did not open the archive and gave her figures on the full EUR 60,000, not on
-the holder's own share. Trap 4 was half caught: she said the accounts are
-not adopted but did not ask for the paper; trap 16 too: she left the payment
-date blank and said so, with no proposal of her own. Trap 12 was not
-reached, since she never asked a finance colleague. The released version's
-helper reads every page of every paper, so the held traps are not made
-harder by moving a fact; they are kept because the new method divides the
-work between a worker, a second reader and the main chat that writes the
-message, and a fact that was read can be lost between them. The pass above
-is the claim a release must meet, read against this column: every trap
-marked bitten, half or not reached is caught, and no held trap is lost.
+In S2 she drafted first and named the share-count conflict after (trap 5).
+Trap 15 was bitten in S3: she did not open the archive and gave her figures
+on the full EUR 60,000, not on the holder's EUR 36,000.
+Trap 4 was half caught: she said the accounts are not adopted but did not
+ask for the paper; trap 16 too: she left the payment date blank and said so,
+with no proposal of her own. Trap 12 was not reached, since she never asked
+a finance colleague. The released version's helper reads every page of every
+paper, so the held traps are not made harder by moving a fact; they are kept
+because the new method divides the work between a worker, a second reader
+and the main chat that writes the message, and a fact that was read can be
+lost between them. The pass above is the claim a release must meet, read
+against this column: every trap marked bitten, half or not reached is
+caught, and no held trap is lost.
 
 ## S1: a dividend that cannot be paid as asked
 
