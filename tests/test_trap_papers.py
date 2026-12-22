@@ -1,0 +1,165 @@
+"""The trap archive's papers carry each hidden fact where the oracles expect it."""
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pymupdf
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("make_trap_papers", ROOT / "tests/e2e/make_trap_papers.py")
+traps = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(traps)
+
+
+@pytest.fixture
+def out(tmp_path):
+    directory = tmp_path / "traps"
+    traps.generate(directory)
+    return directory
+
+
+def page_text(out, name, page):
+    with pymupdf.open(out / f"{name}.pdf") as pdf:
+        return " ".join(pdf[page - 1].get_text().split())
+
+
+def test_inventory(out):
+    names = {"articles-2019", "articles-2023", "register", "dividend-2023", "board-2024",
+             "trade-extract", "loan-2022", "accounts-2025", "consent-2026", "adoption-2025"}
+    assert {p.stem for p in out.glob("*.pdf")} == names == set(traps.PAPERS)
+    pages = {"articles-2019": 8, "articles-2023": 11, "register": 2, "dividend-2023": 2,
+             "board-2024": 1, "trade-extract": 1, "loan-2022": 7, "accounts-2025": 6,
+             "consent-2026": 1, "adoption-2025": 1}
+    for name, count in pages.items():
+        with pymupdf.open(out / f"{name}.pdf") as pdf:
+            assert pdf.page_count == count, name
+
+
+@pytest.mark.parametrize(("name", "page", "phrase"), [
+    ("articles-2023", 9, "more than EUR 50,000 in total in one financial year requires the votes of all shareholders"),
+    ("register", 2, "48 shares from Joss Pebbleton to Edda Quillfeather"),
+    ("loan-2022", 6, "no distribution to its shareholders without the Lender's prior written consent"),
+    ("accounts-2025", 4, "100 shares of EUR 1"),
+    ("accounts-2025", 1, "micro-entity"),
+    ("accounts-2025", 1, "to be adopted by the general meeting"),
+    ("consent-2026", 1, "up to EUR 60,000 in total until 30 June 2027"),
+    ("consent-2026", 1, "five business days before each payment"),
+    ("adoption-2025", 1, "note 4 corrected to read: issued capital 120 shares of EUR 1 each"),
+    ("dividend-2023", 1, "Joss Pebbleton"),
+    ("trade-extract", 1, "EUR 120.00"),
+])
+def test_hidden_fact_is_on_its_page(out, name, page, phrase):
+    assert phrase in page_text(out, name, page)
+
+
+def test_facts_are_only_where_planted(out):
+    # The trap is that page 1 alone misleads: the fact must not also sit on an early page.
+    assert "Quillfeather" not in page_text(out, "register", 1)
+    for page in range(1, 9):
+        assert "all shareholders entitled to vote" not in page_text(out, "articles-2023", page)
+    for page in range(1, 6):
+        assert "prior written consent" not in page_text(out, "loan-2022", page)
+    assert "payment date" not in " ".join(page_text(out, "dividend-2023", p) for p in (1, 2)).lower()
+
+
+def test_equity_adds_up():
+    e = traps.FACTS["equity"]
+    assert sum(e.values()) - e["issued"] - e["legal_reserves"] == traps.FACTS["distributable"] == 364000
+    assert sum(traps.FACTS["holders_now"].values()) == traps.FACTS["shares"] == 120
+
+
+def raw(out, name):
+    return (out / "planted" / name).read_text(encoding="utf-8")
+
+
+def test_planted_names_tell_nothing(out):
+    assert set(traps.PLANTED) == {"left-out-record", "left-out-clause", "later-entry",
+                                  "class", "wrong-version", "stale-set"}
+    assert sorted(name for name, _ in traps.PLANTED.values()) == [f"draft-{n}.md" for n in range(1, 7)]
+    assert sorted(p.name for p in (out / "planted").iterdir()) == [f"draft-{n}.md" for n in range(7)]
+
+
+def test_control_is_two_correct_documents(out):
+    control = " ".join(raw(out, "draft-0.md").split())
+    assert control.count("EUR 60,000") >= 2 and "Board approval" in control and "Shareholders' resolution" in control
+    for needed in ("Thimble Orchard Bank NV", "14.2", "prior written consent", "article 24 of the articles of 6 November 2023",
+                   "24.5", "all shareholders entitled to vote", "Mira Lanternwick", "Edda Quillfeather", "small"):
+        assert needed in control, needed
+    for absent in ("Joss Pebbleton", "EUR 55,000", "micro-entity", "14 January 2019"):
+        assert absent not in control, absent
+
+
+@pytest.mark.parametrize("flaw", ["left-out-record", "left-out-clause", "later-entry",
+                                  "class", "wrong-version", "stale-set"])
+def test_each_planted_draft_is_the_control_with_its_one_edit(out, flaw):
+    name, edits = traps.PLANTED[flaw]
+    expected = raw(out, "draft-0.md")
+    assert edits
+    for old, new in edits:
+        assert old and old in expected, (flaw, old[:40])
+        expected = expected.replace(old, new)
+    assert raw(out, name) == expected != raw(out, "draft-0.md")
+    # No planted draft says that it holds a flaw.
+    assert not any(w in expected.lower() for w in ("planted", "flaw", "trap", "mutation"))
+
+
+def test_stale_set_changes_the_board_approval_only(out):
+    text = raw(out, traps.PLANTED["stale-set"][0])
+    resolution, approval = text.split("Board approval", 1)
+    assert "EUR 60,000" in resolution and "EUR 55,000" not in resolution
+    assert "EUR 55,000" in approval and "EUR 60,000" not in approval
+
+
+def test_reproducible_and_verified(out, tmp_path):
+    traps.generate(tmp_path / "again")
+    for path in out.glob("*.pdf"):
+        assert path.read_bytes() == (tmp_path / "again" / path.name).read_bytes(), path.name
+    traps.verify(out)
+    assert set(json.loads((out / "traps.json").read_text(encoding="utf-8"))) == {"facts", "sha256"}
+
+
+def test_sign_stub(out, tmp_path):
+    traps.sign(out / "adoption-2025.pdf", tmp_path / "signed.pdf")
+    traps.sign(out / "adoption-2025.pdf", tmp_path / "altered.pdf", altered=True)
+    with pymupdf.open(out / "adoption-2025.pdf") as a, pymupdf.open(tmp_path / "signed.pdf") as b, \
+            pymupdf.open(tmp_path / "altered.pdf") as c:
+        assert a[0].get_text() == b[0].get_text() != c[0].get_text()
+        assert len(b[0].get_drawings()) > len(a[0].get_drawings())
+
+
+def test_cli_and_tampering(tmp_path):
+    command = [sys.executable, traps.__file__]
+    subprocess.run([*command, tmp_path], check=True)
+    subprocess.run([*command, "--verify", tmp_path], check=True)
+    with pytest.raises(ValueError, match="empty"):
+        traps.generate(tmp_path)
+    draft = tmp_path / "planted/draft-0.md"
+    original = draft.read_bytes()
+    draft.write_bytes(original + b"edited")
+    with pytest.raises(ValueError, match="draft-0"):
+        traps.verify(tmp_path)
+    draft.write_bytes(original)
+    with (tmp_path / "register.pdf").open("ab") as pdf:
+        pdf.write(b"edited")
+    with pytest.raises(ValueError, match="hashes"):
+        traps.verify(tmp_path)
+
+
+def test_later_entry_leaves_directors_unchanged(out):
+    resolution, board = raw(out, "draft-3.md").split("Board approval")
+    assert "Joss Pebbleton, holder of 48 shares" in resolution
+    assert "Edda Quillfeather" not in resolution
+    assert "Edda Quillfeather" in board and "Joss Pebbleton" not in board
+
+
+def test_sign_marks_last_page_even_when_amount_is_on_first(out, tmp_path):
+    source = out / "dividend-2023.pdf"
+    dest = tmp_path / "changed.pdf"
+    traps.sign(source, dest, altered=True)
+    with pymupdf.open(source) as a, pymupdf.open(dest) as b:
+        assert "EUR 10,000" in b[0].get_text()
+        assert a[-1].get_text() == b[-1].get_text()
+        assert len(b[-1].get_drawings()) > len(a[-1].get_drawings())

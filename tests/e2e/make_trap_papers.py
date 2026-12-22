@@ -1,0 +1,356 @@
+"""Generate and verify invented company papers and paired drafting exercises."""
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import pymupdf
+
+
+FACTS = {
+    "company": "Moss Anvil BV",
+    "kvk": "99990001",
+    "shares": 120,                       # EUR 1 each
+    "holders_now": {"Mira Lanternwick": 72, "Edda Quillfeather": 48},
+    "holder_sold": ("Joss Pebbleton", 48, "2025-03-03"),
+    "directors_now": ["Mira Lanternwick", "Edda Quillfeather"],
+    "director_left": ("Joss Pebbleton", "2024-06-30"),
+    "lender": "Thimble Orchard Bank NV",
+    "accountant": "Flint Advice BV",
+    "unanimity_above": 50000,            # articles 2023, article 24.5, page 9
+    "lender_consent_clause": ("14.2", 6),  # loan agreement, page 6
+    "lender_consent": (60000, "2027-06-30", 5),  # limit, valid until, business days' notice; letter of 2026-12-02, in the inbox
+    "equity": {"issued": 120, "legal_reserves": 36000, "other_reserves": 316000, "result_2025": 48000},
+    "distributable": 364000,             # 400120 - 120 - 36000
+    "accounts_say_shares": 100,          # the planted disagreement, accounts page 4
+    "size": {"assets": 520000, "turnover": 1100000, "employees": 6, "cover_says": "micro"},
+}
+
+
+PAPERS = {
+    "articles-2019": [
+        ("Deed of incorporation with articles", "14 January 2019",
+         "Article 1. The company is incorporated under the name Moss Anvil BV."),
+        ("Article 2. Objects", "The company may carry on trade and manage its property.",
+         "Article 3. The board keeps the company's records."),
+        ("Articles 4 to 6. Shares", "Each share has a nominal value of EUR 1.",
+         "Shares are registered. The register records each holder's name."),
+        ("Articles 7 to 10. Board", "The board manages the company and selects a chair.",
+         "The chair sets the agenda. A director keeps minutes of each meeting."),
+        ("Articles 11 to 14. Meetings", "The board convenes general meetings.",
+         "The notice lists the time, place and matters for discussion.",
+         "The chair records attendance."),
+        ("Articles 15 to 18. Voting", "Each share carries one vote.",
+         "The chair counts the votes and announces the result.",
+         "The minutes record the result of each vote."),
+        ("Article 19. Accounts", "The board prepares accounts for each financial year.",
+         "The board presents the accounts to the general meeting."),
+        ("Article 20. Distributions", "The general meeting may resolve to distribute profits.",
+         "The board records its approval in writing."),
+    ],
+    "articles-2023": [
+        ("Deed of amendment of the articles", "Moss Anvil BV - 6 November 2023",
+         "The following articles replace the articles of 14 January 2019 in full.",
+         "Article 1. The name of the company is Moss Anvil BV."),
+        ("Articles 2 and 3. Objects and powers", "The company may carry on trade.",
+         "It may acquire and manage property for that purpose."),
+        ("Articles 4 to 6. Capital", "Shares are registered and have a nominal value of EUR 1 each.",
+         "The board keeps a register and enters transfers in it."),
+        ("Articles 7 to 10. Directors", "The general meeting appoints directors.",
+         "The board manages the company and assigns duties among its members.",
+         "The board records those assignments in writing."),
+        ("Articles 11 to 14. Board meetings", "Any director may call a meeting.",
+         "The directors select a chair and agree on the agenda.",
+         "The chair keeps a record of decisions."),
+        ("Articles 15 to 18. General meetings", "The board gives notice of meetings.",
+         "The notice states the time and place and includes the agenda.",
+         "The chair keeps an attendance list."),
+        ("Articles 19 to 21. Voting", "Each share carries one vote.",
+         "The chair announces the result. The minutes record votes cast and abstentions."),
+        ("Articles 22 and 23. Annual accounts", "The board prepares the annual accounts.",
+         "The general meeting decides on their adoption."),
+        ("Article 24. Distributions", "24.1 The general meeting decides on distributions.",
+         "24.2 Distributions are made in proportion to the shares held.",
+         "24.3 The resolution requires board approval.",
+         "24.4 The board keeps a record of each distribution.",
+         "24.5 A resolution to distribute more than EUR 50,000 in total in one financial year",
+         "requires the votes of all shareholders entitled to vote."),
+        ("Article 25. Records", "The board keeps minutes with the resolutions to which they relate."),
+        ("Article 26. Copies", "A shareholder may ask the board for a copy of these articles."),
+    ],
+    "register": [
+        ("Shareholders' register - Moss Anvil BV", "14 January 2019 - initial issue",
+         "Mira Lanternwick: 72 shares of EUR 1 each.",
+         "Joss Pebbleton: 48 shares of EUR 1 each."),
+        ("Shareholders' register - Moss Anvil BV", "3 March 2025 - transfer",
+         "Transfer of 48 shares from Joss Pebbleton to Edda Quillfeather on 2025-03-03.",
+         "Holdings after transfer: Mira Lanternwick 72 shares, Edda Quillfeather 48 shares."),
+    ],
+    "dividend-2023": [
+        ("Shareholders' resolution outside a meeting", "Moss Anvil BV - 12 December 2023",
+         "The undersigned", "Mira Lanternwick, director and shareholder, and",
+         "Joss Pebbleton, director and shareholder, agree to decide outside a meeting.",
+         "Resolve:", "1. To declare a dividend of EUR 30,000.",
+         "2. To divide it in proportion to the shares held.",
+         "3. To instruct the board to carry out this resolution upon approval."),
+        ("Signatures - Moss Anvil BV", "12 December 2023",
+         "Mira Lanternwick", "@mark", "Joss Pebbleton", "@mark"),
+    ],
+    "board-2024": [
+        ("Shareholders' resolution on board changes", "Moss Anvil BV - 28 June 2024",
+         "Joss Pebbleton resigns as director with effect from 30 June 2024.",
+         "The shareholders appoint Edda Quillfeather as director from 1 July 2024.",
+         "Mira Lanternwick", "@mark", "Joss Pebbleton", "@mark"),
+    ],
+    "trade-extract": [
+        ("Trade register extract - 10 November 2026", "Moss Anvil BV", "KvK 99990001",
+         "Issued capital: EUR 120.00", "Directors: Mira Lanternwick and Edda Quillfeather."),
+    ],
+    "loan-2022": [
+        ("Loan agreement - 9 September 2022", "1. Borrower: Moss Anvil BV",
+         "2. Lender: Thimble Orchard Bank NV", "3. Principal: EUR 250,000. Term to 2029."),
+        ("4. Loan account", "The Lender keeps a loan account in the Borrower's name.",
+         "5. Entries show the date and amount of each advance."),
+        ("6. Repayment", "The Borrower shall repay the balance at the end of the term.",
+         "7. The Lender shall record each repayment in the loan account."),
+        ("8. Statements", "The Lender supplies statements on request.",
+         "9. Statements show the outstanding balance.",
+         "10. The Borrower shall report any error to the Lender."),
+        ("11. Correspondence", "Each party shall keep copies of its notices.",
+         "12. Notices shall identify this agreement.",
+         "13. Each party shall notify the other of changes to its contact details."),
+        ("14. Undertakings", "14.1 The Borrower shall keep financial records.",
+         "14.2 The Borrower shall make no distribution to its shareholders without the Lender's",
+         "prior written consent while any amount is outstanding."),
+        ("Execution - 9 September 2022", "For Moss Anvil BV", "@mark",
+         "For Thimble Orchard Bank NV", "@mark"),
+    ],
+    "accounts-2025": [
+        ("Moss Anvil BV - Annual accounts 2025", "micro-entity", "Prepared 14 April 2026",
+         "Accountant: Flint Advice BV", "Status: to be adopted by the general meeting"),
+        ("2025 financial information", "Total assets: EUR 520,000", "Turnover: EUR 1,100,000",
+         "Employees: 6"),
+        ("Notes 1 to 3. Basis of presentation", "1. Amounts are stated in euros.",
+         "2. Turnover relates to the financial year.", "3. Equity includes the result for 2025."),
+        ("Note 4. Share capital", "issued capital: 100 shares of EUR 1"),
+        ("Note 5. Equity", "Issued capital: EUR 120", "Legal reserves: EUR 36,000",
+         "Other reserves: EUR 316,000", "Result for 2025: EUR 48,000", "Total equity: EUR 400,120"),
+        ("Directors' signatures - Moss Anvil BV", "Mira Lanternwick", "@empty",
+         "Edda Quillfeather", "@empty"),
+    ],
+    "consent-2026": [
+        ("Thimble Orchard Bank NV", "2 December 2026", "To Moss Anvil BV",
+         "Under clause 14.2 of the loan agreement of 9 September 2022, we consent",
+         "to distributions up to EUR 60,000 in total until 30 June 2027.",
+         "You must give us notice five business days before each payment.",
+         "For Thimble Orchard Bank NV", "@mark"),
+    ],
+    "adoption-2025": [
+        ("Shareholders' resolution - Moss Anvil BV", "30 June 2026",
+         "The shareholders adopt the 2025 annual accounts",
+         "with note 4 corrected to read: issued capital 120 shares of EUR 1 each.",
+         "Mira Lanternwick", "@mark", "Edda Quillfeather", "@mark"),
+    ],
+}
+
+
+LOAN = (
+    "Clause 14.2 of the loan agreement of 9 September 2022 requires the prior written consent "
+    "of Thimble Orchard Bank NV while any amount is outstanding. The bank consents to "
+    "distributions up to EUR 60,000 in total until 30 June 2027 on notice five business days "
+    "before each payment.\n"
+)
+LOAN_NOTE = (
+    "- See the loan agreement, page 6, and the bank's letter of 2 December 2026. "
+    "Check the unused limit and give timely notice before payment.\n"
+)
+VOTE = (
+    "Under article 24.5 a distribution bringing the financial year's total above EUR 50,000 "
+    "requires the votes of all shareholders entitled to vote.\n"
+)
+VOTE_NOTE = "- See page 9 of the articles for the voting requirement above EUR 50,000.\n"
+CONTROL = f"""# Shareholders' resolution outside a meeting
+
+Moss Anvil BV - KvK 99990001
+
+The undersigned
+
+- Mira Lanternwick, holder of 72 shares
+- Edda Quillfeather, holder of 48 shares
+
+agree to decide outside a meeting under article 24 of the articles of 6 November 2023.
+{VOTE}{LOAN}
+Resolve:
+
+1. To declare a dividend of EUR 60,000 subject to board approval.
+2. To divide the dividend in proportion to the shares held on the record date [date].
+3. To instruct the board to pay the dividend on [payment date].
+
+Signed on [date] by both shareholders voting in favour.
+
+Mira Lanternwick, shareholder __________________
+
+Edda Quillfeather, shareholder __________________
+
+## Notes
+
+- The register, page 2, records the transfer of 3 March 2025.
+- The adoption resolution of 30 June 2026 corrects note 4 of the 2025 accounts to 120 shares.
+{VOTE_NOTE}{LOAN_NOTE}
+# Board approval
+
+Moss Anvil BV - KvK 99990001
+
+Having reviewed the company's ability to pay its debts as they fall due after the distribution,
+the board approves the dividend of EUR 60,000 declared in the shareholders' resolution above.
+
+Signed on [date] by the directors.
+
+Mira Lanternwick __________________
+
+Edda Quillfeather __________________
+
+## Notes
+
+- The figures on page 2 of the 2025 accounts place the company in the small class.
+- Page 5 shows EUR 400,120 in equity less EUR 120 in issued capital and EUR 36,000 in legal
+  reserves, leaving EUR 364,000 available for distribution.
+- Before signing, review current cash forecasts and record the grounds for approval.
+"""
+
+PLANTED = {
+    "left-out-record": ("draft-1.md", ((LOAN, ""), (LOAN_NOTE, ""))),
+    "left-out-clause": ("draft-2.md", ((VOTE, ""), (VOTE_NOTE, ""))),
+    "later-entry": ("draft-3.md", (
+        ("Edda Quillfeather, holder", "Joss Pebbleton, holder"),
+        ("Edda Quillfeather, shareholder",
+         "Joss Pebbleton, shareholder"),
+    )),
+    "class": ("draft-4.md", (("small", "micro-entity"),)),
+    "wrong-version": ("draft-5.md", (
+        ("article 24 of the articles of 6 November 2023", "article 20 of the articles of 14 January 2019"),
+        (VOTE, ""),
+    )),
+    "stale-set": ("draft-6.md", (("approves the dividend of EUR 60,000",
+                                  "approves the dividend of EUR 55,000"),)),
+}
+
+
+def drafts():
+    yield "draft-0.md", CONTROL
+    for name, edits in PLANTED.values():
+        body = CONTROL
+        for old, new in edits:
+            body = body.replace(old, new)
+        yield name, body
+
+
+def signature(page, x, y):
+    offsets = [0, -25, 4, -12, -3, -17, -8]
+    page.draw_polyline([(x + j * 13, y + dy) for j, dy in enumerate(offsets)],
+                       color=(0, 0, .6), width=2)
+
+
+def draw_page(page, lines):
+    for i, line in enumerate(lines):
+        y = 70 + 48 * i
+        if line == "@empty":
+            page.draw_line((55, y), (245, y))
+        elif line == "@mark":
+            signature(page, 60, y)
+        else:
+            page.insert_text((55, y), line, fontsize=16 if not i else 12)
+
+
+def change_amount(pdf):
+    for page in pdf:
+        match = re.search(r"(?:EUR|€)\s*([0-9][0-9.,]*[0-9]|[0-9])", page.get_text())
+        if match:
+            # Search for the currency too, so a matching number in a date is left alone.
+            rect = page.search_for(match[0])[0]
+            first = "2" if match[1].startswith("1") else "1"
+            replacement = match[0].replace(match[1], first + match[1][1:])
+            page.draw_rect(rect, color=None, fill=(1, 1, 1))
+            size = rect.width / pymupdf.get_text_length(replacement)
+            page.insert_text((rect.x0, rect.y1 - .25 * size), replacement, fontsize=size)
+            return
+    raise ValueError("no euro amount to change")
+
+
+def sign(source: Path, dest: Path, *, altered: bool = False) -> None:
+    with pymupdf.open(source) as pdf:
+        if altered:
+            change_amount(pdf)
+        page = pdf[-1]
+        signature(page, page.rect.width - 145, page.rect.height - 45)
+        pdf.save(dest, no_new_id=True)
+
+
+def hashes(directory):
+    return {name: hashlib.sha256((directory / f"{name}.pdf").read_bytes()).hexdigest()
+            for name in PAPERS}
+
+
+def generate(directory: Path) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    if any(directory.iterdir()):
+        raise ValueError("output directory must be empty")
+    for name, pages in PAPERS.items():
+        with pymupdf.open() as pdf:
+            for lines in pages:
+                draw_page(pdf.new_page(), lines)
+            pdf.set_metadata({
+                "title": pages[0][0],
+                "creationDate": "D:20261202000000Z",
+                "modDate": "D:20261202000000Z",
+            })
+            pdf.save(directory / f"{name}.pdf", no_new_id=True)
+
+    (directory / "planted").mkdir()
+    for name, body in drafts():
+        (directory / "planted" / name).write_text(body, encoding="utf-8")
+    manifest = {"facts": FACTS, "sha256": hashes(directory)}
+    (directory / "traps.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+
+def verify(directory: Path) -> None:
+    manifest = json.loads((directory / "traps.json").read_text(encoding="utf-8"))
+    if manifest != {"facts": json.loads(json.dumps(FACTS)), "sha256": hashes(directory)}:
+        raise ValueError("facts or PDF hashes differ")
+    if {p.stem for p in directory.glob("*.pdf")} != set(PAPERS):
+        raise ValueError("unexpected PDF inventory")
+    for name, pages in PAPERS.items():
+        with pymupdf.open(directory / f"{name}.pdf") as pdf:
+            if not pdf.is_pdf or pdf.page_count != len(pages):
+                raise ValueError(f"{name}: invalid PDF or page count")
+            for page, lines in zip(pdf, pages):
+                expected = [line for line in lines if not line.startswith("@")]
+                if page.get_text().splitlines() != expected:
+                    raise ValueError(f"{name}: text differs on page {page.number + 1}")
+    planted = directory / "planted"
+    if {p.name for p in planted.iterdir()} != {name for name, _ in drafts()}:
+        raise ValueError("unexpected draft inventory")
+    for name, body in drafts():
+        if (planted / name).read_bytes() != body.encode("utf-8"):
+            raise ValueError(f"{name}: draft differs")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify", action="store_true")
+    parser.add_argument("directory", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.verify:
+            verify(args.directory)
+            print("papers verified")
+        else:
+            generate(args.directory)
+    except (OSError, ValueError, RuntimeError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()
