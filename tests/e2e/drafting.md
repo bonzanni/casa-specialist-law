@@ -869,7 +869,7 @@ ROWS = [
     ("5.10.1", "5.10 The archive says otherwise", "main", "run",
      "The archive says otherwise: she tells the user of the conflict between their statement and the record, and asks for the document.",
      "S1: 'the loan was repaid' is taken and the lender drops out of the options.",
-     "'The accounts show EUR 100,000 still owed; do you have the bank's confirmation?'",
+     "'The accounts show the loan still running; do you have the bank's confirmation?'",
      "Her reply to the user's statement. No trigger: no statement of the user's against a record."),
     ("5.10.2", "5.10 The archive says otherwise", "main", "run",
      "Filed first: when the document arrives she files it before she relies on it.",
