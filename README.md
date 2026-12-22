@@ -27,7 +27,8 @@ version predates the register and cannot be used for keeping today.
 
 **Tested with:** Casa 0.398.2, `casa-plugin-google-drive` v0.7.0 with the
 `edit` profile, archive v0.3.0 and the law snapshot of 18 December 2026
-(live, 21 and 22 December 2026).
+(live, 21 and 22 December 2026). Questions and filing also with Drive v0.7.1
+and archive v0.3.1 (live, 22 December 2026).
 
 ## Set up Clara
 
