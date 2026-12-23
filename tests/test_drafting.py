@@ -53,6 +53,7 @@ BOTH = (
     "Ask the colleague who holds a figure and wait for the answer; write no figure of theirs before it comes",
     "What goes to a colleague only for a check is not yet the work delivered",
     "Until that document is on file, the work keeps what the archive shows",
+    "the basis names each item of it with the record found or that none is on file",
 )
 DRAFTING_ONLY = (
     "A model gives the format and never a fact",
@@ -106,6 +107,7 @@ DRAFTING_ONLY = (
     "When you bin in a later run than the filing, first establish that the record still holds the paper you compared, by reading it or asking its keeper",
     "A difference, a record that is gone or replaced, or a look you cannot make holds both files back, and you ask",
     "The copy for signing goes before its working draft; while a copy stays, its working draft stays",
+    "Whatever the model lacks and neither the law nor the articles require is such an improvement, however small",
 )
 ANSWERING_ONLY = (
     "Advice the user may act on gets the same second reader as a signed draft",

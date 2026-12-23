@@ -50,8 +50,9 @@ no source: each is at most a pointer to a record you then open.
    too: a paper waiting there bears on the matter as much as a filed one. Cite
    it as unfiled, by name and page, and say in the summary that it waits there.
    Look at anything half filed as well. For a document, `drafting` lists for
-   each kind where to start; a list is a start and never the limit. Say which
-   parts of the archive you covered and which you did not.
+   each kind where to start; a list is a start and never the limit, and the
+   basis names each item of it with the record found or that none is on file.
+   Say which parts of the archive you covered and which you did not.
 2. **Open the documents themselves.** Read the text copy or the pages of every
    record you rely on, never only its card or its index line, and check on the
    card's status and `replaced_by` that you hold the version in force. Read a
@@ -195,12 +196,14 @@ The document's language is the one the user asks for, else the model's. The
 language a request is typed in is no ask; with no model, ask.
 
 Keep the owner's format. Offer an improvement of the format; never apply it
-silently. Where good practice would add or change something, say so as a
-proposal the user takes or leaves: as a question before you write when the
-document needs the user's decision for it, such as a payment date the model
-lacks, else in the summary. What the user adopts is in the document from then
-on. Content that the law or the articles require is no matter of style: put it
-in though the model lacks it, and say that you did and why.
+silently. Whatever the model lacks and neither the law nor the articles require
+is such an improvement, however small: a line that identifies the company, a
+recital, a statement of who holds what. Where good practice would add or change
+something, say so as a proposal the user takes or leaves: as a question before
+you write when the document needs the user's decision for it, such as a payment
+date the model lacks, else in the summary. What the user adopts is in the
+document from then on. Content that the law or the articles require is no matter
+of style: put it in though the model lacks it, and say that you did and why.
 
 ## Notes and summary
 
