@@ -223,6 +223,8 @@ DOCTRINE = (
     "Stay silent on confirmed weekly success of the law update",
     "No automatic sweeps, chasing or repairs in archives",
     "Never invent facts",
+    "Only a turn that the user's own message started is shown to the user",
+    "In a turn started by a helper's return, a colleague or a schedule, what the user is waiting for goes by `send_message`, once",
 )
 
 
