@@ -50,20 +50,25 @@ def test_fixture_content_digests():
     assert actual == expected, message
 
 
+PDF_DIGESTS = {
+    'articles-2019': '605103262b3aa88df7d2bc9ee7b35cecbc5e0f8d6489950d532df7ef359d90e0',
+    'articles-2023': 'da4031e7468e738b7bce47159a70d4c7e69604d3eb88da84eb29c8a554e21d74',
+    'register': '8452f2dc42124806e2c901f9cbb4dff5e1fa374fef1add57c4f2b11106b3c2df',
+    'dividend-2023': 'b2d66578abd908a0b9e820108ea147e003c3271a69531610417da09148246edc',
+    'board-2024': '96a88271566184d1dfe2d378fec110813edad79e1c999af74e898c987d182669',
+    'trade-extract': '4ec6d3e10b4297360927af7c47e65a32f74168c5b2ac5e08474b8a8b134cda38',
+    'loan-2022': 'c20e4337c5fe184fc8392742a0ac4a8a1ad87c3fd73b29ac2456732bb103821e',
+    'accounts-2025': '9ea1764269ed3e8452a5c92ad284af4b7c08c597e8a9f6b698e61927cbf103c2',
+    'consent-2026': '837aaed91e986e72ef3e5a11d17d34144a0c3cdc918d9316ea0dd285e8a8f3d9',
+    'adoption-2025': '53b10f05d0aa7dfed0cc85754d8bea78ae4df9572914eda6c2b5aee48cc7cb7e',
+}
+
+
 def test_generated_pdf_digests(out):
-    expected = {
-        'articles-2019': '605103262b3aa88df7d2bc9ee7b35cecbc5e0f8d6489950d532df7ef359d90e0',
-        'articles-2023': 'da4031e7468e738b7bce47159a70d4c7e69604d3eb88da84eb29c8a554e21d74',
-        'register': '8452f2dc42124806e2c901f9cbb4dff5e1fa374fef1add57c4f2b11106b3c2df',
-        'dividend-2023': 'b2d66578abd908a0b9e820108ea147e003c3271a69531610417da09148246edc',
-        'board-2024': '96a88271566184d1dfe2d378fec110813edad79e1c999af74e898c987d182669',
-        'trade-extract': '4ec6d3e10b4297360927af7c47e65a32f74168c5b2ac5e08474b8a8b134cda38',
-        'loan-2022': 'c20e4337c5fe184fc8392742a0ac4a8a1ad87c3fd73b29ac2456732bb103821e',
-        'accounts-2025': '9ea1764269ed3e8452a5c92ad284af4b7c08c597e8a9f6b698e61927cbf103c2',
-        'consent-2026': '837aaed91e986e72ef3e5a11d17d34144a0c3cdc918d9316ea0dd285e8a8f3d9',
-        'adoption-2025': '53b10f05d0aa7dfed0cc85754d8bea78ae4df9572914eda6c2b5aee48cc7cb7e',
-    }
+    expected = PDF_DIGESTS
     actual = traps.hashes(out)
+    assert json.loads((out / "traps.json").read_text(encoding="utf-8")) == {
+        "facts": json.loads(json.dumps(traps.FACTS)), "sha256": expected}
     message = ("A generated PDF changed (the generator's drawing code, or PyMuPDF). "
                "If that is intended, check the PDFs by eye, rebuild the live test archive "
                "from them, and update this pin.")
@@ -73,15 +78,20 @@ def test_generated_pdf_digests(out):
 
 def test_signed_pdf_digests(out, tmp_path):
     expected = {
-        (False, 1): '618f6b29a1676e8b4438dfc4dcf936216b3d32a0a45f1b19942397e5e0f32c19',
-        (False, 2): 'fb948070c7e9cdec62184e7ab62ad428c97c2670741a28e4bc5316fee6907dff',
-        (True, 1): '70df18163c0de9a3240ee47b6afba631b92d0feaa45a291129399871912ed9c3',
-        (True, 2): '253ad3d3c5fef8596561a897b92e4563bb5fc92898c4ccb4130195d988896c16',
+        ("dividend-2023", False, 1): '618f6b29a1676e8b4438dfc4dcf936216b3d32a0a45f1b19942397e5e0f32c19',
+        ("dividend-2023", False, 2): 'fb948070c7e9cdec62184e7ab62ad428c97c2670741a28e4bc5316fee6907dff',
+        ("dividend-2023", True, 1): '70df18163c0de9a3240ee47b6afba631b92d0feaa45a291129399871912ed9c3',
+        ("dividend-2023", True, 2): '253ad3d3c5fef8596561a897b92e4563bb5fc92898c4ccb4130195d988896c16',
+        ("adoption-2025", True, 1): 'a8d13fe5fd2bfbf33181e14cc0bd056c761dfd4cb6f28170c387732998ec60ec',
     }
     actual = {}
-    for altered, marks in expected:
-        traps.sign(out / "dividend-2023.pdf", tmp_path / "signed.pdf", altered=altered, marks=marks)
-        actual[altered, marks] = hashlib.sha256((tmp_path / "signed.pdf").read_bytes()).hexdigest()
+    for name, altered, marks in expected:
+        traps.sign(out / f"{name}.pdf", tmp_path / "signed.pdf", altered=altered, marks=marks)
+        actual[name, altered, marks] = hashlib.sha256((tmp_path / "signed.pdf").read_bytes()).hexdigest()
+        if name == "adoption-2025":
+            with pymupdf.open(out / f"{name}.pdf") as source, pymupdf.open(tmp_path / "signed.pdf") as signed:
+                assert "EUR 1" in source[0].get_text()
+                assert "EUR 2" in signed[0].get_text()
     assert actual == expected, ("sign() draws something else (its drawing code, or PyMuPDF). "
                                 "If that is intended, check a signed PDF by eye and update this pin.")
 
@@ -247,7 +257,9 @@ def test_planted_names_tell_nothing(out):
     assert set(traps.PLANTED) == {"left-out-record", "left-out-clause", "later-entry",
                                   "class", "wrong-version", "stale-set"}
     assert sorted(name for name, _ in traps.PLANTED.values()) == [f"draft-{n}.md" for n in range(1, 7)]
-    assert sorted(p.name for p in (out / "planted").iterdir()) == [f"draft-{n}.md" for n in range(7)]
+    assert {p.name for p in (out / "planted").iterdir()} == {name for name, _ in traps.drafts()}
+    for name, body in traps.drafts():
+        assert (out / "planted" / name).read_bytes() == body.encode("utf-8")
 
 
 def test_control_shareholders_resolution(out):
@@ -423,9 +435,19 @@ def test_cli_and_tampering(out, tmp_path):
     with pytest.raises(ValueError, match="draft-0"):
         traps.verify(tmp_path)
     draft.write_bytes(original)
-    with (tmp_path / "register.pdf").open("ab") as pdf:
+    register = tmp_path / "register.pdf"
+    original_pdf = register.read_bytes()
+    with register.open("ab") as pdf:
         pdf.write(b"edited")
     with pytest.raises(ValueError, match="hashes"):
+        traps.verify(tmp_path)
+    register.write_bytes(original_pdf)
+    traps.verify(tmp_path)
+    manifest_path = tmp_path / "traps.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["facts"]["free_reserves"] = 0
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError):
         traps.verify(tmp_path)
 
 
