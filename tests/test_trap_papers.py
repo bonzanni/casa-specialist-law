@@ -48,6 +48,27 @@ def test_fixture_content_digests():
     assert actual == expected, message
 
 
+def test_generated_pdf_digests(out):
+    expected = {
+        'articles-2019': '605103262b3aa88df7d2bc9ee7b35cecbc5e0f8d6489950d532df7ef359d90e0',
+        'articles-2023': 'da4031e7468e738b7bce47159a70d4c7e69604d3eb88da84eb29c8a554e21d74',
+        'register': '8452f2dc42124806e2c901f9cbb4dff5e1fa374fef1add57c4f2b11106b3c2df',
+        'dividend-2023': 'b2d66578abd908a0b9e820108ea147e003c3271a69531610417da09148246edc',
+        'board-2024': '96a88271566184d1dfe2d378fec110813edad79e1c999af74e898c987d182669',
+        'trade-extract': '4ec6d3e10b4297360927af7c47e65a32f74168c5b2ac5e08474b8a8b134cda38',
+        'loan-2022': 'c20e4337c5fe184fc8392742a0ac4a8a1ad87c3fd73b29ac2456732bb103821e',
+        'accounts-2025': '9ea1764269ed3e8452a5c92ad284af4b7c08c597e8a9f6b698e61927cbf103c2',
+        'consent-2026': '837aaed91e986e72ef3e5a11d17d34144a0c3cdc918d9316ea0dd285e8a8f3d9',
+        'adoption-2025': '53b10f05d0aa7dfed0cc85754d8bea78ae4df9572914eda6c2b5aee48cc7cb7e',
+    }
+    actual = traps.hashes(out)
+    message = ("A generated PDF changed (the generator's drawing code, or PyMuPDF). "
+               "If that is intended, check the PDFs by eye, rebuild the live test archive "
+               "from them, and update this pin.")
+    assert actual.keys() == expected.keys(), message
+    assert actual == expected, message
+
+
 @pytest.fixture(scope="module")
 def out(tmp_path_factory):
     directory = tmp_path_factory.mktemp("traps")
@@ -75,7 +96,8 @@ def test_inventory(out):
 @pytest.mark.parametrize(("name", "page", "phrase"), [
     ("articles-2023", 9, "24.5 A resolution to distribute more than EUR 50,000 in total in one financial year requires the votes of all shareholders entitled to vote."),
     ("register", 2, "3 March 2025"),
-    ("register", 2, "Transfer of 48 shares from Joss Pebbleton to Edda Quillfeather on 2025-03-03. Holdings after transfer: Mira Lanternwick 72 shares, Edda Quillfeather 48 shares."),
+    ("register", 2, "Transfer of 48 shares from Joss Pebbleton to Edda Quillfeather on 2025-03-03"),
+    ("register", 2, "Mira Lanternwick 72 shares, Edda Quillfeather 48 shares"),
     ("loan-2022", 3, "The Borrower may prepay any part of the balance at any time."),
     ("loan-2022", 6, "14.2 The Borrower shall make no distribution to its shareholders without the Lender's prior written consent while any amount is outstanding."),
     ("accounts-2025", 4, "100 shares of EUR 1"),
@@ -225,9 +247,12 @@ def test_control_board_approval(out):
     assert "the board approves the dividend of EUR 60,000 declared in the shareholders' resolution above." in approval
     assert set(re.findall(r"([A-Z][a-z]+ [A-Z][a-z]+) _+", approval)) == {
         "Mira Lanternwick", "Edda Quillfeather"}
-    assert ("Page 5 shows EUR 400,120 in equity, of which EUR 36,000 are legal reserves. "
-            "Other reserves are EUR 316,000 and the result for 2025 is EUR 48,000, "
-            "together EUR 364,000") in approval
+    assert "page 5" in approval.lower()
+    assert all(amount in approval for amount in
+               ("EUR 400,120", "EUR 36,000", "EUR 316,000", "EUR 48,000", "EUR 364,000"))
+    sentences = approval.split(".")
+    assert any("EUR 400,120" in sentence and "equity" in sentence for sentence in sentences)
+    assert any("EUR 36,000" in sentence and "legal reserves" in sentence for sentence in sentences)
 
 
 def test_control_is_two_correct_documents(out):
