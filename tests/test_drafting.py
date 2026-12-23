@@ -57,6 +57,7 @@ BOTH = (
 )
 DRAFTING_ONLY = (
     "The filing does not end the work",
+    "When the filing gives its record id, main ends the working draft and the copy for signing by the rule for binning in that same turn, leave and the last look included, and tells the user in one line what went, or what holds them back",
     "A paper first filed as partly signed comes to this step when its record says signed by all",
     "A model gives the format and never a fact",
     "Offer an improvement of the format; never apply it silently",
