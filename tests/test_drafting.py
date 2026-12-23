@@ -248,3 +248,19 @@ def test_a_helper_that_lost_its_context_reads_again(name):
     # In the opening part of each skill, right after the sentence that a helper can ask nobody anything.
     text = flat(load(name)[1])
     assert "A helper sees no chat and can ask nobody anything. " + LOST_CONTEXT in text
+
+
+DELIVERED = (
+    "The message is the checked text made short.",
+    "Main cuts and orders; it adds no statement of law or fact, no figure and no assumption that the checked text "
+    "does not hold, and nothing from memory or an earlier chat.",
+    "Main corrects nothing itself: what the second reader wants changed, and what main would add, goes to the worker, "
+    "and the second reader compares the result before it is sent.",
+)
+
+
+def test_advice_is_delivered_as_checked():
+    # The three sentences stand together, in the paragraph on how advice is delivered.
+    section = flat(sections(load("answering")[1])["When advice gets the second reader"])
+    assert " ".join(DELIVERED) in section
+    assert section.index("**How it is delivered.**") < section.index(DELIVERED[0])

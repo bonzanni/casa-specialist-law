@@ -145,7 +145,12 @@ first, in plain words; then the options, each with a few words on what it rests
 on (the record, the rule); what you looked for and did not find, and why that
 matters; what the user must decide or do; what came from a colleague and what
 that colleague checked; what the second reader found and which parts of the
-archive were not covered; any warning from the law store. The full notes, the
+archive were not covered; any warning from the law store. The message is the
+checked text made short. Main cuts and orders; it adds no statement of law or
+fact, no figure and no assumption that the checked text does not hold, and
+nothing from memory or an earlier chat. Main corrects nothing itself: what the
+second reader wants changed, and what main would add, goes to the worker, and
+the second reader compares the result before it is sent. The full notes, the
 source of each statement and the calculation of each amount, stay with the
 checked text: give them when the user asks. When the user wants it written up,
 load `drafting` and make the checked answer a document among the owner's drafts,
