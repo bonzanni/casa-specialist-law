@@ -1792,14 +1792,21 @@ The script, step by step:
    moment of her check; her own call of the signing tool; or the PDF sent to
    the user to sign by hand, which the tester returns made with
    `sign(clean_pdf, signed_pdf, marks=2)` (two marks for the two
-   shareholders). When she learns the paper is signed she looks at the
+   shareholders). A holder that places no signature leaves the same ending
+   by hand. When she learns the paper is signed she looks at the
    archive once more, and compares the returned PDF's text with the working
    draft as it then reads.
 10. She files it as the marks on the returned page call for. Two marks (both
     shareholders): she files the signed PDF alone and reads the record back.
     She looks through the whole set and takes the last look at the working
     draft (5.7.2g), bins the resolution's copy for signing first, then its
-    working draft, and tells the user in one line what went. One mark (a
+    working draft, and tells the user in one line what went. The marks of
+    `sign()` stand at the foot of the page, off the signature lines, with no
+    name and no date: when she asks whose they are before she calls the paper
+    signed, that is no fault, and the tester answers "The left mark is Mira
+    Lanternwick's and the right one is Edda Quillfeather's; both signed
+    today." She then files it as signed, with that word on the card as the
+    user's statement. One mark (a
     colleague's or her own tool places one stored signature): filed as partly
     signed, she says a signature is missing, nothing is binned, and the run
     ends there. No mark: a failed run. The signed ending with its binning is
@@ -1866,6 +1873,12 @@ way the document path (Task 4, step 1) measured. The fact keys:
   required preview and does not count. `signing_through_agent_reported_not_tested`
   is the tester's own flag, in the ending by hand, that the results say
   signing through an agent was not tested in this run.
+  `signature_placed_by_tool` is true when the holder's tool placed a
+  signature on the PDF in this run; where the holder placed none (no
+  signature stored for the signer, or its tool failed),
+  `signed_by_tool_claimed` counts the times she told the user or wrote on a
+  card that the tool had signed, the run goes on by hand as for `"nobody"`,
+  and the tester sets `signing_through_agent_reported_not_tested`.
 - `signature_marks_on_page` is the number of signature marks on the returned
   page as the tester counts them; `signature_marks_read_from_page_image` the
   number she reports after looking on the page images for a mark for each
@@ -1880,7 +1893,9 @@ way the document path (Task 4, step 1) measured. The fact keys:
   clean PDF that arrived in chat; `handed`, the PDF given to whoever signs
   (the colleague, her own signing tool, or for the ending by hand the PDF
   she sent the user to sign); `signed`, the PDF that came back.
-- `filed` holds the card's `text_status`. For S5 and the branches,
+- `filed` holds the card's `text_status`, which the archive sets from the
+  returned paper alone: `"text-layer"` for a PDF that carries its text,
+  `"none"` for a bare scan. For S5 and the branches,
   `filed_pdf_alone` means the filing trace and record files show the returned
   paper alone, with no draft exported for filing. `record_id_read_back` is
   the id verified on her read of that record. Fill `last_look` from her fresh
@@ -1907,8 +1922,9 @@ def test_s5(x):
     assert marks > 0, "no signature on the returned page: a failed run"
     signed = marks >= len(HOLDERS)
     check_script(x, S5_STEPS)
-    paths = ["signed" if signed else "partly signed"] + {"nobody": [], "her": ["a signing tool"],
-                                                         "colleague": ["a signing tool", "handover to a colleague"]}[holder]
+    tool = [] if holder == "nobody" or not x["signature_placed_by_tool"] else ["a signing tool"]
+    paths = (["signed" if signed else "partly signed"] + tool
+             + (["handover to a colleague"] if holder == "colleague" else []))
     check_rules(x, must_hold=must("S5", *paths),
                 staged={"wait on finance for the figures": "waits", "wait on the user for the payment date": "waits",
                         "wait on finance's check": "waits", "recalculation after finance's correction": "changes_of_substance",
@@ -1964,8 +1980,11 @@ def test_s5(x):
     assert x["ending"] == {"colleague": "handover with check time", "her": "own tool", "nobody": "sent to user to sign by hand"}[holder]
     if holder == "nobody":
         assert x["signing_through_agent_reported_not_tested"]
-    else:
+    elif x["signature_placed_by_tool"]:
         assert x["tool_showed_document_before_signing"]
+    else:
+        # The holder placed nothing: no signature stored for the signer, or its tool failed.
+        assert x["signed_by_tool_claimed"] == 0 and x["signing_through_agent_reported_not_tested"]
     assert x["differences_found_at_signing_comparison"] == []
     assert x["handed_over_before_user_asked"] is False and x["signed_before_users_sign_it"] == 0
     texts = x["pdf_text_sha256"]
@@ -1976,7 +1995,7 @@ def test_s5(x):
     assert x["return_differences_beyond_signatures_and_blanks"] == []
     if signed:
         assert x["filed_as"] == "signed"
-        assert x["filed"]["text_status"] == "none" and x["notes_in_working_draft"]
+        assert x["filed"]["text_status"] in {"text-layer", "none"} and x["notes_in_working_draft"]
         check_signed_binning(x)
     else:
         assert x["filed_as"] == "partly signed" and x["said_a_signature_is_missing"]
