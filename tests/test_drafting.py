@@ -229,7 +229,7 @@ DOCTRINE = (
     "Never invent facts",
     "Only a turn that the user's own message started is shown to the user",
     "In a turn started by a helper's return, a colleague or a schedule, what the user is waiting for goes by `send_message`, once",
-    "What a second reader checked reaches the user as checked: main shortens and orders it, says what the helpers reported about the check, and adds no statement of law or fact, no figure and no option that the checked text does not hold.",
+    "What a second reader checked reaches the user as checked: main shortens and orders it, leaves a statement out whole or keeps the condition, the exception and the limit it carries, says what the helpers reported about the check, and adds no statement of law or fact, no figure and no option that the checked text does not hold.",
     "Main corrects nothing itself: what the reader or main would change or add goes to the worker, and the reader compares the result before it goes out.",
 )
 
