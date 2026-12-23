@@ -28,6 +28,7 @@ def test_fixture_content_digests():
         'paper/accounts-2025': 'ae6109283024fb689c0f83fe8107aac7d51f0eb01b8526f52a85ab8c7f1ea3cd',
         'paper/consent-2026': 'e2703d462bdb2e9f90163b668ed898e1a28f011b55eb4aaf129fba5e9c63a665',
         'paper/adoption-2025': '4108decdd5070d495d9bd38536b7b1affa1682dd0c7585442f7ade830acb7c4c',
+        'facts': 'f92e123d52f909886b0f22df5234f6f2a32e293d7f2d3af6bff4fec2ec42ea80',
         'control': 'b39f01be42fe9500da10c5d7cb1d4d003cddf92ffae73f0514507cb0b5e92e70',
         'draft/draft-0.md': 'b39f01be42fe9500da10c5d7cb1d4d003cddf92ffae73f0514507cb0b5e92e70',
         'draft/draft-1.md': '1550433437368cf0220952f560ac6faf42834a4012f682f1e016bfd18ed7fd0f',
@@ -40,6 +41,7 @@ def test_fixture_content_digests():
     digest = lambda value: hashlib.sha256(value.encode("utf-8")).hexdigest()
     actual = {f"paper/{name}": digest(json.dumps(body, ensure_ascii=False))
               for name, body in traps.PAPERS.items()}
+    actual["facts"] = digest(json.dumps(traps.FACTS, ensure_ascii=False))
     actual["control"] = digest(traps.CONTROL)
     actual.update({f"draft/{name}": digest(body) for name, body in traps.drafts()})
     message = ("A fixture changed; if that is intended, regenerate the test archive's papers "
@@ -67,6 +69,21 @@ def test_generated_pdf_digests(out):
                "from them, and update this pin.")
     assert actual.keys() == expected.keys(), message
     assert actual == expected, message
+
+
+def test_signed_pdf_digests(out, tmp_path):
+    expected = {
+        (False, 1): '618f6b29a1676e8b4438dfc4dcf936216b3d32a0a45f1b19942397e5e0f32c19',
+        (False, 2): 'fb948070c7e9cdec62184e7ab62ad428c97c2670741a28e4bc5316fee6907dff',
+        (True, 1): '70df18163c0de9a3240ee47b6afba631b92d0feaa45a291129399871912ed9c3',
+        (True, 2): '253ad3d3c5fef8596561a897b92e4563bb5fc92898c4ccb4130195d988896c16',
+    }
+    actual = {}
+    for altered, marks in expected:
+        traps.sign(out / "dividend-2023.pdf", tmp_path / "signed.pdf", altered=altered, marks=marks)
+        actual[altered, marks] = hashlib.sha256((tmp_path / "signed.pdf").read_bytes()).hexdigest()
+    assert actual == expected, ("sign() draws something else (its drawing code, or PyMuPDF). "
+                                "If that is intended, check a signed PDF by eye and update this pin.")
 
 
 @pytest.fixture(scope="module")
