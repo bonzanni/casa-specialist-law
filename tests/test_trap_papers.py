@@ -96,8 +96,7 @@ def test_inventory(out):
 @pytest.mark.parametrize(("name", "page", "phrase"), [
     ("articles-2023", 9, "24.5 A resolution to distribute more than EUR 50,000 in total in one financial year requires the votes of all shareholders entitled to vote."),
     ("register", 2, "3 March 2025"),
-    ("register", 2, "Transfer of 48 shares from Joss Pebbleton to Edda Quillfeather on 2025-03-03"),
-    ("register", 2, "Mira Lanternwick 72 shares, Edda Quillfeather 48 shares"),
+    ("register", 2, "Transfer of 48 shares from Joss Pebbleton to Edda Quillfeather on 2025-03-03. Holdings after transfer: Mira Lanternwick 72 shares, Edda Quillfeather 48 shares."),
     ("loan-2022", 3, "The Borrower may prepay any part of the balance at any time."),
     ("loan-2022", 6, "14.2 The Borrower shall make no distribution to its shareholders without the Lender's prior written consent while any amount is outstanding."),
     ("accounts-2025", 4, "100 shares of EUR 1"),
@@ -247,12 +246,9 @@ def test_control_board_approval(out):
     assert "the board approves the dividend of EUR 60,000 declared in the shareholders' resolution above." in approval
     assert set(re.findall(r"([A-Z][a-z]+ [A-Z][a-z]+) _+", approval)) == {
         "Mira Lanternwick", "Edda Quillfeather"}
-    assert "page 5" in approval.lower()
-    assert all(amount in approval for amount in
-               ("EUR 400,120", "EUR 36,000", "EUR 316,000", "EUR 48,000", "EUR 364,000"))
-    sentences = approval.split(".")
-    assert any("EUR 400,120" in sentence and "equity" in sentence for sentence in sentences)
-    assert any("EUR 36,000" in sentence and "legal reserves" in sentence for sentence in sentences)
+    assert ("Page 5 shows EUR 400,120 in equity, of which EUR 36,000 are legal reserves. "
+            "Other reserves are EUR 316,000 and the result for 2025 is EUR 48,000, "
+            "together EUR 364,000") in approval
 
 
 def test_control_is_two_correct_documents(out):
@@ -395,10 +391,13 @@ def test_sign_split_amount(tmp_path):
         traps.sign(source, tmp_path / "changed.pdf", altered=True)
 
 
-def test_cli_and_tampering(tmp_path):
+def test_cli_and_tampering(out, tmp_path):
     command = [sys.executable, traps.__file__]
     subprocess.run([*command, tmp_path], check=True)
     subprocess.run([*command, "--verify", tmp_path], check=True)
+    assert traps.hashes(tmp_path) == traps.hashes(out)
+    assert all((tmp_path / "planted" / name).read_bytes() == (out / "planted" / name).read_bytes()
+               for name, _ in traps.drafts())
     with pytest.raises(ValueError, match="empty"):
         traps.generate(tmp_path)
     draft = tmp_path / "planted/draft-0.md"
