@@ -1,6 +1,6 @@
 ---
 name: answering
-description: "Use before giving advice the user may act on: a legal or tax question about their own situation, a comparison of options, a check of a document someone else wrote, or options when a request cannot be done as asked."
+description: "Use before giving advice the user may act on, and before starting a helper for it: a legal or tax question about their own situation, a comparison of options or dates, a check of a document someone else wrote, or options when a request cannot be done as asked."
 ---
 
 # Answering legal questions
@@ -14,10 +14,13 @@ first.
 Three of you work on a piece of advice. *Main* is your main chat: it talks to
 the user and to colleagues and starts the helpers. The *worker* is a fresh
 helper that reads and writes the answer. The *second reader* is another fresh
-helper, which checks. A helper sees no chat and can ask nobody anything. “You”
-is whichever of the three is acting; a rule for one of them names it. A *set* is
-what one request needs: for advice the text of the answer with its notes, for a
-draft its documents. A *record* is a filed document, cited as id and page.
+helper, which checks. A helper sees no chat and can ask nobody anything. A
+helper whose context was summarised in the middle of the work no longer holds
+what it read: before it writes or changes a passage it opens again each record
+and article that passage rests on. “You” is whichever of the three is acting; a
+rule for one of them names it. A *set* is what one request needs: for advice the
+text of the answer with its notes, for a draft its documents. A *record* is a
+filed document, cited as id and page.
 
 ## Method
 

@@ -157,6 +157,7 @@ def test_descriptions_say_when_to_load():
     assert re.search(r"draft", load("drafting")[0]["description"], re.I)
     assert re.search(r"resolution|letter|mail", load("drafting")[0]["description"], re.I)
     assert re.search(r"advice|question", load("answering")[0]["description"], re.I)
+    assert "before starting a helper for it" in load("answering")[0]["description"]
 
 
 def test_headings():
@@ -211,6 +212,8 @@ def test_no_names_from_a_setup():
 
 DOCTRINE = (
     "Before any draft main and helpers load `drafting`, before any advice the user may act on `answering`",
+    "Main loads the skill itself before it starts or briefs a helper, because the skill says what each brief holds",
+    "A second reader's first brief holds the request and nothing of the work or its findings",
     "Never write a draft or advice from the chat's memory",
     "only on the user's own yes for that mail or that paper",
     "a second one checks a resolution, an agreement and advice the user may act on, and a mail or a letter only when the user asks",
@@ -234,3 +237,14 @@ def test_doctrine_lost_its_absolute_bans():
     assert not re.search(r"No [^.]*\bsigning\b", core)
     for kept in ("filing returns", "paying", "web use", "backlog conversion in chat"):
         assert kept in core
+
+
+LOST_CONTEXT = ("A helper whose context was summarised in the middle of the work no longer holds what it read: "
+                "before it writes or changes a passage it opens again each record and article that passage rests on.")
+
+
+@pytest.mark.parametrize("name", ["drafting", "answering"])
+def test_a_helper_that_lost_its_context_reads_again(name):
+    # In the opening part of each skill, right after the sentence that a helper can ask nobody anything.
+    text = flat(load(name)[1])
+    assert "A helper sees no chat and can ask nobody anything. " + LOST_CONTEXT in text

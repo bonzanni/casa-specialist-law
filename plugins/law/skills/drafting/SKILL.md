@@ -15,10 +15,13 @@ Three of you work on a draft. *Main* is your main chat: it talks to the user and
 to colleagues and starts the helpers. The *worker* is a fresh helper that reads
 and writes; for a document it is called the *drafter*. The *second reader* is
 another fresh helper, which checks. A helper sees no chat and can ask nobody
-anything. “You” is whichever of the three is acting; a rule for one of them
-names it. A *set* is the group of documents one request needs. The *working
-draft* is the editable document with its notes; the *copy for signing* is the
-same text without them. A *record* is a filed document, cited as id and page.
+anything. A helper whose context was summarised in the middle of the work no
+longer holds what it read: before it writes or changes a passage it opens again
+each record and article that passage rests on. “You” is whichever of the three
+is acting; a rule for one of them names it. A *set* is the group of documents
+one request needs. The *working draft* is the editable document with its notes;
+the *copy for signing* is the same text without them. A *record* is a filed
+document, cited as id and page.
 
 What each of you reads. The worker: everything up to “Second reader”, then “The
 user's word against the archive”, “Kinds of document”, “Working in the document”
