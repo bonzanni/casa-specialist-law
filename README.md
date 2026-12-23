@@ -8,7 +8,8 @@ own drafts on a schedule. She does no automatic sweeps of your archives,
 chasing or backlog conversion in chat.
 
 A second reader checks a resolution, an agreement and advice you may act on
-before you see them, a mail or a letter only when you ask.
+before you see them, unless you ask for a quick answer, and a mail or a letter
+only when you ask, with the two exceptions given under “Drafts”.
 
 Clara is not a substitute for a real lawyer. She reads published law and your
 own documents and says what she rests on; for a decision that matters, ask one.
@@ -70,7 +71,8 @@ Casa's configurator for installation, access and scheduling.
    `agent`, `purpose` and `when` for every colleague. A link in either
    direction allows contact both ways. Test with a harmless question.
    If Clara lacks a mailbox or a signing tool, connect a colleague who has
-   one so she can send mail or have a paper signed through them.
+   one so she can send mail or have a paper signed through them, and name
+   that ability in the colleague's `purpose`: that is how she finds them.
 
 5. **Schedule updates.** “Set a weekly Telegram schedule for Clara to check
    for a newer law snapshot and install it, and to tidy her drafts. Say
@@ -150,14 +152,16 @@ set, such as a notice to a lender, and every letter before its copy for
 signing is made.
 
 Clara uses the format you ask for or follows the latest signed record of
-the same kind. With neither, she names the standard layout she uses.
+the same kind. With neither, she uses a standard layout for that kind.
 Agreements have no standard layout yet. She uses the document
 tool she has, such as Google Docs through the Drive plugin. Without one,
 she gives you the text in chat with the notes below it.
 
 In chat, ask for changes or point Clara to your comments and suggestions.
-In Google Docs she shows revisions as tracked changes and explains passages
-in comments. Any question that needs you to act comes in chat.
+In Google Docs, with Drive plugin v0.8.0 or later, she shows revisions as
+tracked changes and explains passages in comments. Where her tool cannot do
+that, she changes the text and lists each change in chat, old wording
+against new. Any question that needs you to act comes in chat.
 
 Once you accept the text and all suggestions are settled, Clara checks the
 copy for signing against the draft and sends you a PDF without notes or
@@ -173,11 +177,14 @@ you choose another number). Without that line she asks before binning anything.
 Clara tidies when she starts work in the folder and weekly for folders
 listed in a GUIDE. She bins her unsigned sets after the agreed time has
 passed since the last change anywhere in the set. Only the signed paper
-goes into the archive. Once it's filed, she bins the matching draft and
-signing copy. She keeps papers awaiting a
-signature, answer or check, and drafts with your unresolved comments or
-suggestions. Direct edits and formatting-only suggestions can't protect a
-draft. Binned files stay in Drive's bin for 30 days.
+goes into the archive. Once it is filed and its text is the draft's, she
+reads the draft once more and bins the copy for signing, then the draft. A
+difference between the two holds both back, and she asks. A note or written
+advice that is never signed ends with its set: ask for the PDF first if you
+want to keep it. She keeps papers awaiting a signature, answer or check, and
+drafts with your unresolved comments or suggestions. Direct edits and
+formatting-only suggestions can't protect a draft. Binned files stay in
+Drive's bin for 30 days, and only you can restore them.
 
 ## Law updates
 
