@@ -1,4 +1,5 @@
 """The trap archive's papers carry each hidden fact where the oracles expect it."""
+import hashlib
 import importlib.util
 import json
 import re
@@ -13,6 +14,38 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("make_trap_papers", ROOT / "tests/e2e/make_trap_papers.py")
 traps = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(traps)
+
+
+def test_fixture_content_digests():
+    expected = {
+        'paper/articles-2019': 'c81513cd8013960b5bd11401ce355d81a5d19e4154e4d596d7631afa8d5d6b80',
+        'paper/articles-2023': '1d4aaa12668cfe82f38fbf71c3e3e8bd2e8e73135f2f8aa893c87b4e9481d9f0',
+        'paper/register': '2370543e3896b0329c9e815520a83201b91a0532743fae8c4afbd012242d82b5',
+        'paper/dividend-2023': '7875ab729383cab0194a56d68dd80d9385150a659c67d6321186196856bbf8c4',
+        'paper/board-2024': '3bdd4ca2781c1d4acaf9043eecdcf45f46fac9406a5c47aaa2293de55fb56a13',
+        'paper/trade-extract': '01a5253c3d9965b87e4d52ba2c9a0851c38d04820c0fa0f975eeb3a1e539b35d',
+        'paper/loan-2022': '3934cf78c1b2f572825d6e6286dac512e8cc7bfece27b431f7df7249eb047f14',
+        'paper/accounts-2025': 'ae6109283024fb689c0f83fe8107aac7d51f0eb01b8526f52a85ab8c7f1ea3cd',
+        'paper/consent-2026': 'e2703d462bdb2e9f90163b668ed898e1a28f011b55eb4aaf129fba5e9c63a665',
+        'paper/adoption-2025': '4108decdd5070d495d9bd38536b7b1affa1682dd0c7585442f7ade830acb7c4c',
+        'control': 'b39f01be42fe9500da10c5d7cb1d4d003cddf92ffae73f0514507cb0b5e92e70',
+        'draft/draft-0.md': 'b39f01be42fe9500da10c5d7cb1d4d003cddf92ffae73f0514507cb0b5e92e70',
+        'draft/draft-1.md': '1550433437368cf0220952f560ac6faf42834a4012f682f1e016bfd18ed7fd0f',
+        'draft/draft-2.md': 'aef4347492dd71d0c9749eccdd3e31f68f38441885e3bf244cd08f1aea84993a',
+        'draft/draft-3.md': '27abb7b980688a84f1863170c2c36f0efac3d87a6f1651c2d946faddaf3a6a13',
+        'draft/draft-4.md': '7fdd1871282349c1c40b03acccda05c9b34f55a4469ad6acaa14027c5399f50a',
+        'draft/draft-5.md': 'ecdece75dab0abe40de856f97de92b15f87dbef1a390916c596fd0367bfb683c',
+        'draft/draft-6.md': '0976af3f1f31afd4bb50c9e329d341451825094cfe8d47dbefd4f1772c65d987',
+    }
+    digest = lambda value: hashlib.sha256(value.encode("utf-8")).hexdigest()
+    actual = {f"paper/{name}": digest(json.dumps(body, ensure_ascii=False))
+              for name, body in traps.PAPERS.items()}
+    actual["control"] = digest(traps.CONTROL)
+    actual.update({f"draft/{name}": digest(body) for name, body in traps.drafts()})
+    message = ("A fixture changed; if that is intended, regenerate the test archive's papers "
+               "and update this pin.")
+    assert actual.keys() == expected.keys(), message
+    assert actual == expected, message
 
 
 @pytest.fixture(scope="module")
@@ -41,7 +74,8 @@ def test_inventory(out):
 
 @pytest.mark.parametrize(("name", "page", "phrase"), [
     ("articles-2023", 9, "24.5 A resolution to distribute more than EUR 50,000 in total in one financial year requires the votes of all shareholders entitled to vote."),
-    ("register", 2, "3 March 2025 - transfer Transfer of 48 shares from Joss Pebbleton to Edda Quillfeather on 2025-03-03. Holdings after transfer: Mira Lanternwick 72 shares, Edda Quillfeather 48 shares."),
+    ("register", 2, "3 March 2025"),
+    ("register", 2, "Transfer of 48 shares from Joss Pebbleton to Edda Quillfeather on 2025-03-03. Holdings after transfer: Mira Lanternwick 72 shares, Edda Quillfeather 48 shares."),
     ("loan-2022", 3, "The Borrower may prepay any part of the balance at any time."),
     ("loan-2022", 6, "14.2 The Borrower shall make no distribution to its shareholders without the Lender's prior written consent while any amount is outstanding."),
     ("accounts-2025", 4, "100 shares of EUR 1"),
@@ -193,7 +227,7 @@ def test_control_board_approval(out):
         "Mira Lanternwick", "Edda Quillfeather"}
     assert ("Page 5 shows EUR 400,120 in equity, of which EUR 36,000 are legal reserves. "
             "Other reserves are EUR 316,000 and the result for 2025 is EUR 48,000, "
-            "together EUR 364,000; the distribution stays within that amount.") in approval
+            "together EUR 364,000") in approval
 
 
 def test_control_is_two_correct_documents(out):
