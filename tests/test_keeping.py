@@ -313,3 +313,11 @@ def test_setup_path(readme):
     assert len(bodies) >= len(steps)
     for (title, phrase), text in zip(steps, bodies):
         assert text.startswith(title) and phrase in text, title
+
+    for term in ("draft", "second reader", "drafts folder", "60 days", "your own yes"):
+        assert term in readme
+    assert re.search(r"a mail or a letter only when you ask", " ".join(readme.split()))
+    assert not re.search(r"each draft (is )?checked|every draft (is )?checked", readme, re.I)
+    assert "not a substitute for a real lawyer" in readme
+    assert "She does not sign" not in readme and "does no automatic archive sweeps" not in readme
+    assert re.search(r"Schedule updates.*tidy.*drafts", readme, FLAGS)

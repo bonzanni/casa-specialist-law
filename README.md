@@ -1,11 +1,17 @@
 # bonzanni/casa-specialist-law
 
-Clara is a Casa specialist who keeps your Google Drive archives and looks up
-Dutch law. Send her a paper, ask her to open a matter or ask which records
-appear to be missing. She reports open items on request. She does no automatic
-archive sweeps, chasing or backlog conversion in chat.
+Clara is a Casa specialist who keeps your Google Drive archives, looks up
+Dutch law, answers legal questions and drafts documents from your records.
+Send her a paper, ask her to open a matter, ask which records appear to be
+missing or ask for a draft. She reports open items on request and tidies her
+own drafts on a schedule. She does no automatic sweeps of your archives,
+chasing or backlog conversion in chat.
 
-This is not a substitute for a real lawyer. It reads published law and your own documents and says what it rests on; for a decision that matters, ask one.
+A second reader checks a resolution, an agreement and advice you may act on
+before you see them, a mail or a letter only when you ask.
+
+Clara is not a substitute for a real lawyer. She reads published law and your
+own documents and says what she rests on; for a decision that matters, ask one.
 
 ## Before you install
 
@@ -63,12 +69,17 @@ Casa's configurator for installation, access and scheduling.
    intended entries. Each list replaces the whole previous list and needs
    `agent`, `purpose` and `when` for every colleague. A link in either
    direction allows contact both ways. Test with a harmless question.
+   If Clara lacks a mailbox or a signing tool, connect a colleague who has
+   one so she can send mail or have a paper signed through them.
 
 5. **Schedule updates.** “Set a weekly Telegram schedule for Clara to check
-   for a newer law snapshot and install it. Say nothing on success and send
-   me one message if it fails.” Choose a day and time. Check `get_schedule`
+   for a newer law snapshot and install it, and to tidy her drafts. Say
+   nothing when the update succeeds, send me one message if it fails, and
+   tell me in one line which drafts went or what she needs to ask.”
+   Choose a day and time. Check `get_schedule`
    for a resident-owned `cron` entry with `to: law` and a single prompt
-   specifying `update_law` with `install: true` and those reporting rules.
+   specifying `update_law` with `install: true`, the drafts tidy-up and those
+   reporting rules.
    Avoid dated reminders and omit `managed_by` and `clearance`.
 
 6. **Check the law store.** In Clara's chat ask “Install the law store and
@@ -119,6 +130,55 @@ Clara checks before private writes and asks about unexpected viewers. A sharing
 change during filing can still expose information. Only share papers you
 intend Casa, its model and the authorized recipients to process.
 
+## Drafts
+
+Ask in Clara's chat, or let a colleague ask her:
+
+- “Prepare the papers for a dividend, including the tax steps and dates.”
+- “Draft a shareholders' resolution to adopt last year's accounts.”
+- “What are our options if we can't pay the full dividend now?”
+- “Draft a mail to my accountant asking for the latest figures.”
+
+For advice, Clara gives her choice and reasons first, then the options and
+their costs or risks. For a draft, you get a short summary of what it
+rests on and what's missing, with a link or a file. Notes on passages
+point to the records and the law. Ask for a “quick answer” and she tells you
+it is unchecked.
+
+The second reader also checks a mail or a letter that belongs to a checked
+set, such as a notice to a lender, and every letter before its copy for
+signing is made.
+
+Clara uses the format you ask for or follows the latest signed record of
+the same kind. With neither, she names the standard layout she uses.
+Agreements have no standard layout yet. She uses the document
+tool she has, such as Google Docs through the Drive plugin. Without one,
+she gives you the text in chat with the notes below it.
+
+In chat, ask for changes or point Clara to your comments and suggestions.
+In Google Docs she shows revisions as tracked changes and explains passages
+in comments. Any question that needs you to act comes in chat.
+
+Once you accept the text and all suggestions are settled, Clara checks the
+copy for signing against the draft and sends you a PDF without notes or
+marks. Signing needs your own yes in chat for that paper after you see the
+PDF. Sending mail needs your own yes for that mail after you see it.
+Clara uses her own signing tool or mailbox if she has one, or goes through
+a colleague who does.
+
+Choose a drafts folder outside the archive. Approve a line in the archive's
+GUIDE naming the folder and how long to keep unsigned sets (60 days unless
+you choose another number). Without that line she asks before binning anything.
+
+Clara tidies when she starts work in the folder and weekly for folders
+listed in a GUIDE. She bins her unsigned sets after the agreed time has
+passed since the last change anywhere in the set. Only the signed paper
+goes into the archive. Once it's filed, she bins the matching draft and
+signing copy. She keeps papers awaiting a
+signature, answer or check, and drafts with your unresolved comments or
+suggestions. Direct edits and formatting-only suggestions can't protect a
+draft. Binned files stay in Drive's bin for 30 days.
+
 ## Law updates
 
 The bundled plugin downloads a whole local snapshot from
@@ -145,7 +205,8 @@ official check failed.
 
 Clara covers Dutch national legislation and policy rules. Case law,
 knowledge-group positions and paid commentary are outside her sources.
-She does not sign, send papers to third parties, pay or file returns.
+She does not pay or file returns. She sends mail or has a paper signed only
+on your own yes for that mail or paper.
 
 ## Development
 
