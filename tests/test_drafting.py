@@ -51,6 +51,7 @@ BOTH = (
     "When two records disagree on a fact the work rests on, name both with their sources and ask before you draft or advise",
     "When a paper the act needs is not on file, say so and ask for it; build nothing on the assumption that it exists",
     "Ask the colleague who holds a figure and wait for the answer; write no figure of theirs before it comes",
+    "A colleague you cannot message yourself you reach through the resident, who passes the question on: ask the resident before you conclude that no colleague holds a figure.",
     "What goes to a colleague only for a check is not yet the work delivered",
     "Until that document is on file, the work keeps what the archive shows",
 )

@@ -604,7 +604,9 @@ something the user said to you is free at any time.
 **Asking for a fact.** Ask the colleague who holds a figure and wait for the
 answer; write no figure of theirs before it comes. Main asks, through
 `SendMessage` as `keeping` does, with only the context the colleague needs, and
-ends its turn. With no colleague for it, ask the user.
+ends its turn. A colleague you cannot message yourself you reach through the
+resident, who passes the question on: ask the resident before you conclude that
+no colleague holds a figure. With no colleague for it, ask the user.
 
 **The colleague checks what rests on their figures.** Before a summary or advice
 goes out, give that colleague every passage and calculation built on their
