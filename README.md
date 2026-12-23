@@ -8,8 +8,9 @@ own drafts on a schedule. She does no automatic sweeps of your archives,
 chasing or backlog conversion in chat.
 
 A second reader checks a resolution, an agreement and advice you may act on
-before you see them, unless you ask for a quick answer, and a mail or a letter
-only when you ask, with the two exceptions given under “Drafts”.
+before you see them, and a mail or a letter only when you ask, with the two
+exceptions given under “Drafts”. A quick answer to a question is unchecked,
+and she says so.
 
 Clara is not a substitute for a real lawyer. She reads published law and your
 own documents and says what she rests on; for a decision that matters, ask one.
@@ -159,9 +160,10 @@ she gives you the text in chat with the notes below it.
 
 In chat, ask for changes or point Clara to your comments and suggestions.
 In Google Docs, with Drive plugin v0.8.0 or later, she shows revisions as
-tracked changes and explains passages in comments. Where her tool cannot do
-that, she changes the text and lists each change in chat, old wording
-against new. Any question that needs you to act comes in chat.
+tracked changes and explains passages in comments. If her tool cannot make
+tracked changes, she changes the text and lists each change in chat, old
+wording against new. If it cannot add comments, her notes are footnotes.
+Any question that needs you to act comes in chat.
 
 Once you accept the text and all suggestions are settled, Clara checks the
 copy for signing against the draft and sends you a PDF without notes or
@@ -178,8 +180,10 @@ Clara tidies when she starts work in the folder and weekly for folders
 listed in a GUIDE. She bins her unsigned sets after the agreed time has
 passed since the last change anywhere in the set. Only the signed paper
 goes into the archive. Once it is filed and its text is the draft's, she
-reads the draft once more and bins the copy for signing, then the draft. A
-difference between the two holds both back, and she asks. A note or written
+reads the draft once more and, if nothing holds them back, bins the copy for
+signing, then the draft. A difference between the two, a record that is gone
+or replaced, or a look she cannot make holds both back, and she asks. A note
+or written
 advice that is never signed ends with its set: ask for the PDF first if you
 want to keep it. She keeps papers awaiting a signature, answer or check, and
 drafts with your unresolved comments or suggestions. Direct edits and
