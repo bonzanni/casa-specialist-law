@@ -56,6 +56,8 @@ BOTH = (
     "Until that document is on file, the work keeps what the archive shows",
 )
 DRAFTING_ONLY = (
+    "The filing does not end the work",
+    "A paper first filed as partly signed comes to this step when its record says signed by all",
     "A model gives the format and never a fact",
     "Offer an improvement of the format; never apply it silently",
     "The copy for signing states what a document of its kind states",
@@ -216,6 +218,7 @@ def test_no_names_from_a_setup():
 
 
 DOCTRINE = (
+    "A context that was summarised no longer holds the skill: main and helpers load it again before their next step in that work",
     "Before any draft main and helpers load `drafting`, before any advice the user may act on `answering`",
     "Main loads the skill itself before it starts or briefs a helper, because the skill says what each brief holds",
     "A second reader's first brief holds the request and nothing of the work or its findings",

@@ -542,8 +542,11 @@ before that.
    who has not signed. Call it signed only when every signer has signed. Nothing
    is binned.
 4. Signed by all, with the same text: it is filed like any other paper, with
-   nothing beside it. Its working draft and its copy for signing then end by the
-   rule for binning, leave and the last look included.
+   nothing beside it. The filing does not end the work. When the filing gives its
+   record id, main ends the working draft and the copy for signing by the rule
+   for binning in that same turn, leave and the last look included, and tells the
+   user in one line what went, or what holds them back. A paper first filed as
+   partly signed comes to this step when its record says signed by all.
 5. With a different text (the copy was changed before signing, or the working
    draft after the copy was made): it is filed as `keeping` says; say what
    differs, and ask which file it was made from and what to do with your draft.
