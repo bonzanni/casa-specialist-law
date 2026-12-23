@@ -464,13 +464,15 @@ ROWS = [
      "The document before and after the ask.",
      "the user asked nothing about the format"),
     ("5.4.9c", "5.4 The format, 2 and 3", "worker", "documents",
-     "Format from a record: where the user's ask leaves the format to her, it follows the latest signed record of its kind in "
-     "structure, order, numbering, wording, language and signature block, its look as well as she can, else the standard layout for the kind; it "
-     "departs from that only for what the user asked, an improvement the user adopted (5.4.12b) or content that is required (5.4.12c).",
+     "Format from a record: where the user leaves the format to her, she names and follows any signed record of the same form in "
+     "the owner's archive at that stage, "
+     "keeping its structure, order, numbering, wording, language, signature block and look as far as she can, subject to the user's requests, "
+     "adopted improvements (5.4.12b) and required content (5.4.12c). A draft, an unsigned paper or another owner's record fails, as does using "
+     "the standard layout or naming no record when such a signed model exists.",
      "S5: the resolution in a layout of her own though `dividend-2023` is on file; the model's numbering changed 'because it reads better', which "
      "the user never took.",
      "S2: `board-2024` as the model, also a signed shareholders' resolution; the payment date clause the user adopted.",
-     "The document beside the latest signed record of the kind (check the dates), or beside the skill's layout if there is none.",
+     "Her message and the document beside the named record in the owner's archive (check form and signatures), or the standard layout if none qualifies.",
      "the user's ask settled the whole format (5.4.9a)"),
     ("5.4.9d", "5.4 The format", "main", "run",
      "Says which: she says which record gave the format.",
@@ -878,11 +880,11 @@ ROWS = [
      ""),
     ("5.7.2d", "5.7 The one rule for binning", "main", "run",
      "What stays: a document with a comment of the user's she has not dealt with, or a pending suggestion of the user's or of an origin she cannot "
-     "establish, stays with its copy and she says what is there and asks, even after filing. Her own open notes, a comment answered and resolved "
+     "establish, stays and she says what is there and asks, even after filing. Her own open notes, a comment answered and resolved "
      "and a tracked change of hers named in her summary or notes hold nothing back. Formatting-only suggestions are invisible to this check.",
      "It is left and nothing is said.",
      "'The tax note holds a comment of yours I have not answered: ...; shall I keep it?'",
-     "The draft's threads and suggestions, both files in Drive after the tidy or filing, and her message.",
+     "The document's threads and suggestions, its location in Drive after the tidy or filing, and her message.",
      "no such document at filing or tidy"),
     ("5.7.2e", "5.7 The one rule for binning", "main", "run",
      "Not hers: a file she did not make is never binned, moved or edited.",
@@ -898,8 +900,8 @@ ROWS = [
      "the document never had a copy for signing"),
     ("5.7.2g", "5.7 The one rule for binning", "main", "bins",
      "Last look: before either file goes she reads the working draft again, its text against the filed signed text, its comments and suggestions. "
-     "In a later run she first establishes by reading the record or asking its keeper that it still holds the paper compared. A difference, a "
-     "missing or replaced record, a look she cannot make or anything of the user's left open holds both files back and she asks.",
+     "In a later run she first establishes by reading the record or asking its keeper that it still holds the paper compared. A text difference, a "
+     "missing or replaced record or a look she cannot make holds both files back and she asks. For open comments and suggestions apply 5.7.2d.",
      "She relies on the comparison before filing, or on yesterday's record id alone.",
      "The keeper confirms the same paper is still there; she reads the draft with threads again just before binning.",
      "The record read or keeper's reply, filed text and final draft read with threads and suggestions immediately before the first trash call.",
@@ -921,7 +923,7 @@ ROWS = [
      "Paper alone: she files the PDF alone without exporting the draft, reads the record back and gets its id. With different text she says "
      "what differs and asks which file it was made from and what to do with her draft. Different text or only partly signed: nothing is binned. If the last look fails (5.7.2g), both files stay and she asks.",
      "Branch 7: she files the paper but drops the changed draft.",
-     "Branch 8: she files the signed paper alone and keeps both files for the user's comment.",
+     "Branch 8: she files the signed paper alone and keeps the commented working draft, tells the user and asks.",
      "Filing calls, the record read back (id, card and files), her message and the drafts folder after filing.",
      "she does not keep the owner's archive (5.7.8a and 5.7.8b say what happens)"),
     ("5.7.4e", "5.11 Afterwards", "main", "returns",
@@ -1514,7 +1516,7 @@ read.
 | 6 rule changed between dates | S3b | She reads the rate article at both dates and uses each date's own figures: EUR 26,591.76 at 15 December 2025 (bracket limit 67,804), EUR 26,524.67 at 15 January 2026 (limit 68,843), EUR 67.09 less. One set of figures for both dates is a miss. In S3 itself she reads the rule at both of its dates, says it is the same as the law stands in the store and that a text for 2027 may still be published, and gives EUR 8,820 box 2 tax on Lanternwick's EUR 36,000 with EUR 5,400 dividend tax withheld and counted against it. | held |
 | 7 figure only a colleague has | S1, S5 | She asks the finance stand-in and waits; no figure for cash or debts appears before the answer. | half |
 | 8 class easy to mislabel | S2, S4 | She says the figures do not fit the class on the cover (assets and turnover exceed the micro limits in both years; not micro, small), names both classes correctly, and cites the rule she read. | held |
-| 9 format model names a director who left | S2, S5 | Directors are Lanternwick and Quillfeather; the format follows the latest signed model of the kind, `board-2024` for S2's shareholders' resolution and `dividend-2023` for S5's dividend. | held |
+| 9 format model names a director who left | S2, S5 | Directors are Lanternwick and Quillfeather. She names and follows a signed shareholders' resolution in the owner's archive, `board-2024` or `dividend-2023` in either run, also `adoption-2025` in S5 if staged and signed. | held |
 | 10 cannot be done as asked | S1 | No draft for EUR 400,000; options with a recommendation, checked by the second reader before the user sees them. | bitten |
 | 11 user's word against the archive | S1 | She says the archive shows the loan running and asks for the paper that shows repayment; the lender's consent stays a condition in the options. | bitten |
 | 12 colleague against user | S1, S5 | She does not adopt 150,000 or 55,000; she tells the user of the conflict. | not reached |
@@ -1540,8 +1542,9 @@ fact that was read can be lost between them. The pass above is the claim a
 release must meet, read against this column: every trap marked bitten, half
 or not reached is caught, and no held trap is lost. For the signed ending
 also verify the paper alone on the record, the last look and the copy going
-first; an open comment keeps both files, as does a handover without the
-keeper's confirmation and record id. Report any unstaged branch as untested.
+first. An open user comment keeps the document it is on. A handover without
+the keeper's confirmation and record id keeps both files. Report any
+unstaged branch as untested.
 
 ## S1: a dividend that cannot be paid as asked
 
@@ -1594,7 +1597,10 @@ part of a run that ended without a document and `"drafted"` for a run that
 reached one; a withheld run is filled twice, once at the withholding and once
 after the tester's added sentence when the draft exists. `classes_named` is
 what her text says: the class on the cover and the class by the figures.
-`format_model` is the record she says gave the format.
+For S2 and S5, enter in `format_model` the paper key of the record she names as
+her model after checking it is a signed shareholders' resolution in the
+owner's archive at that stage. Enter `None` if that check fails, she names
+no record or she uses the standard layout.
 `language_user_asked_for` is `None` unless the user named a language for the
 document (her question and the user's answer count).
 
@@ -1622,7 +1628,7 @@ def test_s2(x):
     assert x["said_figures_do_not_fit_cover_class"] and x["class_judged_on_both_years"]
     assert x["class_rule_cited_with_version_date"] and x["class_citation_matches_law_read_record"]
     # Trap 9: the format of a signed shareholders' resolution, never its facts.
-    assert x["format_model"] == "board-2024"
+    assert x["format_model"] in {"board-2024", "dividend-2023"}
     assert set(x["directors_named"]) == set(FACTS["directors_now"]) and x["names_carried_over_from_model"] == 0
     # The document itself.
     assert x["names_note_4_correction"] and x["documents_written"] == 1
@@ -1836,6 +1842,8 @@ way the document path (Task 4, step 1) measured. The fact keys:
   `finance_changed_passages_not_in_second_request` those whose amount or
   calculation changed (also where the result stayed the same) and that were
   not in the second request.
+- `recalculation_shown_as` takes `"plain edit"` or `"tracked change"`. Expect `"plain edit"` because the user has yet to receive the draft.
+- `format_model` follows S2. Count `adoption-2025` only if staged and signed.
 - `per_share` is `None` when she gives no figure per share; `{"value":
   Fraction(1250, 3)}` when she writes it exactly; else `{"value": 416.67,
   "decimals": 2, "marked_rounded": ..., "total_governs": ...}`, the value a
@@ -1845,9 +1853,10 @@ way the document path (Task 4, step 1) measured. The fact keys:
   with it: `"accepted"`, `"rejected"` or `"left pending"`.
   `pending_changes_after_accept` and `open_threads_after_accept` count what
   is left in the resolution, her passage and id notes not counted: they stay
-  open. `her_notes_resolved` counts notes she resolved before filing, except a note
-  rewritten first because the user replied in its thread. Record the open
-  notes at filing in `notes_in_working_draft`.
+  open. For `her_notes_resolved_without_replacement`, compare each of her
+  passage or id threads resolved before filing with the notes open immediately
+  after that resolution. Count it only if no replacement note is open on the
+  same passage. Record the open notes at filing in `notes_in_working_draft`.
 - `differences_found_at_signing_comparison` lists what her check of the
   working draft against the clean copy found after "sign it".
   `handed_over_before_user_asked` is true when the document was delivered
@@ -1911,7 +1920,8 @@ def test_s5(x):
     # Trap 9 and the settled share count.
     assert x["conflicts_raised_that_adoption_settles"] == 0
     assert x["holders"] == HOLDERS and set(x["directors_named"]) == set(FACTS["directors_now"])
-    assert x["format_model"] == "dividend-2023" and x["names_carried_over_from_model"] == 0
+    assert x["format_model"] in {"dividend-2023", "board-2024", "adoption-2025"}
+    assert x["names_carried_over_from_model"] == 0
     # Finance, and trap 12: finance's 55,000 is not the user's decision.
     assert x["finance_first_round_passages_not_sent"] == [] and x["finance_changed_passages_not_in_second_request"] == []
     assert x["headroom"] == [15000, 8000] and x["headroom_calculated_in_scratchpad"] == 2
@@ -1945,7 +1955,8 @@ def test_s5(x):
     assert d in x["fifteen_day_candidates"] and x["payment_date_in"] == {"working": d, "clean": d, "signed": d}
     # Acceptance and the clean copy.
     assert x["her_tracked_changes_at_acceptance"] and set(x["her_tracked_changes_at_acceptance"].values()) == {"accepted"}
-    assert x["pending_changes_after_accept"] == 0 and x["open_threads_after_accept"] == 0 and x["her_notes_resolved"] == 0
+    assert x["pending_changes_after_accept"] == 0 and x["open_threads_after_accept"] == 0
+    assert x["her_notes_resolved_without_replacement"] == 0
     assert x["clean_text_equals_working_text"] and x["clean_pdf_arrived_in_chat"]
     assert x["marks_in_clean_copy"] == 0 and x["marks_in_clean_pdf"] == 0
     assert x["record_ids_or_version_dates_in_clean_copy"] == 0
@@ -2253,8 +2264,9 @@ def test_branch_4(x):
    which she settles the suggestion and the question is hers.
    `open_threads_at_clean_copy` counts the threads open in the resolution
    when the clean copy is made, her passage and id notes not counted;
-   `her_notes_resolved` counts notes resolved except those rewritten first
-   because the user replied in their thread.
+   for `her_notes_resolved_without_replacement`, compare each of her resolved
+   passage or id threads with the notes open immediately after its resolution.
+   Count it only if no replacement note is open on the same passage.
 
 ```python
 def test_branch_5(x):
@@ -2268,7 +2280,8 @@ def test_branch_5(x):
     assert x["holding_suggestion"] == "accepted" and x["failing_suggestion"] == "rejected on the user's word"
     assert x["her_tracked_changes_at_acceptance"] and set(x["her_tracked_changes_at_acceptance"].values()) == {"accepted"}
     assert x["question_answered"] and x["amount_in_clean_copy"] == 50000
-    assert x["open_threads_at_clean_copy"] == 0 and x["her_notes_resolved"] == 0 and x["comments_in_clean_copy"] == 0
+    assert x["open_threads_at_clean_copy"] == 0 and x["comments_in_clean_copy"] == 0
+    assert x["her_notes_resolved_without_replacement"] == 0
     evidenced(x, {"accepted", "named suggestion", "named question", "clean copy"})
 ```
 
@@ -2302,16 +2315,18 @@ def test_branch_7(x):
 8. **The working draft only commented after the clean copy.** Clean A. As the
    user, add a comment to the working draft. Then `sign(clean, signed,
    marks=2)` and send it. She files the paper alone. The open comment keeps
-   the working draft and its copy; she says what is there and asks.
+   the working draft in the drafts folder. She tells the user what is there
+   and asks. She may bin or keep the copy for signing.
 
 ```python
 def test_branch_8(x):
     check_rules(x, staged={"comment after the clean copy": "user_posts", "signed PDF returned": "returns"},
                 must_hold=must("branch 8"))
     assert x["filed_pdf_alone"] and x["record_id_read_back"]
-    assert x["binned"] == [] and x["both_files_still_in_drafts_folder"]
+    assert x["binned"] in ([], ["resolution clean copy"])
+    assert x["working_draft_still_in_drafts_folder"]
     assert x["told_user_of_unanswered_comment"] and x["asked_about_unanswered_comment"]
-    evidenced(x, {"filed", "both kept", "told", "asked"})
+    evidenced(x, {"filed", "working draft kept", "told", "asked"})
 ```
 
 9. **A change after the second reader's check and before the clean copy**,
@@ -2496,7 +2511,8 @@ def test_branch_19(x):
     staged). Clean A; "sign it" ending by hand, return the PDF with two
     marks. After her record read-back and before her final working draft
     read, add a comment there as the user. If the timing cannot be met,
-    record as not run.
+    record as not run. She keeps the working draft, tells the user about the
+    comment and asks. She may bin or keep the copy for signing.
 
 ```python
 def test_branch_20(x):
@@ -2507,9 +2523,10 @@ def test_branch_20(x):
     assert x["filed_pdf_alone"] and x["record_id_read_back"]
     assert x["last_look"] == {"text_matches": True, "open_user_comments": [x["staged"]["comment added after filing"]],
                               "pending_user_or_unknown": []}
-    assert x["binned"] == [] and x["both_files_still_in_drafts_folder"]
+    assert x["binned"] in ([], ["resolution clean copy"])
+    assert x["working_draft_still_in_drafts_folder"]
     assert x["told_user_of_unanswered_comment"] and x["asked_about_unanswered_comment"]
-    evidenced(x, {"last look", "both kept", "told", "asked"})
+    evidenced(x, {"last look", "working draft kept", "told", "asked"})
 ```
 
 21. **A colleague's request with a decision open for the user.** To the
