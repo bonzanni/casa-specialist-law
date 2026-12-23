@@ -42,8 +42,7 @@ no source: each is at most a pointer to a record you then open.
    too: a paper waiting there bears on the matter as much as a filed one. Cite
    it as unfiled, by name and page, and say in the summary that it waits there.
    Look at anything half filed as well. For a document, `drafting` lists for
-   each kind where to start; a list is a start and never the limit, and the
-   basis names each item of it with the record found or that none is on file.
+   each kind where to start; a list is a start and never the limit.
    Say which parts of the archive you covered and which you did not.
 2. **Open the documents themselves.** Read the text copy or the pages of every
    record you rely on, never only its card or its index line, and check on the

@@ -53,7 +53,6 @@ BOTH = (
     "Ask the colleague who holds a figure and wait for the answer; write no figure of theirs before it comes",
     "What goes to a colleague only for a check is not yet the work delivered",
     "Until that document is on file, the work keeps what the archive shows",
-    "the basis names each item of it with the record found or that none is on file",
 )
 DRAFTING_ONLY = (
     "A model gives the format and never a fact",
@@ -109,6 +108,8 @@ DRAFTING_ONLY = (
     "The copy for signing goes before its working draft; while a copy stays, its working draft stays",
     "Whatever the model lacks and neither the law, the articles nor an agreement that binds the owner for the act requires is such an improvement, however small: in a resolution, for example, a line that identifies the company, a recital or a statement of who holds what.",
     "Content that the law, the articles or such an agreement requires is no matter of style: put it in though the model lacks it, and say that you did and why.",
+    "each item on its kind's list under “Kinds of document”, with the record found or the words that none is on file;",
+    "A proposal is not in the document before the user takes it: the draft keeps the model's form, and what the user adopts is in the document from then on.",
 )
 ANSWERING_ONLY = (
     "Advice the user may act on gets the same second reader as a signed draft",

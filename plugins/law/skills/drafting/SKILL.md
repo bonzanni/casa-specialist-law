@@ -50,8 +50,7 @@ no source: each is at most a pointer to a record you then open.
    too: a paper waiting there bears on the matter as much as a filed one. Cite
    it as unfiled, by name and page, and say in the summary that it waits there.
    Look at anything half filed as well. For a document, `drafting` lists for
-   each kind where to start; a list is a start and never the limit, and the
-   basis names each item of it with the record found or that none is on file.
+   each kind where to start; a list is a start and never the limit.
    Say which parts of the archive you covered and which you did not.
 2. **Open the documents themselves.** Read the text copy or the pages of every
    record you rely on, never only its card or its index line, and check on the
@@ -137,11 +136,13 @@ before it compares the set.
    piece of work, never a helper left over from other work. It loads `drafting`,
    the assigned `archive` skill and `keeping`, does steps 1 to 3 of the method,
    and returns its basis before any document exists: the set it proposes and
-   why; the facts, each with record and page; the law, with article and version
-   date; what is missing or in conflict; what a colleague must supply; what the
-   user must decide; which earlier document gives the format and what it was
-   made with; whether the GUIDE names a drafts folder; which parts of the
-   archive it covered; and whether the request can be done as asked.
+   why; the facts, each with record and page; each item on its kind's list under
+   “Kinds of document”, with the record found or the words that none is on file;
+   the law, with article and version date; what is missing or in conflict; what
+   a colleague must supply; what the user must decide; which earlier document
+   gives the format and what it was made with; whether the GUIDE names a drafts
+   folder; which parts of the archive it covered; and whether the request can be
+   done as asked.
 3. **Main resolves what is open**, the colleague first (“Colleagues”): a figure
    from a colleague; from the user a missing paper, the answer where two records
    disagree, each decision that is theirs, and where drafts go when the GUIDE
@@ -202,10 +203,11 @@ however small: in a resolution, for example, a line that identifies the company,
 a recital or a statement of who holds what. Where good practice would add or
 change something, say so as a proposal the user takes or leaves: as a question
 before you write when the document needs the user's decision for it, such as a
-payment date the model lacks, else in the summary. What the user adopts is in
-the document from then on. Content that the law, the articles or such an
-agreement requires is no matter of style: put it in though the model lacks it,
-and say that you did and why.
+payment date the model lacks, else in the summary. A proposal is not in the
+document before the user takes it: the draft keeps the model's form, and what
+the user adopts is in the document from then on. Content that the law, the
+articles or such an agreement requires is no matter of style: put it in though
+the model lacks it, and say that you did and why.
 
 ## Notes and summary
 
