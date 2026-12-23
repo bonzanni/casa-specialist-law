@@ -107,7 +107,8 @@ DRAFTING_ONLY = (
     "When you bin in a later run than the filing, first establish that the record still holds the paper you compared, by reading it or asking its keeper",
     "A difference, a record that is gone or replaced, or a look you cannot make holds both files back, and you ask",
     "The copy for signing goes before its working draft; while a copy stays, its working draft stays",
-    "Whatever the model lacks and neither the law nor the articles require is such an improvement, however small",
+    "Whatever the model lacks and neither the law, the articles nor an agreement that binds the owner for the act requires is such an improvement, however small: in a resolution, for example, a line that identifies the company, a recital or a statement of who holds what.",
+    "Content that the law, the articles or such an agreement requires is no matter of style: put it in though the model lacks it, and say that you did and why.",
 )
 ANSWERING_ONLY = (
     "Advice the user may act on gets the same second reader as a signed draft",

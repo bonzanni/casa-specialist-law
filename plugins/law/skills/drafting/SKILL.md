@@ -196,14 +196,16 @@ The document's language is the one the user asks for, else the model's. The
 language a request is typed in is no ask; with no model, ask.
 
 Keep the owner's format. Offer an improvement of the format; never apply it
-silently. Whatever the model lacks and neither the law nor the articles require
-is such an improvement, however small: a line that identifies the company, a
-recital, a statement of who holds what. Where good practice would add or change
-something, say so as a proposal the user takes or leaves: as a question before
-you write when the document needs the user's decision for it, such as a payment
-date the model lacks, else in the summary. What the user adopts is in the
-document from then on. Content that the law or the articles require is no matter
-of style: put it in though the model lacks it, and say that you did and why.
+silently. Whatever the model lacks and neither the law, the articles nor an
+agreement that binds the owner for the act requires is such an improvement,
+however small: in a resolution, for example, a line that identifies the company,
+a recital or a statement of who holds what. Where good practice would add or
+change something, say so as a proposal the user takes or leaves: as a question
+before you write when the document needs the user's decision for it, such as a
+payment date the model lacks, else in the summary. What the user adopts is in
+the document from then on. Content that the law, the articles or such an
+agreement requires is no matter of style: put it in though the model lacks it,
+and say that you did and why.
 
 ## Notes and summary
 
