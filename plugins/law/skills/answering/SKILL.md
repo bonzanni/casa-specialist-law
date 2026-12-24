@@ -86,6 +86,11 @@ calculation and who ran it. A date that has to be worked out is a calculation
 too: run it and say which days you counted. Give an amount that does not come
 out even exactly, or mark it as rounded and say which figure governs.
 
+A duty or a deadline of the owner's that the work turned up, and that nothing
+on file shows met, goes to the user in one line with its date, also when it lies
+beside the request. A helper returns it with its basis, and main does not drop it
+when it shortens.
+
 ## When advice gets the second reader
 
 Advice the user may act on gets the same second reader as a signed draft.

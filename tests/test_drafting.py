@@ -36,6 +36,7 @@ ANSWERING = ("Method", "When advice gets the second reader", "When it cannot be 
              "Second reader", "Colleagues", "The user's word against the archive")
 
 BOTH = (
+    "A duty or a deadline of the owner's that the work turned up, and that nothing on file shows met, goes to the user in one line with its date, also when it lies beside the request",
     "Check the archive first: never invent a fact and never overlook a record that bears on the matter",
     "Stop or leave a visible blank; never fill a gap with a likely value",
     "Do no arithmetic in your head",
