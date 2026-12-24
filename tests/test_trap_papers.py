@@ -419,6 +419,45 @@ def test_altered_amount_in_cell(tmp_path, amount, expected):
         assert pdf[0].get_text(sort=True).strip() == expected
 
 
+def test_altered_amount_preserves_white_on_black(tmp_path):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+
+    def digit(page, value):
+        return next((span["color"], pymupdf.Rect(char["bbox"]))
+                    for block in page.get_text("rawdict")["blocks"]
+                    for line in block.get("lines", []) for span in line["spans"]
+                    for char in span["chars"] if char["c"] == value)
+
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        page.draw_rect((45, 50, 240, 85), fill=(0, 0, 0))
+        page.insert_text((55, 70), "Payment: EUR 50,000 total.", color=(1, 1, 1))
+        original, _ = digit(page, "5")
+        pdf.save(source)
+    traps.sign(source, dest, altered=True, marks=2)
+    with pymupdf.open(dest) as pdf:
+        page = pdf[0]
+        color, box = digit(page, "1")
+        pixels = page.get_pixmap(clip=box, dpi=288)
+        assert any(pixels.samples)
+        assert color == original == 0xffffff
+
+
+@pytest.mark.parametrize("size", [10, 10.5, 11, 12])
+@pytest.mark.parametrize("height", [1.15, 1.2, 1.3, 1.4, 1.5])
+def test_altered_amount_html_baselines(tmp_path, size, height):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+    sentence = "To declare a dividend of EUR 50,000 in total."
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        page.insert_htmlbox((72, 72, 523, 700), sentence,
+                            css=f"body {{font-family: sans-serif; font-size: {size}pt; line-height: {height}}}")
+        pdf.save(source)
+    traps.sign(source, dest, altered=True, marks=2)
+    with pymupdf.open(dest) as pdf:
+        assert pdf[0].get_text(sort=True).strip() == sentence.replace("50,000", "10,000")
+
+
 def test_altered_amount_reads_left_cell_first(tmp_path):
     source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
     with pymupdf.open() as pdf:

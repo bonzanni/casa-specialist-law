@@ -299,7 +299,7 @@ def draw_page(page, lines):
 def _lines(page):
     for block in page.get_text("rawdict")["blocks"]:
         for line in block.get("lines", []):
-            yield [(char, span["size"]) for span in line["spans"] for char in span["chars"]]
+            yield [(char, span) for span in line["spans"] for char in span["chars"]]
 
 
 def _positions(lines):
@@ -352,7 +352,13 @@ _AMOUNT = re.compile(r"(?:EUR|€)[ \t\xa0\u202f]*([0-9][0-9.,]*[0-9]|[0-9])")
 
 def _reading_order(lines):
     # The replacement is appended to the stream, separate from the original line.
-    return sorted(_positions(lines), key=lambda item: (round(item[2], 1), item[1]))
+    # Tiny baseline differences can straddle a rounding boundary.
+    rows = []
+    for item in sorted(_positions(lines), key=lambda item: item[2]):
+        if not rows or item[2] - rows[-1][-1][2] > .05:
+            rows.append([])
+        rows[-1].append(item)
+    return [char for row in rows for char in sorted(row, key=lambda item: item[1])]
 
 
 def _check_alteration(pdf, texts, index, expected):
@@ -390,7 +396,10 @@ def change_amount(pdf):
                 continue
             digits = slice(*match.span(1))
             number = line[digits]
-            first, size = number[0]
+            first, span = number[0]
+            size = span["size"]
+            # Explicit black adds redundant PDF colour operators and changes the pinned bytes.
+            color = pymupdf.sRGB_to_pdf(span["color"]) if span["color"] else None
             x0, x1 = first["bbox"][0], number[-1][0]["bbox"][2]
             baseline = first["origin"][1]
             first["c"] = digit
@@ -408,7 +417,7 @@ def change_amount(pdf):
             replacement = digit + match[1][1:]
             width = pymupdf.get_text_length(replacement, fontsize=size)
             fitted = size * max(.8, min(1, (x1 - x0) / width))
-            page.insert_text(first["origin"], replacement, fontsize=fitted)
+            page.insert_text(first["origin"], replacement, fontsize=fitted, color=color)
             _check_alteration(pdf, texts, index, wanted)
             return
         raise ValueError(f"page {index + 1}: cannot locate {target[0]!r} on a single line")
