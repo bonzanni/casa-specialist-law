@@ -179,12 +179,12 @@ you choose another number). Without that line she asks before binning anything.
 Clara tidies when she starts work in the folder and weekly for folders
 listed in a GUIDE. She bins her unsigned sets after the agreed time has
 passed since the last change anywhere in the set. Only the signed paper
-goes into the archive. Once it is filed and its text is the draft's, she
-reads the draft once more and, if nothing holds them back, bins the copy for
-signing, then the draft. A difference between the two, a record that is gone
-or replaced, or a look she cannot make holds both back, and she asks. A note
-or written
-advice that is never signed ends with its set: ask for the PDF first if you
+goes into the archive. Once it is filed and its text is that of the draft and
+of the copy you got for signing, she reads the draft once more and, if nothing
+holds them back, bins the copy for signing, then the draft. A difference
+between the two, a record that is gone or replaced, or a look she cannot make
+holds both back, and she asks. A note or written advice that is never signed
+ends with its set: ask for the PDF first if you
 want to keep it. She keeps papers awaiting a signature, answer or check, and
 drafts with your unresolved comments or suggestions. Direct edits and
 formatting-only suggestions can't protect a draft. Binned files stay in

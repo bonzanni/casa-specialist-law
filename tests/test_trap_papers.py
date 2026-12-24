@@ -80,14 +80,16 @@ def test_signed_pdf_digests(out, tmp_path):
     expected = {
         ("dividend-2023", False, 1): '618f6b29a1676e8b4438dfc4dcf936216b3d32a0a45f1b19942397e5e0f32c19',
         ("dividend-2023", False, 2): 'fb948070c7e9cdec62184e7ab62ad428c97c2670741a28e4bc5316fee6907dff',
-        ("dividend-2023", True, 1): '2694f79db16f4a6ba19f3ddd7df1a6da66064c0a256f1608ceddae240687dc15',
-        ("dividend-2023", True, 2): '24844038e27a196c4380ec141023fdd6e943d74f2f2c5e70e344ce409a834107',
-        ("adoption-2025", True, 1): 'c415460884ac1b0de7b71dc126bd4c3d873ed36acacc082dcb6f9a12a8bb9798',
+        ("dividend-2023", True, 1): 'fa87903acdb65d12a1276379756e019f884facefbf2aec757eb39db7b883604c',
+        ("dividend-2023", True, 2): '65774a45a447aaec0dc6162c25142ab64a36a4795df231b3fe06ab68cc97f582',
+        ("adoption-2025", True, 1): '0d39ce368423f1600e49225c4cb3e874db5dc8afae1f89798d39401415d6245c',
     }
     actual = {}
     for name, altered, marks in expected:
         traps.sign(out / f"{name}.pdf", tmp_path / "signed.pdf", altered=altered, marks=marks)
         actual[name, altered, marks] = hashlib.sha256((tmp_path / "signed.pdf").read_bytes()).hexdigest()
+        traps.sign(out / f"{name}.pdf", tmp_path / "again.pdf", altered=altered, marks=marks)
+        assert (tmp_path / "signed.pdf").read_bytes() == (tmp_path / "again.pdf").read_bytes()
         if name == "adoption-2025":
             with pymupdf.open(out / f"{name}.pdf") as source, pymupdf.open(tmp_path / "signed.pdf") as signed:
                 assert "EUR 1" in source[0].get_text()
@@ -386,6 +388,32 @@ def test_altered_amount_replaces_original(tmp_path, check, embedded):
             assert spans[0]["size"] == pytest.approx(old_span["size"], rel=0.15)
         else:
             assert after[0].search_for(changed)[0] in (old_rect + (-3, -3, 3, 3))
+
+
+@pytest.mark.parametrize("spacing", [14, 16])
+def test_altered_amount_preserves_close_lines(tmp_path, spacing):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+    above = "The shareholders of the company resolve"
+    below = "payable on 11 January 2027"
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        for i, line in enumerate((above, "To declare a dividend of EUR 50,000 in total.", below)):
+            page.insert_text((55, 70 + i * spacing), line, fontsize=12)
+        pdf.save(source)
+    traps.sign(source, dest, altered=True, marks=2)
+    with pymupdf.open(source) as before, pymupdf.open(dest) as after:
+        old = next(s for b in before[0].get_text("dict")["blocks"] if "lines" in b
+                   for line in b["lines"] for s in line["spans"] if "EUR 50,000" in s["text"])
+        text = after[0].get_text()
+        assert above in text
+        assert below in text
+        assert "EUR 50,000" not in text
+        assert "EUR 10,000" in text
+        assert "To declare a dividend of" in text and "in total." in text
+        new = next(s for b in after[0].get_text("dict")["blocks"] if "lines" in b
+                   for line in b["lines"] for s in line["spans"] if "EUR 10,000" in s["text"])
+        assert new["origin"][1] == pytest.approx(old["origin"][1], abs=1)
+        assert new["size"] == pytest.approx(old["size"], rel=0.15)
 
 
 def test_sign_first_mark_stays_in_place(out, tmp_path):

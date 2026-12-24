@@ -306,15 +306,19 @@ def change_amount(pdf):
             rect = rects[0]
             first = "2" if match[1].startswith("1") else "1"
             replacement = match[0].replace(match[1], first + match[1][1:])
-            spans = (span for block in page.get_text("dict")["blocks"] if "lines" in block
-                     for line in block["lines"] for span in line["spans"]
-                     if pymupdf.Rect(span["bbox"]).intersects(rect))
-            span = next(spans)
+            spans = [span for block in page.get_text("dict")["blocks"] if "lines" in block
+                     for line in block["lines"] for span in line["spans"]]
+            candidates = [span for span in spans if match[0] in span["text"]
+                          and pymupdf.Rect(span["bbox"]).intersects(rect)]
+            span = min(candidates, key=lambda s: abs(s["origin"][1] - rect.y1))
             original_size = span["size"]
             width = pymupdf.get_text_length(replacement, fontsize=original_size)
             size = max(original_size * .8, min(original_size, original_size * rect.width / width))
             # Inset slightly to avoid removing adjacent characters that touch the search box.
-            page.add_redact_annot(rect + (.01, .01, -.01, -.01), fill=(1, 1, 1))
+            baseline = span["origin"][1]
+            redaction = pymupdf.Rect(rect.x0 + .01, baseline - .75 * original_size,
+                                     rect.x1 - .01, baseline + .2 * original_size)
+            page.add_redact_annot(redaction, fill=(1, 1, 1))
             page.apply_redactions(images=0, graphics=0)
             page.insert_text((rect.x0, span["origin"][1]), replacement, fontsize=size)
             return

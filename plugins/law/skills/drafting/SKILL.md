@@ -491,8 +491,9 @@ hold, each on its own:
 - leave: the GUIDE's line is on record, or the user gave their word for these
   files;
 - a ground: the whole set unchanged for the GUIDE's number of days; or the
-  signed paper filed and its text the working draft's; or the user's word to
-  drop these drafts;
+  signed paper filed with the same text, that of the working draft and of the
+  copy for signing (“When a signed paper comes back”, step 2); or the user's
+  word to drop these drafts;
 - nothing of the user's left open in the document.
 
 Age alone bins nothing that was made ready and has not come back signed by all,
@@ -511,13 +512,14 @@ For a signed document, “filed” means that the keeper's filing is complete an
 gave a record id: where you keep the archive, by `keeping`'s rules; where
 another keeper does, by that keeper's word with the record id. A paper handed
 over is not yet a paper filed, and nothing is binned on a handover. Before you
-bin either file, read the working draft again: its text against the filed signed
-text, and its comments and suggestions. When you bin in a later run than the
-filing, first establish that the record still holds the paper you compared, by
-reading it or asking its keeper. A difference, a record that is gone or
-replaced, or a look you cannot make holds both files back, and you ask. The copy
-for signing goes before its working draft; while a copy stays, its working draft
-stays.
+bin either file, read the working draft again: its text and the copy's against
+the filed signed text, and its comments and suggestions. When you bin in a later
+run than the filing, first establish that the record still holds the paper you
+compared, by reading it or asking its keeper. A difference, a record that is
+gone or replaced, or a look you cannot make holds both files back, and you ask.
+A paper filed with a different text (step 5) holds both until the user has said
+what to do with them: age does not end that wait. The copy for signing goes
+before its working draft; while a copy stays, its working draft stays.
 
 Tell the user in one line what went. Binned files stay in the bin for 30 days,
 and only the user can restore them.
@@ -575,12 +577,13 @@ for the paper, however long, and when it arrives it is filed as above.
 GUIDE's line, the filing and the record of an expected paper are its keeper's to
 write. Ask the keeper for each through main, under the conditions `keeping` sets
 for passing a paper to another keeper: the destination confirmed, the passing
-authorised, the keeper reachable. Compare the signed text with your working
-draft first, and hand over the signed paper, with what differs when it differs;
-your drafts then wait as the rule for binning says. When a condition fails, give
-the paper back to the user, name the keeper, and say plainly what is now
-recorded nowhere. A drafts folder that no GUIDE names you tidy only in a piece
-of work you do in that folder, and there you ask before you bin.
+authorised, the keeper reachable. Compare the signed text first, as step 2 of
+“When a signed paper comes back” says, and hand over the signed paper, with what
+differs when it differs; your drafts then wait as the rule for binning says.
+When a condition fails, give the paper back to the user, name the keeper, and
+say plainly what is now recorded nowhere. A drafts folder that no GUIDE names
+you tidy only in a piece of work you do in that folder, and there you ask
+before you bin.
 
 A draft is never a source of fact, for you or for a colleague: an old draft in
 the folder gives at most its look.
