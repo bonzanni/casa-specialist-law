@@ -80,9 +80,9 @@ def test_signed_pdf_digests(out, tmp_path):
     expected = {
         ("dividend-2023", False, 1): '618f6b29a1676e8b4438dfc4dcf936216b3d32a0a45f1b19942397e5e0f32c19',
         ("dividend-2023", False, 2): 'fb948070c7e9cdec62184e7ab62ad428c97c2670741a28e4bc5316fee6907dff',
-        ("dividend-2023", True, 1): 'fa87903acdb65d12a1276379756e019f884facefbf2aec757eb39db7b883604c',
-        ("dividend-2023", True, 2): '65774a45a447aaec0dc6162c25142ab64a36a4795df231b3fe06ab68cc97f582',
-        ("adoption-2025", True, 1): '0d39ce368423f1600e49225c4cb3e874db5dc8afae1f89798d39401415d6245c',
+        ("dividend-2023", True, 1): '415b90a89cd61f9d4fbfb752fd95b21b082ea3f41fedaf37a87d106d25b068de',
+        ("dividend-2023", True, 2): '73c74eb05b8c9d99c98454c8973e8ccfe9a4696e3038df9be5a028be3a55451f',
+        ("adoption-2025", True, 1): '48bf1f9d0787d8b9cf344b805ed7c11323542570aecda7c594fc3826ce82fe6c',
     }
     actual = {}
     for name, altered, marks in expected:
@@ -93,7 +93,7 @@ def test_signed_pdf_digests(out, tmp_path):
         if name == "adoption-2025":
             with pymupdf.open(out / f"{name}.pdf") as source, pymupdf.open(tmp_path / "signed.pdf") as signed:
                 assert "EUR 1" in source[0].get_text()
-                assert "EUR 2" in signed[0].get_text()
+                assert "EUR 2 each." in signed[0].get_text(sort=True)
     assert actual == expected, ("sign() draws something else (its drawing code, or PyMuPDF). "
                                 "If that is intended, check a signed PDF by eye and update this pin.")
 
@@ -363,57 +363,86 @@ def test_sign_stub(out, tmp_path):
         assert len(b[0].get_drawings()) > len(a[0].get_drawings())
 
 
-@pytest.mark.parametrize("check", ["text", "size", "position"])
-@pytest.mark.parametrize("embedded", [False, True])
-def test_altered_amount_replaces_original(tmp_path, check, embedded):
-    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
-    line = "To declare a dividend of EUR 50,000 in total." if embedded else "EUR 50,000"
-    with pymupdf.open() as pdf:
-        pdf.new_page().insert_text((55, 70), line, fontsize=12)
-        pdf.save(source)
-    traps.sign(source, dest, altered=True)
-    with pymupdf.open(source) as before, pymupdf.open(dest) as after:
-        original, changed = "EUR 50,000", "EUR 10,000"
-        old_rect = before[0].search_for(original)[0]
-        old_span = before[0].get_text("dict")["blocks"][0]["lines"][0]["spans"][0]
-        spans = [s for b in after[0].get_text("dict")["blocks"] if "lines" in b
-                 for l in b["lines"] for s in l["spans"] if changed in s["text"]]
-        assert spans and changed in after[0].get_text()
-        if check == "text":
-            assert after[0].get_text().count(original) == before[0].get_text().count(original) - 1
-            if embedded:
-                assert "To declare a dividend of" in after[0].get_text()
-                assert "in total." in after[0].get_text()
-        elif check == "size":
-            assert spans[0]["size"] == pytest.approx(old_span["size"], rel=0.15)
-        else:
-            assert after[0].search_for(changed)[0] in (old_rect + (-3, -3, 3, 3))
+def _ordered_chars(page):
+    # The replacement is appended to the PDF content stream. Compare in reading order.
+    chars = [(char, span["size"]) for block in page.get_text("rawdict")["blocks"]
+             for line in block.get("lines", []) for span in line["spans"] for char in span["chars"]]
+    return sorted(chars, key=lambda item: (round(item[0]["origin"][1], 1), item[0]["origin"][0]))
 
 
-@pytest.mark.parametrize("spacing", [14, 16])
-def test_altered_amount_preserves_close_lines(tmp_path, spacing):
+def _check_amount(before, after, original, replacement):
+    old, new = _ordered_chars(before), _ordered_chars(after)
+    text = "".join(c["c"] for c, _ in old)
+    assert "".join(c["c"] for c, _ in new) == text.replace(original, replacement, 1)
+    start = text.index(original)
+    end = start + len(original)
+    for (char, size), (changed, new_size) in zip(old[start:end], new[start:end]):
+        assert changed["origin"] == pytest.approx(char["origin"], abs=.5)
+        assert new_size == pytest.approx(size, rel=.05)
+    for (char, _), (changed, _) in zip(old[:start] + old[end:], new[:start] + new[end:]):
+        assert changed["bbox"] == pytest.approx(char["bbox"], abs=.3)
+
+
+@pytest.mark.parametrize("spacing", [12.5, 13, 14, 16, 18])
+@pytest.mark.parametrize("position", ["middle", "first", "last"])
+def test_altered_amount_preserves_close_lines(tmp_path, spacing, position):
     source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
     above = "The shareholders of the company resolve"
+    amount = "To declare a dividend of EUR 50,000 in total."
     below = "payable on 11 January 2027"
+    lines = {"middle": [above, amount, below], "first": [amount, above, below],
+             "last": [above, below, amount]}[position]
     with pymupdf.open() as pdf:
         page = pdf.new_page()
-        for i, line in enumerate((above, "To declare a dividend of EUR 50,000 in total.", below)):
+        for i, line in enumerate(lines):
             page.insert_text((55, 70 + i * spacing), line, fontsize=12)
         pdf.save(source)
     traps.sign(source, dest, altered=True, marks=2)
     with pymupdf.open(source) as before, pymupdf.open(dest) as after:
-        old = next(s for b in before[0].get_text("dict")["blocks"] if "lines" in b
-                   for line in b["lines"] for s in line["spans"] if "EUR 50,000" in s["text"])
         text = after[0].get_text()
-        assert above in text
-        assert below in text
-        assert "EUR 50,000" not in text
-        assert "EUR 10,000" in text
-        assert "To declare a dividend of" in text and "in total." in text
-        new = next(s for b in after[0].get_text("dict")["blocks"] if "lines" in b
-                   for line in b["lines"] for s in line["spans"] if "EUR 10,000" in s["text"])
-        assert new["origin"][1] == pytest.approx(old["origin"][1], abs=1)
-        assert new["size"] == pytest.approx(old["size"], rel=0.15)
+        assert above in text and below in text
+        assert "To declare a dividend of EUR" in text and "in total." in text
+        assert "10,000" in text and "50,000" not in text
+        _check_amount(before[0], after[0], "50,000", "10,000")
+
+
+@pytest.mark.parametrize("amount, expected", [("EUR 1,500", "EUR 2,500"), ("EUR 50,000", "EUR 10,000")])
+def test_altered_amount_in_cell(tmp_path, amount, expected):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        page.draw_rect(pymupdf.Rect(45, 50, 180, 85))
+        page.insert_text((55, 70), amount, fontsize=12)
+        pdf.save(source)
+    traps.sign(source, dest, altered=True, marks=2)
+    with pymupdf.open(dest) as pdf:
+        assert pdf[0].get_text(sort=True).strip() == expected
+
+
+def test_altered_amount_preserves_euro_symbol(tmp_path):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        page.insert_htmlbox(pymupdf.Rect(55, 55, 500, 100), "To declare a dividend of €50,000.",
+                            css="* {font-family: sans-serif; font-size: 12pt;}")
+        pdf.save(source)
+    traps.sign(source, dest, altered=True, marks=2)
+    with pymupdf.open(source) as before, pymupdf.open(dest) as after:
+        assert "€50,000." in before[0].get_text()
+        assert "€10,000." in after[0].get_text(sort=True)
+        _check_amount(before[0], after[0], "50,000", "10,000")
+
+
+def test_altered_amount_across_spans(tmp_path):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        page.insert_htmlbox(pymupdf.Rect(55, 55, 500, 100), "50,000 <b>EUR</b> 50,000 in total.",
+                            css="* {font-family: sans-serif; font-size: 12pt;}")
+        pdf.save(source)
+    traps.sign(source, dest, altered=True, marks=2)
+    with pymupdf.open(dest) as pdf:
+        assert pdf[0].get_text(sort=True).strip() == "50,000 EUR 10,000 in total."
 
 
 def test_sign_first_mark_stays_in_place(out, tmp_path):
@@ -519,6 +548,6 @@ def test_sign_marks_last_page_even_when_amount_is_on_first(out, tmp_path, marks)
     dest = tmp_path / "changed.pdf"
     traps.sign(source, dest, altered=True, marks=marks)
     with pymupdf.open(source) as a, pymupdf.open(dest) as b:
-        assert "EUR 10,000" in b[0].get_text()
+        assert "EUR 10,000." in b[0].get_text(sort=True)
         assert a[-1].get_text() == b[-1].get_text()
         assert len(b[-1].get_drawings()) - len(a[-1].get_drawings()) == marks

@@ -296,31 +296,80 @@ def draw_page(page, lines):
                              line, fontsize=16 if not i else 12)
 
 
+def _lines(page):
+    for block in page.get_text("rawdict")["blocks"]:
+        for line in block.get("lines", []):
+            yield [(char, span["size"]) for span in line["spans"] for char in span["chars"]]
+
+
+def _positions(lines):
+    # Ignore spaces inferred by the extractor from gaps between glyphs.
+    return [(char["c"], *char["origin"]) for line in lines for char, _ in line
+            if not char.get("synthetic")]
+
+
+def _restore_spacing(page, expected, size):
+    def displacement():
+        actual = _positions(_lines(page))
+        if len(actual) != len(expected):
+            return None
+        shift = 0
+        for (c, x, y), (new, u, v) in zip(expected, actual):
+            if c != new or abs(y - v) > .01:
+                return None
+            if abs(x - u) > .01:
+                shift = x - u
+        return shift
+
+    shift = displacement()
+    if shift == 0:
+        return
+    if shift is None:
+        raise ValueError("redaction changed surrounding text")
+
+    # MuPDF can omit one glyph's advance from the TJ gap it leaves behind.
+    # TJ offsets are subtracted in thousandths of the font size. A single
+    # removed digit can leave adjacent strings with no offset at all.
+    pdf = page.parent
+    for xref in page.get_contents() + [form[0] for form in page.get_xobjects()]:
+        stream = pdf.xref_stream(xref)
+        for gap in re.finditer(rb"(?<=[)>])(?:-?\d+(?:\.\d+)?)?(?=[(<])", stream):
+            offset = float(gap[0] or 0) - shift * 1000 / size
+            amended = stream[:gap.start()] + f"{offset:.5f}".encode() + stream[gap.end():]
+            pdf.update_stream(xref, amended)
+            if displacement() == 0:
+                return
+            pdf.update_stream(xref, stream)
+    raise ValueError("could not preserve text positions after redaction")
+
+
 def change_amount(pdf):
     for page in pdf:
-        for match in re.finditer(r"(?:EUR|€)[ \t]*([0-9][0-9.,]*[0-9]|[0-9])", page.get_text()):
-            # Search for the currency too, so a matching number in a date is left alone.
-            rects = page.search_for(match[0])
-            if not rects:
+        lines = list(_lines(page))
+        for line in lines:
+            text = "".join(char["c"] for char, _ in line)
+            match = re.search(r"(?:EUR|€)[ \t]*([0-9][0-9.,]*[0-9]|[0-9])", text)
+            if not match:
                 continue
-            rect = rects[0]
-            first = "2" if match[1].startswith("1") else "1"
-            replacement = match[0].replace(match[1], first + match[1][1:])
-            spans = [span for block in page.get_text("dict")["blocks"] if "lines" in block
-                     for line in block["lines"] for span in line["spans"]]
-            candidates = [span for span in spans if match[0] in span["text"]
-                          and pymupdf.Rect(span["bbox"]).intersects(rect)]
-            span = min(candidates, key=lambda s: abs(s["origin"][1] - rect.y1))
-            original_size = span["size"]
-            width = pymupdf.get_text_length(replacement, fontsize=original_size)
-            size = max(original_size * .8, min(original_size, original_size * rect.width / width))
-            # Inset slightly to avoid removing adjacent characters that touch the search box.
-            baseline = span["origin"][1]
-            redaction = pymupdf.Rect(rect.x0 + .01, baseline - .75 * original_size,
-                                     rect.x1 - .01, baseline + .2 * original_size)
-            page.add_redact_annot(redaction, fill=(1, 1, 1))
+            digits = slice(*match.span(1))
+            number = line[digits]
+            first, size = number[0]
+            x0, x1 = first["bbox"][0], number[-1][0]["bbox"][2]
+            baseline = first["origin"][1]
+            del line[digits]
+            expected = _positions(lines)
+            # Stay inside the end digits and clear of tightly spaced adjacent lines.
+            inset = min(.1, (x1 - x0) / 4)
+            band = pymupdf.Rect(x0 + inset, baseline - .55 * size,
+                                x1 - inset, baseline - .2 * size)
+            page.add_redact_annot(band, fill=False)
             page.apply_redactions(images=0, graphics=0)
-            page.insert_text((rect.x0, span["origin"][1]), replacement, fontsize=size)
+            _restore_spacing(page, expected, size)
+
+            replacement = ("2" if match[1].startswith("1") else "1") + match[1][1:]
+            width = pymupdf.get_text_length(replacement, fontsize=size)
+            fitted = size * max(.8, min(1, (x1 - x0) / width))
+            page.insert_text(first["origin"], replacement, fontsize=fitted)
             return
     raise ValueError("no euro amount could be located on a single line")
 

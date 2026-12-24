@@ -117,7 +117,7 @@ DRAFTING_ONLY = (
     "For a signed document, “filed” means that the keeper's filing is complete and gave a record id: where you keep the archive, by `keeping`'s rules; where another keeper does, by that keeper's word with the record id",
     "Before you bin either file, read the working draft again: its text and the copy's against the filed signed text, and its comments and suggestions",
     "the signed paper filed with the same text, that of the working draft and of the copy for signing",
-    "A paper filed with a different text (step 5) holds both until the user has said what to do with them",
+    "A paper filed with a different text (step 5) holds both until the user has said what to do with them: age does not end that wait",
     "Compare the signed text first, as step 2 of",
     "When you bin in a later run than the filing, first establish that the record still holds the paper you compared, by reading it or asking its keeper",
     "A difference, a record that is gone or replaced, or a look you cannot make holds both files back, and you ask",
