@@ -495,10 +495,11 @@ hold, each on its own:
   drop these drafts;
 - nothing of the user's left open in the document.
 
-Age alone bins nothing that was made ready and has not come back, or that waits
-on an answer or a check: such a document stays, and you ask. The user's word to
-drop drafts is a word about those drafts by name: a word about something else,
-such as “ignore it” said of a record, bins nothing.
+Age alone bins nothing that was made ready and has not come back signed by all,
+or that waits on an answer or a check: such a document stays, and you ask. The
+user's word to drop drafts is the user's own, said to you about those drafts by
+name: a colleague's report of it bins nothing, and neither does a word about
+something else, such as “ignore it” said of a record.
 
 A document with a comment of the user's you have not dealt with, or a pending
 suggestion, stays: say what is there and ask. A tracked change of your own that
@@ -538,8 +539,10 @@ before that.
 1. Make the look for a signed document (“Second reader”) and tell the user of
    anything that bears on it.
 2. Compare its text with the working draft as it now reads, every change
-   accepted. Settle nothing for the comparison: a suggestion pending now came
-   after the copy was made; say that it is there and ask. Signatures and blanks
+   accepted, and with the copy for signing: a difference from either makes it a
+   different text (step 5). Settle nothing for the comparison: a suggestion
+   pending now came after the copy was made; say that it is there and ask.
+   Signatures and blanks
    filled in at signing are no difference.
 3. Read the signatures from the page images, as `keeping` requires. A paper that
    others still have to sign is partly signed: file it so, say that a signature
@@ -552,9 +555,10 @@ before that.
    for binning in that same turn, leave and the last look included, and tells the
    user in one line what went, or what holds them back. A paper first filed as
    partly signed comes to this step when its record says signed by all.
-5. With a different text (the copy was changed before signing, or the working
-   draft after the copy was made): it is filed as `keeping` says; say what
-   differs, and ask which file it was made from and what to do with your draft.
+5. With a different text (the copy was changed before signing, the working draft
+   after the copy was made, or the paper was made from neither): it is filed as
+   `keeping` says; say what differs, and ask which file it was made from and what
+   to do with your draft.
    Bin nothing.
 
 **A copy for signing that does not come back.** The paper may have been signed
