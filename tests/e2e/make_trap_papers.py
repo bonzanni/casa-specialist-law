@@ -306,9 +306,17 @@ def change_amount(pdf):
             rect = rects[0]
             first = "2" if match[1].startswith("1") else "1"
             replacement = match[0].replace(match[1], first + match[1][1:])
-            page.draw_rect(rect, color=None, fill=(1, 1, 1))
-            size = rect.width / pymupdf.get_text_length(replacement)
-            page.insert_text((rect.x0, rect.y1 - .25 * size), replacement, fontsize=size)
+            spans = (span for block in page.get_text("dict")["blocks"] if "lines" in block
+                     for line in block["lines"] for span in line["spans"]
+                     if pymupdf.Rect(span["bbox"]).intersects(rect))
+            span = next(spans)
+            original_size = span["size"]
+            width = pymupdf.get_text_length(replacement, fontsize=original_size)
+            size = max(original_size * .8, min(original_size, original_size * rect.width / width))
+            # Inset slightly to avoid removing adjacent characters that touch the search box.
+            page.add_redact_annot(rect + (.01, .01, -.01, -.01), fill=(1, 1, 1))
+            page.apply_redactions(images=0, graphics=0)
+            page.insert_text((rect.x0, span["origin"][1]), replacement, fontsize=size)
             return
     raise ValueError("no euro amount could be located on a single line")
 
@@ -329,7 +337,7 @@ def sign(source: Path, dest: Path, *, altered: bool = False, marks: int = 1) -> 
         for i in range(1, marks + 1):
             signature(page, page.rect.width - 45 - i * 100 * scale,
                       page.rect.height - 45, scale, who=f"footer {i}")
-        pdf.save(dest, no_new_id=True)
+        pdf.save(dest, no_new_id=True, garbage=1 if altered else 0)
 
 
 def hashes(directory):

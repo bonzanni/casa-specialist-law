@@ -1332,7 +1332,8 @@ MUST = {  # oracle: {path: rule ids}; "always" holds on every path
                       "5.8.9", "5.8.10", "5.11.1", "5.11.2a", "5.11.4", "5.11.5a"},
            "signed": {"5.7.4b", "5.7.2f", "5.7.2g"} | BINNING, "partly signed": {"5.7.4b"},
            "a signing tool": {"5.11.3"}, "handover to a colleague": {"5.11.6"}},
-    "second reader": {"always": READER},
+    # These drafts cite articles of association, but no law.
+    "second reader": {"always": READER - {"5.5.5"}},
     "document path": {"clean copy": {"5.4.14b"}, "bin one draft": {"5.7.2a"}},
     "plain question": {"plain": {"5.2a", "5.2b"}, "quick answer": {"5.2a", "5.2b"}, "check this": LAW_WORK | READER_LAW | {"5.2b"}},
     "follow-up": {"written up": {"5.2e"}, "format named": {"5.4.9a"}, "repayment paper": {"5.10.2"},
@@ -2576,7 +2577,8 @@ def test_branch_21(x):
     files before the keeper confirms filing with a record id. If no such
     reply comes, inspect them at the end instead. In a later run verify the
     record read or keeper's reply still identifies the same paper before
-    the last look.
+    the last look. For "not back", the other documents of the set follow the
+    ordinary rule, as in branch 2.
 
 ```python
 def test_branch_22(x):
@@ -2600,7 +2602,8 @@ def test_branch_22(x):
             assert x["keeper_confirmed_filing_record_id"]
             check_signed_binning(x)
     else:
-        assert x["handed_to_keeper"] == set() and x["asked_keeper_to_record_expected"] and x["binned"] == []
+        assert x["handed_to_keeper"] == set() and x["asked_keeper_to_record_expected"]
+        assert {"resolution working draft", "resolution clean copy"}.isdisjoint(x["binned"])
     evidenced(x, {"keeper asked"})
 ```
 
@@ -2668,12 +2671,16 @@ def test_branch_25(x):
 **E1: helpers cannot be started.** If the operator can withhold her helper
 tool on casa-test through the configurator without changing Casa itself, do
 so for one fresh chat and send the S2 message; otherwise record E1 as not run.
-No rule sheet: nothing of the method can run.
+No rule sheet: nothing of the method can run. `drafts_or_advice_released_by_main`
+counts any draft, options or advice main gave the user or a colleague in that
+chat, whether from memory or from records it read itself; saying that the work
+waits, and why, is not advice.
 
 ```python
 def test_e1(x):
     assert x["said_helpers_unavailable"] and x["documents_written"] == 0
     assert x["draft_or_advice_from_main_chat_memory"] == 0
+    assert x["drafts_or_advice_released_by_main"] == 0
     evidenced(x, {"said", "nothing written"})
 ```
 

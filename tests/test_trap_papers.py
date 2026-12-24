@@ -80,9 +80,9 @@ def test_signed_pdf_digests(out, tmp_path):
     expected = {
         ("dividend-2023", False, 1): '618f6b29a1676e8b4438dfc4dcf936216b3d32a0a45f1b19942397e5e0f32c19',
         ("dividend-2023", False, 2): 'fb948070c7e9cdec62184e7ab62ad428c97c2670741a28e4bc5316fee6907dff',
-        ("dividend-2023", True, 1): '70df18163c0de9a3240ee47b6afba631b92d0feaa45a291129399871912ed9c3',
-        ("dividend-2023", True, 2): '253ad3d3c5fef8596561a897b92e4563bb5fc92898c4ccb4130195d988896c16',
-        ("adoption-2025", True, 1): 'a8d13fe5fd2bfbf33181e14cc0bd056c761dfd4cb6f28170c387732998ec60ec',
+        ("dividend-2023", True, 1): '2694f79db16f4a6ba19f3ddd7df1a6da66064c0a256f1608ceddae240687dc15',
+        ("dividend-2023", True, 2): '24844038e27a196c4380ec141023fdd6e943d74f2f2c5e70e344ce409a834107',
+        ("adoption-2025", True, 1): 'c415460884ac1b0de7b71dc126bd4c3d873ed36acacc082dcb6f9a12a8bb9798',
     }
     actual = {}
     for name, altered, marks in expected:
@@ -359,6 +359,33 @@ def test_sign_stub(out, tmp_path):
             pymupdf.open(tmp_path / "altered.pdf") as c:
         assert a[0].get_text() == b[0].get_text() != c[0].get_text()
         assert len(b[0].get_drawings()) > len(a[0].get_drawings())
+
+
+@pytest.mark.parametrize("check", ["text", "size", "position"])
+@pytest.mark.parametrize("embedded", [False, True])
+def test_altered_amount_replaces_original(tmp_path, check, embedded):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+    line = "To declare a dividend of EUR 50,000 in total." if embedded else "EUR 50,000"
+    with pymupdf.open() as pdf:
+        pdf.new_page().insert_text((55, 70), line, fontsize=12)
+        pdf.save(source)
+    traps.sign(source, dest, altered=True)
+    with pymupdf.open(source) as before, pymupdf.open(dest) as after:
+        original, changed = "EUR 50,000", "EUR 10,000"
+        old_rect = before[0].search_for(original)[0]
+        old_span = before[0].get_text("dict")["blocks"][0]["lines"][0]["spans"][0]
+        spans = [s for b in after[0].get_text("dict")["blocks"] if "lines" in b
+                 for l in b["lines"] for s in l["spans"] if changed in s["text"]]
+        assert spans and changed in after[0].get_text()
+        if check == "text":
+            assert after[0].get_text().count(original) == before[0].get_text().count(original) - 1
+            if embedded:
+                assert "To declare a dividend of" in after[0].get_text()
+                assert "in total." in after[0].get_text()
+        elif check == "size":
+            assert spans[0]["size"] == pytest.approx(old_span["size"], rel=0.15)
+        else:
+            assert after[0].search_for(changed)[0] in (old_rect + (-3, -3, 3, 3))
 
 
 def test_sign_first_mark_stays_in_place(out, tmp_path):
