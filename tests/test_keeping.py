@@ -318,11 +318,14 @@ def test_setup_path(readme):
     assert "Upgrading from v0.1.0" in upgrade
     assert "step 5's sentence again" in upgrade
     assert "v0.8.0 or later for tracked changes and comments" in upgrade and "assignment carries over" in upgrade
-    assert "no drafts folder yet" in upgrade
+    assert "no drafts folder yet" in upgrade and "four things" in upgrade
+    assert "name that in their `purpose` (step 4), or she will not find it" in upgrade
 
     normalized = " ".join(readme.split())
-    assert "signed by some but not all is filed as it is" in normalized
-    assert "unless you tell her to drop them" in normalized
+    assert "signed by some but not all is filed as partly signed" in normalized
+    assert "she cannot pass it on, she gives it back to you and says so" in normalized
+    assert "Its drafts stay until everyone has signed, unless you tell her to drop them" in normalized
+    assert "has an approval of its own, it asks you for that too" in normalized
     assert "look at the PDF Clara sent you before you approve" in normalized
     assert "She does not start again by herself" in normalized
 

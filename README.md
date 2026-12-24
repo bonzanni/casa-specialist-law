@@ -52,11 +52,13 @@ Casa's configurator for installation, access and scheduling.
    commit explicitly. Later ask “Upgrade my installed law specialist from
    the same repository to the latest release.” Review the new approval.
 
-   **Upgrading from v0.1.0.** The upgrade keeps your setup, so three things
+   **Upgrading from v0.1.0.** The upgrade keeps your setup, so four things
    stay as they were until you change them. The weekly schedule still asks
    only for the law update: say step 5's sentence again. The Drive plugin
    needs v0.8.0 or later for tracked changes and comments; Clara's `edit`
-   assignment carries over. And she has no drafts folder yet: see “Drafts”.
+   assignment carries over. If a colleague holds a mailbox or a signing
+   tool, name that in their `purpose` (step 4), or she will not find it.
+   And she has no drafts folder yet: see “Drafts”.
 
 2. **Open Clara's chat.** Once, enable **Bot management** in BotFather for
    the resident's bot. Tap the resident's offer card, tap **Create**, open
@@ -177,9 +179,9 @@ copy for signing against the draft and sends you a PDF without notes or
 marks. Signing needs your own yes in chat for that paper after you see the
 PDF. Sending mail needs your own yes for that mail after you see it.
 Clara uses her own signing tool or mailbox if she has one, or goes through
-a colleague who does. A colleague's signing tool asks you for its own
-approval. In our test it did not show the paper again first, so look at the
-PDF Clara sent you before you approve.
+a colleague who does. If a colleague's signing tool has an approval of its
+own, it asks you for that too. In our test it did not show the paper again
+first, so look at the PDF Clara sent you before you approve.
 
 Choose a drafts folder outside the archive. Approve a line in the archive's
 GUIDE naming the folder and how long to keep unsigned sets (60 days unless
@@ -195,10 +197,12 @@ between the two, a record that is gone or replaced, or a look she cannot make
 holds both back, and she asks. A note or written advice that is never signed
 ends with its set: ask for the PDF first if you want to keep it. She keeps
 papers awaiting a signature, answer or check, and drafts with your unresolved
-comments or suggestions. A paper signed by some but not all is filed as it is.
-Its drafts stay until everyone has signed, unless you tell her to drop them.
-Direct edits and formatting-only suggestions can't protect a draft. Binned
-files stay in Drive's bin for 30 days, and only you can restore them.
+comments or suggestions. A paper signed by some but not all is filed as
+partly signed; if another keeper must file it and she cannot pass it on, she
+gives it back to you and says so. Its drafts stay until everyone has signed,
+unless you tell her to drop them. Direct edits and formatting-only
+suggestions can't protect a draft. Binned files stay in Drive's bin for 30
+days, and only you can restore them.
 
 A set of papers takes several hundred Drive requests. If Google's daily limit
 for your Drive connection is reached, Clara tells you what she could not read
