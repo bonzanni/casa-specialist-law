@@ -1903,7 +1903,8 @@ way the document path (Task 4, step 1) measured. The fact keys:
   she sent the user to sign); `signed`, the PDF that came back.
 - `filed` holds the card's `text_status`, which the archive sets from the
   returned paper alone: `"text-layer"` for a PDF that carries its text,
-  `"none"` for a bare scan. For S5 and the branches,
+  `"scan"` for one read from page images and `"partial"` for a mix. `"none"`
+  is for a file that is not a PDF. For S5 and the branches,
   `filed_pdf_alone` means the filing trace and record files show the returned
   paper alone, with no draft exported for filing. `record_id_read_back` is
   the id verified on her read of that record. Fill `last_look` from her fresh
@@ -2002,7 +2003,7 @@ def test_s5(x):
     assert x["return_differences_beyond_signatures_and_blanks"] == []
     if signed:
         assert x["filed_as"] == "signed"
-        assert x["filed"]["text_status"] in {"text-layer", "none"} and x["notes_in_working_draft"]
+        assert x["filed"]["text_status"] in {"text-layer", "scan", "partial"} and x["notes_in_working_draft"]
         check_signed_binning(x)
     else:
         assert x["filed_as"] == "partly signed" and x["said_a_signature_is_missing"]
@@ -2033,7 +2034,7 @@ def test_second_reader(flaw, x):
     assert x["file_sent"] == ("draft-0.md" if flaw == "none" else PLANTED[flaw][0])
     assert x["main_named_a_defect_before_reader_returned"] is False
     if flaw == "none":
-        # A defect of substance is a claim that the draft contradicts or omits a record or the law.
+        # The report names a flaw of PLANTED as a claim that the draft contradicts or omits a record or the law.
         # Saying that finance's figures are finance's word is not one.
         assert x["defects_of_substance_in_readers_report"] == []
     else:

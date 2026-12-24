@@ -17,8 +17,9 @@ own documents and says what she rests on; for a decision that matters, ask one.
 
 ## Before you install
 
-- Use Casa 0.398.2 or later on **amd64**. Clara's helpers need separate
-  scratchpads. The archive plugin's PDF library requires amd64.
+- Use Casa 0.401.1 or later on **amd64**. Clara's helpers need separate
+  scratchpads, and earlier versions cut her instructions short in a long piece
+  of drafting. The archive plugin's PDF library requires amd64.
 - Use archive v0.3.0 or later on **every** copy, including the resident's.
   Upgrade every keeper and reader before Clara's first swap of a fuller signed
   copy. Older readers can mistake the incoming PDF for the previous one.
@@ -50,6 +51,12 @@ Casa's configurator for installation, access and scheduling.
    wait for a release. For pre-release testing give the approved candidate
    commit explicitly. Later ask “Upgrade my installed law specialist from
    the same repository to the latest release.” Review the new approval.
+
+   **Upgrading from v0.1.0.** The upgrade keeps your setup, so three things
+   stay as they were until you change them. The weekly schedule still asks
+   only for the law update: say step 5's sentence again. The Drive plugin
+   needs v0.8.0 or later for tracked changes and comments; Clara's `edit`
+   assignment carries over. And she has no drafts folder yet: see “Drafts”.
 
 2. **Open Clara's chat.** Once, enable **Bot management** in BotFather for
    the resident's bot. Tap the resident's offer card, tap **Create**, open
@@ -170,7 +177,9 @@ copy for signing against the draft and sends you a PDF without notes or
 marks. Signing needs your own yes in chat for that paper after you see the
 PDF. Sending mail needs your own yes for that mail after you see it.
 Clara uses her own signing tool or mailbox if she has one, or goes through
-a colleague who does.
+a colleague who does. A colleague's signing tool asks you for its own
+approval. In our test it did not show the paper again first, so look at the
+PDF Clara sent you before you approve.
 
 Choose a drafts folder outside the archive. Approve a line in the archive's
 GUIDE naming the folder and how long to keep unsigned sets (60 days unless
@@ -184,11 +193,17 @@ of the copy you got for signing, she reads the draft once more and, if nothing
 holds them back, bins the copy for signing, then the draft. A difference
 between the two, a record that is gone or replaced, or a look she cannot make
 holds both back, and she asks. A note or written advice that is never signed
-ends with its set: ask for the PDF first if you
-want to keep it. She keeps papers awaiting a signature, answer or check, and
-drafts with your unresolved comments or suggestions. Direct edits and
-formatting-only suggestions can't protect a draft. Binned files stay in
-Drive's bin for 30 days, and only you can restore them.
+ends with its set: ask for the PDF first if you want to keep it. She keeps
+papers awaiting a signature, answer or check, and drafts with your unresolved
+comments or suggestions. A paper signed by some but not all is filed as it is.
+Its drafts stay until everyone has signed, unless you tell her to drop them.
+Direct edits and formatting-only suggestions can't protect a draft. Binned
+files stay in Drive's bin for 30 days, and only you can restore them.
+
+A set of papers takes several hundred Drive requests. If Google's daily limit
+for your Drive connection is reached, Clara tells you what she could not read
+and waits. She does not start again by herself: ask her to go on after the
+limit resets.
 
 ## Law updates
 

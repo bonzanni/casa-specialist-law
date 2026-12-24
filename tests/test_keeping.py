@@ -294,11 +294,11 @@ def readme():
 
 def test_setup_path(readme):
     for term in ("bonzanni/casa-specialist-law", "not a substitute for a real lawyer",
-                 "amd64", "0.398.2", "0.3.0", "edit", "unassign", "to: law",
+                 "amd64", "0.401.1", "0.3.0", "edit", "unassign", "to: law",
                  "setup_law", "law_info", "update_law", "register_archive", "change_keeper", "_inbox/"):
         assert term in readme
 
-    assert "Casa 0.398.2 or later" in readme and "archive v0.3.0 or later" in readme
+    assert "Casa 0.401.1 or later" in readme and "archive v0.3.0 or later" in readme
 
     assert re.search(r"every.*resident's.*before Clara's first swap", readme.split("## Set up Clara")[0], FLAGS)
 
@@ -313,6 +313,18 @@ def test_setup_path(readme):
     assert len(bodies) >= len(steps)
     for (title, phrase), text in zip(steps, bodies):
         assert text.startswith(title) and phrase in text, title
+
+    upgrade = " ".join(bodies[0].split())
+    assert "Upgrading from v0.1.0" in upgrade
+    assert "step 5's sentence again" in upgrade
+    assert "v0.8.0 or later for tracked changes and comments" in upgrade and "assignment carries over" in upgrade
+    assert "no drafts folder yet" in upgrade
+
+    normalized = " ".join(readme.split())
+    assert "signed by some but not all is filed as it is" in normalized
+    assert "unless you tell her to drop them" in normalized
+    assert "look at the PDF Clara sent you before you approve" in normalized
+    assert "She does not start again by herself" in normalized
 
     for term in ("draft", "second reader", "drafts folder", "60 days", "your own yes"):
         assert term in readme
