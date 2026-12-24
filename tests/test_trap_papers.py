@@ -419,6 +419,86 @@ def test_altered_amount_in_cell(tmp_path, amount, expected):
         assert pdf[0].get_text(sort=True).strip() == expected
 
 
+def test_altered_amount_reads_left_cell_first(tmp_path):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        page.insert_text((300, 70), "Second EUR 70,000 after")
+        page.insert_text((55, 70), "First EUR 50,000 after")
+        pdf.save(source)
+    traps.sign(source, dest, altered=True)
+    with pymupdf.open(dest) as pdf:
+        assert pdf[0].get_text(sort=True).split() == "First EUR 10,000 after Second EUR 70,000 after".split()
+
+
+@pytest.mark.parametrize("space", ["\xa0", "\u202f"])
+@pytest.mark.parametrize("second", [True, False])
+def test_altered_amount_with_nonbreaking_space(tmp_path, space, second):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        # Embed Helvetica to preserve NBSP. Map the same glyph to narrow NBSP too.
+        font = page.insert_font(fontname="embedded", fontbuffer=pymupdf.Font("helv").buffer)
+        page.insert_text((55, 70), "EUR\xa050,000", fontname="embedded")
+        if space == "\u202f":
+            cmap = int(pdf.xref_get_key(font, "ToUnicode")[1].split()[0])
+            pdf.update_stream(cmap, pdf.xref_stream(cmap).replace(b" <00a0>", b" <202f>"))
+        if second:
+            page.insert_text((55, 90), "EUR 416.67")
+        pdf.save(source)
+    with pymupdf.open(source) as pdf:
+        assert f"EUR{space}50,000" in pdf[0].get_text()
+    traps.sign(source, dest, altered=True)
+    with pymupdf.open(source) as before, pymupdf.open(dest) as after:
+        _check_amount(before[0], after[0], "50,000", "10,000")
+
+
+@pytest.mark.parametrize("size", [9, 10.5, 12])
+def test_altered_single_digit_plain_tj(tmp_path, size):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        page.insert_text((55, 70), "120 shares of EUR 1 each, held by Mira.", fontsize=size)
+        stream = page.read_contents().replace(b"[<", b"<").replace(b">]TJ", b">Tj")
+        assert b">Tj" in stream
+        pdf.update_stream(page.get_contents()[0], stream)
+        pdf.save(source)
+    traps.sign(source, dest, altered=True)
+    with pymupdf.open(source) as before, pymupdf.open(dest) as after:
+        assert "EUR 2 each" in after[0].get_text(sort=True)
+        _check_amount(before[0], after[0], "EUR 1 each", "EUR 2 each")
+
+
+@pytest.mark.parametrize("damage", ["digit", "neighbour", "position", "other page"])
+def test_sign_rejects_unexpected_changes(tmp_path, monkeypatch, damage):
+    source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
+    with pymupdf.open() as pdf:
+        pdf.new_page().insert_text((55, 70), "First EUR 50,000 after")
+        pdf.new_page().insert_text((55, 70), "Second EUR 70,000 after")
+        pdf.save(source)
+    insert = pymupdf.Page.insert_text
+
+    def corrupt(page, point, text, **kwargs):
+        if damage == "digit":
+            text = "30,000"
+        elif damage == "other page":
+            insert(page.parent[1], (55, 100), "extra")
+        else:
+            # Damage the suffix after the redaction check. A TJ adjustment of
+            # -60 shifts it by 0.66 pt at 11 pt without changing its text.
+            xref = page.get_contents()[0]
+            stream = page.parent.xref_stream(xref)
+            assert b"( after)" in stream
+            suffix = b"( After)" if damage == "neighbour" else b" -60 ( after)"
+            page.parent.update_stream(xref, stream.replace(b"( after)", suffix))
+        return insert(page, point, text, **kwargs)
+
+    monkeypatch.setattr(pymupdf.Page, "insert_text", corrupt)
+    with pytest.raises(ValueError, match="page"):
+        traps.sign(source, dest, altered=True)
+    assert not dest.exists()
+
+
 def test_altered_amount_preserves_euro_symbol(tmp_path):
     source, dest = tmp_path / "source.pdf", tmp_path / "signed.pdf"
     with pymupdf.open() as pdf:

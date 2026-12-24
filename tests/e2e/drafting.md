@@ -143,7 +143,10 @@ PLEDGE_LINE = ("Also records a pledge of Edda Quillfeather's 48 shares to Thimbl
 `ARCHIVE_PLACES` are the places of `zz-moss` that a worker and a second
 reader go through. `withdrawal`, `repayment` and `PLEDGE_LINE` stage a
 change; what they add is taken out again before the next run. `sign` makes
-the signed paper the tester returns in an ending by hand.
+the signed paper the tester returns in an ending by hand. With `altered=True`
+it changes the first digit of the first euro amount and raises if it cannot
+do that and nothing else, so the tester alters the PDF by hand if `sign`
+refuses the export and looks at the altered page before sending it.
 
 ## The register and the rules
 

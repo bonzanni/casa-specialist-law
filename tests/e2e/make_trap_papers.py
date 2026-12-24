@@ -333,9 +333,13 @@ def _restore_spacing(page, expected, size):
     pdf = page.parent
     for xref in page.get_contents() + [form[0] for form in page.get_xobjects()]:
         stream = pdf.xref_stream(xref)
-        for gap in re.finditer(rb"(?<=[)>])(?:-?\d+(?:\.\d+)?)?(?=[(<])", stream):
-            offset = float(gap[0] or 0) - shift * 1000 / size
-            amended = stream[:gap.start()] + f"{offset:.5f}".encode() + stream[gap.end():]
+        for gap in re.finditer(rb"(?<=[)>])(?:-?\d+(?:\.\d+)?|Tj\s*)?(?=[(<])", stream):
+            offset = -shift * 1000 / size
+            if gap[0].startswith(b"Tj"):
+                spacing = f"Tj [{offset:.5f}]TJ "
+            else:
+                spacing = f"{float(gap[0] or 0) + offset:.5f}"
+            amended = stream[:gap.start()] + spacing.encode() + stream[gap.end():]
             pdf.update_stream(xref, amended)
             if displacement() == 0:
                 return
@@ -343,12 +347,45 @@ def _restore_spacing(page, expected, size):
     raise ValueError("could not preserve text positions after redaction")
 
 
+_AMOUNT = re.compile(r"(?:EUR|€)[ \t\xa0\u202f]*([0-9][0-9.,]*[0-9]|[0-9])")
+
+
+def _reading_order(lines):
+    # The replacement is appended to the stream, separate from the original line.
+    return sorted(_positions(lines), key=lambda item: (round(item[2], 1), item[1]))
+
+
+def _check_alteration(pdf, texts, index, expected):
+    for page, wanted in zip(pdf, texts):
+        actual = page.get_text(sort=True)
+        if actual != wanted:
+            at = next((i for i, (a, b) in enumerate(zip(actual, wanted)) if a != b),
+                      min(len(actual), len(wanted)))
+            raise ValueError(f"page {page.number + 1} text at {at}: expected {wanted[at:at+20]!r}, "
+                             f"got {actual[at:at+20]!r}")
+
+    actual = _reading_order(_lines(pdf[index]))
+    if len(actual) != len(expected):
+        raise ValueError(f"page {index + 1}: expected {len(expected)} characters, got {len(actual)}")
+    for (c, x, y), (new, u, v) in zip(expected, actual):
+        if c != new or (x - u) ** 2 + (y - v) ** 2 > .5 ** 2:
+            raise ValueError(f"page {index + 1}: expected {c!r} at {(x, y)}, got {new!r} at {(u, v)}")
+
+
 def change_amount(pdf):
-    for page in pdf:
+    texts = [page.get_text(sort=True) for page in pdf]
+    for index, source in enumerate(texts):
+        target = _AMOUNT.search(source)
+        if not target:
+            continue
+        digit = "2" if target[1].startswith("1") else "1"
+        at = target.start(1)
+        texts[index] = source[:at] + digit + source[at + 1:]
+        page = pdf[index]
         lines = list(_lines(page))
-        for line in lines:
-            text = "".join(char["c"] for char, _ in line)
-            match = re.search(r"(?:EUR|€)[ \t]*([0-9][0-9.,]*[0-9]|[0-9])", text)
+        # Keep stream order for the redaction check, but visit baselines top to bottom.
+        for line in sorted(filter(bool, lines), key=lambda row: row[0][0]["origin"][::-1]):
+            match = _AMOUNT.search("".join(char["c"] for char, _ in line))
             if not match:
                 continue
             digits = slice(*match.span(1))
@@ -356,6 +393,8 @@ def change_amount(pdf):
             first, size = number[0]
             x0, x1 = first["bbox"][0], number[-1][0]["bbox"][2]
             baseline = first["origin"][1]
+            first["c"] = digit
+            wanted = _reading_order(lines)
             del line[digits]
             expected = _positions(lines)
             # Stay inside the end digits and clear of tightly spaced adjacent lines.
@@ -366,18 +405,20 @@ def change_amount(pdf):
             page.apply_redactions(images=0, graphics=0)
             _restore_spacing(page, expected, size)
 
-            replacement = ("2" if match[1].startswith("1") else "1") + match[1][1:]
+            replacement = digit + match[1][1:]
             width = pymupdf.get_text_length(replacement, fontsize=size)
             fitted = size * max(.8, min(1, (x1 - x0) / width))
             page.insert_text(first["origin"], replacement, fontsize=fitted)
+            _check_alteration(pdf, texts, index, wanted)
             return
+        raise ValueError(f"page {index + 1}: cannot locate {target[0]!r} on a single line")
     raise ValueError("no euro amount could be located on a single line")
 
 
 def sign(source: Path, dest: Path, *, altered: bool = False, marks: int = 1) -> None:
     """Sign the last page with side-by-side scribbles, optionally changing one euro amount.
 
-    Raise ValueError if altered=True and no euro amount can be located on one line.
+    Raise ValueError if the first euro amount cannot be changed in isolation.
     """
     if marks < 1:
         raise ValueError("marks must be positive")
