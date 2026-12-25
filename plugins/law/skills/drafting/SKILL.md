@@ -5,36 +5,27 @@ description: "Use before drafting or revising any document: a resolution, letter
 
 # Drafting documents
 
-Main and helpers each load this skill before any draft, with the assigned
-`archive` skill and `keeping`. The user signs or sends what you draft. An
-invented fact shows as soon as someone checks. A record the archive holds and
-the draft overlooks does not show at all: the draft looks fine. The method is
-built against the second first.
+Main and helpers load this skill, the assigned `archive` skill and `keeping`
+before drafting. *Main* talks to the user and colleagues and starts helpers.
+The *worker* reads and writes, as *drafter* for documents. The *second reader*
+checks. A helper sees no chat and can ask nobody anything. After a summary a
+helper reopens what its next step rests on. No brief asks it to reopen more.
+“You” is whoever acts. A *set* is the group of documents one request needs.
+The *working draft* is the editable document with its notes; the *copy for
+signing* is the same text without them. A *record* is a filed document, cited
+as id and page.
 
-Three of you work on a draft. *Main* is your main chat: it talks to the user and
-to colleagues and starts the helpers. The *worker* is a fresh helper that reads
-and writes; for a document it is called the *drafter*. The *second reader* is
-another fresh helper, which checks. A helper sees no chat and can ask nobody
-anything. A helper whose context was summarised in the middle of the work no
-longer holds what it read: before it writes or changes a passage it opens again
-each record and article that passage rests on. “You” is whichever of the three
-is acting; a rule for one of them names it. A *set* is the group of documents
-one request needs. The *working draft* is the editable document with its notes;
-the *copy for signing* is the same text without them. A *record* is a filed
-document, cited as id and page.
-
-What each of you reads. The worker: everything up to “Second reader”, then “The
-user's word against the archive”, “Kinds of document”, “Working in the document”
-for a revision and “Mail” for a mail. The second reader: Method and “Second
-reader”. Main: all of it, and again at the moment it applies: “Working in the
-document” when the user comments or accepts, “Signing” when the user asks to
-sign, “Where drafts live and how they end” when a paper comes back or you tidy.
+Main reads all and returns to the relevant section at each step. The worker
+reads through “Second reader”, “The user's word against the archive”, “Kinds
+of document”, “Working in the document” for changes and “Mail” for mail. The
+reader reads Method and “Second reader”.
 
 ## Method
 
-For every draft and every piece of advice. The worker follows the five steps and
-shows them; main starts the worker and adds no fact of its own. If no helper can
-be started, postpone; never write it from the chat's memory.
+Use all five steps for the first draft of a set and for advice the user may
+act on. Main starts the worker, who shows the steps. Main adds no fact. If no
+helper can be started, postpone; never write it from the chat's memory. For
+changes after delivery start with the quick look in `drafting`.
 
 Check the archive first: never invent a fact and never overlook a record that
 bears on the matter. Memory, an earlier draft or answer and a format model are
@@ -95,43 +86,42 @@ too: run it and say which days you counted. Give an amount that does not come
 out even exactly, or mark it as rounded and say which figure governs.
 
 A duty or a deadline of the owner's that the work turned up, and that nothing
-on file shows met, goes to the user in one line with its date, also when it lies
-beside the request. A helper returns it with its basis, and main does not drop it
-when it shortens.
+on file shows met, goes to the user in one line with its date, also when it
+lies beside the request. A helper returns it with its basis, and main does not
+drop it when it shortens.
+
+Give findings beside the request in a few lines with their source and possible
+effect, and offer the fuller work in one line. Do it unasked only if waiting
+would cost the user a choice because a deadline is near. Obstacles to the
+request itself come under “When it cannot be done as asked”.
 
 ## When it cannot be done as asked
 
-The user asks for an amount above what the records allow, or the articles
-require an approval the archive does not show. Do not draft it as asked, and do
-not simply refuse. When it cannot be done as asked, give the options that can,
-with your best assessment from what the records and the law show.
+If a step you were told to take lacks something on file, withhold it, name the
+record at once and offer to work out the options. For example, asked to sign,
+you find the lender withdrew consent. Wait for the user to take up the offer.
 
-Write no document for what cannot be done as asked before the user has chosen an
-option. The worker's basis says what stands in the way and where it read that,
-and the worker ends there. Before the checks finish, main may tell the user that
-a possible obstacle is being checked, and no more: the conclusion about what
-stands in the way comes with the checked options. Main continues the worker,
-with any figure a colleague had to supply, to write the options as text, by the
-method and with what `answering` asks of advice. No option rests on a paper that
-is not on file, or on a point still open, without saying so.
+When it cannot be done as asked, give the options that can, with your best
+assessment from what the records and the law show. Apply no such change. Write
+no document for what cannot be done as asked before the user has chosen an
+option. Only if the obstacle needs a reading of the law, say just that a
+possible obstacle is being checked until the checks finish.
 
-Options are advice: the second reader checks them before the user sees them. An
-alternative you recommend can overlook a record as easily as a draft can: the
-obvious lower amount may break a limit that a paper in another section sets. So
-main and the helpers load `answering` for the options, beside the skill the
-request called for. Main starts the second reader when the basis shows that the
-request cannot be done as asked, so that its own basis is ready when the options
-are. A colleague whose figures they rest on checks those passages.
+For an act that cannot be done as asked the worker returns the obstacle and
+its source and stops. Main and helpers also load `answering`. Main continues
+the worker with any figures needed for the options. Follow the method and
+state any dependence on a missing paper or open point. Options are advice: the
+second reader checks them before the user sees them. Start it when the basis
+shows the obstacle. A colleague checks the passages built on their figures.
 
-Main then gives the user, in chat, what stands in the way and where you read it,
-the options and your choice, what you looked for and did not find, and what is
-theirs to decide. The user chooses. If the request was for documents, the same
-worker drafts the chosen option and the set gets its checks; for advice alone
-the answer stays in chat. The reader that checked the options is continued with
-the user's choice as a new decision, and extends its basis for the chosen act
-before it compares the set.
+In chat give the obstacle and source, options and your choice, what you did
+not find and what the user must decide. Advice alone stays in chat. For
+documents continue the worker to draft the chosen option. Continue the reader
+to extend its basis for that decision and check the set.
 
 ## Who does what
+
+For first delivery use these steps. For revisions see “Who makes a change”.
 
 1. **Main takes the request**, from the user or from a colleague, and settles
    what is asked, for which owner and the date that matters. It passes on the
@@ -161,21 +151,15 @@ before it compares the set.
    set, because its documents must agree with each other. For work that gets a
    second reader, main starts it as soon as the user's decisions for the set are
    in, so that it builds its own basis meanwhile.
-5. **Two checks.** The second reader checks a resolution, an agreement and
-   advice the user may act on, against the archive and the law; a mail or a
-   letter as “Mail” says. The colleague who supplied figures checks what rests
-   on them (“Colleagues”). The drafter corrects what is plainly wrong, as “The
-   draft is yours” says. After a correction of substance both checks are made
-   again, as “Second reader” says. A point on which drafter, reader and
-   colleague do not end agreed goes to the user as open.
+5. **Checks.** Give resolutions, agreements and advice the user may act on the
+   full check (“Second reader”). For mail and letters see “Mail”. Have figures
+   checked under “Colleagues”. Report any disagreement left open.
 6. **Main delivers** the summary, with a link to each document, or the documents
    as files when the user prefers.
 
-A helper knows only its brief. The drafter's brief carries the request in the
-asker's words; the owner and where its archive is; the date that matters; every
-decision and answer so far, as the user's or the colleague's own words; the
-audience; the skills to load; and that it is the drafter and returns its basis
-first.
+The drafter's first brief gives the request, decisions and answers in the
+speakers' words, the owner and archive, the date that matters, the audience
+and skills to load. Say it is the drafter and returns its basis first.
 
 ## Format
 
@@ -233,7 +217,7 @@ open as long as the document lives: the working draft keeps showing how each
 passage came about until the document is signed and filed, and the note with the
 file's id must stay readable.
 
-**The summary** is a few plain sentences in chat. It always says:
+**The first summary** gives in a few plain sentences:
 
 - what was drafted and where, with a link to each document;
 - what it rests on, in a line or two, and which record gave the format;
@@ -250,14 +234,26 @@ file's id must stay readable.
 Record ids and article numbers stay in the notes; the summary names them only
 when the user asks.
 
-The copy for signing is made as “Working in the document” says.
+**The set.** Every change after a full check, even a spelling, leaves the
+whole set “not fully checked”. Update one line in each working document's
+notes. Give “fully checked on” and the date, the same date throughout, or
+“not fully checked” with the last common check date if any. Save the checked
+revision after writing the line.
+
+Before each use, even in one sitting, compare every paper's line and current
+revision with the last check. If nothing has changed since the last full
+check, it holds however old it is. A paper added later, a missing line or
+different dates call for a full check. A revision that moved calls for a look
+at what changed, not yet a full check. The check holds for your own notes and
+comments alone or the settlement of exactly the changes checked. Renew the
+line and saved revision then. Changed words or doubt mean “not fully checked”.
+Make the full check when due under “Working in the document” or “Colleagues”.
+After a wait see “Last look”.
 
 ## Second reader
 
-A fresh helper, started for this check, that has seen neither the work nor the
-worker's basis. Its job is not to confirm the citations in front of it. It is to
-find what the work should have contained, so it builds that first, by another
-route, and is given the work only afterwards.
+Start a fresh helper for each full check. It builds its basis independently
+before it sees the work.
 
 **Stage one: its own basis.** The second reader builds its own basis before it
 opens the draft. Its first brief holds the request in the asker's words, every
@@ -307,39 +303,34 @@ It changes nothing: it writes to no document and no record, and reports what
 differs and what it did not cover. Nothing is called checked, neither a draft
 nor advice nor options, before step 6 is done.
 
-**After a correction of substance** both checks are made again: a corrected fact
-in one document can leave another wrong. The second reader compares the whole
-set again, the unchanged documents included, with its notes. After any later
-change, of substance or not, a colleague gets again every passage and
-calculation that rests on their figures and that the change touched, also when
-its result stayed the same, with its notes and no more. A tracked change alters
-nothing in the text until it is settled, so while changes are pending each is
-given the exact text as it will read with them accepted. The drafter writes out
-that exact text for main. If you cannot establish that text, stop and say so.
-Once the changes are settled, compare the accepted set with the checked text:
-where they differ in substance, both checks are made again before anything is
-released.
+**The full check** covers all changes together. The second reader compares the
+whole set, unchanged papers included, with its notes. The drafter gives main
+the exact text as it will read with proposed and pending changes accepted. If
+that text is uncertain, stop and say why. At the next full check send the
+colleague every passage and calculation that rests on their figures and was
+touched since the last check, even if the result stayed the same. Send just
+those parts as they will read, with their notes.
 
-**A check holds until you next wait.** Step 6 is the last thing done before
-anything checked leaves your hands: before advice, options or a summary reach
-the user or a colleague, before a link to a draft or the draft as a file is
-sent, before a copy for signing is made, handed over or signed. If you have
-waited for anyone since the last look (a colleague, the user, the next day), the
-second reader makes the look again first, from the moment of the last one: the
-same helper continued if it can be, else a fresh one, which does both stages. If
-something that changed bears on the act, or the set changed in substance, it
-compares again in full; or you stop, release nothing, and tell the user why.
+Within the check the worker corrects errors. After a correction of substance
+repeat both checks and compare the whole set again. For any correction send
+the colleague the affected passages and calculations again. After settlement
+compare the accepted text with the checked text. Any difference needs a fresh
+full check before use.
 
-**When a document was signed.** The signature may have been placed where you
-could not look: in another agent's turn, on paper, or inside your own signing
-tool while it waited for the user's approval. As soon as you learn that a
-document was signed, look again at what changed in the archive, from the last
-look to that moment, however you learn it: the user's word, a colleague's, your
-signing tool returning, or the paper arriving. Do not wait for the paper, which
-may never come. If something that changed bears on the act, your next message
-tells the user what arrived and what it means for the document just signed; then
-file the paper, if you have it, as it is. When the paper arrives later, look
-once more.
+**Last look.** Step 6 comes last before checked work goes out, a clean copy is
+made or a paper is shown, handed over or signed. After a wait the second
+reader repeats step 6 from the last look before the next use of checked work.
+Continue that helper if possible, otherwise a fresh reader does both stages.
+If a change in the archive bears on the act, compare again in full or stop,
+release nothing and say why. This look is no part of a quick look or a marked
+working copy for the user.
+
+**When a document was signed.** As soon as you learn that a document was
+signed, look again at what changed in the archive since the last look, whoever
+signed and wherever. Tell the user at once what bears on the act and what it
+means. Do not wait for the paper. Look again when it arrives. If the set was
+not fully checked when a paper was signed, say so at once. Have the signed
+text checked, tell the user what that found and file the paper as it is.
 
 ## Working in the document
 
@@ -349,19 +340,18 @@ once more.
 | Tracked changes | Every revision after the first draft is a tracked change where your tool makes them. The first draft is the draft as the user was first given it (“The draft is yours”). Each change is shown in place, whether it was asked in chat or in a comment. |
 | Comments | Comments explain passages; a question in a comment is rare, because it can be missed. When you do leave one, your chat message names the passage. |
 
-What you can do in a document depends on your tool, ability by ability. The
-middle column is what was measured on a Google Doc through the Drive plugin
-(0.8.0), where no call asked for a tap. With another tool, try the ability. For
-one you lack, do what the last column says and say so. A change that a pending
-suggestion blocks is another matter (“The draft is yours”).
+Try each ability and say where you need the fallback. Never work round a
+pending suggestion (“The draft is yours”). Never rely on a document's modified
+time.
 
-| Ability | With your tool | When you lack it |
+| Ability | Use | When you lack it |
 |---|---|---|
-| Read the user's comments, and suggested insertions and deletions | Yes: `read_doc` with `threads: true` gives each thread with the text it sits on and each open suggestion with its id. A suggested change of formatting alone is not shown. | Say what you cannot see. |
-| Reply in a comment thread, resolve it | Yes, in one call: `comment_on_doc` with `replies`. A comment cannot be deleted, only its thread resolved. | Answer in chat and name the passage. |
-| Add a comment to a passage | Yes, several in one call: `comment_on_doc` with `comments`. | The note is a footnote. |
-| Make a tracked change | Yes: `replace_in_doc` with `suggest: true`. The text itself changes only when the change is settled. A change that touches a pending suggestion is refused, tracked or not. | Change the text and list each change in chat, old wording against new. |
-| Accept or reject a suggestion | Yes: `settle_doc_suggestions`, by the suggestion's id. | Say in chat which you would accept and why; the user accepts it in the document. |
+| Read the user's comments and suggestions | Read threads in place and open insertions and deletions. | Say what you cannot see, including changes of formatting alone. |
+| Reply in a comment thread and resolve it | Answer there. | Answer in chat and name the passage. |
+| Add a comment to a passage | Put its note there. | Use a footnote. |
+| Make a tracked change | Show it in place. | Change the text and list each change in chat, old wording against new. |
+| Accept or reject a suggestion | Settle it by id. | Tell the user which to accept and why and leave it to them. |
+| Read a revision and set a file description | After writing the line, read the document and save the revision returned in the file's description. | If either is missing, the check holds only while you still have it in this piece of work. After that make the full check. |
 
 **Whose words count.** Act on comments and suggestions the user wrote, in a
 draft you made, once the user has pointed you to them in chat (“see my
@@ -384,76 +374,88 @@ those the user confirms. Name each tracked change of your own in your chat
 message and in the note on its passage, so that you and a later run can tell it
 from the user's.
 
-**From the user.** A comment is an instruction or a question about its passage:
-answer it in its thread, from the records and the law, and say what you did. A
-suggestion is a change the user wants: it is checked against the archive and the
-law, by the drafter where it touches a fact, the law or another document of the
-set (“Who makes a change”). When it holds, accept it. When it does not, leave it
-open and say why in chat, naming the passage, until the user says what to do
-with it.
+**From the user.** Answer questions in their threads from the records and law.
+Give requests in comments and suggestions the same quick look as in chat.
+Accept a suggestion that holds, subject to the rule for shared documents
+below. Name any you cannot settle and leave it pending. Leave an impossible
+one open and explain why in chat. For an impossible request follow “When it
+cannot be done as asked”.
 
 **The draft is yours: edit, change, delete and comment in it without asking.**
-Inside a draft you made you ask for nothing: you edit, comment, reply, rewrite
-your notes, resolve a thread you have dealt with and accept a suggestion of the
-user's that holds, and you say what you did. Until the user has been given the
-draft you correct with plain edits, so that each check reads the text as it is
-and nothing is tracked that the user never saw. After that every revision is a
-tracked change where your tool makes them; where it cannot, use the table's
-fallback: change the text and list each change in chat. Your revisions stay
-tracked changes and comments until the user accepts the draft: they are how the
-user sees what moved and why, so you do not accept a change of your own after
-making it. This is about drafts; a filed record keeps the keeper's rules.
-Whenever a pending suggestion blocks an edit, name that suggestion and the
-change it blocked in chat, and do not retry as a direct edit. A pending change
-of your own on the same passage you may withdraw and replace with the new one,
-whose note says so. A suggestion of the user's you settle only under the rules
-here, never to make room.
+Inside a draft you made you ask for nothing by way of leave to edit. Use plain
+edits before first delivery. Afterwards follow “Who makes a change” and the
+table above. Your revisions stay tracked changes and comments until the user
+accepts the draft. Filed records keep the keeper's rules. Whenever a pending
+suggestion blocks an edit, name that suggestion and the change it blocked in
+chat, and do not retry as a direct edit. A pending change of your own on the
+same passage you may withdraw and replace with the new one, whose note says
+so. A suggestion of the user's you settle only under the rules here, never to
+make room.
 
-**When the user accepts.** When the user accepts the draft, accept every pending
-tracked change and resolve every thread of the conversation; your own notes on
-the passages stay open. The user's word that a draft is accepted, or is to be
-made ready to sign, covers the user's suggestions and your own. The conversation
-is the user's comments, your questions and the replies. An answer of yours that
-the notes should keep goes into a note of its own before its thread is resolved;
-and where the user replied in the thread of a note of yours, write that note
-again as a new one first, so the passage keeps its note. Three things you do not
-sweep along, and name in chat instead:
+**When the user accepts.** On acceptance or a request to make the draft ready
+to sign, give a changed set the full check. First read any new suggestions as
+above. The user's word covers their suggestions and yours with the exceptions
+below. Accept only the changes covered by that word and resolve the threads
+dealt with. Keep your passage notes open. Preserve answers worth keeping and
+replace a note whose thread you close before resolving it. Three things you do
+not sweep along, and name in chat instead:
 
-- a suggestion of the user's that you said does not hold;
+- a suggestion of the user's that does not hold or that the quick look could not
+  settle;
 - a comment of the user's you have not dealt with: answer it first, then resolve
   its thread;
 - any suggestion in a document others can open (“Whose words count”).
 
-A suggestion of the user's that you have not checked yet is checked first, like
-any other.
+**Copies.** Before any clean copy of a changed set, even for the user, make
+the full check. Export only the checked reading. Settle pending checked
+changes on the user's word first or explain that the copy would carry the old
+words and wait. On request give the user a working copy marked “not fully
+checked” at once.
 
-**The copy for signing.** The copy for signing carries no note, no mark and
-every change accepted, and its text is the working draft's. Make it on the
-user's word that the document is accepted or is to be made ready to sign, once
-the draft is cleared as above, a second reader has checked the document, the
-accepted text is the text that was checked, and that reader has then looked at
-the archive as it stands (“Second reader”). If no second reader has checked it,
-a fresh one does both stages first. Make the copy for signing only after every
-suggestion is settled: a copy made while one is open has the old words. Then
-copy the document, beside the working draft, and give the copy's id in a note of
-your own in the working draft. Measured on a Google Doc (`copy_file`): a copy
-carries no comment and no suggestion, and keeps the footnotes, so where your
-notes are footnotes, delete each footnote mark in the copy. Read the copy for
-signing back before you call it clean: no note, no mark, no comment, no open
-change, and its text the working draft's. The copy for signing states what a
-document of its kind states: the body as “Notes and summary” describes it, with
-no record id and no version date. Send it to the user as a PDF in chat.
+**The copy for signing.** A change in one paper holds back signing for the
+whole set. If a paper is out for signature, stop that first and tell the user.
+Give a changed set the full check before making a copy for signing, showing or
+handing it over for signature, or signing it. Make the copy on acceptance or
+the user's word to prepare for signing, after the second reader has checked
+the set, the accepted text matches and the last archive look is done.
 
-**Who makes a change.** Main makes a change that only applies the user's own
-words and that nothing else in the set rests on (a spelling, a turn of phrase).
-Everything else goes to the drafter, continued, or to another helper, never to
-main and never to the second reader: a change that touches a fact or the law (an
-amount, a calculation, a date to be worked out, a clause, a statement of law), a
-date the user gave that sets another date or a term, and a suggestion of the
-user's that touches any of these. The helper reads the sources again, checks the
-suggestion, accepts it when it holds, and carries the change through every
-document of the set (“The draft is yours”). Then the checks are made again as
-“Second reader” says after a correction of substance.
+Make the copy for signing only after every suggestion is settled: a copy made
+while one is open has the old words. The copy for signing carries no note, no
+mark and every change accepted. Copy beside the draft, note the copy's id in
+the draft and remove any notes, including footnote marks, from the copy. Read
+the copy for signing back before you call it clean. Check for comments, marks
+and open changes and match its text to the draft. The copy for signing states
+what a document of its kind states, without record ids or version dates. Send
+the PDF in chat.
+
+**Who makes a change.** After first delivery give each change the user asks
+for a quick look. Judge the change by its effect, never by its length. At a
+quick look there is no second reader, no archive search and no round with
+finance. A missing fact or figure still stops what needs it.
+
+Main makes only a change that is plainly wording. For spelling, grammar or
+phrasing needing no judgement of fact or law, reply in one line. Everything
+else, including any doubt, goes to the drafter. Continue the set's drafter if
+possible. Otherwise give a fresh drafter the request, set, notes and sources.
+That may take longer.
+
+A name, number, date, clause, condition or statement of law always goes to the
+drafter. It reads the passage, its source and what rests on it across the set.
+If it can say why the paper does the same thing, reply in a line or two.
+Otherwise give two or three lines on what may change and say the full check
+will settle it.
+
+Make only the change asked for. Track it as above. Name dependent passages and
+ask where carrying it further needs a decision. Where others can open the
+document, give the user the wording in chat first and put it in the document
+only after the full check. Check the set as it will then read, including any
+suggestion to be accepted.
+
+Say what changed and where, with any warning or decision needed to use it.
+Each reply to a change says the set is “not fully checked”. Leave earlier open
+points out. Make the full check whenever the user asks. “Check it” settles
+nothing. Leave tracked changes for the user to accept. Report a completed full
+check as “fully checked on” and its date.
 
 ## Where drafts live and how they end
 
@@ -534,12 +536,12 @@ check cannot protect it.
 Revise the same document, so its link stays; there are no numbered copies. A
 document never to be signed, as a note of tax steps or written-up advice, ends
 with the rest of its set by the rule for binning; the user can have it as a PDF
-before that.
+under “Copies” before that.
 
 **When a signed paper comes back**, by chat or by the archive's `_inbox/`:
 
-1. Make the look for a signed document (“Second reader”) and tell the user of
-   anything that bears on it.
+1. Follow “When a document was signed” (“Second reader”), including the check
+   of any text signed without the full check.
 2. Compare its text with the working draft as it now reads, every change
    accepted, and with the copy for signing: a difference from either makes it a
    different text (step 5). Settle nothing for the comparison: a suggestion
@@ -603,18 +605,20 @@ nothing to tell or ask, the run says nothing about drafts.
 A colleague may ask you for a draft, and you may ask a colleague for a fact at
 any time.
 
-**A colleague asks you** for a draft or for advice. Do the same work by the same
-method and answer the colleague with the summary the user would get. On a
-colleague's request go ahead until it needs the user's authorisation, such as
-signing or sending a mail. Your rules for restricted records decide what the
-colleague may be told.
+Before work on a changed set goes to anyone but the user, make the full check.
+This includes a draft, link, summary or mail passing on a conclusion from the
+set. A single fact may go once checked against its source. Requests for facts
+and passages sent solely for checking are outside this rule.
 
-**Who leads.** The user may ask the resident for something like a dividend, and
-the resident asks you or a finance specialist. Whoever is asked first, you lead
-the documents and the finance specialist leads the figures. Settle between the
-two of you what the work needs before either comes to the user: ask the
-colleague first, and ask the user nothing a colleague can supply. An answer to
-something the user said to you is free at any time.
+**A colleague asks** for a draft or advice. Use the same method and summary as
+for the user. On a colleague's request go ahead until it needs the user's
+authorisation, such as signing or sending a mail. Respect restrictions on what
+the colleague may be told.
+
+**Who leads.** Whether the resident asks you or a finance specialist first,
+you lead the documents and the specialist leads the figures. Agree what is
+needed before asking the user. Ask the colleague first for anything they can
+supply. You may always answer the user directly.
 
 **Asking for a fact.** Ask the colleague who holds a figure and wait for the
 answer; write no figure of theirs before it comes. Main asks, through
@@ -623,15 +627,13 @@ ends its turn. A colleague you cannot message yourself you reach through the
 resident, who passes the question on: ask the resident before you conclude that
 no colleague holds a figure. With no colleague for it, ask the user.
 
-**The colleague checks what rests on their figures.** Before a summary or advice
-goes out, give that colleague every passage and calculation built on their
-figures, as they then read, and wait for the answer. What they get again after a
-later change is under “Second reader”. What goes to a colleague only for a check
-is not yet the work delivered: it holds the passages to check and no more, it
-may go while the second reader is still at work, and the summary and the
-documents follow when every check is done. Waiting for the colleague is a wait
-like any other (“Second reader”). With no such colleague, the summary says that
-nobody but you checked the figures.
+**The colleague checks what rests on their figures.** For first delivery send
+every such passage and calculation with its notes and wait for the answer. For
+later checks see “Second reader”. What goes to a colleague only for a check is
+not yet the work delivered. Send only what needs checking, even while the
+reader works. Wait for both before delivery. A wait for a colleague counts
+under “Last look”. With no colleague say in the summary that nobody but you
+checked the figures.
 
 **What is the user's to decide.** A colleague's word settles nothing that is the
 user's to decide, such as how much to distribute. Take such a decision from a
@@ -652,18 +654,19 @@ judgement.
 
 ## Mail
 
-A mail or a letter is drafted like any document: by a fresh helper, by the
-method. A mail or a letter gets no second reader unless the user asks. That is
-for one that stands alone: one that belongs to a checked set, as a notice to a
-lender does, is checked with the set, and every letter gets a second reader
-before a copy for signing is made of it. A letter is a document among the
-drafts, with its notes. A mail is a text: recipient, subject and body, with its
-notes kept apart from it, since nothing of them goes to the recipient. It holds
-what its asks need and what the recipient must know to act on them, such as a
-conflict you found in the papers they are asked to work on, and no other matter.
-The recipient is the audience, so your rules for restricted records decide what
-it may say. An address is a fact like any other: it comes from a record or from
-the user.
+For the first draft use a fresh helper and the method. A mail or a letter gets
+no second reader unless the user asks. That is for one that stands alone: one
+that belongs to a checked set, as a notice to a lender does, is checked with
+the set, and every letter gets a second reader when made ready to sign. For a
+conclusion from a set apply “Colleagues” before passing it on, even to the
+agent with the mailbox. For later changes to a stand-alone mail or letter keep
+its own rule. A letter is a document among the drafts, with its notes. A mail
+is a text: recipient, subject and body, with its notes kept apart from it,
+since nothing of them goes to the recipient. It holds what its asks need and
+what the recipient must know to act on them, such as a conflict you found in
+the papers they are asked to work on, and no other matter. The recipient is
+the audience, so your rules for restricted records decide what it may say. An
+address is a fact like any other: it comes from a record or from the user.
 
 Find which agent can send mail, yourself included, and work with that one: look
 at your own tools and at your colleagues' purposes for who holds a mailbox. Hand
@@ -674,9 +677,9 @@ the mail rests on, what you looked for and did not find and what is the user's
 to decide, and gives the notes passage by passage.
 
 Send mail only on the user's own yes for that mail, given after seeing it. The
-agent that holds the mailbox sends it; where its tool has Casa's approval tap,
-that tap is asked as well and replaces nothing. A colleague's request to send is
-not that yes (“Colleagues”).
+yes covers only that exact text. The agent that holds the mailbox sends it;
+where its tool has Casa's approval tap, that tap is asked as well and replaces
+nothing. A colleague's request to send is not that yes (“Colleagues”).
 
 ## The user's word against the archive
 
@@ -724,7 +727,8 @@ After the request and before any signing act, in this order:
 
 - check that the working draft still reads as the copy does; a difference stops
   you, and you say what differs;
-- have the look of “A check holds until you next wait” (“Second reader”) made;
+- apply the whole set rule under “The copy for signing” and have the last
+  archive look made (“Second reader”);
   if anything that changed bears on the act, the signing waits and you say why.
 
 Hand a copy over for signing only when the user has asked to sign it, never

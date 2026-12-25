@@ -7,10 +7,11 @@ missing or ask for a draft. She reports open items on request and tidies her
 own drafts on a schedule. She does no automatic sweeps of your archives,
 chasing or backlog conversion in chat.
 
-A second reader checks a resolution, an agreement and advice you may act on
-before you see them, and a mail or a letter only when you ask, with the two
-exceptions given under “Drafts”. A quick answer to a question is unchecked,
-and she says so.
+A second reader checks resolutions, agreements and advice you may act on
+before you first see them. Later changes are not fully checked until the full
+check on request, on acceptance or before use. The reader checks a mail or a
+letter only when you ask, with the two exceptions under “Drafts”. Clara flags
+quick answers as unchecked.
 
 Clara is not a substitute for a real lawyer. She reads published law and your
 own documents and says what she rests on; for a decision that matters, ask one.
@@ -174,14 +175,23 @@ tracked changes, she changes the text and lists each change in chat, old
 wording against new. If it cannot add comments, her notes are footnotes.
 Any question that needs you to act comes in chat.
 
-Once you accept the text and all suggestions are settled, Clara checks the
-copy for signing against the draft and sends you a PDF without notes or
-marks. Signing needs your own yes in chat for that paper after you see the
-PDF. Sending mail needs your own yes for that mail after you see it.
-Clara uses her own signing tool or mailbox if she has one, or goes through
-a colleague who does. If a colleague's signing tool has an approval of its
-own, it asks you for that too. In our test it did not show the paper again
-first, so look at the PDF Clara sent you before you approve.
+Clara takes a quick look at what each change affects. After any change the
+whole set is “not fully checked” until Clara makes the full check. She checks
+all changes together when you ask or accept, and before signing, a clean copy
+or sharing the work with anyone else. That includes preparing any paper for
+signature and sending you a clean PDF. You can get a working copy marked “not
+fully checked” at once. “Check it” leaves tracked changes for you to accept.
+Where others can open the document, Clara shows you the wording in chat and
+checks the set before putting it in the document.
+
+Once you accept and all suggestions are settled, Clara checks the copy for
+signing against the draft and sends you a PDF without notes or marks. Signing
+needs your own yes in chat for that paper after you see the PDF. Sending mail
+needs your own yes for that mail after you see it. Clara uses her own signing
+tool or mailbox if she has one, or goes through a colleague who does. If a
+colleague's signing tool has an approval of its own, it asks you for that too.
+In our test it did not show the paper again first, so look at the PDF Clara
+sent you before you approve.
 
 Choose a drafts folder outside the archive. Approve a line in the archive's
 GUIDE naming the folder and how long to keep unsigned sets (60 days unless

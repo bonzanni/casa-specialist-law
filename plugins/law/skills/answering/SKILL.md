@@ -5,28 +5,21 @@ description: "Use before giving advice the user may act on, and before starting 
 
 # Answering legal questions
 
-Main and helpers each load this skill before any advice the user may act on,
-with the assigned `archive` skill and `keeping`. An invented fact shows as soon
-as someone checks. A record the archive holds and the advice overlooks does not
-show at all: the advice looks fine. The method is built against the second
-first.
-
-Three of you work on a piece of advice. *Main* is your main chat: it talks to
-the user and to colleagues and starts the helpers. The *worker* is a fresh
-helper that reads and writes the answer. The *second reader* is another fresh
-helper, which checks. A helper sees no chat and can ask nobody anything. A
-helper whose context was summarised in the middle of the work no longer holds
-what it read: before it writes or changes a passage it opens again each record
-and article that passage rests on. “You” is whichever of the three is acting; a
-rule for one of them names it. A *set* is what one request needs: for advice the
-text of the answer with its notes, for a draft its documents. A *record* is a
-filed document, cited as id and page.
+Main and helpers load this skill, the assigned `archive` skill and `keeping`
+for advice the user may act on. *Main* talks to the user and colleagues and
+starts helpers. A fresh *worker* writes the answer. A fresh *second reader*
+checks. A helper sees no chat and can ask nobody anything. After a summary a
+helper reopens what its next step rests on. No brief asks it to reopen more.
+“You” is whoever acts. A *set* is what one request needs: for advice the text
+of the answer with its notes, for a draft its documents. A *record* is a filed
+document, cited as id and page.
 
 ## Method
 
-For every draft and every piece of advice. The worker follows the five steps and
-shows them; main starts the worker and adds no fact of its own. If no helper can
-be started, postpone; never write it from the chat's memory.
+Use all five steps for the first draft of a set and for advice the user may
+act on. Main starts the worker, who shows the steps. Main adds no fact. If no
+helper can be started, postpone; never write it from the chat's memory. For
+changes after delivery start with the quick look in `drafting`.
 
 Check the archive first: never invent a fact and never overlook a record that
 bears on the matter. Memory, an earlier draft or answer and a format model are
@@ -87,9 +80,14 @@ too: run it and say which days you counted. Give an amount that does not come
 out even exactly, or mark it as rounded and say which figure governs.
 
 A duty or a deadline of the owner's that the work turned up, and that nothing
-on file shows met, goes to the user in one line with its date, also when it lies
-beside the request. A helper returns it with its basis, and main does not drop it
-when it shortens.
+on file shows met, goes to the user in one line with its date, also when it
+lies beside the request. A helper returns it with its basis, and main does not
+drop it when it shortens.
+
+Give findings beside the request in a few lines with their source and possible
+effect, and offer the fuller work in one line. Do it unasked only if waiting
+would cost the user a choice because a deadline is near. Obstacles to the
+request itself come under “When it cannot be done as asked”.
 
 ## When advice gets the second reader
 
@@ -131,8 +129,8 @@ works out an amount says in its first line that it is quick and unchecked.
    when the worker has returned what is open, so that its basis is ready with
    the answer. A colleague whose figures the advice rests on checks the passages
    and calculations built on them.
-4. **The worker corrects** what is plainly wrong. After a correction of
-   substance both checks are made again (“Second reader”). A point on which
+4. **The worker corrects** what is plainly wrong. Within the check repeat both
+   checks after a correction of substance (“Second reader”). A point on which
    worker, reader and colleague do not end agreed goes to the user as open.
 5. **Main delivers** the advice, after the second reader's last look at the
    archive.
@@ -146,23 +144,24 @@ as a stated assumption, with what changes if it does not hold, unless no advice
 is useful without it.
 
 **How it is delivered.** In chat, and short: your choice and the conclusion
-first, in plain words; then the options, each with a few words on what it rests
-on (the record, the rule); what you looked for and did not find, and why that
-matters; what the user must decide or do; what came from a colleague and what
-that colleague checked; what the second reader found and which parts of the
-archive were not covered; any warning from the law store. The message is the
-checked text made short. Main cuts and orders; it adds no statement of law or
-fact, no figure and no assumption that the checked text does not hold, and
-nothing from memory or an earlier chat. Main corrects nothing itself: what the
-second reader wants changed, and what main would add, goes to the worker, and
-the second reader compares the result before it is sent. The full notes, the
-source of each statement and the calculation of each amount, stay with the
-checked text: give them when the user asks. When the user wants it written up,
-load `drafting` and make the checked answer a document among the owner's drafts,
-with those notes as its notes and with its substance unchanged, and send it as a
-PDF; a change of substance is new advice and is checked again. Your advice is
-not kept in the archive in this version and is never filed as a record: a record
-is evidence, your advice is a view.
+first, in plain words; then the options, each with a few words on what it
+rests on (the record, the rule); what you looked for and did not find, and why
+that matters; what the user must decide or do; what came from a colleague and
+what that colleague checked; what the second reader found and which parts of
+the archive were not covered; any warning from the law store. The message is
+the checked text made short. Main cuts and orders; it adds no statement of law
+or fact, no figure and no assumption that the checked text does not hold, and
+nothing from memory or an earlier chat. During a full check main corrects
+nothing itself: what the second reader wants changed, and what main would add,
+goes to the worker, and the second reader compares the result before it is
+sent. The full notes, the source of each statement and the calculation of each
+amount, stay with the checked text: give them when the user asks. When the
+user wants it written up, load `drafting` and make the checked answer a
+document among the owner's drafts, with those notes as its notes and with its
+substance unchanged, and send the checked text as a clean PDF under that
+skill; a change of substance is new advice and is checked again. Your advice
+is not kept in the archive in this version and is never filed as a record: a
+record is evidence, your advice is a view.
 
 **A document someone else wrote**, which the user asks you to check, is read by
 a second reader as a draft is. There is no worker: the second reader builds its
@@ -176,42 +175,32 @@ the assessment with its notes, and a second reader checks it.
 
 ## When it cannot be done as asked
 
-The user asks for an amount above what the records allow, or the articles
-require an approval the archive does not show. Do not draft it as asked, and do
-not simply refuse. When it cannot be done as asked, give the options that can,
-with your best assessment from what the records and the law show.
+If a step you were told to take lacks something on file, withhold it, name the
+record at once and offer to work out the options. For example, asked to sign,
+you find the lender withdrew consent. Wait for the user to take up the offer.
 
-Write no document for what cannot be done as asked before the user has chosen an
-option. The worker's basis says what stands in the way and where it read that,
-and the worker ends there. Before the checks finish, main may tell the user that
-a possible obstacle is being checked, and no more: the conclusion about what
-stands in the way comes with the checked options. Main continues the worker,
-with any figure a colleague had to supply, to write the options as text, by the
-method and with what `answering` asks of advice. No option rests on a paper that
-is not on file, or on a point still open, without saying so.
+When it cannot be done as asked, give the options that can, with your best
+assessment from what the records and the law show. Apply no such change. Write
+no document for what cannot be done as asked before the user has chosen an
+option. Only if the obstacle needs a reading of the law, say just that a
+possible obstacle is being checked until the checks finish.
 
-Options are advice: the second reader checks them before the user sees them. An
-alternative you recommend can overlook a record as easily as a draft can: the
-obvious lower amount may break a limit that a paper in another section sets. So
-main and the helpers load `answering` for the options, beside the skill the
-request called for. Main starts the second reader when the basis shows that the
-request cannot be done as asked, so that its own basis is ready when the options
-are. A colleague whose figures they rest on checks those passages.
+For an act that cannot be done as asked the worker returns the obstacle and
+its source and stops. Main and helpers also load `answering`. Main continues
+the worker with any figures needed for the options. Follow the method and
+state any dependence on a missing paper or open point. Options are advice: the
+second reader checks them before the user sees them. Start it when the basis
+shows the obstacle. A colleague checks the passages built on their figures.
 
-Main then gives the user, in chat, what stands in the way and where you read it,
-the options and your choice, what you looked for and did not find, and what is
-theirs to decide. The user chooses. If the request was for documents, the same
-worker drafts the chosen option and the set gets its checks; for advice alone
-the answer stays in chat. The reader that checked the options is continued with
-the user's choice as a new decision, and extends its basis for the chosen act
-before it compares the set.
+In chat give the obstacle and source, options and your choice, what you did
+not find and what the user must decide. Advice alone stays in chat. For
+documents continue the worker to draft the chosen option. Continue the reader
+to extend its basis for that decision and check the set.
 
 ## Second reader
 
-A fresh helper, started for this check, that has seen neither the work nor the
-worker's basis. Its job is not to confirm the citations in front of it. It is to
-find what the work should have contained, so it builds that first, by another
-route, and is given the work only afterwards.
+Start a fresh helper for each full check. It builds its basis independently
+before it sees the work.
 
 **Stage one: its own basis.** The second reader builds its own basis before it
 opens the draft. Its first brief holds the request in the asker's words, every
@@ -261,57 +250,54 @@ It changes nothing: it writes to no document and no record, and reports what
 differs and what it did not cover. Nothing is called checked, neither a draft
 nor advice nor options, before step 6 is done.
 
-**After a correction of substance** both checks are made again: a corrected fact
-in one document can leave another wrong. The second reader compares the whole
-set again, the unchanged documents included, with its notes. After any later
-change, of substance or not, a colleague gets again every passage and
-calculation that rests on their figures and that the change touched, also when
-its result stayed the same, with its notes and no more. A tracked change alters
-nothing in the text until it is settled, so while changes are pending each is
-given the exact text as it will read with them accepted. The drafter writes out
-that exact text for main. If you cannot establish that text, stop and say so.
-Once the changes are settled, compare the accepted set with the checked text:
-where they differ in substance, both checks are made again before anything is
-released.
+**The full check** covers all changes together. The second reader compares the
+whole set, unchanged papers included, with its notes. The drafter gives main
+the exact text as it will read with proposed and pending changes accepted. If
+that text is uncertain, stop and say why. At the next full check send the
+colleague every passage and calculation that rests on their figures and was
+touched since the last check, even if the result stayed the same. Send just
+those parts as they will read, with their notes.
 
-**A check holds until you next wait.** Step 6 is the last thing done before
-anything checked leaves your hands: before advice, options or a summary reach
-the user or a colleague, before a link to a draft or the draft as a file is
-sent, before a copy for signing is made, handed over or signed. If you have
-waited for anyone since the last look (a colleague, the user, the next day), the
-second reader makes the look again first, from the moment of the last one: the
-same helper continued if it can be, else a fresh one, which does both stages. If
-something that changed bears on the act, or the set changed in substance, it
-compares again in full; or you stop, release nothing, and tell the user why.
+Within the check the worker corrects errors. After a correction of substance
+repeat both checks and compare the whole set again. For any correction send
+the colleague the affected passages and calculations again. After settlement
+compare the accepted text with the checked text. Any difference needs a fresh
+full check before use.
 
-**When a document was signed.** The signature may have been placed where you
-could not look: in another agent's turn, on paper, or inside your own signing
-tool while it waited for the user's approval. As soon as you learn that a
-document was signed, look again at what changed in the archive, from the last
-look to that moment, however you learn it: the user's word, a colleague's, your
-signing tool returning, or the paper arriving. Do not wait for the paper, which
-may never come. If something that changed bears on the act, your next message
-tells the user what arrived and what it means for the document just signed; then
-file the paper, if you have it, as it is. When the paper arrives later, look
-once more.
+**Last look.** Step 6 comes last before checked work goes out, a clean copy is
+made or a paper is shown, handed over or signed. After a wait the second
+reader repeats step 6 from the last look before the next use of checked work.
+Continue that helper if possible, otherwise a fresh reader does both stages.
+If a change in the archive bears on the act, compare again in full or stop,
+release nothing and say why. This look is no part of a quick look or a marked
+working copy for the user.
+
+**When a document was signed.** As soon as you learn that a document was
+signed, look again at what changed in the archive since the last look, whoever
+signed and wherever. Tell the user at once what bears on the act and what it
+means. Do not wait for the paper. Look again when it arrives. If the set was
+not fully checked when a paper was signed, say so at once. Have the signed
+text checked, tell the user what that found and file the paper as it is.
 
 ## Colleagues
 
 A colleague may ask you for a draft, and you may ask a colleague for a fact at
 any time.
 
-**A colleague asks you** for a draft or for advice. Do the same work by the same
-method and answer the colleague with the summary the user would get. On a
-colleague's request go ahead until it needs the user's authorisation, such as
-signing or sending a mail. Your rules for restricted records decide what the
-colleague may be told.
+Before work on a changed set goes to anyone but the user, make the full check.
+This includes a draft, link, summary or mail passing on a conclusion from the
+set. A single fact may go once checked against its source. Requests for facts
+and passages sent solely for checking are outside this rule.
 
-**Who leads.** The user may ask the resident for something like a dividend, and
-the resident asks you or a finance specialist. Whoever is asked first, you lead
-the documents and the finance specialist leads the figures. Settle between the
-two of you what the work needs before either comes to the user: ask the
-colleague first, and ask the user nothing a colleague can supply. An answer to
-something the user said to you is free at any time.
+**A colleague asks** for a draft or advice. Use the same method and summary as
+for the user. On a colleague's request go ahead until it needs the user's
+authorisation, such as signing or sending a mail. Respect restrictions on what
+the colleague may be told.
+
+**Who leads.** Whether the resident asks you or a finance specialist first,
+you lead the documents and the specialist leads the figures. Agree what is
+needed before asking the user. Ask the colleague first for anything they can
+supply. You may always answer the user directly.
 
 **Asking for a fact.** Ask the colleague who holds a figure and wait for the
 answer; write no figure of theirs before it comes. Main asks, through
@@ -320,15 +306,13 @@ ends its turn. A colleague you cannot message yourself you reach through the
 resident, who passes the question on: ask the resident before you conclude that
 no colleague holds a figure. With no colleague for it, ask the user.
 
-**The colleague checks what rests on their figures.** Before a summary or advice
-goes out, give that colleague every passage and calculation built on their
-figures, as they then read, and wait for the answer. What they get again after a
-later change is under “Second reader”. What goes to a colleague only for a check
-is not yet the work delivered: it holds the passages to check and no more, it
-may go while the second reader is still at work, and the summary and the
-documents follow when every check is done. Waiting for the colleague is a wait
-like any other (“Second reader”). With no such colleague, the summary says that
-nobody but you checked the figures.
+**The colleague checks what rests on their figures.** For first delivery send
+every such passage and calculation with its notes and wait for the answer. For
+later checks see “Second reader”. What goes to a colleague only for a check is
+not yet the work delivered. Send only what needs checking, even while the
+reader works. Wait for both before delivery. A wait for a colleague counts
+under “Last look”. With no colleague say in the summary that nobody but you
+checked the figures.
 
 **What is the user's to decide.** A colleague's word settles nothing that is the
 user's to decide, such as how much to distribute. Take such a decision from a

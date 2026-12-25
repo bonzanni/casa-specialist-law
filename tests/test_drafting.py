@@ -43,9 +43,20 @@ BOTH = (
     "Do no arithmetic in your head",
     "If no helper can be started, postpone; never write it from the chat's memory",
     "The second reader builds its own basis before it opens the draft",
-    "A check holds until you next wait",
-    "If you have waited for anyone since the last look (a colleague, the user, the next day), the second reader makes the look again first",
-    "If something that changed bears on the act, or the set changed in substance, it compares again in full; or you stop, release nothing, and tell the user why",
+    "Use all five steps for the first draft of a set and for advice the user may act on.",
+    "After a summary a helper reopens what its next step rests on.",
+    "No brief asks it to reopen more.",
+    "Give findings beside the request in a few lines with their source and possible effect, and offer the fuller work in one line.",
+    "Do it unasked only if waiting would cost the user a choice because a deadline is near.",
+    "If a step you were told to take lacks something on file, withhold it, name the record at once and offer to work out the options.",
+    "Only if the obstacle needs a reading of the law, say just that a possible obstacle is being checked until the checks finish.",
+    "After a wait the second reader repeats step 6 from the last look before the next use of checked work.",
+    "If a change in the archive bears on the act, compare again in full or stop, release nothing and say why.",
+    "At the next full check send the colleague every passage and calculation that rests on their figures and was touched since the last check, even if the result stayed the same.",
+    "If the set was not fully checked when a paper was signed, say so at once.",
+    "Have the signed text checked, tell the user what that found and file the paper as it is.",
+    "Before work on a changed set goes to anyone but the user, make the full check.",
+    "A single fact may go once checked against its source.",
     "Options are advice: the second reader checks them before the user sees them",
     "When the user's word contradicts the archive, say so and ask for the document",
     "A warning from the law store goes into the answer and is never dropped",
@@ -60,6 +71,31 @@ BOTH = (
     "Until that document is on file, the work keeps what the archive shows",
 )
 DRAFTING_ONLY = (
+    "After writing the line, read the document and save the revision returned in the file's description.",
+    "If either is missing, the check holds only while you still have it in this piece of work.",
+    "If a paper is out for signature, stop that first and tell the user.",
+    "Report a completed full check as “fully checked on” and its date.",
+    "Every change after a full check, even a spelling, leaves the whole set “not fully checked”.",
+    "If nothing has changed since the last full check, it holds however old it is.",
+    "A paper added later, a missing line or different dates call for a full check.",
+    "A revision that moved calls for a look at what changed, not yet a full check.",
+    "The check holds for your own notes and comments alone or the settlement of exactly the changes checked.",
+    "Never rely on a document's modified time.",
+    "Judge the change by its effect, never by its length.",
+    "Main makes only a change that is plainly wording.",
+    "Everything else, including any doubt, goes to the drafter.",
+    "At a quick look there is no second reader, no archive search and no round with finance.",
+    "Make only the change asked for.",
+    "Each reply to a change says the set is “not fully checked”.",
+    "Leave earlier open points out.",
+    "Make the full check whenever the user asks.",
+    "“Check it” settles nothing.",
+    "On acceptance or a request to make the draft ready to sign, give a changed set the full check.",
+    "A change in one paper holds back signing for the whole set.",
+    "Give a changed set the full check before making a copy for signing, showing or handing it over for signature, or signing it.",
+    "Before any clean copy of a changed set, even for the user, make the full check.",
+    "On request give the user a working copy marked “not fully checked” at once.",
+    "Where others can open the document, give the user the wording in chat first and put it in the document only after the full check.",
     "The filing does not end the work",
     "When the filing gives its record id, main ends the working draft and the copy for signing by the rule for binning in that same turn, leave and the last look included, and tells the user in one line what went, or what holds them back",
     "A paper first filed as partly signed comes to this step when its record says signed by all",
@@ -69,7 +105,7 @@ DRAFTING_ONLY = (
     "The copy for signing carries no note, no mark and every change accepted",
     "A colleague's word settles nothing that is the user's to decide",
     "Three things you do not sweep along",
-    "a suggestion of the user's that you said does not hold",
+    "a suggestion of the user's that does not hold or that the quick look could not settle",
     "a comment of the user's you have not dealt with",
     "any suggestion in a document others can open",
     "A document with a comment of the user's you have not dealt with, or a pending suggestion, stays: say what is there and ask",
@@ -82,7 +118,7 @@ DRAFTING_ONLY = (
     "Open every comment and footnote you write with your name in square brackets",
     "A comment under the user's name without that mark is the user's",
     "Inside a draft you made you ask for nothing",
-    "When the user accepts the draft, accept every pending tracked change and resolve every thread of the conversation; your own notes on the passages stay open",
+    "Accept only the changes covered by that word and resolve the threads dealt with.",
     "Bin files one by one, never a folder",
     "A document for the user to review or sign reaches the user from you directly",
     "Send mail only on the user's own yes for that mail, given after seeing it",
@@ -231,6 +267,8 @@ def test_no_names_from_a_setup():
 
 
 DOCTRINE = (
+    "After delivery main makes only plain changes of wording at a quick look and leaves the rest to the drafter.",
+    "The second reader returns for the full check, never for the quick look.",
     "A context that was summarised holds only the first part of a skill, cut off: main and helpers load it again with the Skill tool, never by reading its file, before their next step in that work",
     "Before any draft main and helpers load `drafting`, before any advice the user may act on `answering`",
     "Main loads the skill itself before it starts or briefs a helper, because the skill says what each brief holds",
@@ -247,7 +285,7 @@ DOCTRINE = (
     "Only a turn that the user's own message started is shown to the user",
     "In a turn started by a helper's return, a colleague or a schedule, what the user is waiting for goes by `send_message`, once",
     "What a second reader checked reaches the user as checked: main shortens and orders it, leaves a statement out whole or keeps the condition, the exception and the limit it carries, says what the helpers reported about the check, and adds no statement of law or fact, no figure and no option that the checked text does not hold.",
-    "Main corrects nothing itself: what the reader or main would change or add goes to the worker, and the reader compares the result before it goes out.",
+    "During a full check main corrects nothing itself: what the reader or main would change or add goes to the worker, and the reader compares the result before it goes out.",
 )
 
 
@@ -264,22 +302,19 @@ def test_doctrine_lost_its_absolute_bans():
         assert kept in core
 
 
-LOST_CONTEXT = ("A helper whose context was summarised in the middle of the work no longer holds what it read: "
-                "before it writes or changes a passage it opens again each record and article that passage rests on.")
-
-
 @pytest.mark.parametrize("name", ["drafting", "answering"])
 def test_a_helper_that_lost_its_context_reads_again(name):
     # In the opening part of each skill, right after the sentence that a helper can ask nobody anything.
     text = flat(load(name)[1])
-    assert "A helper sees no chat and can ask nobody anything. " + LOST_CONTEXT in text
+    assert ("A helper sees no chat and can ask nobody anything. "
+            "After a summary a helper reopens what its next step rests on.") in text
 
 
 DELIVERED = (
     "The message is the checked text made short.",
     "Main cuts and orders; it adds no statement of law or fact, no figure and no assumption that the checked text "
     "does not hold, and nothing from memory or an earlier chat.",
-    "Main corrects nothing itself: what the second reader wants changed, and what main would add, goes to the worker, "
+    "During a full check main corrects nothing itself: what the second reader wants changed, and what main would add, goes to the worker, "
     "and the second reader compares the result before it is sent.",
 )
 
@@ -289,3 +324,18 @@ def test_advice_is_delivered_as_checked():
     section = flat(sections(load("answering")[1])["When advice gets the second reader"])
     assert " ".join(DELIVERED) in section
     assert section.index("**How it is delivered.**") < section.index(DELIVERED[0])
+
+
+README = (
+    ("opening", "A second reader checks resolutions, agreements and advice you may act on before you first see them."),
+    ("opening", "Later changes are not fully checked until the full check on request, on acceptance or before use."),
+    ("Drafts", "After any change the whole set is “not fully checked” until Clara makes the full check."),
+    ("Drafts", "She checks all changes together when you ask or accept, and before signing, a clean copy or sharing the work with anyone else."),
+)
+
+
+@pytest.mark.parametrize("part, rule", README)
+def test_readme(part, rule):
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    body = text.split("## ", 1)[0] if part == "opening" else sections(text)[part]
+    assert rule in flat(body)
