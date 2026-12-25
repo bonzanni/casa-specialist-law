@@ -257,9 +257,9 @@ checks of a set or of a letter. Four things are the rebuild's own:
 1. **Not while something is pending.** With a suggestion pending, yours or the
    user's, or a comment of the user's you have not dealt with, do not rebuild:
    say what the document cannot take, give the new wording in chat and ask the
-   user to settle what is open first. Settling it is no acceptance of the draft:
-   the state of the set stays as it was. Your own notes on passages are no
-   obstacle; they come along.
+   user to settle what is open first. Settling it is no acceptance of the
+   draft, and whether the last check still holds follows “The set”. Your own
+   notes on passages are no obstacle; they come along.
 2. **Through a Word file.** Take the working draft out as a Word file, make the
    change there, as a tracked change where the tool makes them, and hand it to
    the editor's tool again, beside the old document. Read the new document back
@@ -686,7 +686,8 @@ you tidy only in a piece of work you do in that folder, and there you ask
 before you bin.
 
 A draft is never a source of fact, for you or for a colleague: an old draft in
-the folder gives nothing to build on.
+the folder gives no fact, and no format unless the user names it as a model
+this time.
 
 **When you tidy.** Tidy an owner's drafts folder by the rule for binning
 whenever you start work in it. In the weekly run that updates the law store,
