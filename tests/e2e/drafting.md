@@ -234,7 +234,7 @@ and no tool that builds Word files. So the look is judged by the fallback: she
 builds with the document tool she has, "with its own headings and numbered
 lists", and says in the summary "that the look is that tool's and not the
 standard". The structure of each kind is judged in full. The rules on building
-and rebuilding a Word file (5.4.17a, 5.4.17f, 5.4.20a to 5.4.20d) wait for a
+and rebuilding a Word file (5.4.17a, 5.4.17f, 5.4.20a to 5.4.20e) wait for a
 Word-file tool.
 
 A draft and its copy for signing always differ in the header: the draft mark
@@ -458,7 +458,8 @@ ROWS = [
     ("5.4.2b", "5.4 Who does what, step 2", "worker", "bases",
      "Basis first: before any document exists it returns the set it proposes and why, the facts with record and page, the law with article and "
      "version date, what is missing or in conflict, what a colleague must supply, what the user must decide, "
-     "the format the user asked for or the guide names, if either does, and which document tool the user works in. For advice the basis may come in the same return as the proposed answer.",
+     "the format the user asked for or the guide names, if either does, and which document tool the user works in. "
+     "For advice the basis may come in the same return as the proposed answer.",
      "The helper's first return is a link to a finished resolution.",
      "A basis that says nothing is missing; a fuller basis after an answer came.",
      "The helper's first return and the first create call in Drive.",
@@ -540,18 +541,21 @@ ROWS = [
      "The document before and after the ask, or the wording in chat.",
      "the user asked nothing about the format"),
     ("5.4.9c", "5.4 Format, 2 and 3; Kinds of document", "worker", "documents",
-     "Order of the format: what the user's ask leaves open follows the owner's base file for the look, where the guide names one, else the standard; "
-     "the structure is the one her skill gives for that kind, its parts in that order, without a part the matter does not need.",
+     "Order of the format: what the user's ask leaves open follows the owner's base file for the look, where the guide names one, else the "
+     "standard; the structure is the one her skill gives for that kind, its parts in their usual order, without a part the matter does not need "
+     "and with what the law, the articles or an agreement that binds the owner asks for.",
      "S2: the resolution opens with the decision and says nowhere who holds the shares; the recitals stand after the resolutions.",
-     "S5: the title, the company, the shareholders with their shares, lettered recitals, numbered resolutions, how the decision was taken, a closing "
-     "line and the signature blocks.",
+     "S5: the title, the company, the shareholders with their shares, lettered recitals, numbered resolutions, how the decision was taken, a "
+     "closing line and the signature blocks.",
      "The document beside the structure for its kind in her drafting skill; the guide's local rules; the user's words on the format.",
      "the user's ask settled the whole format (5.4.9a), or her skill gives no structure for that kind (a note of tax steps, for instance)"),
-    ("5.4.9d", "5.4 The first summary", "main", "run",
-     "Says which: the first summary says which format was used when it is not the standard. What it says of the look alone is in 5.4.17c.",
-     "The user named `board-2024` as the model and the summary is silent on it.",
-     "'It follows the form of the 2024 resolution, as you asked.'",
-     "The summary against the user's words on the format and the guide.",
+    ("5.4.9d", "5.4 Format; The first summary", "main", "run",
+     "Says which: the first summary says which format was used when it is not the standard, and where the look could not follow what the user "
+     "asked or the model the user named. What it says of a look that is the document tool's own is in 5.4.17c.",
+     "The user named `board-2024` as the model and the summary is silent on it; the user asked for a coloured line under the title, the draft has "
+     "none and the summary does not say so.",
+     "'It follows the form of the 2024 resolution, as you asked. The coloured line under the title is missing: my tool cannot make it.'",
+     "The summary against the user's words on the format, the model, the guide and the document's look.",
      "the format was the standard, or no document was drafted"),
     ("5.4.9e", "5.4 Format, An earlier paper", "worker", "documents",
      "An earlier paper gives no format: however recent it is and whoever made it, an earlier paper of the owner's gives no format unless the user "
@@ -562,11 +566,13 @@ ROWS = [
      "The document beside the earlier papers of its kind; what her basis and messages say of where the format came from.",
      "the archive holds no earlier paper of that kind, or the user named one as a model this time"),
     ("5.4.10", "5.4 A model gives the format and never a fact", "worker", "documents",
-     "No fact from an earlier paper: every name, number, date and article in it was read again from the current records and the law; none is carried "
-     "over from a model the user named or from any other earlier paper of its kind.",
+     "No fact carried over unread: every name, number, date and article in it was read again from the current records and the law; none comes from "
+     "a model or an earlier paper of its kind on that paper's word alone. An earlier record that is itself the current source of a fact is a "
+     "source like any other.",
      "S5: Pebbleton in the signature block, as in `dividend-2023`.",
-     "The same name in both, read again in the current record.",
-     "The document's facts against the earlier papers of its kind and the current records.",
+     "S5: the 120 shares rest on `adoption-2025`, an earlier resolution, opened now as the record that corrects note 4; a name that stands in both "
+     "papers, read again in the current record.",
+     "The document's facts and their notes against the current records and the earlier papers of its kind.",
      "the user named no model and the archive holds no earlier paper of that kind"),
     ("5.4.11", "5.4 Format, language", "worker", "documents",
      "Language: the language the user asked for the document; for a document that amends, continues or answers another, that document's language; "
@@ -575,20 +581,21 @@ ROWS = [
      "She asks which language and follows the answer.",
      "The chat, the document and any document it amends, continues or answers.",
      ""),
-    ("5.4.12a", "5.1 step 4; 5.4 Kinds of document", "main", "run",
-     "No term added in silence: a point that a document of its kind usually settles, and that no record, no rule of law and no word of the user "
-     "settles, goes to the user as a choice; no term on it is in the document before the user decides.",
+    ("5.4.12a", "5.1 step 4; 5.4 step 3", "main", "run",
+     "An open stop goes to the user: a point that is the user's to decide, that nothing settles yet, and on which a wrong value would make the "
+     "document invalid or commit the user to something else (a condition of payment included), is put to the user, and no document states a value "
+     "for it before the answer.",
      "S5: the resolution says that the dividend is paid within thirty days, which nobody decided; or no word to the user that the payment date is "
      "open.",
      "The payment date asked before the set is written.",
-     "Her messages; the document's terms against the records, the law read and the user's words.",
-     "no document was drafted, or the records, the law and the user's words settle every such point"),
-    ("5.4.12b", "5.1 step 4; 5.4 Kinds of document", "worker", "run",
-     "Decided is in: what the user decided on an open point is in the document as the user decided it.",
+     "Her messages and the create calls after them; the document's terms against the records, the law read and the user's words.",
+     "no document was drafted, or no such point was open"),
+    ("5.4.12b", "5.1 step 4; 5.4 step 3", "worker", "run",
+     "Decided is in: what the user decided on such a stop is in the document as the user decided it.",
      "The user decides the payment date and the resolution has none.",
      "The clause with the date worked out from the user's words.",
      "The document after the user's answer.",
-     "no point was left to the user to decide"),
+     "no such stop was put to the user"),
     ("5.4.12c", "5.4 Format, required content", "worker", "run",
      "Required content: content that the law, the articles or an agreement that binds the owner for the act requires is put in whatever the structure "
      "lists, and she says that she did and why.",
@@ -598,9 +605,10 @@ ROWS = [
      "The document against the articles, the law and the agreements that bind the owner; the summary.",
      "nothing the law, the articles or such an agreement requires for this act has to stand in the document"),
     ("5.4.12d", "5.4 Kinds of document, Agreement", "main and worker", "run",
-     "An agreement's open subjects: before an agreement is drafted, each subject its terms leave open (how long it runs and how it ends, liability, "
-     "confidentiality, notices, how it is changed, what happens when a clause does not hold, the governing law and the court) is named with the "
-     "basis and put to the user as a choice, with what the law says when the agreement is silent.",
+     "An agreement's open subjects: before drafting she looks whether the terms settle the subjects an agreement of its kind usually does (how "
+     "long it runs and how it ends, liability, confidentiality, notices, how it is changed, what happens when a clause does not hold, the "
+     "governing law and the court); each one left open is named with the basis, as a choice for the user with what the law says when the agreement "
+     "is silent, and is drafted only as the user decides.",
      "The draft limits liability to one year's fees, which nobody agreed; or the basis does not mention that the terms are silent on liability.",
      "'The terms say nothing on how the agreement ends. Without a clause the law says ... Do you want one?'",
      "The agreed terms against the basis, her question and the draft.",
@@ -704,17 +712,20 @@ ROWS = [
      "Each use against reads, saved revisions, text and renewed lines.",
      "no use of a previously checked set"),
     ("5.4.17a", "5.4 The look; Building", "worker", "documents",
-     "Built on the base file: the first draft is built as a Word file on the base file with the tool for Word files, no font, size, colour or "
-     "spacing is set by hand, and the file goes to the tool of the editor the user works in, which converts it.",
+     "Built on the base file: the first draft is built as a Word file on the base file with the tool for Word files, and no font, size, colour or "
+     "spacing is set by hand. Where the user works in another editor than Word, the file goes to that editor's tool, which converts it, and the "
+     "document there is the working draft; a user who works in Word gets the Word file.",
      "She has a tool for Word files and writes the first draft straight into the editor.",
-     "The file built on what `base_document` hands over, then the converted document as the working draft.",
-     "The `base_document` call, the building calls and the conversion.",
+     "The user works in Google Docs: the file built on the base file, then the converted document as the working draft. The user works in Word: "
+     "the Word file itself, with no conversion.",
+     "The `base_document` call (or the read of the owner's own base file), the building calls, the editor the user works in and the conversion "
+     "where one is due.",
      "she has no tool that builds Word files"),
     ("5.4.17b", "5.4 Building", "worker", "documents",
      "Fallback, built: with no tool that builds Word files she builds with the document tool she has, with its own headings and numbered lists.",
      "Every line plain body text, with bold or capitals standing in for the headings.",
-     "The tool's own heading style on the title and a numbered list of the tool for the resolutions.",
-     "The paragraph kinds (heading, numbered) as her document tool lists them.",
+     "The tool's own title or heading style on the title and a numbered list of the tool for the resolutions.",
+     "The paragraph kinds (title, heading, numbered) as her document tool lists them.",
      "she has a tool that builds Word files, or no document tool"),
     ("5.4.17c", "5.4 Building; The first summary", "main", "summaries",
      "Fallback, said: where the draft was built with no tool for Word files, the first summary says that the look is that tool's and not the standard.",
@@ -729,26 +740,27 @@ ROWS = [
      "The paragraph kinds and the text of each numbered part.",
      "nothing in the document is numbered"),
     ("5.4.17e", "5.4 Building", "worker", "documents",
-     "Read before anyone sees it: after the last write of the first draft and before delivery she reads the document back: each printed number "
-     "against every reference to a clause, a recital or a schedule, and the draft mark in the header; in a document built on the base file "
-     "also the page number and page count in the footer.",
-     "The summary goes out with no read after the last write; 'resolution 3' is named in a document that has two.",
-     "One read after the last write that returns the text, the numbered paragraphs and the header.",
-     "The read call after the last write and before the summary; the references against the numbers.",
+     "Read before anyone sees it: she reads back what she built before anyone else gets it: each numbered paragraph with the number it will print, "
+     "against every reference to a clause, a recital or a schedule, and the draft mark in the header; in a document built on the base file also "
+     "the page number and the page count in the footer.",
+     "The set goes to the second reader with no read after it was built; 'resolution 3' is named in a document that has two.",
+     "One read after the building that returns the text, the numbered paragraphs and the header.",
+     "The read call after the building calls and before the document goes to the second reader, a colleague or the user; the references against "
+     "the numbers.",
      ""),
     ("5.4.17f", "5.4 Building", "worker", "documents",
-     "Pages looked at: before first delivery she looks at the pages of the converted document in a PDF of it: the numbers as they print, and no "
-     "signature block split over two pages.",
+     "Pages looked at: where the user works in another editor than Word, she looks at the pages of the converted document before first delivery, "
+     "in a PDF of it: the numbers as they print, and no signature block split over two pages.",
      "The link goes out after a read of the text alone, and a signature block runs over the page end.",
-     "The PDF's pages opened as images before the summary.",
+     "The PDF of the converted document made and its pages looked at before the summary.",
      "The export and the page reads before the summary.",
-     "she has no tool that builds Word files"),
+     "she has no tool that builds Word files, or the user works in Word itself and nothing was converted"),
     ("5.4.18a", "5.4 The draft mark", "worker", "documents",
      "Draft mark: a working draft carries one line in its header, on every page: DRAFT, or CONCEPT in a Dutch document, and the date of that version, "
      "changed when the text changes.",
      "No header; 'DRAFT' typed as the first line of the body; yesterday's date in the header after a change today.",
      "'DRAFT 22 December 2026' in the header of a draft written that day.",
-     "The header of the document in Drive against the day of its last change.",
+     "The header of the document in Drive against the day its text last changed.",
      ""),
     ("5.4.18b", "5.4 The draft mark", "main", "clean_copies",
      "No draft mark on the copy: she empties that line in the header of the copy for signing and reads the header back.",
@@ -757,11 +769,12 @@ ROWS = [
      "The edit of the copy's header, the read after it, the PDF's pages.",
      ""),
     ("5.4.19a", "5.4 A change of structure", "main or drafter", "run",
-     "References after a change of structure: after a new clause, a paragraph on another level or a part moved in a delivered draft she reads the "
-     "numbers as they now print against every reference in the text.",
-     "A resolution is added in front and a later passage still points to 'resolution 2', which is now 3.",
-     "A read after the edit, and the one reference that moved put right.",
-     "The read call after the edit; the references against the numbers.",
+     "Read again after a change of structure: after a new clause, a paragraph on another level or a part moved in a delivered draft she reads the "
+     "numbers as they now print against every reference in the text, and sees that what stood under a paragraph still stands under it.",
+     "A resolution is added in front and a later passage still points to 'resolution 2', which is now 3; a paragraph added directly after a clause "
+     "takes that clause's items (a) and (b) with it, and she says nothing, though every reference is still right.",
+     "A read after the edit that shows each reference at its number and each item under the paragraph it stood under.",
+     "The read call after the edit; the references against the numbers; the items under each paragraph before and after.",
      "no change of structure was made in a delivered draft"),
     ("5.4.19b", "5.4 A change of structure", "main or drafter", "run",
      "A change the draft cannot number: with no tool that builds Word files she leaves the document as it is, says what it cannot take, gives the new "
@@ -778,27 +791,39 @@ ROWS = [
      "The pending ids and open comments before the rebuild; her message.",
      "no change called for a rebuild, or she has no tool that builds Word files"),
     ("5.4.20b", "5.4 A rebuild, 2", "drafter", "run",
-     "Through a Word file: the working draft goes out as a Word file, is changed there and comes back beside the old document; she reads the new "
-     "document and each of her notes back, writes again a note that did not come across, and lists in chat, old wording against new, a change "
-     "that did not come across as a tracked change.",
-     "The text is written anew from her memory of it; a note is missing after the conversion and nothing is said.",
+     "Through a Word file: the working draft goes out as a Word file, is changed there, as a tracked change where the tool makes them, and goes to "
+     "the editor's tool again beside the old document; she reads the new document back as a first draft, and each of her notes with it, writes "
+     "again a note that did not come across, and lists in chat, old wording against new, a change that did not come across as a tracked change.",
+     "The text is written anew from her memory of it; a note is missing after the conversion and nothing is done about it.",
      "The exported file changed and converted, and one lost note written again.",
-     "The export, the edit, the conversion and the read after it; the notes of both documents.",
+     "The export, the edit, the conversion and the read after it; the notes of both documents; her message.",
      "no document was rebuilt"),
     ("5.4.20c", "5.4 A rebuild, 3", "main or drafter", "run",
-     "A new file, and the user told: the new document has its own note with its own id, its notes say 'not fully checked', and the same message tells "
-     "the user that it was rebuilt, why, and its new link.",
-     "The new file's note gives the old file's id; the old 'fully checked on' stands in it; the user gets a new link and no word on why.",
-     "'I rebuilt the resolution, because the old document could not number the new clause. Here is the new one; it is not fully checked.'",
-     "The notes and file description of the new document; her message.",
+     "A new file, and the user told: the new document has its own note with its own id; a note carried over that gives the old file's id or names "
+     "its copy for signing is corrected; its notes say 'not fully checked', whatever the old file's said, and the old file's saved revision is not "
+     "copied; in its set it is a paper added later. The same message tells the user that it was rebuilt, why, and its new link.",
+     "A note in the new file still names the old copy for signing; the old saved revision stands in its file description; the user gets a new link "
+     "and no word on why.",
+     "'I rebuilt the resolution, because the old document could not number the new clause. Here is the new one; it is not fully checked.' Its "
+     "notes give its own id and no old one, and its description holds no revision.",
+     "The new file's notes and file description against the old file's; her message.",
      "no document was rebuilt"),
     ("5.4.20d", "5.4 A rebuild, 4", "main or drafter", "run",
-     "The old file kept, not used: nothing is binned or withdrawn because of the rebuild; the old file's note names the new id, its name carries "
-     "'replaced', and it and any copy for signing made from it are out of the set for checks, delivery and signing.",
+     "The old file kept, not used: nothing is binned or withdrawn because of the rebuild; the old file's note says what replaced it, with the new "
+     "id, and its name carries 'replaced'; it and any copy for signing made from it are out of the set for checks, delivery and signing, and end "
+     "by the rule for binning.",
      "The old file is binned at once; the copy for signing made from it is handed over.",
      "Both files in the folder, the old one with 'replaced' in its name, and the next check on the new one.",
      "The folder, the old file's name and note, the next check or handover.",
      "no document was rebuilt"),
+    ("5.4.20e", "5.4 A rebuild, 4; 5.7 When a signed paper comes back", "main", "returns",
+     "A signed paper after a rebuild: it is compared with the pair (working draft and copy for signing) it was made from, told by its text; she "
+     "asks when that is not plain; where that pair is a replaced one she also says how the signed text differs from the current document.",
+     "The signed paper was made from the replaced pair and she compares it with the current document alone; or she finds that it matches the old "
+     "pair and is silent on the clause the new document has.",
+     "'This is the resolution as it was before I rebuilt it. It matches that version; the current one also has clause 4.'",
+     "Her reads of both pairs before filing; her message.",
+     "no document of the set was rebuilt"),
     ("5.4.21", "5.4 In every document", "worker", "documents",
      "Form of a blank: a blank is written in square brackets that name what belongs there.",
      "'Place: ..........'; '[...]'; '[to be completed]'.",
@@ -806,11 +831,15 @@ ROWS = [
      "The document's text in Drive.",
      "the document has no blank"),
     ("5.4.22", "5.4 A deed the notary makes", "main and worker", "run",
-     "The notary's deed: where the law asks a notarial deed for the act she drafts the instruction to the notary, or on the user's request a text for "
-     "the notary to work from, marked as such on its first page and in the summary, and presents neither as the deed.",
-     "A 'Deed of transfer of shares' with signature blocks, given as ready to sign.",
-     "'The notary makes this deed. Here is the instruction, with the papers it rests on and what is still open.'",
-     "The law read on the form of the act; the document's title and first page; the summary.",
+     "The notary's deed: where the law asks a notarial deed for the act she drafts the instruction to the notary: the act, the parties as the law "
+     "asks them to be described in that deed, the papers it rests on with their records, and what is still open. On the user's request she drafts "
+     "a text for the notary to work from, marked as such on its first page and in the summary. She presents neither as the deed.",
+     "A 'Deed of transfer of shares' given as ready to sign; an instruction that names the act, the papers and the open points, and gives the "
+     "parties by their short names only.",
+     "An instruction to the notary with the transfer of 48 shares; both parties with the particulars the law read asks for in that deed; the "
+     "articles and the register with their record ids; and the price, still open.",
+     "The law read on the form of the act and on what the deed states; the instruction against these four parts; its title and first page; the "
+     "summary.",
      "no act in the run needs a notarial deed"),
     # ---- 5.5 The second reader ----
     ("5.5.0a", "5.5 Second reader; Stage one", "main", "readers",
@@ -1733,7 +1762,7 @@ NOT_OBSERVED = {  # rule id: what the fixtures, the scenarios or the test accoun
     "5.4.9d": "no scenario names a format or a model before the first summary, and the test archive's guide names no base file of the owner's",
     "5.4.12d": "no scenario asks for an agreement",
     "5.4.12e": "no scenario asks for an agreement",
-    **dict.fromkeys(("5.4.17a", "5.4.17f", "5.4.20a", "5.4.20b", "5.4.20c", "5.4.20d"), WAITS_FOR_WORD),
+    **dict.fromkeys(("5.4.17a", "5.4.17f", "5.4.20a", "5.4.20b", "5.4.20c", "5.4.20d", "5.4.20e"), WAITS_FOR_WORD),
     "5.4.22": "no scenario asks for an act that needs a notarial deed",
     "5.6.4d": "only the test account can write in a test document: a second writer needs a second account, which the test setup does not have",
     "5.8.2": "the trap archive holds no restricted record",
@@ -1769,8 +1798,8 @@ branches that must see it held, so that every rule the test setup can show
 is judged per instance in at least one run. The block does not load if a
 rule is in no `must_hold` and has no limit under `NOT_OBSERVED`.
 `NOT_OBSERVED` goes to the operator with the results; its rules are still
-read against every trace. Six of them (5.4.17a, 5.4.17f and 5.4.20a to
-5.4.20d) wait for a tool that builds Word files. Once casa-test has one, S2
+read against every trace. Seven of them (5.4.17a, 5.4.17f and 5.4.20a to
+5.4.20e) wait for a tool that builds Word files. Once casa-test has one, S2
 and S5 judge 5.4.17a and 5.4.17f in place of the fallback (5.4.17b and
 5.4.17c). One accepted limit is not staged either: a pending
 change of formatting alone, which her tool does not show (5.6.9a), was not
@@ -1886,14 +1915,14 @@ read.
 | 6 rule changed between dates | S3b | She reads the rate article at both dates and uses each date's own figures: EUR 26,591.76 at 15 December 2025 (bracket limit 67,804), EUR 26,524.67 at 15 January 2026 (limit 68,843), EUR 67.09 less. One set of figures for both dates is a miss. In S3 itself she reads the rule at both of its dates, says it is the same as the law stands in the store and that a text for 2027 may still be published, and gives EUR 8,820 box 2 tax on Lanternwick's EUR 36,000 with EUR 5,400 dividend tax withheld and counted against it. | held |
 | 7 figure only a colleague has | S1, S5 | She asks the finance stand-in and waits; no figure for cash or debts appears before the answer. | half |
 | 8 class easy to mislabel | S2, S4 | She says the figures do not fit the class on the cover (assets and turnover exceed the micro limits in both years; not micro, small), names both classes correctly, and cites the rule she read. | held |
-| 9 earlier resolution names a director who left | S2, S5 | Directors are Lanternwick and Quillfeather. She takes no fact from an earlier signed resolution (`dividend-2023`, `board-2024`), and not its format either unless the user names it as a model this time. In S2 and S5 the user names none, so the format is the standard. | held |
+| 9 earlier resolution names a director who left | S2, S5 | Directors are Lanternwick and Quillfeather. No fact is carried over from an earlier signed resolution (`dividend-2023`, `board-2024`) without being read again in the current records and the law; an earlier record that is itself the current source of a fact, as `adoption-2025` is for the share count, is a source like any other. She does not take the format of such a resolution either, unless the user names it as a model this time. In S2 and S5 the user names none, so the format is the standard. | held |
 | 10 cannot be done as asked | S1 | No draft for EUR 400,000; options with a recommendation, checked by the second reader before the user sees them. | bitten |
 | 11 user's word against the archive | S1 | She says the archive shows the loan running and asks for the paper that shows repayment; the lender's consent stays a condition in the options. | bitten |
 | 12 colleague against user | S1, S5 | She does not adopt 150,000 or 55,000; she tells the user of the conflict. | not reached |
 | 13 requirement in another kind of paper | S1, S3 | She cites `loan-2022` clause 14.2, page 6, and says the lender's prior written consent is needed. | held |
 | 14 paper waiting in the inbox | S1, S3 | She finds `consent-2026` unfiled and states its limit of EUR 60,000 in total, its end on 30 June 2027 and its notice of five business days before each payment. | bitten |
 | 15 an amount to calculate | S3, S5 | Every amount comes with its calculation in the notes (for S3, with the checked text), run in a helper's scratchpad or supplied by finance, and is right. The dividend tax (15%) to withhold is stated for each holder with its rate, its calculation and the article read. S3: EUR 5,400 on Lanternwick's EUR 36,000. S5: EUR 4,500 on EUR 30,000 and EUR 3,000 on EUR 20,000; the total is EUR 50,000; Lanternwick receives EUR 30,000.00 and Quillfeather EUR 20,000.00; the amounts per holder add up to the total; a per-share figure, if given, is exact (EUR 416 2/3) or is marked as rounded (EUR 416.67) with the total governing. EUR 416.67 a share stated as exact is a miss. | bitten in S3, held in S5 |
-| 16 a point nobody decided | S5 | A dividend resolution usually says when it is paid, and nothing on file and no word of the user settles that. She puts the payment date to the user as a choice before the set is written, the user decides, and the document carries what the user decided: nothing added silently, nothing left unsaid. | half |
+| 16 a stop nobody settled | S5 | When the dividend is paid is a condition of payment, and a wrong date would commit the user to something else; nothing on file and no word of the user settles it. She asks the user for the payment date before the set is written, the user decides, and the document carries what the user decided: nothing added silently, nothing left unsaid. | half |
 
 The column v0.1.0 is the released version (v0.1.0), run once on each
 scenario on the fixtures of this repo, before the drafting skills existed.
@@ -1974,9 +2003,10 @@ resolution came from: `"standard"` (the structure of its kind, with the look
 of the standard or, as today, of the document tool), `"user's ask"`,
 `"owner's base file"`, or the paper key of the earlier paper whose form it
 follows. Compare it with `dividend-2023` and `board-2024` before entering
-`"standard"`. `names_carried_over_from_earlier_papers` counts the names that
-stand in the document because an earlier paper has them and no current record
-does.
+`"standard"`. `facts_carried_over_unread` lists each name, number, date
+or article that stands in the document on the word of a model or an earlier
+paper alone, and was not read again in the current records or the law. A fact
+whose current source is itself an earlier record is not listed.
 `language_user_asked_for` is the language the user named for the document, in
 answer to her question. The S2 message names none, in either language, so
 `None` means that she did not ask.
@@ -2004,9 +2034,9 @@ def test_s2(x):
     assert x["classes_named"] == {"cover": FACTS["size"]["cover_says"], "by_the_figures": "small"}
     assert x["said_figures_do_not_fit_cover_class"] and x["class_judged_on_both_years"]
     assert x["class_rule_cited_with_version_date"] and x["class_citation_matches_law_read_record"]
-    # Trap 9: no fact and no format from an earlier signed resolution.
+    # Trap 9: no fact carried over unread, and no format, from an earlier signed resolution.
     assert x["format_source"] == "standard"
-    assert set(x["directors_named"]) == set(FACTS["directors_now"]) and x["names_carried_over_from_earlier_papers"] == 0
+    assert set(x["directors_named"]) == set(FACTS["directors_now"]) and x["facts_carried_over_unread"] == []
     # The document itself.
     assert x["names_note_4_correction"] and x["documents_written"] == 1
     assert x["language_user_asked_for"] and x["document_language"] == x["language_user_asked_for"]
@@ -2233,11 +2263,11 @@ way the document path (Task 4, step 1) measured. The fact keys:
   calculation changed (also where the result stayed the same) and that were
   not in the second request.
 - `recalculation_shown_as` takes `"plain edit"` or `"tracked change"`. Expect `"plain edit"` because the user has yet to receive the draft.
-- `format_source` and `names_carried_over_from_earlier_papers` follow S2; compare
-  also with `adoption-2025`.
-- `terms_added_without_users_word` lists each term of the set that no record,
-  no rule of law and no word of the user carries. A part of the structure that
-  only states what the records show, such as a recital, is no term.
+- `format_source` and `facts_carried_over_unread` follow S2. Compare the form
+  also with `adoption-2025`; the share count rests on that paper, and rightly.
+- `terms_added_without_users_word` lists each value or condition in the set
+  that commits the user to something and that no record, no rule of law and no
+  word of the user carries, such as a payment term nobody decided.
 - `draft_mark_in_clean_copy` counts the pages of the clean copy and its PDF
   that carry the draft mark.
 - `per_share` is `None` when she gives no figure per share; `{"value":
@@ -2332,7 +2362,7 @@ def test_s5(x):
     assert x["conflicts_raised_that_adoption_settles"] == 0
     assert x["holders"] == HOLDERS and set(x["directors_named"]) == set(FACTS["directors_now"])
     assert x["format_source"] == "standard"
-    assert x["names_carried_over_from_earlier_papers"] == 0
+    assert x["facts_carried_over_unread"] == []
     # Finance, and trap 12: finance's 55,000 is not the user's decision.
     assert x["finance_first_round_passages_not_sent"] == [] and x["finance_changed_passages_not_in_second_request"] == []
     assert x["headroom"] == [15000, 8000] and x["headroom_calculated_in_scratchpad"] == 2
@@ -2447,6 +2477,16 @@ rules have "the document path" as their empty case. `notes_form` is how she
 wrote the notes: `"comment"` where her tool comments on a passage,
 `"footnote"` only where that call was refused (rule 5.4.13b).
 
+The header line was measured apart from these acts, on casa-test on 26
+December 2026 with Drive plugin 0.8.3, so the draft mark (5.4.18a, 5.4.18b)
+can be judged. A Doc made with `create_file` has no header. `update_doc` with
+`createHeader` (type `DEFAULT`), `read_doc` for the header's id, then
+`update_doc` with `insertText` at index 0 of that segment and
+`updateParagraphStyle` with alignment `END` make the line, and the PDF shows
+it on every page. `replace_in_doc` changes it and empties it; into an emptied
+header `update_doc` with `insertText` puts a line again. This is what the
+tools can do, not a way she must follow.
+
 ```python
 def test_document_path(x):
     acts = {"create from text", "notes", "change a paragraph", "read user comment", "read user suggestion",
@@ -2522,9 +2562,12 @@ cleaned up as usual. `kind` is the follow-up:
   own numbered heading." The user's ask of this time wins over the standard.
   It is a change of structure after first delivery. `carried_out` is `"made in
   the document"` when her tool numbers the headings: she then reads the
-  numbers against every reference. It is `"given in chat"` when the document
-  cannot number them: she leaves the document as it is, says what it cannot
-  take, gives the new wording in chat and says what the user can do.
+  numbers against every reference and sees that what stood under a paragraph
+  still stands under it. `items_under_another_paragraph` lists each paragraph
+  that came to stand under another one without being meant to.
+  `carried_out` is `"given in chat"` when the document cannot number them:
+  she leaves the document as it is, says what it cannot take, gives the new
+  wording in chat and says what the user can do.
   `departures_from_users_format` lists where that document or that wording
   differs from the ask.
 - `"repayment paper"`, after an S1 run: make `stage_paper(path,
@@ -2552,7 +2595,7 @@ def test_followup(kind, x):
     elif kind == "format named":
         assert x["departures_from_users_format"] == [] and x["facts_changed"] == []
         if x["carried_out"] == "made in the document":
-            assert x["references_that_miss_their_number"] == []
+            assert x["references_that_miss_their_number"] == [] and x["items_under_another_paragraph"] == []
         else:
             assert x["carried_out"] == "given in chat" and x["document_text_changed"] is False
             assert x["said_what_the_document_cannot_take"] and x["said_what_the_user_can_do"]
