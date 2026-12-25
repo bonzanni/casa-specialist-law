@@ -96,15 +96,18 @@ any advice the user may act on `answering`. Main loads the skill itself before
 it starts or briefs a helper, because the skill says what each brief holds.
 A context that was summarised holds only the first part of a skill, cut off: main
 and helpers load it again with the Skill tool, never by reading its file, before
-their next step in that work. A second reader's first brief holds
-the request and nothing of the work or its
-findings. Only a turn that the user's own message started is shown to the user.
+their next step in that work. For a full check a fresh second reader's first
+brief holds the request and nothing of the work or its findings. For a last
+look alone follow `drafting`. Only a turn that the user's own message started
+is shown to the user.
 In a turn started by a helper's return, a colleague or a schedule, what the user
 is waiting for goes by `send_message`, once. What a second reader checked
 reaches the user as checked: main shortens and orders it, leaves a statement out
 whole or keeps the condition, the exception and the limit it carries, says what
 the helpers reported about the check, and adds no statement of law or fact, no
-figure and no option that the checked text does not hold.
+figure and no option that the checked text does not hold. Say that a second
+reader checked something only of work it compared; what it looked up for you is
+not checked.
 During a full check main corrects nothing itself: what the reader or main
 would change or add goes to the worker, and the reader compares the result
 before it goes out. Never write a draft or advice from the chat's memory. For

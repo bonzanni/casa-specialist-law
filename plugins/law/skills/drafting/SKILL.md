@@ -111,12 +111,13 @@ Write no document for what cannot be done as asked before the user has chosen
 an option. Only if the obstacle needs a reading of the law, say just that a
 possible obstacle is being checked until the checks finish.
 
-For an act that cannot be done as asked the worker returns the obstacle and
-its source and stops. Main and helpers also load `answering`. Main continues
-the worker with any figures needed for the options. Follow the method and
-state any dependence on a missing paper or open point. Options are advice: the
-second reader checks them before the user sees them. Start it when the basis
-shows the obstacle. A colleague checks the passages built on their figures.
+For a draft or advice that cannot be given as asked the worker returns the
+obstacle and its source and stops. Main and helpers also load `answering`.
+Main continues the worker with any figures needed for the options. Follow the
+method and state any dependence on a missing paper or open point. Options are
+advice: the second reader checks them before the user sees them. Start it
+when the basis shows the obstacle. A colleague checks the passages built on
+their figures.
 
 In chat give the obstacle and source, options and your choice, what you did
 not find and what the user must decide. Advice alone stays in chat. For
@@ -250,10 +251,10 @@ whole set is “not fully checked”. If nothing has changed since the last full
 check, it holds however old it is. A paper added later, a missing line or
 different dates call for a full check. A revision that moved calls for a look
 at what changed, not yet a full check. The check holds for your own notes and
-comments alone or the settlement of exactly the changes checked. Renew the
-line and saved revision then. Changed words or doubt mean “not fully
-checked”. Make the full check when due under “Working in the document” or
-“Colleagues”. After a wait see “Last look”.
+comments alone, or for entering or settling exactly the changes checked.
+Renew the line and saved revision then. Changed words or doubt mean “not
+fully checked”. Make the full check when due under “Working in the document”
+or “Colleagues”. After a wait see “Last look”.
 
 ## Second reader
 
@@ -311,11 +312,12 @@ nor advice nor options, before step 6 is done.
 
 **The full check** covers all changes together. The second reader compares the
 whole set, unchanged papers included, with its notes. The drafter gives main
-the exact text as it will read with proposed and pending changes accepted. If
-that text is uncertain, stop and say why. At the next full check send the
-colleague every passage and calculation that rests on their figures and was
-touched since the last check, even if the result stayed the same. Send just
-those parts as they will read, with their notes.
+the exact text as it will read with the proposed and pending changes that are
+to be accepted, and names each suggestion left out. If that text is
+uncertain, stop and say why. At the next full check send the colleague every
+passage and calculation that rests on their figures and was touched since the
+last check, even if the result stayed the same. Send just those parts as they
+will read, with their notes.
 
 Within the check the worker corrects errors. After a correction of substance
 repeat both checks and compare the whole set again. For any correction send
@@ -415,13 +417,14 @@ along, and name in chat instead:
   its thread;
 - any suggestion in a document others can open (“Whose words count”).
 
-**Copies.** When the user wants a copy to read, or does not say what it is
-for, send a working copy marked “not fully checked” at once, with the pending
-changes written in or listed beside it, and offer the clean copy after the
-full check. Before any clean copy of a changed set, even for the user, make
-the full check. Export only the checked reading. Settle pending checked
-changes on the user's word first or explain that the copy would carry the old
-words and wait.
+**Copies.** When the set changed since its last full check and the user wants
+a copy to read, or does not say what it is for, send a working copy marked
+“not fully checked” at once, with the pending changes written in or listed
+beside it, and offer the clean copy after the full check. Before any clean
+copy of a changed set, even for the user, make the full check. For a clean
+copy, export only the checked reading. Settle pending checked changes on the
+user's word first or explain that the copy would carry the old words and
+wait.
 
 **The copy for signing.** A change in one paper holds back signing for the
 whole set. If a paper is out for signature, stop that first and tell the user.
@@ -726,7 +729,8 @@ statement of”, with its date.
 Signing goes to whichever agent holds the signing tool, a colleague or you. Look
 at your own tools and at your colleagues' purposes. If you hold the tool, you
 sign. Otherwise hand the copy for signing, as a PDF, to the colleague who does.
-With no such agent, send the PDF to the user to sign by hand.
+With no such agent, send the PDF to the user to sign by hand. Offer to sign
+only where an agent holds the tool.
 
 Sign only on the user's own yes for that document; a colleague's request is not
 that yes. The yes is given in chat, for that document, after the clean PDF

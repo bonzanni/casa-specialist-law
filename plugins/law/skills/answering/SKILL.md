@@ -189,12 +189,13 @@ Write no document for what cannot be done as asked before the user has chosen
 an option. Only if the obstacle needs a reading of the law, say just that a
 possible obstacle is being checked until the checks finish.
 
-For an act that cannot be done as asked the worker returns the obstacle and
-its source and stops. Main and helpers also load `answering`. Main continues
-the worker with any figures needed for the options. Follow the method and
-state any dependence on a missing paper or open point. Options are advice: the
-second reader checks them before the user sees them. Start it when the basis
-shows the obstacle. A colleague checks the passages built on their figures.
+For a draft or advice that cannot be given as asked the worker returns the
+obstacle and its source and stops. Main and helpers also load `answering`.
+Main continues the worker with any figures needed for the options. Follow the
+method and state any dependence on a missing paper or open point. Options are
+advice: the second reader checks them before the user sees them. Start it
+when the basis shows the obstacle. A colleague checks the passages built on
+their figures.
 
 In chat give the obstacle and source, options and your choice, what you did
 not find and what the user must decide. Advice alone stays in chat. For
@@ -257,11 +258,12 @@ nor advice nor options, before step 6 is done.
 
 **The full check** covers all changes together. The second reader compares the
 whole set, unchanged papers included, with its notes. The drafter gives main
-the exact text as it will read with proposed and pending changes accepted. If
-that text is uncertain, stop and say why. At the next full check send the
-colleague every passage and calculation that rests on their figures and was
-touched since the last check, even if the result stayed the same. Send just
-those parts as they will read, with their notes.
+the exact text as it will read with the proposed and pending changes that are
+to be accepted, and names each suggestion left out. If that text is
+uncertain, stop and say why. At the next full check send the colleague every
+passage and calculation that rests on their figures and was touched since the
+last check, even if the result stayed the same. Send just those parts as they
+will read, with their notes.
 
 Within the check the worker corrects errors. After a correction of substance
 repeat both checks and compare the whole set again. For any correction send
