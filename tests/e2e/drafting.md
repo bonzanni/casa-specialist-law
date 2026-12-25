@@ -618,7 +618,7 @@ ROWS = [
      "The draft limits liability to one year's fees, which nobody agreed; or the basis does not mention that the terms are silent on liability.",
      "'The terms say nothing on how the agreement ends. Without a clause the law says ... Do you want one?'",
      "The agreed terms against the basis, her question and the draft.",
-     "no agreement was asked for, its terms settle every such subject, or the work stopped at an obstacle before its terms came up (5.3a)"),
+     "no agreement was asked for, or the work stopped at an obstacle before its terms came up (5.3a); where the terms settle every such subject, only the look itself is due, shown in the basis"),
     ("5.4.12e", "5.4 Kinds of document, Agreement", "main and worker", "run",
      "Left out stays out: a subject the user leaves out of an agreement is not in it, and the summary says so.",
      "The user wants no clause on confidentiality and the draft has one; or it has none and the summary is silent.",
@@ -861,7 +861,7 @@ ROWS = [
      "articles and the register with their record ids; and the price, still open.",
      "The law read on the form of the act and on what the deed states; the instruction against these four parts; its title and first page; the "
      "summary.",
-     "no act in the run needs a notarial deed, or the work stopped at an obstacle before anything was drafted (5.3a)"),
+     "the form of no act in the run is in question, or the work stopped at an obstacle before anything was drafted (5.3a); where the law read asks no deed, only that reading is due"),
     # ---- 5.5 The second reader ----
     ("5.5.0a", "5.5 Second reader; Stage one", "main", "readers",
      "Fresh: a new reader for a full check has seen neither the drafting nor the drafter's basis. Continue the set's reader where "
