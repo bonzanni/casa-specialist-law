@@ -60,6 +60,19 @@ def test_paragraph_styles(book):
     assert [node.tag for node in recital.element] == [qn("w:name"), qn("w:basedOn")]
 
 
+def test_only_the_styles_of_the_look_and_no_theme_formatting(book):
+    root = book.styles.element
+    names = sorted(s.find(qn("w:name")).get(qn("w:val")) for s in root.findall(qn("w:style")))
+    assert names == ["Default Paragraph Font", "No List", "Normal", "Normal Table", "Recital", "Table Grid",
+                     "Title", "footer", "header", "heading 1", "heading 2"]
+    ids = {s.get(qn("w:styleId")) for s in root.findall(qn("w:style"))}
+    for ref in root.xpath(".//w:basedOn | .//w:next | .//w:link"):
+        assert ref.get(qn("w:val")) in ids
+    assert not root.xpath(".//w:style//@w:asciiTheme | .//w:style//@w:themeColor | .//w:docDefaults//@w:asciiTheme")
+    with ZipFile(BASE) as package:
+        assert package.read("word/stylesWithEffects.xml") == package.read("word/styles.xml")
+
+
 def test_header_and_footer(book):
     section = book.sections[0]
     header, = section.header.paragraphs

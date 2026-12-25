@@ -23,7 +23,26 @@ def child(parent, tag, **attrs):
     return element
 
 
+KEEP = {"Normal", "Default Paragraph Font", "Normal Table", "No List", "Table Grid",
+        "Title", "heading 1", "heading 2", "header", "footer"}
+
+
+def prune(book):
+    """Drop every style the default template brings that the look does not use."""
+    root = book.styles.element
+    for style in root.findall(qn("w:style")):
+        if style.find(qn("w:name")).get(qn("w:val")) not in KEEP:
+            root.remove(style)
+    for link in root.xpath(".//w:link"):
+        link.getparent().remove(link)
+    fonts = root.xpath("./w:docDefaults/w:rPrDefault/w:rPr/w:rFonts")[0]
+    fonts.attrib.clear()
+    for script in ("ascii", "hAnsi", "eastAsia", "cs"):
+        fonts.set(qn("w:" + script), "Arial")
+
+
 def styles(book):
+    prune(book)
     for name in ("Normal", "Title", "Heading 1", "Heading 2", "Header", "Footer"):
         style = book.styles[name]
         # Replace the template's theme fonts, colours and complex-script sizes.
