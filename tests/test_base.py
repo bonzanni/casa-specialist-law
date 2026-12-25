@@ -27,6 +27,7 @@ def test_empty_a4(book):
     for side in ("left", "right", "top", "bottom"):
         assert getattr(section, side + "_margin").twips == 1417
     assert not book.element.xpath("//w:titlePg")
+    assert not book.settings.element.xpath(".//w:evenAndOddHeaders")
     assert not book.element.body.xpath(".//w:t")
     assert len(book.paragraphs) <= 1 and not book.tables
 
@@ -104,6 +105,7 @@ def test_lists_and_references():
             rows = []
             for index, level in enumerate(levels):
                 assert level.tag == qn("w:lvl") and level.get(qn("w:ilvl")) == str(index)
+                assert level.find("w:start", NS).get(qn("w:val")) == "1"
                 indent = level.find("w:pPr/w:ind", NS)
                 assert indent.get(qn("w:hanging")) == "709"
                 rows.append((level.find("w:numFmt", NS).get(qn("w:val")),
