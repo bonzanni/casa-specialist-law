@@ -162,11 +162,17 @@ The second reader also checks a mail or a letter that belongs to a checked
 set, such as a notice to a lender, and every letter before its copy for
 signing is made.
 
-Clara uses the format you ask for or follows the latest signed record of
-the same kind. With neither, she uses a standard layout for that kind.
-Agreements have no standard layout yet. She uses the document
-tool she has, such as Google Docs through the Drive plugin. Without one,
-she gives you the text in chat with the notes below it.
+Clara builds every document the same way: one look (page, type, numbered
+clauses, “Page x of y”) and, for each kind, one structure that follows good
+practice. An earlier paper of yours gives the facts, not the format, unless
+you tell her to follow it this time. To use a house style of your own, keep
+a Word file with that look and have its place recorded in the archive's
+GUIDE. With a plugin that builds Word files she builds the first draft on
+her base file and hands it to your editor, such as Google Docs through the
+Drive plugin; without one she uses the document tool she has, with that
+tool's own look. With no document tool she gives you the text in chat with
+the notes below it. A working draft says DRAFT or CONCEPT with its date at
+the top of every page; the copy for signing does not.
 
 In chat, ask for changes or point Clara to your comments and suggestions.
 In Google Docs, with Drive plugin v0.8.0 or later, she shows revisions as

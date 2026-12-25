@@ -129,7 +129,6 @@ DRAFTING_ONLY = (
     "When the filing gives its record id, main ends the working draft and any copy for signing by the rule for binning in that same turn, leave and the last look included, and tells the user in one line what went, or what holds them back",
     "A paper first filed as partly signed comes to this step when its record says signed by all",
     "A model gives the format and never a fact",
-    "Offer an improvement of the format; never apply it silently",
     "The copy for signing states what a document of its kind states",
     "The copy for signing carries no note, no mark and every change accepted",
     "A colleague's word settles nothing that is the user's to decide",
@@ -139,8 +138,7 @@ DRAFTING_ONLY = (
     "any suggestion in a document others can open",
     "A document with a comment of the user's you have not dealt with, or a pending suggestion, stays: say what is there and ask",
     "A mail or a letter gets no second reader unless the user asks",
-    "Use the tool the format model was made with",
-    "With several tools and no model, ask once and, where you keep the archive, record the answer in its GUIDE",
+    "With several tools, ask once which one the user works in and, where you keep the archive, record the answer in its GUIDE",
     "Hand a copy over for signing only when the user has asked to sign it",
     "Chat for iterating and for anything that needs the user's action or decision",
     "Every revision after the first draft is a tracked change where your tool makes them",
@@ -158,10 +156,10 @@ DRAFTING_ONLY = (
     "a colleague's report of it bins nothing",
     "Sign only on the user's own yes for that document; a colleague's request is not that yes",
     "As soon as you learn that a document was signed, look again at what changed in the archive",
-    "The document's language is the one the user asks for, else the model's",
+    "The document's language is the one the user asks for; for a document that amends, continues or answers another, that document's language; else ask.",
     # One sentence for each decision of DESIGN section 11 that had none above.
     "Draft with the document tool you have, whichever it is",
-    "One format for each company and kind of document; with no model, one that is good practice for that kind",
+    "One format for every document: one look, and for each kind one structure",
     "A colleague may ask you for a draft, and you may ask a colleague for a fact at any time",
     "The working draft carries the notes that explain how each passage came about; the summary in chat stays short and clear",
     "On a colleague's request go ahead until it needs the user's authorisation, such as signing or sending a mail",
@@ -187,10 +185,26 @@ DRAFTING_ONLY = (
     "When you bin in a later run than the filing, first establish that the record still holds the paper you compared, by reading it or asking its keeper",
     "A difference, a record that is gone or replaced, or a look you cannot make holds both files back, and you ask",
     "The copy for signing goes before its working draft; while a copy stays, its working draft stays",
-    "Whatever the model lacks and neither the law, the articles nor an agreement that binds the owner for the act requires is such an improvement, however small: in a resolution, for example, a line that identifies the company, a recital or a statement of who holds what.",
-    "Content that the law, the articles or such an agreement requires is no matter of style: put it in though the model lacks it, and say that you did and why.",
+    "Content that the law, the articles or an agreement that binds the owner for the act requires is no matter of style: put it in whatever the structure lists, and say that you did and why.",
     "each item on its kind's list under “Kinds of document”, with the record found or the words that none is on file;",
-    "A proposal is not in the document before the user takes it: the draft keeps the model's form, and what the user adopts is in the document from then on.",
+    # The operator's decision of 2026-12-24: best-practice rules and one base file; an earlier paper gives no format.
+    "An earlier paper of the owner's gives no format unless the user names it as a model this time",
+    "The language a request is typed in is no ask.",
+    "The base file holds the look and nothing else",
+    "Never type a number where the others are counted",
+    "Build the first draft as a Word file on the base file, with the tool you have for Word files.",
+    "Read what you built before anyone sees it",
+    "A working draft carries one line in its header, on every page: DRAFT, or CONCEPT in a Dutch document, and the date of that version.",
+    "The copy for signing carries none: empty the line there and read the header back with the rest.",
+    "A rebuild is a change like any other",
+    "With a suggestion pending, yours or the user's, or a comment of the user's you have not dealt with, do not rebuild",
+    "Nothing is binned or withdrawn because of a rebuild.",
+    "It and any copy for signing made from it are no longer part of the set for checks, delivery or signing",
+    "A signed paper that comes back is compared with the pair it was made from, told by its text; ask when that is not plain.",
+    "a document is made anew only by a rebuild (“Format”)",
+    "A structure names the parts of a document of its kind in their usual order: leave out a part the matter does not need",
+    "This widens nothing: what may be blank is in step 4 of the method.",
+    "When it does, the deed is the notary's to make and none of the structures above is it.",
 )
 ANSWERING_ONLY = (
     "Advice the user may act on gets the same second reader as a signed draft",
@@ -200,14 +214,15 @@ ANSWERING_ONLY = (
     "The user can say check this or quick answer",
 )
 
-# DESIGN section 11: each decision of 2026-12-22 and the sentence that carries it. As with the keeper's
+# DESIGN section 11: each decision of 2026-12-22 and the sentence that carries it (decision 3 as the
+# operator changed it on 2026-12-24: one format for every document, no longer one for each company and kind). As with the keeper's
 # decisions, what is pinned is the instruction as she reads it, in her terms and with no name from
 # anyone's setup; the operator's own words are in DESIGN.md. Decision 13 is an example of a flow and
 # is carried by scenario S5, not by a sentence.
 DECISIONS = {
     1: ("doctrine", "a fresh helper reads the archive and the law, and a second one checks"),
     2: ("drafting", "Draft with the document tool you have, whichever it is"),
-    3: ("drafting", "One format for each company and kind of document; with no model, one that is good practice for that kind"),
+    3: ("drafting", "One format for every document: one look, and for each kind one structure"),
     4: ("drafting", "A colleague may ask you for a draft, and you may ask a colleague for a fact at any time"),
     5: ("answering", "When a draft or advice cannot be given as asked, or a change cannot be made as asked, for example because the articles require an approval that is not on file, give the options that can, with your best assessment from what the records and the law show."),
     6: ("answering", "Advice the user may act on gets the same second reader as a signed draft"),

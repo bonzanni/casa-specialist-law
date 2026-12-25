@@ -140,8 +140,9 @@ For first delivery use these steps. For revisions see “Who makes a change”.
    why; the facts, each with record and page; each item on its kind's list under
    “Kinds of document”, with the record found or the words that none is on file;
    the law, with article and version date; what is missing or in conflict; what
-   a colleague must supply; what the user must decide; which earlier document
-   gives the format and what it was made with; whether the GUIDE names a drafts
+   a colleague must supply; what the user must decide; the format the user
+   asked for or the GUIDE names, if either does, and which document tool the
+   user works in; whether the GUIDE names a drafts
    folder; which parts of the archive it covered; and whether the request can be
    done as asked.
 3. **Main resolves what is open**, the colleague first (“Colleagues”): a figure
@@ -169,40 +170,101 @@ and skills to load. Say it is the drafter and returns its basis first.
 
 ## Format
 
-Draft with the document tool you have, whichever it is. Use the tool the format
-model was made with, when you hold it. With several tools and no model, ask once
-and, where you keep the archive, record the answer in its GUIDE; where another
-keeper keeps it, ask that keeper to. With no document tool, say so and give the
-text in chat, with its notes under it.
+Draft with the document tool you have, whichever it is. With several tools, ask
+once which one the user works in and, where you keep the archive, record the
+answer in its GUIDE; where another keeper keeps it, ask that keeper to. With no
+document tool, say so and give the text in chat, with its notes under it.
 
-One format for each company and kind of document; with no model, one that is
-good practice for that kind. Take the format from the first of these that
-applies:
+One format for every document: one look, and for each kind one structure. Take
+the format from the first of these that applies:
 
-1. what the user asks for this time;
-2. the latest signed record of that kind: follow its structure, order,
-   numbering, wording, language and signature block, and its look as well as you
-   can;
-3. the standard layout for that kind under “Kinds of document”.
+1. what the user asks for this time, a paper to follow as a model included;
+2. the owner's house style, where the GUIDE's local rules name a base file of
+   the owner's own: it gives the look in place of your base file;
+3. the standard: your base file for the look, and the structure of that kind
+   under “Kinds of document”.
 
-A model gives the format and never a fact: every name, number, date and article
-in the new document is read again from the current records and the law.
+An earlier paper of the owner's gives no format unless the user names it as a
+model this time, however recent it is and whoever made it: one example cannot
+tell a standing convention from something made for one matter. What it gives is
+substance, and that is read again each time. A model gives the format and never
+a fact: every name, number, date and article in the new document is read again
+from the current records and the law.
 
-The document's language is the one the user asks for, else the model's. The
-language a request is typed in is no ask; with no model, ask.
+A document that amends, continues or answers an earlier one keeps to that
+document where its references depend on it: its defined terms, and its clauses
+cited by the numbers they carry there.
 
-Keep the owner's format. Offer an improvement of the format; never apply it
-silently. Whatever the model lacks and neither the law, the articles nor an
-agreement that binds the owner for the act requires is such an improvement,
-however small: in a resolution, for example, a line that identifies the company,
-a recital or a statement of who holds what. Where good practice would add or
-change something, say so as a proposal the user takes or leaves: as a question
-before you write when the document needs the user's decision for it, such as a
-payment date the model lacks, else in the summary. A proposal is not in the
-document before the user takes it: the draft keeps the model's form, and what
-the user adopts is in the document from then on. Content that the law, the
-articles or such an agreement requires is no matter of style: put it in though
-the model lacks it, and say that you did and why.
+The document's language is the one the user asks for; for a document that
+amends, continues or answers another, that document's language; else ask. The
+language a request is typed in is no ask.
+
+Content that the law, the articles or an agreement that binds the owner for the
+act requires is no matter of style: put it in whatever the structure lists, and
+say that you did and why.
+
+**The look.** The base file holds the look and nothing else: the page, the
+type, the styles for a title and for headings, the numbering of clauses (a
+clause heading, a clause under it, then (a) and (i)) and of recitals ((A),
+(B)), the footer with the page number and the page count, and a header line for
+the draft mark. Its body is empty. `base_document` hands it to the tool that
+builds Word files. Leave the look to the file: set no font, size, colour or
+spacing by hand, and give every numbered paragraph its place in the file's
+numbering. Never type a number where the others are counted: it does not follow
+when a clause is added. Bold is for a party's name where it is introduced and
+for a term where it is defined; nothing is underlined.
+
+**Building.** Build the first draft as a Word file on the base file, with the
+tool you have for Word files. Read what you built before anyone sees it: each
+numbered paragraph with the number it will print, against every reference in
+the text to a clause, a recital or a schedule; the page number and the page
+count in the footer; the draft mark in the header. Where the user works in
+another editor, hand the file to that editor's tool, which converts it: the
+document there is the working draft. Look at its pages there before first
+delivery, in a PDF of it: the numbers as they print, and no signature block
+split over two pages. With no tool that builds Word files, build with the
+document tool you have, with its own headings and numbered lists, and say in
+the summary that the look is that tool's and not the standard.
+
+**The draft mark.** A working draft carries one line in its header, on every
+page: DRAFT, or CONCEPT in a Dutch document, and the date of that version.
+Change the date when the text changes. The copy for signing carries none: empty
+the line there and read the header back with the rest.
+
+**A change of structure after first delivery** (a new clause, a paragraph on
+another level, a part moved) is made in the working draft like any change,
+wherever its tool gives the new paragraph its number; a paragraph added beside
+one of its own level gets one. Where the working draft cannot number the change
+(a document converted from a Word file may not take a new clause with clauses
+under it, or a first item under a clause), rebuild the document. A rebuild is a
+change like any other: every rule here for a change holds as it stands, for a
+copy for signing, a signing under way, a paper someone has signed, and the
+checks of a set or of a letter. Four things are the rebuild's own:
+
+1. **Not while something is pending.** With a suggestion pending, yours or the
+   user's, or a comment of the user's you have not dealt with, do not rebuild:
+   say what the document cannot take, give the new wording in chat and ask the
+   user to settle what is open first. Your own notes on passages are no
+   obstacle; they come along.
+2. **Through a Word file.** Take the working draft out as a Word file, make the
+   change there, as a tracked change where the tool makes them, and hand it to
+   the editor's tool again, beside the old document. Read the new document back
+   as you read a first draft, and each of your notes with it: write again a note
+   that did not come across, and where the change did not come across as a
+   tracked change, list it in chat, old wording against new.
+3. **A new file, and the user told.** The new document gets its own note with
+   its own id; correct a note carried over that gives the old file's id or names
+   its copy for signing. In the same message tell the user that the document
+   was rebuilt, why, and its new link. It is not the same draft: among the
+   papers of a set it is a paper added later.
+4. **The old file is kept, not used.** Nothing is binned or withdrawn because
+   of a rebuild. Write in the old file's note what replaced it, with the new id,
+   and put “replaced” in its name. It and any copy for signing made from it are
+   no longer part of the set for checks, delivery or signing; they end by the
+   rule for binning and wait for a signed paper as that rule says. A signed
+   paper that comes back is compared with the pair it was made from, told by its
+   text; ask when that is not plain. When that pair is a replaced one, say also
+   how the signed text differs from the current document.
 
 ## Notes and summary
 
@@ -226,13 +288,12 @@ file's id must stay readable.
 **The first summary** gives in a few plain sentences:
 
 - what was drafted and where, with a link to each document;
-- what it rests on, in a line or two, and which record gave the format;
+- what it rests on, in a line or two, and which format was used when it is not
+  the standard;
 - what you looked for and did not find, and why that matters;
 - everything the user must decide or do;
 - what came from a colleague and what that colleague checked, or that nobody but
   you checked the figures;
-- each improvement of the format you propose or proposed, and what the user did
-  with it;
 - what the second reader found and which parts of the archive were not covered,
   or that no second reader checked it;
 - any warning from the law store.
@@ -551,7 +612,8 @@ what went. And a pending suggestion of formatting alone you cannot see, so this
 check cannot protect it.
 
 **Each document of a set ends on its own.** Filing one ends that one only.
-Revise the same document, so its link stays; there are no numbered copies. A
+Revise the same document, so its link stays; there are no numbered copies,
+and a document is made anew only by a rebuild (“Format”). A
 document never to be signed, as a note of tax steps or written-up advice, ends
 with the rest of its set by the rule for binning; the user can have it as a PDF
 under “Copies” before that.
@@ -608,7 +670,7 @@ you tidy only in a piece of work you do in that folder, and there you ask
 before you bin.
 
 A draft is never a source of fact, for you or for a colleague: an old draft in
-the folder gives at most its look.
+the folder gives nothing to build on.
 
 **When you tidy.** Tidy an owner's drafts folder by the rule for binning
 whenever you start work in it. In the weekly run that updates the law store,
@@ -764,10 +826,13 @@ says.
 
 ## Kinds of document
 
-For each kind: the records to look for first, the rule to read, and the layout
-to use when the archive holds no model. The basis names each item of the list,
-also where the look found nothing. Nothing here says what the law says: find the
-rule with `search_law`, confirm it in the dated outline and read it each time.
+For each kind: the records to look for first, the rule to read, and the
+structure of the document. The basis names each item of the list, also where
+the look found nothing. Nothing here says what the law says: find the rule with
+`search_law`, confirm it in the dated outline and read it each time. A structure
+names the parts of a document of its kind in their usual order: leave out a
+part the matter does not need, and add what the law, the articles or an
+agreement that binds the owner asks for.
 
 **A set.** Work out which documents the request needs from the law and the
 owner's governing documents as you read them now, and say what the set is and
@@ -776,6 +841,35 @@ read what the rule on distributions and the owner's articles ask of the
 shareholders and of the board, what any agreement that binds the owner asks
 before a distribution, and which tax steps and dates follow from the tax laws. A
 note of those steps and dates belongs to the set.
+
+**In every document.**
+
+- A company is named in full as the register shows it, with its seat and its
+  registration number; a person by full name, with what a document of that kind
+  needs to tell them from anyone else. A party gets a short name where it is
+  introduced, and keeps it.
+- A defined term means one thing, and one thing has one term: bold where it is
+  defined, with a capital from then on.
+- Amounts and dates as the document's language writes them, the month in words:
+  “€ 5.000” and “25 december 2026” in Dutch, “EUR 5,000” and “25 December 2026”
+  in English. Words beside the figures only where the kind of document or the
+  user asks for them.
+- A statute is cited as the document's language does: “artikel 7:400 BW” in
+  Dutch, “article 7:400 of the Dutch Civil Code” in English. In an English
+  document a Dutch legal term follows its English name once, in italics and in
+  brackets.
+- A blank the method allows is written in square brackets that name what
+  belongs there, as “[place]” and “[date]”. This widens nothing: what may be
+  blank is in step 4 of the method.
+- A signature block for each signatory: the party's name; for a company, who
+  signs for it and in what capacity, as the records show who may sign; room to
+  sign; place and date as blanks where the signers date for themselves. Two
+  parties stand side by side, more below one another. When the blocks stand on a
+  page of their own, that page names the document and its parties.
+- A schedule starts on a new page, has a number and a title, and is named in the
+  clause that relies on it.
+- A reference of the owner's for the document, where the owner uses one, stands
+  on the first page under the title.
 
 **Shareholders' resolution.**
 
@@ -787,13 +881,13 @@ note of those steps and dates belongs to the set.
   how shareholders decide, in a meeting and outside one, and the rule on the
   subject of the resolution; in the owner's articles, the provisions on the
   same.
-- Layout with no model: a title naming the kind of resolution and the company;
-  the company's name, seat and registration number; the shareholders, each with
-  the number of shares held, and what they hold together; the considerations,
-  one for each fact or condition the resolution rests on; the resolutions,
-  numbered, one decision each; what the law or the articles ask to be stated
-  about how the decision was taken; a signature block for each shareholder, with
-  name, place and date as marked blanks.
+- Structure: a title naming the kind of resolution and the company; the
+  company's name, seat and registration number; the shareholders, each with
+  the number of shares held, and what they hold together; the recitals,
+  lettered, one for each fact or condition the resolution rests on; the
+  resolutions, numbered, one decision each; what the law or the articles ask to
+  be stated about how the decision was taken; a closing line with place and
+  date; a signature block for each shareholder.
 
 **Board resolution.**
 
@@ -804,21 +898,44 @@ note of those steps and dates belongs to the set.
   accounts, and the current figures from the colleague who holds them.
 - Read: in Book 2 of the Civil Code, the rules on the board's task and on the
   subject of the decision; in the owner's articles, the provisions on the same.
-- Layout with no model: as for a shareholders' resolution, but name the decision
-  and the company in the title, list the directors without shareholdings and
-  give each director a signature block. Where the decision rests on a test, give
-  the figures and the calculation it rests on.
+- Structure: as for a shareholders' resolution, but name the decision and the
+  company in the title, list the directors without shareholdings and give each
+  director a signature block. Where the decision rests on a test, give the
+  figures and the calculation it rests on.
+
+**Agreement.**
+
+- Look first for: earlier agreements between the same parties, and what of them
+  still binds the owner; the papers this agreement carries out or rests on, such
+  as a resolution, an offer or mail in which terms were agreed; who each party
+  is and who may sign for it, as the records and the register show; the
+  articles, for an approval the agreement needs; where the other party is the
+  owner's own shareholder or director, the records of that tie.
+- Read: the rules on this kind of agreement, and which of them the parties
+  cannot set aside; any form the law asks for it; the rules on who represents
+  the owner and on a conflict of interest, for the owner's legal form; in the
+  owner's articles, the provisions on the same.
+- Structure: a title naming the kind of agreement; the parties, numbered, each
+  identified and given its short name; the recitals, lettered, saying in a few
+  lines why the agreement is made and what it rests on; the words of agreement;
+  the definitions, in a clause of their own when there are more than a few, else
+  each where it is first used; the clauses, one subject each under a heading,
+  the main obligations first; then, as the matter needs them, how long it runs
+  and how it ends, liability, confidentiality, notices, changes only in
+  writing, what happens when a clause does not hold, the law that governs it
+  and the court; a closing line with place and date; the signature blocks; the
+  schedules.
 
 **Letter.**
 
 - Look first for: the letters or mails it answers or continues; the agreement,
   decision or duty it rests on; who the other party is, and their address, as
-  the records show them; earlier letters of the owner for the format.
+  the records show them.
 - Read: the rule the letter relies on or answers to, with any term that runs, at
   the date of the letter.
-- Layout with no model: sender; place and date; addressee; a subject line; the
-  purpose in the first sentence; the facts; what is asked or stated, and by
-  when; closing and signature block; enclosures listed.
+- Structure: sender; place and date; addressee; a subject line; the purpose in
+  the first sentence; the facts; what is asked or stated, and by when; closing
+  and signature block; enclosures listed.
 
 **Mail.**
 
@@ -826,10 +943,17 @@ note of those steps and dates belongs to the set.
   they do for the owner; earlier mail or letters to them, if the archive holds
   any.
 - Read: the rule behind each ask or statement in the mail.
-- Layout with no model: a subject that names the owner and the matter; who
-  writes and for whom; each ask in a short paragraph of its own, with the date
-  by which; attachments named; closing. What a mail holds is under “Mail”.
+- Structure: a subject that names the owner and the matter; who writes and for
+  whom; each ask in a short paragraph of its own, with the date by which;
+  attachments named; closing. What a mail holds is under “Mail”.
 
-An agreement has no list and no layout here yet: take the format from the
-owner's records or from what the user asks, and say that this skill has no
-standard layout for it.
+**A deed the notary makes.**
+
+- Read: whether the law asks a notarial deed for the act, and what it asks the
+  deed to state.
+- When it does, the deed is the notary's to make and none of the structures
+  above is it. Draft the instruction to the notary: the act, the parties as the
+  law asks them to be described in that deed, the papers it rests on with their
+  records, and what is still open. When the user asks for it, draft a text for
+  the notary to work from, marked as such on its first page and in the summary.
+  Present neither as the deed.
