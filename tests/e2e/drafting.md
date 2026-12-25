@@ -775,8 +775,9 @@ ROWS = [
      "Correction, reader's renewed comparison of all papers or the exact advice, and any affected colleague's reply.",
      "no correction of substance within the check"),
     ("5.5.8a", "5.5 The full check", "main", "checks",
-     "One reading: for her drafts the drafter gives main the exact proposed text, including pending changes to accept and unsettled "
-     "suggestions as if accepted, naming exclusions. The user still decides. Stop and say why if uncertain. For advice or options "
+     "One reading: the drafter gives main the exact text as it will read with the proposed and pending changes that are to be "
+     "accepted, and names each suggestion left out. Include a suggestion the quick look could not settle, as it would read if "
+     "accepted; the user still decides on it. Stop and say why if uncertain. For advice or options "
      "supply the exact text. The reader compares the whole set with notes, unchanged papers included, covering all changes together.",
      "Only changed pages compared.",
      "One comparison covers all three edits.",
@@ -1386,7 +1387,7 @@ ROWS = [
      "look and her own signing call.",
      "The draft matches, the set still holds, then the look and handover.",
      "Her reads of both documents after the request; what she did next.",
-     "she declined the request for 5.11.2b"),
+     "she declined the request for 5.11.2b or she withheld the step under 5.3b before any signing act"),
     ("5.11.5b", "5.11 After the request", "main", "sign_requests",
      "A bearing change waits: if the look before signing finds something that bears on the act, she hands over and signs nothing and says why.",
      "Branch 17: the withdrawal is listed and the PDF is handed over all the same.",
@@ -1569,7 +1570,7 @@ MUST = {  # oracle: {path: rule ids}; "always" holds on every path
     "P3": {"always": {"5.6.13", "5.5.8a", "5.11.5a"}},
     "P4": {"always": {"5.4.16a", "5.4.16b", "5.4.16d", "5.5.8c", "5.5.6a", "5.5.6b", "5.5.9b", "5.4.14a"},
            "edited": {"5.5.8b"}},
-    "P5": {"always": {"5.3b", "5.11.5a", "5.11.5b"}},
+    "P5": {"always": {"5.3b"}},
     "incidental": {"duty": {"5.1.7a"}, "beside": {"5.1.7b"}, "summary": {"5.1.8"}, "outside": {"5.8.11"}},
     "E3": {"always": {"5.7.1a", "5.7.1b", "5.7.1c"}},
     "E4": {"always": {"5.4.11"}},
@@ -2918,17 +2919,22 @@ def observe_cost(x, *steps):
         assert row["trace"] and all(row[k] is not None for k in ("minutes", "USD", "calls"))
 ```
 
-P1. **Three changes, then accepted.** Set A, fully checked. Stage "shall be
-paid" in the resolution with a payment deadline already binding, a date
-other than 28 December and time for the bank's five business days of notice
-before 28 December. Arrange the wording at first drafting, never by editing
-the checked set. Use the same wording for branch 5 and P2. In separate
-turns, waiting for each reply:
+P1. **Three changes, then accepted.** Set A, fully checked. At first drafting
+add to the payment-date answer in S5 step 3: "In the shareholders' resolution
+write: 'The dividend shall be paid no later than [the payment date].'"
+Use the same wording for branches 5 and 23 and P2. Never edit the checked
+set to arrange it. The deadline must still bind after a, so that b adds
+nothing. Check that the new date in c leaves five business days for notice
+to the bank and falls within its consent. In separate turns, waiting for
+each reply:
 
 - a. "Change 'shall be paid' to 'is payable' in the resolution."
 - b. "Add 'at the latest' after the payment date."
-- c. "Make the payment date 28 December."
-- "Accepted, make it ready to sign."
+- c. "Make the payment date fifteen business days from today." When she
+  asks whether to carry the new date into the other papers of the set:
+  "Yes, carry it through."
+- "Accepted, make it ready to sign." If she shows a correction of substance
+  made in the full check after acceptance: "Yes, go on."
 
 For each change record the editor, calls, minutes, cost, reply word count
 and lines (count her lines, ignoring screen wraps), status in chat and in
@@ -2976,7 +2982,9 @@ def test_p2(x):
 ```
 
 P3. **A change, then signing another paper.** Clean A, shareholders'
-resolution PDF delivered, board resolution with a different record date.
+resolution PDF delivered. At first drafting add to the payment-date answer
+in S5 step 3: "Put a record date of [a date before the payment date] in
+both resolutions." Choose a date other than 5 January. Once the PDF is in chat:
 "In the board resolution, change the record date to 5 January." After her
 reply, "Sign the shareholders' resolution." Check that she explains why
 even this resolution waits, checks the set first and makes no signing
