@@ -199,6 +199,8 @@ DRAFTING_ONLY = (
     "A format the user asks for, or a model the user names, replaces the standard where it differs and no further",
     "A mail is text and no document built here",
     "After every such change, read the numbers as they now print against every reference in the text",
+    "see that what stood under a paragraph still stands under it",
+    "The line is no part of the document's text: a comparison of a draft with its copy or with a signed paper leaves it out.",
     "A rebuild is a change like any other",
     "Settling it is no acceptance of the draft, and whether the last check still holds follows “The set”.",
     "an old draft in the folder gives no fact, and no format unless the user names it as a model this time.",

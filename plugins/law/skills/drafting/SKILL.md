@@ -236,20 +236,24 @@ the summary that the look is that tool's and not the standard.
 **The draft mark.** A working draft carries one line in its header, on every
 page: DRAFT, or CONCEPT in a Dutch document, and the date of that version.
 Change the date when the text changes. The copy for signing carries none: empty
-the line there and read the header back with the rest.
+the line there and read the header back with the rest. The line is no part of
+the document's text: a comparison of a draft with its copy or with a signed
+paper leaves it out.
 
 **A change of structure after first delivery** (a new clause, a paragraph on
 another level, a part moved) is made in the working draft like any change,
-wherever its tool gives the new paragraph its number; a paragraph added beside
-one of its own level gets one. After every such change, read the numbers as they
-now print against every reference in the text, as for a first draft: a clause
-added in front moves every number behind it. Where the working draft cannot
-number the change
-(a document converted from a Word file may not take a new clause with clauses
-under it, or a first item under a clause), rebuild the document; with no tool
-that builds Word files, leave the document as it is, say what it cannot take,
-give the new wording in chat and say what the user can do: place it by hand in
-the editor, or have such a tool installed. A rebuild is a
+wherever its tool gives the new paragraph its number; a paragraph added
+directly after one of its own level gets one. After every such change, read the
+numbers as they now print against every reference in the text, as for a first
+draft, and see that what stood under a paragraph still stands under it: a
+clause added in front moves every number behind it, and a paragraph added
+directly after a clause can take that clause's items with it. Where the working
+draft cannot number the change (a document converted from a Word file may not
+take a paragraph on a higher level than the one before it, the first paragraph
+under a new heading, or a new clause after the last), rebuild the document;
+with no tool that builds Word files, leave the document as it is, say what it
+cannot take, give the new wording in chat and say what the user can do: place
+it by hand in the editor, or have such a tool installed. A rebuild is a
 change like any other: every rule here for a change holds as it stands, for a
 copy for signing, a signing under way, a paper someone has signed, and the
 checks of a set or of a letter. Four things are the rebuild's own:
