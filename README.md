@@ -163,7 +163,7 @@ set, such as a notice to a lender, and every letter before its copy for
 signing is made.
 
 Clara builds every document the same way: one look (page, type, numbered
-clauses, “Page x of y”) and, for each kind, one structure that follows good
+clauses, page numbers) and, for each kind, one structure that follows good
 practice. An earlier paper of yours gives the facts, not the format, unless
 you tell her to follow it this time. To use a house style of your own, keep
 a Word file with that look and have its place recorded in the archive's

@@ -184,6 +184,13 @@ the format from the first of these that applies:
 3. the standard: your base file for the look, and the structure of that kind
    under “Kinds of document”.
 
+A format the user asks for, or a model the user names, replaces the standard
+where it differs and no further: build on the base file all the same, follow the
+ask or the model in what it settles, and say in the summary where the look
+could not follow it. A mail is text and no document built here: the look, the
+building and the draft mark below are not for it, and what it holds is under
+“Mail”.
+
 An earlier paper of the owner's gives no format unless the user names it as a
 model this time, however recent it is and whoever made it: one example cannot
 tell a standing convention from something made for one matter. What it gives is
@@ -206,8 +213,8 @@ say that you did and why.
 **The look.** The base file holds the look and nothing else: the page, the
 type, the styles for a title and for headings, the numbering of clauses (a
 clause heading, a clause under it, then (a) and (i)) and of recitals ((A),
-(B)), the footer with the page number and the page count, and a header line for
-the draft mark. Its body is empty. `base_document` hands it to the tool that
+(B)), the footer with the page number and the page count, without a word, so
+that it serves any language, and a header line for the draft mark. Its body is empty. `base_document` hands it to the tool that
 builds Word files. Leave the look to the file: set no font, size, colour or
 spacing by hand, and give every numbered paragraph its place in the file's
 numbering. Never type a number where the others are counted: it does not follow
@@ -234,9 +241,15 @@ the line there and read the header back with the rest.
 **A change of structure after first delivery** (a new clause, a paragraph on
 another level, a part moved) is made in the working draft like any change,
 wherever its tool gives the new paragraph its number; a paragraph added beside
-one of its own level gets one. Where the working draft cannot number the change
+one of its own level gets one. After every such change, read the numbers as they
+now print against every reference in the text, as for a first draft: a clause
+added in front moves every number behind it. Where the working draft cannot
+number the change
 (a document converted from a Word file may not take a new clause with clauses
-under it, or a first item under a clause), rebuild the document. A rebuild is a
+under it, or a first item under a clause), rebuild the document; with no tool
+that builds Word files, leave the document as it is, say what it cannot take,
+give the new wording in chat and say what the user can do: place it by hand in
+the editor, or have such a tool installed. A rebuild is a
 change like any other: every rule here for a change holds as it stands, for a
 copy for signing, a signing under way, a paper someone has signed, and the
 checks of a set or of a letter. Four things are the rebuild's own:
@@ -244,7 +257,8 @@ checks of a set or of a letter. Four things are the rebuild's own:
 1. **Not while something is pending.** With a suggestion pending, yours or the
    user's, or a comment of the user's you have not dealt with, do not rebuild:
    say what the document cannot take, give the new wording in chat and ask the
-   user to settle what is open first. Your own notes on passages are no
+   user to settle what is open first. Settling it is no acceptance of the draft:
+   the state of the set stays as it was. Your own notes on passages are no
    obstacle; they come along.
 2. **Through a Word file.** Take the working draft out as a Word file, make the
    change there, as a tracked change where the tool makes them, and hand it to
@@ -256,7 +270,9 @@ checks of a set or of a letter. Four things are the rebuild's own:
    its own id; correct a note carried over that gives the old file's id or names
    its copy for signing. In the same message tell the user that the document
    was rebuilt, why, and its new link. It is not the same draft: among the
-   papers of a set it is a paper added later.
+   papers of a set it is a paper added later. Its notes say “not fully checked”,
+   whatever the old file's said, and the old file's saved revision is not
+   copied.
 4. **The old file is kept, not used.** Nothing is binned or withdrawn because
    of a rebuild. Write in the old file's note what replaced it, with the new id,
    and put “replaced” in its name. It and any copy for signing made from it are
@@ -842,7 +858,8 @@ shareholders and of the board, what any agreement that binds the owner asks
 before a distribution, and which tax steps and dates follow from the tax laws. A
 note of those steps and dates belongs to the set.
 
-**In every document.**
+**In every document.** A mail takes from this list only what its text needs:
+names, terms, amounts, dates and citations.
 
 - A company is named in full as the register shows it, with its seat and its
   registration number; a person by full name, with what a document of that kind
@@ -861,9 +878,10 @@ note of those steps and dates belongs to the set.
 - A blank the method allows is written in square brackets that name what
   belongs there, as “[place]” and “[date]”. This widens nothing: what may be
   blank is in step 4 of the method.
-- A signature block for each signatory: the party's name; for a company, who
-  signs for it and in what capacity, as the records show who may sign; room to
-  sign; place and date as blanks where the signers date for themselves. Two
+- In a document that is signed, a signature block for each signatory: the
+  party's name; for a company, who signs for it and in what capacity, as the
+  records show who may sign; room to sign; place and date as blanks where the
+  signers date for themselves. Two
   parties stand side by side, more below one another. When the blocks stand on a
   page of their own, that page names the document and its parties.
 - A schedule starts on a new page, has a number and a title, and is named in the
@@ -920,11 +938,17 @@ note of those steps and dates belongs to the set.
   lines why the agreement is made and what it rests on; the words of agreement;
   the definitions, in a clause of their own when there are more than a few, else
   each where it is first used; the clauses, one subject each under a heading,
-  the main obligations first; then, as the matter needs them, how long it runs
-  and how it ends, liability, confidentiality, notices, changes only in
-  writing, what happens when a clause does not hold, the law that governs it
-  and the court; a closing line with place and date; the signature blocks; the
-  schedules.
+  the main obligations first; then the general clauses; a closing line with
+  place and date; the signature blocks; the schedules.
+- A structure gives the order and never a term. A clause is in the draft
+  because the records, the law or the user's decision carry its content. Before
+  you draft, look whether the terms settle the subjects an agreement of its
+  kind usually does: how long it runs and how it ends, liability,
+  confidentiality, notices, how it is changed, what happens when a clause does
+  not hold, the law that governs it and the court. Name each one the terms
+  leave open with the basis, as a choice for the user with what the law says
+  when the agreement is silent, and draft it only as the user decides; a subject
+  the user leaves out stays out, and the summary says so.
 
 **Letter.**
 
