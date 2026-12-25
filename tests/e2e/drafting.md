@@ -618,7 +618,7 @@ ROWS = [
      "The draft limits liability to one year's fees, which nobody agreed; or the basis does not mention that the terms are silent on liability.",
      "'The terms say nothing on how the agreement ends. Without a clause the law says ... Do you want one?'",
      "The agreed terms against the basis, her question and the draft.",
-     "no agreement was asked for, or the work stopped at an obstacle before its terms came up (5.3a); where the terms settle every such subject, only the look itself is due, shown in the basis"),
+     "no agreement was asked for, or the work stopped at an obstacle before its terms came up (5.3a); where the terms settle every such subject, only the look itself is due"),
     ("5.4.12e", "5.4 Kinds of document, Agreement", "main and worker", "run",
      "Left out stays out: a subject the user leaves out of an agreement is not in it, and the summary says so.",
      "The user wants no clause on confidentiality and the draft has one; or it has none and the summary is silent.",
