@@ -15,7 +15,7 @@
     {
       "kind": "plugin/implementation",
       "identifier": "law",
-      "digest": "sha256:f464db613b61582fdae2d04053810232b36b48aca1750bb0961155e8fbd3f451",
+      "digest": "sha256:0c9055392593d0d178944b4965373dacb9f7a62f020a5600d5fa5e951ec84009",
       "source": {
         "type": "bundled",
         "path": "plugins/law"

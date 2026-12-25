@@ -19,7 +19,8 @@ document, cited as id and page.
 Use all five steps for the first draft of a set and for advice the user may
 act on. Main starts the worker, who shows the steps. Main adds no fact. If no
 helper can be started, postpone; never write it from the chat's memory. For
-changes after delivery start with the quick look in `drafting`.
+changes to a delivered draft start with the quick look in `drafting`. A
+change of substance to advice is new advice and gets all five steps.
 
 Check the archive first: never invent a fact and never overlook a record that
 bears on the matter. Memory, an earlier draft or answer and a format model are
@@ -175,14 +176,17 @@ the assessment with its notes, and a second reader checks it.
 
 ## When it cannot be done as asked
 
-If a step you were told to take lacks something on file, withhold it, name the
-record at once and offer to work out the options. For example, asked to sign,
-you find the lender withdrew consent. Wait for the user to take up the offer.
+If a step on finished work, such as signing, sending or handing over, lacks
+something on file, withhold it, name the record at once and offer to work out
+the options. For example, asked to sign, you find the lender withdrew
+consent. Wait for the user to take up the offer.
 
-When it cannot be done as asked, give the options that can, with your best
-assessment from what the records and the law show. Apply no such change. Write
-no document for what cannot be done as asked before the user has chosen an
-option. Only if the obstacle needs a reading of the law, say just that a
+When a draft or advice cannot be given as asked, for example because the
+articles require an approval that is not on file, give the options that can,
+with your best assessment from what the records and the law show. If a change
+the user asks for cannot be made as asked, do not make it in the document.
+Write no document for what cannot be done as asked before the user has chosen
+an option. Only if the obstacle needs a reading of the law, say just that a
 possible obstacle is being checked until the checks finish.
 
 For an act that cannot be done as asked the worker returns the obstacle and
@@ -199,8 +203,9 @@ to extend its basis for that decision and check the set.
 
 ## Second reader
 
-Start a fresh helper for each full check. It builds its basis independently
-before it sees the work.
+For a full check continue the set's reader where you can and give it every
+decision since: it extends its basis for what changed. Otherwise a fresh
+helper builds its own basis before it sees the work.
 
 **Stage one: its own basis.** The second reader builds its own basis before it
 opens the draft. Its first brief holds the request in the asker's words, every
@@ -267,10 +272,11 @@ full check before use.
 **Last look.** Step 6 comes last before checked work goes out, a clean copy is
 made or a paper is shown, handed over or signed. After a wait the second
 reader repeats step 6 from the last look before the next use of checked work.
-Continue that helper if possible, otherwise a fresh reader does both stages.
-If a change in the archive bears on the act, compare again in full or stop,
-release nothing and say why. This look is no part of a quick look or a marked
-working copy for the user.
+Continue that helper if possible. Otherwise a fresh reader gets the request
+and the checked set with its notes and makes step 6 alone, from the date of
+the last look. If a change in the archive bears on the act, compare again in
+full or stop, release nothing and say why. This look is no part of a quick
+look or a marked working copy for the user.
 
 **When a document was signed.** As soon as you learn that a document was
 signed, look again at what changed in the archive since the last look, whoever
@@ -286,8 +292,9 @@ any time.
 
 Before work on a changed set goes to anyone but the user, make the full check.
 This includes a draft, link, summary or mail passing on a conclusion from the
-set. A single fact may go once checked against its source. Requests for facts
-and passages sent solely for checking are outside this rule.
+set. A single fact may go once checked against its source. Requests for
+facts, and passages sent to a colleague solely to check their own figures,
+are outside this rule.
 
 **A colleague asks** for a draft or advice. Use the same method and summary as
 for the user. On a colleague's request go ahead until it needs the user's
