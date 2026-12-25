@@ -78,7 +78,7 @@ def text(name, **args): return call(name, **args)["content"][0]["text"]
 
 def test_tools_list_names_and_required():
     tools = {t["name"]: t for t in srv._handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]}
-    assert set(tools) == {"search_law", "get_article", "get_regulation", "law_info", "update_law", "setup_law"}
+    assert set(tools) == {"search_law", "get_article", "get_regulation", "law_info", "update_law", "setup_law", "base_document"}
     assert tools["get_article"]["inputSchema"]["required"] == ["regulation"] and tools["update_law"]["inputSchema"]["required"] == []
     assert {"through", "offset", "same"} <= set(tools["get_article"]["inputSchema"]["properties"])
     assert {"part", "after", "same"} <= set(tools["get_regulation"]["inputSchema"]["properties"])
@@ -363,7 +363,7 @@ def test_deep_request_does_not_end_stdio_loop(not_installed):
     assert child.returncode == 0, child.stderr
     error, reply = map(json.loads, child.stdout.splitlines())
     assert error["id"] is None and error["error"]["code"] == -32700
-    assert reply["id"] == 2 and len(reply["result"]["tools"]) == 6
+    assert reply["id"] == 2 and len(reply["result"]["tools"]) == len(srv.TOOLS)
 
 
 def test_first_installer_call_imports_install(not_installed):

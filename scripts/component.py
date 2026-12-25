@@ -33,6 +33,7 @@ SKILLS = ("keeping", "answering", "drafting")
 PLUGIN_FILES = (
     *(f"skills/{name}/SKILL.md" for name in SKILLS),
     ".claude-plugin/plugin.json", ".mcp.json", "__init__.py",
+    "base/base.docx", "server/casa_handoff.py", "server/VENDORED.md",
     "server/__init__.py", "server/install.py", "server/law_server.py",
     "server/read.py", "server/store.py", "server/lawcore/__init__.py",
     "server/lawcore/bwbxml.py", "server/lawcore/official.py",

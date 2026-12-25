@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import casa_handoff
 import read
 import store
 from lawcore import bwbxml, official, schema, versions
@@ -104,6 +105,18 @@ def _install(name, args):
     return result
 
 
+def _base_document():
+    base = Path(__file__).resolve().parents[1] / 'base' / 'base.docx'
+    try:
+        published = casa_handoff.publish('law', 'base.docx', src=str(base))
+    except casa_handoff.HandoffError as exc:
+        return f'Not done: {exc}'
+    return (f"{published['path']}\n"
+            "Give this path to a Word-file tool as its base file for an empty body, page layout, "
+            "styles, numbering lists named clauses and recitals, a footer with page number and page count, "
+            "and an empty header line.")
+
+
 def _execute(name, args, db, on, today):
     if db is None and name in ('law_info', 'search_law'):
         return 'the law store is not installed; ask for setup_law'
@@ -125,6 +138,7 @@ def _spec(properties, required=()):
 
 S = {'type': 'string'}
 TOOLS = {
+    'base_document': _spec({}),
     'search_law': _spec({'query': S, 'kind': S, 'authority': S, 'date': S, 'upcoming': {'type': 'boolean'}, 'limit': {'type': 'integer', 'minimum': 1, 'maximum': 8}}, ['query']),
     'get_article': _spec({'regulation': S, 'article': S, 'stam_id': S, 'through': S, 'date': S, 'offset': {'type': 'integer', 'minimum': 0}, 'same': S}, ['regulation']),
     'get_regulation': _spec({'regulation': S, 'date': S, 'part': S, 'after': S, 'same': S}, ['regulation']),
@@ -156,7 +170,7 @@ def _valid_arguments(spec, args):
 def _tool_call_result(params):
     name = params.get('name', '')
     args = params.get('arguments', {})
-    source = None
+    source = 'law_store: not used' if name == 'base_document' else None
 
     def finish(message, error=False):
         if name == 'search_law':
@@ -169,6 +183,8 @@ def _tool_call_result(params):
             return finish(f'unknown tool {str(name)[:120]!r}', True)
         if not _valid_arguments(TOOLS[name], args):
             return finish(f'invalid arguments for {name!r}', True)
+        if name == 'base_document':
+            return finish(_base_document())
         today = on = _today()
         if 'date' in args:
             try:

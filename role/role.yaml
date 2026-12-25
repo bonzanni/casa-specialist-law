@@ -22,6 +22,7 @@ tools:
     - mcp__plugin_law_law__law_info
     - mcp__plugin_law_law__update_law
     - mcp__plugin_law_law__setup_law
+    - mcp__plugin_law_law__base_document
   disallowed: [Bash, Write, Edit, WebSearch, WebFetch]
   permission_mode: acceptEdits
   max_turns: 70
