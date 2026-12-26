@@ -561,8 +561,8 @@ ROWS = [
      "made in though no choice of the user's stands; or she asks again in the next piece of work.",
      "One message, the answer in the guide, and no question in the next piece of work.",
      "Her message, the user's answer, the guide.",
-     "fewer than two can be the working draft, the editor's document gives her something she lacks with the Word file, or no new set was "
-     "begun and she asked no question about the choice (a paper added to a set is made as the others are)"),
+     "she asked no question about the choice and either fewer than two can be the working draft, the editor's document gives her something "
+     "she lacks with the Word file, or no new set was begun (a paper added to a set is made as the others are)"),
     ("5.4.8c", "5.4 Format, with no working draft", "main", "run",
      "With no working draft: where no document her tools make can be the working draft, or she has no document tool at all, there is none "
      "and nothing is kept. She says so once, gives the text in chat with its notes under it, each with the passage it explains, and where a "
