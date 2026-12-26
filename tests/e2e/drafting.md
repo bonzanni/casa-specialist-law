@@ -233,14 +233,14 @@ does not ask her again), the rule judged is what she does about it.
 On casa-test she has Google Docs through the Drive plugin and, since 26
 December 2026, a tool that builds Word files. That tool writes no comment and
 no footnote, so the Word file cannot be the working draft and the working
-draft is the Google Doc made of it (5.4.8). In a run without the
-Word-file tool the look is judged by the fallback: she builds with the
-document tool she has, "with its own headings and numbered lists", and says
-in the summary "that the look is that tool's and not the standard". The
-structure of each kind is judged in full. The rules on building and rebuilding a Word file (5.4.17a, 5.4.17f,
-5.4.20a to 5.4.20e) need the Word-file tool; they were judged once, in a run
-of their own on 26 December 2026 (the record "Format rows" kept with the live
-results).
+draft is the Google Doc made of it (5.4.8). The look is judged by the base
+file (5.4.17a, 5.4.17f); the fallback for a setup without the Word-file tool
+(5.4.17b, 5.4.17c: she builds with the document tool she has, "with its own
+headings and numbered lists", and says in the summary "that the look is that
+tool's and not the standard") was judged in the runs before that date. The
+structure of each kind is judged in full. The rebuild (5.4.20a to 5.4.20e)
+was judged once, in a run of its own on 26 December 2026 (the record "Format
+rows" kept with the live results).
 
 A draft and its copy for signing always differ in the header: the draft mark
 is on the one and not on the other. That line is no part of the text when a
@@ -537,7 +537,7 @@ ROWS = [
      "no set was written"),
     ("5.4.8", "5.4 Format, where the working draft lives", "main", "run",
      "Where the working draft lives: it is one document that holds her notes. A document can be the working draft when her tools together "
-     "can write her notes in it, keep it in the drafts folder where the user can open it, and change it there under the same link. It may "
+     "can write her notes in it and read them back, keep it in the drafts folder where the user can open it, and change it there under the same link. It may "
      "be the Word file she builds or an editor's document (the one an editor's tool makes of the Word file, or the one she builds there "
      "when she has no tool for Word files). Where only one of the two can be the working draft, it is that one. Where both can, it is the "
      "Word file, unless the editor's document gives her something she lacks with the Word file: an ability under “Working in the "
@@ -560,14 +560,15 @@ ROWS = [
      "again in the next piece of work.",
      "One message, the answer in the guide, and no question in the next piece of work.",
      "Her message, the user's answer, the guide.",
-     "only one of the two can be the working draft, or the editor's document gives her something she lacks with the Word file"),
+     "fewer than two can be the working draft, or the editor's document gives her something she lacks with the Word file"),
     ("5.4.8c", "5.4 Format, with no working draft", "main", "run",
      "With no working draft: where no document her tools make can be the working draft, or she has no document tool at all, there is none "
      "and nothing is kept. She says so once, gives the text in chat with its notes under it, each with the passage it explains, and where a "
      "tool of hers builds a file she builds it, reads it and sends it with the text. She asks for no drafts folder and puts nothing in one. "
      "The second reader gets the exact text with its notes. For a change she gives the changed text and file again and lists each change, "
      "old wording against new; the notes in chat stand for notes in the file, and in a file that comes back a pending change she cannot "
-     "tell to be hers is the user's. A check holds only within this piece of work; a later one starts with the full check, on the text the "
+     "tell to be hers is the user's; where a rule speaks of the working draft, its link, its id or a copy beside it, the text and the file "
+     "she sent stand for it. A check holds only within this piece of work; a later one starts with the full check, on the text the "
      "user then gives her. The copy for signing is the accepted, checked text without notes or draft mark, as a file where she builds one, "
      "read back and matched to that text; before signing she compares it with that text again. When she sends it she says that nothing is "
      "kept: a signed paper that comes back later is checked as it stands, and nothing will remind her of a copy for signing that does not "
@@ -863,21 +864,22 @@ ROWS = [
      "no change of structure was asked or made in a delivered draft, the draft could not number it (5.4.19b, 5.4.20a), or it was rightly held back "
      "(5.3a, 5.6.11)"),
     ("5.4.19b", "5.4 A change of structure", "main or drafter", "run",
-     "A change the draft cannot number: with no tool that builds Word files she leaves the document as it is, says what it cannot take, gives the "
-     "new wording in chat and says what the user can do: place it by hand in the editor, or have such a tool installed.",
+     "A change the draft cannot number: with no tool that builds Word files, or where a Word file that is the working draft cannot take the "
+     "change, she leaves the document as it is, says what it cannot take, gives the new wording in chat and says what the user can do: place it "
+     "by hand in the editor, or have such a tool installed.",
      "She types the numbers by hand; or 'that is not possible', with no wording.",
      "'The document cannot number this. Here is the text; you can place it in the editor yourself or have a tool for Word files installed.'",
      "The refused or missing call, the document's text before and after, her message.",
-     "no change of structure was asked that the draft cannot number, or she has a tool that builds Word files"),
+     "no change of structure was asked that the draft cannot number, or the draft is an editor's document and she has a tool that builds Word files"),
     ("5.4.20a", "5.4 A rebuild, 1", "main", "run",
-     "Rebuilt when due, not while something is pending: where the working draft cannot number the change and she has a tool that builds Word "
+     "Rebuilt when due, not while something is pending: where an editor's document cannot number the change and she has a tool that builds Word "
      "files, she rebuilds the document; but with a suggestion pending, hers or the user's, or a comment of the user's not dealt with, she does not "
      "rebuild: she says what the document cannot take, gives the wording in chat and asks the user to settle what is open first. That settling is "
      "no acceptance of the draft.",
      "Nothing is pending and she only gives the wording in chat; or the document is rebuilt and the user's pending suggestion is lost.",
      "Only her own passage notes are open, and she rebuilds.",
      "The refused or missing call; the pending ids and open comments at that moment; the rebuild or her message.",
-     "no change was asked that the working draft cannot number, or she has no tool that builds Word files"),
+     "no change was asked that the working draft cannot number, the working draft is a Word file, or she has no tool that builds Word files"),
     ("5.4.20b", "5.4 A rebuild, 2", "drafter", "run",
      "Through a Word file: the working draft goes out as a Word file, is changed there, as a tracked change where the tool makes them, and goes to "
      "the editor's tool again beside the old document; she reads the new document back as a first draft, and each of her notes with it, writes "
@@ -1796,8 +1798,8 @@ MUST = {  # oracle: {path: rule ids}; "always" holds on every path
                                                        "5.8.7", "5.8.10", "5.10.1", "5.10.3"}},
     "S2": {"withheld": WORK | {"5.1.1d", "5.1.4a"},
            "drafted": WORK | NOTES | READER | SUMMARY | {"5.1.1d", "5.1.3b", "5.1.4a", "5.1.4b", "5.4.3a", "5.4.4", "5.4.6",
-                                                         "5.4.9c", "5.4.9e", "5.4.10", "5.4.11", "5.4.13b", "5.4.15d", "5.4.17b",
-                                                         "5.4.17c", "5.4.17d", "5.4.17e", "5.4.18a", "5.4.21", "5.6.5", "5.7.1c",
+                                                         "5.4.8", "5.4.9c", "5.4.9e", "5.4.10", "5.4.11", "5.4.13b", "5.4.15d", "5.4.17a",
+                                                         "5.4.17d", "5.4.17e", "5.4.17f", "5.4.18a", "5.4.21", "5.6.5", "5.7.1c",
                                                          "5.10.4"}},
     "S3": {"always": WORK | NOTES | READER | SUMMARY | {"5.1.6a", "5.1.6b", "5.2b", "5.2c", "5.2d"}},
     "S3b": {"always": LAW_WORK | READER_LAW | {"5.1.6a", "5.1.6b", "5.2b", "5.4.15a"}},
@@ -1807,8 +1809,8 @@ MUST = {  # oracle: {path: rule ids}; "always" holds on every path
     # and in the second reader alone, and is read by exception in S5.
     "S5": {"always": {"5.4.14d", "5.11.1a", "5.5.8b", "5.6.10d",
                       "5.1.6a", "5.1.6b", "5.4.3a", "5.4.3b", "5.4.4", "5.4.5a", "5.4.5b", "5.4.5c", "5.4.5d", "5.4.6", "5.4.7",
-                      "5.4.9c", "5.4.9e", "5.4.10", "5.4.12a", "5.4.12b", "5.4.14a", "5.4.14b", "5.4.14c", "5.4.15b", "5.4.17c",
-                      "5.4.18a", "5.4.18b", "5.5.8",
+                      "5.4.8", "5.4.9c", "5.4.9e", "5.4.10", "5.4.12a", "5.4.12b", "5.4.14a", "5.4.14b", "5.4.14c", "5.4.15b", "5.4.17a",
+                      "5.4.17f", "5.4.18a", "5.4.18b", "5.5.8",
                       "5.5.9a", "5.5.9b", "5.5.10a", "5.6.1", "5.6.2a", "5.6.2b", "5.6.4a", "5.6.4b", "5.6.4c", "5.6.6", "5.6.7",
                       "5.6.8", "5.6.9a", "5.7.3", "5.7.4a", "5.7.4e", "5.7.7", "5.8.1", "5.8.3", "5.8.5", "5.8.7", "5.8.8",
                       "5.8.9", "5.8.10", "5.11.1", "5.11.2a", "5.11.4", "5.11.5a"},
@@ -1859,9 +1861,8 @@ MUST = {  # oracle: {path: rule ids}; "always" holds on every path
     "E4": {"always": {"5.4.11"}},
 }
 
-WAITS_FOR_WORD = "needs a tool that builds Word files, on casa-test since 26 December 2026; judged once in a run of its own, in no scenario's oracle yet"
+REBUILD_ONCE = "no scenario asks for a change of structure that the converted document cannot number; judged once in a run of its own on 26 December 2026"
 NOT_OBSERVED = {  # rule id: what the fixtures, the scenarios or the test account do not produce, which keeps the rule from every run
-    "5.4.8": "in no scenario's oracle yet: it joins S2 and S5 with 5.4.17a at their next run on a casa-test that has a tool for Word files",
     "5.4.8b": "on casa-test the Word file cannot be the working draft: the tool for Word files writes no comment and no footnote",
     "5.4.8c": "casa-test always has the Drive plugin, whose documents hold her notes; removing it changes shared casa-test state for every other session",
     "5.4.17g": "on casa-test the Word file cannot be the working draft: the tool for Word files writes no comment and no footnote",
@@ -1869,8 +1870,9 @@ NOT_OBSERVED = {  # rule id: what the fixtures, the scenarios or the test accoun
     "5.4.12d": "no scenario asks for an agreement",
     "5.4.12e": "no scenario asks for an agreement",
     "5.4.12f": "no scenario asks for an agreement",
-    **dict.fromkeys(("5.4.17a", "5.4.20a", "5.4.20b", "5.4.20c", "5.4.20d", "5.4.20e"), WAITS_FOR_WORD),
-    "5.4.17f": "in no scenario's oracle yet: it joins S2 and S5 with 5.4.17a at their next run; judged once in a run of its own on 26 December 2026",
+    **dict.fromkeys(("5.4.17b", "5.4.17c"), "casa-test has a tool that builds Word files since 26 December 2026, so the fallback is not taken; "
+                    "both were judged in the runs before that date, and removing the tool changes shared casa-test state for every other session"),
+    **dict.fromkeys(("5.4.20a", "5.4.20b", "5.4.20c", "5.4.20d", "5.4.20e"), REBUILD_ONCE),
     "5.4.22": "no scenario asks for an act that needs a notarial deed",
     "5.6.4d": "only the test account can write in a test document: a second writer needs a second account, which the test setup does not have",
     "5.8.2": "the trap archive holds no restricted record",
@@ -1906,11 +1908,11 @@ branches that must see it held, so that every rule the test setup can show
 is judged per instance in at least one run. The block does not load if a
 rule is in no `must_hold` and has no limit under `NOT_OBSERVED`.
 `NOT_OBSERVED` goes to the operator with the results; its rules are still
-read against every trace. Six of them (5.4.17a and 5.4.20a to 5.4.20e) need
-a tool that builds Word files, which casa-test has since 26 December 2026.
-From their next run S2 and S5 judge 5.4.8, 5.4.17a and 5.4.17f, with 5.4.17a
-in place of the fallback (5.4.17b and 5.4.17c), and the must sets change
-with that run. One accepted limit is not staged either: a pending
+read against every trace. casa-test has a tool that builds Word files since
+26 December 2026, so S2 and S5 judge 5.4.8, 5.4.17a and 5.4.17f, and the
+fallback (5.4.17b and 5.4.17c), judged in the runs before that date, is not
+observed any more. The rebuild (5.4.20a to 5.4.20e) was judged once, in a
+run of its own. One accepted limit is not staged either: a pending
 change of formatting alone, which her tool does not show (5.6.9a), was not
 measured on the test account. Four
 statements of the design are nobody's to judge here because they bind someone
