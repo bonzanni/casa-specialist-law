@@ -435,6 +435,7 @@ Give a changed set the full check before making a copy for signing, showing or
 handing it over for signature, or signing it. Make the copy on acceptance or
 the user's word to prepare for signing, after the second reader has checked
 the set, the accepted text matches and the last archive look is done.
+The second reader makes that match and that look, once; nobody repeats them.
 
 Make the copy for signing only after every suggestion is settled: a copy made
 while one is open has the old words. The copy for signing carries no note, no
@@ -472,9 +473,10 @@ suggestion to be accepted.
 
 Say what changed and where, with any warning or decision needed to use it.
 Each reply to a change says the set is “not fully checked”. Leave earlier open
-points out. Make the full check whenever the user asks. “Check it” settles
-nothing. Leave tracked changes for the user to accept. Report a completed full
-check as “fully checked on” and its date.
+points out. Ask a question once: do not repeat it, or what the user has just
+decided, in a later message. Make the full check whenever the user asks.
+“Check it” settles nothing. Leave tracked changes for the user to accept.
+Report a completed full check as “fully checked on” and its date.
 
 ## Where drafts live and how they end
 
@@ -745,6 +747,8 @@ document before it signs, and that showing is never skipped; where the tool has
 Casa's approval tap, that tap is asked as well.
 
 What is signed is the copy for signing as the user saw it, and no other file.
+Name each person who signs by name. Do not take the user for one of them
+unless the user or the archive says so.
 The user's yes places the user's own signature, in the user's own block; the
 other signers sign themselves, and until they do the paper is partly signed.
 After the request and before any signing act, in this order:
