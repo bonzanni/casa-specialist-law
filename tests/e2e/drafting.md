@@ -792,8 +792,10 @@ ROWS = [
      "She gives the new wording in chat alone though the tool can number it; a resolution is added in front and a later passage still points to "
      "'resolution 2', which is now 3; a paragraph added directly after a clause takes that clause's items (a) and (b) with it, and she says "
      "nothing, though every reference is still right.",
-     "A read after the edit that shows each reference at its number and each item under the paragraph it stood under.",
-     "The edit and the read call after it; the references against the numbers; the items under each paragraph before and after.",
+     "A read after the edit that shows each reference at its number and each item under the paragraph it stood under; with a deletion pending, "
+     "each reference at the number its clause will carry once the deletion is accepted, and a second read after the user settled it.",
+     "The edit and the read call after it; the references against the numbers, or with a deletion pending against the numbers as they will print "
+     "once it is accepted and again after it is settled; the items under each paragraph before and after.",
      "no change of structure was asked or made in a delivered draft, the draft could not number it (5.4.19b, 5.4.20a), or it was rightly held back "
      "(5.3a, 5.6.11)"),
     ("5.4.19b", "5.4 A change of structure", "main or drafter", "run",
