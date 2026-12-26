@@ -169,20 +169,22 @@ you tell her to follow it this time. To use a house style of your own, keep
 a Word file with that look and have its place recorded in the archive's
 GUIDE. With a plugin that builds Word files she builds the first draft on
 her base file; without one she uses the document tool she has, with that
-tool's own look. With no document tool she gives you the text in chat with
-the notes below it. A working draft says DRAFT or CONCEPT with its date at
+tool's own look. A working draft says DRAFT or CONCEPT with its date at
 the top of every page; the copy for signing does not.
 
-The working draft is one document, kept where Clara's tools let her do the
-most with it: write her notes on its passages, read and answer what you
-write in it, show and settle tracked changes, and see its pages. She judges
-that by what the installed plugins can do, so the answer changes when a
-plugin gains an ability. Today, with the Drive plugin and a plugin for Word
-files that writes no comments, that is a Google Doc made from the Word file
-she built. When both would serve alike she keeps the Word file itself, tells
-you once and asks whether you want it otherwise. If you want a Word file
-that cannot hold her notes, she sends it to you as a file with the notes in
-chat and keeps no working draft of it.
+The working draft is one document in the drafts folder that holds Clara's
+notes. She keeps the Word file itself as the working draft when the
+installed plugins together let her do all of this with it: write her notes
+on its passages, read and answer what you write in it, show and settle
+tracked changes, set and remove the draft mark, make a PDF of it, and put a
+changed file back under the same link. Otherwise the working draft is a
+document in your editor, such as a Google Doc made from the Word file. She
+judges this by what the plugins can do, so it changes when a plugin gains an
+ability; a draft under way stays where it began. When the Word file serves
+and you also have an editor plugin, she tells you once and asks whether you
+want the editor's documents instead. With no document that can hold her
+notes she keeps no draft: she gives you the text in chat with the notes
+below it, and the file where she can build one.
 
 In chat, ask for changes or point Clara to your comments and suggestions.
 In Google Docs, with Drive plugin v0.8.0 or later, she shows revisions as

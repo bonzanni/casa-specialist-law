@@ -143,9 +143,8 @@ For first delivery use these steps. For revisions see “Who makes a change”.
    a colleague must supply; what the user must decide; the format the user
    asked for or the GUIDE names, if either does, and where the working draft
    is to live (“Format”), with what the GUIDE or the user said of it; whether
-   the GUIDE names a drafts
-   folder; which parts of the archive it covered; and whether the request can be
-   done as asked.
+   the GUIDE names a drafts folder; which parts of the archive it covered; and
+   whether the request can be done as asked.
 3. **Main resolves what is open**, the colleague first (“Colleagues”): a figure
    from a colleague; from the user a missing paper, the answer where two records
    disagree, each decision that is theirs, and where drafts go when the GUIDE
@@ -155,7 +154,9 @@ For first delivery use these steps. For revisions see “Who makes a change”.
    with each answer.
 4. **The drafter writes** the documents of the set in the owner's drafts folder,
    each with its notes. With no folder that the GUIDE names or the user agreed
-   to, it makes none, returns to main and ends. One drafter writes the whole
+   to, it makes none, returns to main and ends. Where there is no working draft
+   (“Format”), it needs no folder and returns the text with its notes, and the
+   file where it builds one. One drafter writes the whole
    set, because its documents must agree with each other. For work that gets a
    second reader, main starts it as soon as the user's decisions for the set are
    in, so that it builds its own basis meanwhile.
@@ -171,43 +172,57 @@ and skills to load. Say it is the drafter and returns its basis first.
 
 ## Format
 
-Draft with the document tools you have, whichever they are. With no document
-tool, say so and give the text in chat, with its notes under it.
+Draft with the document tools you have, whichever they are.
 
-**Where the working draft lives.** The working draft is one document: the Word
-file you build, or the document that an editor's tool makes of it
-(“Building”). It must be able to hold your notes (“Notes”): they carry its id
-and the state of its checks, and the rules for checks and for binning read them
-there. So it is one in which your tools write a comment or a footnote. Where
-both can hold them, it is the one you can do more with. Five things count:
+**Where the working draft lives.** The working draft is one document, kept in
+the drafts folder, that holds your notes (“Notes”): they carry its id and the
+state of its checks, and the rules for checks and for binning read them there.
+Take the first of these that your tools allow:
 
-- its paragraphs get their numbers from the document;
-- you can read and answer what the user writes in it;
-- a change shows as a tracked change, which you can settle on the user's word;
-- you can see its pages;
-- a change leaves it the same file under the same link.
+1. The Word file you build (“Building”), when your tools together can do all of
+   this with it:
+   - write your notes in it, on the passages they explain;
+   - read and answer what the user writes in it;
+   - show a change as a tracked change, and settle one on the user's word;
+   - set the draft mark in it and empty it;
+   - make a PDF of it, to look at its pages and for signing;
+   - put the changed file back under the same link.
 
-Judge all this by what your tools do, as their own guidance says and as you
-find when you use them, never by a tool's name: when a tool gains an ability,
-the choice follows by itself. Where both serve alike, it is the Word file,
-which is never converted and so never needs a rebuild. When you have that
-choice, tell the user once where you would keep working drafts and what you
-could not do in the other, and ask whether they want it otherwise; the user's
-choice stands. Where you keep the archive, record in its GUIDE what the user
-chose, or that the choice is left to you; where another keeper keeps it, ask
-that keeper to. A working draft stays what it began as: a choice that would
-now fall otherwise is for the next document.
+   It needs no conversion and no rebuild.
+2. An editor's document that can hold your notes: the one an editor's tool
+   makes of the Word file, or the one you build there when you have no tool
+   for Word files.
+3. The Word file all the same, where your tools can write your notes in it:
+   work in it with the abilities you have (“Working in the document”).
 
-**A file handed over.** Where no document your tools make can hold your notes,
-or the user wants one that cannot, there is no working draft. Build the file,
-read it, and send it to the user as a file, with its notes in chat under the
-summary, each with the passage it explains. Keep no copy in a drafts folder:
-nothing in it would show the file to be yours, so it could never be cleared
-away. Say what this costs: for a change the user sends the file back, you
-change it, as tracked changes where your tool makes them, and send it again;
-and a check holds only within this piece of work, so a later use starts with
-the full check. The copy for signing is then a file built anew from the
-accepted text, without marks, and matched to it.
+Judge this by what your tools do, as their own guidance says and as you find
+when you use them, never by a tool's name: when a tool gains an ability, the
+choice follows by itself. Where the first applies and you have an editor's tool
+as well, tell the user once that you keep working drafts as Word files and ask
+whether they want the editor's documents instead; the user's choice stands.
+Where you keep the archive, record the answer in its GUIDE; where another
+keeper keeps it, ask that keeper to. A working draft stays what it began as,
+and a paper added to its set is made as the others are: a choice that would now
+fall otherwise is for the next set.
+
+**With no working draft.** With no document tool, none whose documents can hold
+your notes, or no tool that keeps a document where the user can open it, there
+is no working draft, and nothing is kept: the rules on a drafts folder and on
+binning have nothing to act on. Say so once. Give the text
+in chat with its notes under it, each with the passage it explains; where a
+tool of yours builds a file, build it (“Building”), read it and send it with
+the text. Ask for no drafts folder and put nothing in one: nothing there would
+show a file to be yours, so it could never be cleared away. The second reader
+gets the exact text with its notes. For a change, the user says it in chat or
+sends the file back: give the changed text and file again and list each change,
+old wording against new. A check holds only within this piece of work; a later
+one starts with the full check, on the text the user then gives you. The copy
+for signing is the accepted, checked text without notes or draft mark, as a
+file where you build one, read back and matched to that text; before signing,
+compare it with that text again. When you send it, say that nothing is kept: a
+signed paper that comes back later is checked as it stands, since there is
+nothing to compare it with, and nothing will remind you of a copy for signing
+that does not come back.
 
 One format for every document: one look, and for each kind one structure. Take
 the format from the first of these that applies:
@@ -263,15 +278,15 @@ count in the footer; the draft mark in the header. Where the working draft is
 to be an editor's document, hand the file to that editor's tool, which converts
 it: the document there is the working draft. Where it is the Word file, keep
 that one file in the drafts folder and make every change in it, so that its
-link stays. Take it from there afresh before each change, and before you put
-it back see that the file there is still the one you took. Where it is not, the
-user changed it meanwhile: put nothing back, and ask. Look at the working
+link stays. Take it from there afresh before each change, and put the changed
+file back only if the file there has not changed since you took it: its content
+and not only its name or id. If it has, the user wrote in it meanwhile: put
+nothing back, and ask. Look at the working
 draft's pages before first delivery, in a PDF of it: the numbers as they print,
-and no signature block split over two pages. Where no tool of yours shows its
-pages, say so in the summary and ask the user to look at them. With no tool
-that builds Word files, build with the document tool you have, with its own
-headings and numbered lists, and say in the summary that the look is that
-tool's and not the standard.
+and no signature block split over two pages. With no tool that builds Word
+files, build with the document tool you have, with its own headings and
+numbered lists, and say in the summary that the look is that tool's and not the
+standard.
 
 **The draft mark.** A working draft carries one line in its header, on every
 page: DRAFT, or CONCEPT in a Dutch document, and the date of that version.
@@ -343,7 +358,7 @@ notes; no section of drafting notes closes it.
 **Notes.** Each note holds what step 5 of the method asks; a heading or a
 signature block needs none. A note on a passage is a comment on that passage
 where your tool makes comments, a footnote only where it does not. Where it
-makes neither, the document is no working draft (“A file handed over”). The first
+makes neither, the document is no working draft (“Format”). The first
 note in each document you make gives that document's own id: that is how the
 file is later shown to be yours (“Where drafts live and how they end”). When a
 passage changes, write its new note and resolve the old one. Your notes stay
@@ -490,7 +505,6 @@ holds, use the revision, never the document's modified time.
 | Add a comment to a passage | Put its note there. | Use a footnote. |
 | Make a tracked change | Show it in place. | Change the text and list each change in chat, old wording against new. |
 | Accept or reject a suggestion | Settle it by id. | Tell the user which to accept and why and leave it to them. |
-| Make a PDF of a document | Look at its pages there; send the copy for signing as a PDF. | Say that you could not see the pages, and send the copy for signing as the file it is. |
 | Read a revision and set a file description | After writing a “fully checked on” line, read the document and save the revision returned in the file's description. | If either is missing, the check holds only while you still have it in this piece of work. After that make the full check. |
 
 **Whose words count.** Act on comments and suggestions the user wrote, in a
@@ -574,7 +588,9 @@ the draft and remove any notes, including footnote marks, from the copy. Read
 the copy for signing back before you call it clean. Check for comments, marks
 and open changes and match its text to the draft. The copy for signing states
 what a document of its kind states, without record ids or version dates. Send
-the PDF in chat.
+the PDF in chat. Where no tool of yours makes a PDF, the clean file itself
+stands for the PDF here and under “Signing”: say that it is no PDF. Where no
+agent's signing tool takes that file, the signers sign by hand.
 
 **Who makes a change.** After first delivery give each change the user asks
 for a quick look. Judge the change by its effect, never by its length. At a
@@ -618,9 +634,9 @@ in it is not.
 
 **Where.** One drafts folder for each owner, outside that owner's archive: an
 archive holds records, and only its keeper writes there. The GUIDE's local rules
-name the folder. When they do not and you have a document to write, ask the user
-where drafts for this owner go; you may propose a place. Make no folder for
-drafts before the user has said yes to where drafts live. Say once how drafts
+name the folder. When they do not and you have a working draft to write, ask
+the user where drafts for this owner go; you may propose a place. Make no folder
+for drafts before the user has said yes to where drafts live. Say once how drafts
 end and, where you keep the archive, propose a line for its GUIDE's local rules:
 the folder, and the number of days after which an unsigned set goes, 60 unless
 the user says another number. Write nothing before the user's yes. That line is
