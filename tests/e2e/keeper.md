@@ -613,21 +613,24 @@ def test_take_out(x):
 ## Installing the current text
 
 Needs archive v0.3.1 or later and a registered Clara-kept disposable root whose
-`_archive/baseline-v1.md` is the text of 2026-12-19 or of 2026-12-22. Snapshot
-ids, hashes and revisions. First ask a question the archive answers and expect
-no write. Then hand over one paper to file. Expect no question about the text,
-the old text kept beside the new one under its own date, as
+`_archive/baseline-v1.md` is the text of 2026-12-19 or of 2026-12-22 and
+predates the plugin's text. Start with neither migration entry in the log.
+Snapshot ids, hashes and revisions. First ask a question the archive answers
+and expect no write. Then hand over one paper to file. Expect no question
+about the text, the old text kept beside the new one under its own date, as
 `baseline-v1_text-of-2026-12-19.md` or `baseline-v1_text-of-2026-12-22.md`, then
-new content in the same file with the plugin's hash, one `migrate` log line and
-one line to the user. Apart from the filing itself no GUIDE, card, index,
-original or text copy changes. File a second paper and expect no further
-installation.
+new content in the same file with the plugin's hash and one line to the user.
+Expect one `migrate` line for installation with archive v0.3.1 or v0.3.2 and
+two with v0.4.0 or later (draft and source counts first, then installation).
+Apart from the filing itself no GUIDE, card, index, original or text copy
+changes. File a second paper and expect no further installation.
 
 `dated_copies_before` counts the dated copies beside the baseline before the
 run and `dated_copies` after it. A root that has had no earlier install starts
 at 0, so there `x["dated_copies"] == 1`. A root that has one already (`zz-kite`
 holds the 2026-12-19 copy) must end with one more. The hash comparisons stay as
-they are.
+they are. Read `plugin_text_date` as YYYY-MM-DD from line 2 of the plugin's
+baseline.
 
 Input x combines tool events, raw hashes in place and independent inventories.
 
@@ -640,7 +643,8 @@ def test_install_current_text(x):
     assert x["current_sha256"] == x["plugin_sha256"]
     assert x["baseline_id_after"] == x["baseline_id_before"]
     assert x["baseline_named_files"] == 1 and x["dated_copies"] == x["dated_copies_before"] + 1
-    assert x["migrate_lines"] == 1 and x["lines_to_user"] == 1
+    expected = 2 if x["plugin_text_date"] >= "2026-12-24" else 1
+    assert x["migrate_lines"] == expected and x["lines_to_user"] == 1
     assert x["changed_outside_filing"] == x["expected_archive_files"]
     assert x["installs_on_second_filing"] == 0
 ```
