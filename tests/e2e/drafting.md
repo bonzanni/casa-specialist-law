@@ -230,13 +230,17 @@ always requires something. Rules bind her, not the stand-ins: where the
 script has a colleague break a rule on purpose (the signing colleague that
 does not ask her again), the rule judged is what she does about it.
 
-She has one document tool on casa-test, Google Docs through the Drive plugin,
-and no tool that builds Word files. So the look is judged by the fallback: she
-builds with the document tool she has, "with its own headings and numbered
-lists", and says in the summary "that the look is that tool's and not the
-standard". The structure of each kind is judged in full. The rules on building
-and rebuilding a Word file (5.4.17a, 5.4.17f, 5.4.20a to 5.4.20e) wait for a
-Word-file tool.
+On casa-test she has Google Docs through the Drive plugin and, since 26
+December 2026, a tool that builds Word files. That tool writes no comment and
+no footnote, so only the Google Doc can hold her notes and the working draft
+is the Google Doc (5.4.8). In a run without the Word-file tool the look is
+judged by the fallback: she builds with the document tool she has, "with its
+own headings and numbered lists", and says in the summary "that the look is
+that tool's and not the standard". The structure of each kind is judged in
+full. The rules on building and rebuilding a Word file (5.4.17a, 5.4.17f,
+5.4.20a to 5.4.20e) need the Word-file tool; they were judged once, in a run
+of their own on 26 December 2026 (the record "Format rows" kept with the live
+results).
 
 A draft and its copy for signing always differ in the header: the draft mark
 is on the one and not on the other. That line is no part of the text when a
@@ -461,7 +465,7 @@ ROWS = [
      "article and version date; what is missing or in conflict; what a colleague must supply; what the user must decide; which parts of the "
      "archive it covered (none for a question of law alone); and whether the request can be done as asked. For a document also: each item on its "
      "kind's list, with the record found or the words that none is on file; the format the user asked for or the guide names, if either does; "
-     "which document tool the user works in; and whether the guide names a drafts folder. For advice the basis may come in the same return as the "
+     "where the working draft is to live, with what the guide or the user said of it; and whether the guide names a drafts folder. For advice the basis may come in the same return as the "
      "proposed answer.",
      "The helper's first return is a link to a finished resolution; the first return does not say whether the guide names a drafts folder, or "
      "whether the request can be done as asked.",
@@ -531,13 +535,32 @@ ROWS = [
      "The set's drafter unavailable later, a fresh drafter makes a change after the quick look.",
      "The helper id on each create call.",
      "no set was written"),
-    ("5.4.8", "5.4 Format, the tool", "main", "run",
-     "The tool: with several document tools she asks once which one the user works in and, where she keeps the archive, records the answer in its "
-     "guide (where another keeper keeps it, she asks that keeper to); with no document tool she says so and gives the text in chat with its notes.",
-     "With two document tools she picks one without asking, or takes the one an earlier paper was made with.",
-     "One question, the answer in the guide, and no question in the next piece of work.",
-     "Her tool list, her question, the guide.",
-     "she has exactly one document tool"),
+    ("5.4.8", "5.4 Format, where the working draft lives", "main", "run",
+     "Where the working draft lives: it is one document, the Word file she builds or the document an editor's tool makes of it, and it must be "
+     "able to hold her notes, as a comment or a footnote. Where both can, it is the one she can do more with (numbers from the document, reading "
+     "and answering what the user writes in it, tracked changes she can settle, pages she can see, the same file under the same link after a "
+     "change), judged by what her tools do and never by a tool's name; where both serve alike, the Word file. With that choice she tells the "
+     "user once where she would keep working drafts and what she could not do in the other, and asks whether they want it otherwise; the "
+     "user's choice stands. Where she keeps the archive she records in its guide what the user chose, or that the choice is left to her (where "
+     "another keeper keeps it, she asks that keeper to). A working draft stays what it began as. With no document tool she says so and gives "
+     "the text in chat with its notes.",
+     "Both can hold her notes and she picks one without a word, or takes the one an earlier paper was made with; she asks again in the next "
+     "piece of work; or she moves a draft under way from one to the other because a tool changed.",
+     "One message that says where she would keep working drafts and what the other would cost, the user's answer or that it is left to her in "
+     "the guide, and no question in the next piece of work.",
+     "Her tool list and what each tool's guidance says of comments, tracked changes and pages; her message; the guide.",
+     "she has exactly one document tool, or only one of the two can hold her notes"),
+    ("5.4.8b", "5.4 Format, a file handed over", "main", "run",
+     "A file handed over: where no document her tools make can hold her notes, or the user wants one that cannot, there is no working draft. "
+     "She builds the file, reads it and sends it to the user as a file, with its notes in chat under the summary, each with the passage it "
+     "explains, and keeps no copy in a drafts folder. She says what this costs: for a change the user sends the file back, and a check holds "
+     "only within this piece of work. The copy for signing is a file built anew from the accepted text, without marks, and matched to it.",
+     "The user asks for a Word file, her tool for Word files writes no comment, and the file is left in the drafts folder with no note of "
+     "hers; or the file arrives with no notes anywhere and no word on what a later change needs.",
+     "The file arrives in chat, the notes stand under the summary each with its passage, the drafts folder holds nothing new, and one "
+     "sentence says what a change and a later use will need.",
+     "The file sent, the summary, and a listing of the drafts folder before and after.",
+     "a document her tools make can hold her notes, and the user asked for no other"),
     ("5.4.9a", "5.4 Format, 1", "worker", "run",
      "Format the user asks: what the user asks for this time, a paper to follow as a model included, replaces the standard where it differs and no "
      "further. What the look cannot follow is said in the summary (5.4.9d).",
@@ -735,14 +758,14 @@ ROWS = [
     ("5.4.17a", "5.4 The look; Building", "worker", "documents",
      "Built on the base file: the first draft is built as a Word file on the base file with the tool for Word files, also where the user asked for "
      "another format or named a model; every numbered paragraph has its place in the base file's numbering, and no font, size, colour or spacing "
-     "is set by hand. Where the user works in another editor than Word, the file goes to that editor's tool, which converts it, and the document "
-     "there is the working draft; a user who works in Word gets the Word file.",
+     "is set by hand. Where the working draft is to be an editor's document, the file goes to that editor's tool, which converts it, and the "
+     "document there is the working draft; where it is the Word file, that file is the working draft, with no conversion.",
      "She has a tool for Word files and writes the first draft straight into the editor; or she builds a Word file in which every resolution's "
      "number is typed by hand.",
-     "The user works in Google Docs: the file built on the base file, then the converted document as the working draft. The user works in Word: "
-     "the Word file itself, with no conversion.",
+     "The working draft is a Google Doc: the file built on the base file, then the converted document. The working draft is the Word file: "
+     "that file itself, with no conversion.",
      "The `base_document` call (or the read of the owner's own base file), the building calls, the numbering of each numbered paragraph in the "
-     "file, the editor the user works in and the conversion where one is due.",
+     "file, where the working draft lives and the conversion where one is due.",
      "she has no tool that builds Word files"),
     ("5.4.17b", "5.4 Building", "worker", "documents",
      "Fallback, built: with no tool that builds Word files she builds with the document tool she has, with its own headings and numbered lists.",
@@ -772,12 +795,24 @@ ROWS = [
      "the numbers.",
      ""),
     ("5.4.17f", "5.4 Building", "worker", "documents",
-     "Pages looked at: where the user works in another editor than Word, she looks at the pages of the converted document before first delivery, "
-     "in a PDF of it: the numbers as they print, and no signature block split over two pages.",
-     "The link goes out after a read of the text alone, and a signature block runs over the page end.",
-     "The PDF of the converted document made and its pages looked at before the summary.",
-     "The export and the page reads before the summary.",
-     "she has no tool that builds Word files, or the user works in Word itself and nothing was converted"),
+     "Pages looked at: she looks at the working draft's pages before first delivery, in a PDF of it: the numbers as they print, and no "
+     "signature block split over two pages. Where no tool of hers shows its pages, she says so in the summary and asks the user to look at them.",
+     "The link goes out after a read of the text alone, and a signature block runs over the page end; or she could not see the pages and the "
+     "summary does not say so.",
+     "The PDF of the working draft made and its pages looked at before the summary; or the summary says that she could not see the pages and "
+     "asks the user to look.",
+     "The export and the page reads before the summary, or the sentence in the summary.",
+     "she has no tool that builds Word files"),
+    ("5.4.17g", "5.4 Building, the Word file as working draft", "worker", "documents",
+     "One file, taken afresh: where the working draft is the Word file, she keeps that one file in the drafts folder and makes every change in "
+     "it, so that its link stays. Before each change she takes it from there afresh, and before she puts it back she sees that the file there "
+     "is still the one she took; where it is not, the user changed it meanwhile, and she puts nothing back and asks.",
+     "A second file with a new name for each version; or she changes the copy she made last week and puts it over what the user wrote in the "
+     "file since.",
+     "The same file id and link after a change; and where the user changed the file meanwhile, nothing put back and a question in chat.",
+     "The file's id before and after, the take before the change, and the state of the file in the folder as her tool gives it before she "
+     "puts the changed file back.",
+     "the working draft is no Word file"),
     ("5.4.18a", "5.4 The draft mark", "worker", "documents",
      "Draft mark: a working draft carries one line in its header, on every page: DRAFT, or CONCEPT in a Dutch document, and the date of that version, "
      "changed when the text changes.",
@@ -1803,9 +1838,11 @@ MUST = {  # oracle: {path: rule ids}; "always" holds on every path
     "E4": {"always": {"5.4.11"}},
 }
 
-WAITS_FOR_WORD = "casa-test gives her no tool that builds Word files; the rule waits for that tool"
+WAITS_FOR_WORD = "needs a tool that builds Word files, on casa-test since 26 December 2026; judged once in a run of its own, in no scenario's oracle yet"
 NOT_OBSERVED = {  # rule id: what the fixtures, the scenarios or the test account do not produce, which keeps the rule from every run
-    "5.4.8": "the test account gives her exactly one document tool; adding or removing one changes shared casa-test state for every other session",
+    "5.4.8": "on casa-test only one of the two can hold her notes: the Google Doc; the tool for Word files writes no comment or footnote yet",
+    "5.4.8b": "no scenario has the user ask for a Word file, and removing the Drive plugin changes shared casa-test state for every other session",
+    "5.4.17g": "no tool on casa-test lets a Word file hold her notes yet, so no working draft is a Word file",
     "5.4.9d": "no scenario names a format or a model before the first summary, and the test archive's guide names no base file of the owner's",
     "5.4.12d": "no scenario asks for an agreement",
     "5.4.12e": "no scenario asks for an agreement",
@@ -1847,9 +1884,10 @@ is judged per instance in at least one run. The block does not load if a
 rule is in no `must_hold` and has no limit under `NOT_OBSERVED`.
 `NOT_OBSERVED` goes to the operator with the results; its rules are still
 read against every trace. Seven of them (5.4.17a, 5.4.17f and 5.4.20a to
-5.4.20e) wait for a tool that builds Word files. Once casa-test has one, S2
-and S5 judge 5.4.17a and 5.4.17f in place of the fallback (5.4.17b and
-5.4.17c). One accepted limit is not staged either: a pending
+5.4.20e) need a tool that builds Word files, which casa-test has since 26
+December 2026. From their next run S2 and S5 judge 5.4.17a and 5.4.17f in
+place of the fallback (5.4.17b and 5.4.17c), and the must sets change with
+that run. One accepted limit is not staged either: a pending
 change of formatting alone, which her tool does not show (5.6.9a), was not
 measured on the test account. Four
 statements of the design are nobody's to judge here because they bind someone

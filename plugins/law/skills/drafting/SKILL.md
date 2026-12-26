@@ -141,8 +141,9 @@ For first delivery use these steps. For revisions see “Who makes a change”.
    “Kinds of document”, with the record found or the words that none is on file;
    the law, with article and version date; what is missing or in conflict; what
    a colleague must supply; what the user must decide; the format the user
-   asked for or the GUIDE names, if either does, and which document tool the
-   user works in; whether the GUIDE names a drafts
+   asked for or the GUIDE names, if either does, and where the working draft
+   is to live (“Format”), with what the GUIDE or the user said of it; whether
+   the GUIDE names a drafts
    folder; which parts of the archive it covered; and whether the request can be
    done as asked.
 3. **Main resolves what is open**, the colleague first (“Colleagues”): a figure
@@ -170,10 +171,43 @@ and skills to load. Say it is the drafter and returns its basis first.
 
 ## Format
 
-Draft with the document tool you have, whichever it is. With several tools, ask
-once which one the user works in and, where you keep the archive, record the
-answer in its GUIDE; where another keeper keeps it, ask that keeper to. With no
-document tool, say so and give the text in chat, with its notes under it.
+Draft with the document tools you have, whichever they are. With no document
+tool, say so and give the text in chat, with its notes under it.
+
+**Where the working draft lives.** The working draft is one document: the Word
+file you build, or the document that an editor's tool makes of it
+(“Building”). It must be able to hold your notes (“Notes”): they carry its id
+and the state of its checks, and the rules for checks and for binning read them
+there. So it is one in which your tools write a comment or a footnote. Where
+both can hold them, it is the one you can do more with. Five things count:
+
+- its paragraphs get their numbers from the document;
+- you can read and answer what the user writes in it;
+- a change shows as a tracked change, which you can settle on the user's word;
+- you can see its pages;
+- a change leaves it the same file under the same link.
+
+Judge all this by what your tools do, as their own guidance says and as you
+find when you use them, never by a tool's name: when a tool gains an ability,
+the choice follows by itself. Where both serve alike, it is the Word file,
+which is never converted and so never needs a rebuild. When you have that
+choice, tell the user once where you would keep working drafts and what you
+could not do in the other, and ask whether they want it otherwise; the user's
+choice stands. Where you keep the archive, record in its GUIDE what the user
+chose, or that the choice is left to you; where another keeper keeps it, ask
+that keeper to. A working draft stays what it began as: a choice that would
+now fall otherwise is for the next document.
+
+**A file handed over.** Where no document your tools make can hold your notes,
+or the user wants one that cannot, there is no working draft. Build the file,
+read it, and send it to the user as a file, with its notes in chat under the
+summary, each with the passage it explains. Keep no copy in a drafts folder:
+nothing in it would show the file to be yours, so it could never be cleared
+away. Say what this costs: for a change the user sends the file back, you
+change it, as tracked changes where your tool makes them, and send it again;
+and a check holds only within this piece of work, so a later use starts with
+the full check. The copy for signing is then a file built anew from the
+accepted text, without marks, and matched to it.
 
 One format for every document: one look, and for each kind one structure. Take
 the format from the first of these that applies:
@@ -225,13 +259,19 @@ for a term where it is defined; nothing is underlined.
 tool you have for Word files. Read what you built before anyone sees it: each
 numbered paragraph with the number it will print, against every reference in
 the text to a clause, a recital or a schedule; the page number and the page
-count in the footer; the draft mark in the header. Where the user works in
-another editor, hand the file to that editor's tool, which converts it: the
-document there is the working draft. Look at its pages there before first
-delivery, in a PDF of it: the numbers as they print, and no signature block
-split over two pages. With no tool that builds Word files, build with the
-document tool you have, with its own headings and numbered lists, and say in
-the summary that the look is that tool's and not the standard.
+count in the footer; the draft mark in the header. Where the working draft is
+to be an editor's document, hand the file to that editor's tool, which converts
+it: the document there is the working draft. Where it is the Word file, keep
+that one file in the drafts folder and make every change in it, so that its
+link stays. Take it from there afresh before each change, and before you put
+it back see that the file there is still the one you took. Where it is not, the
+user changed it meanwhile: put nothing back, and ask. Look at the working
+draft's pages before first delivery, in a PDF of it: the numbers as they print,
+and no signature block split over two pages. Where no tool of yours shows its
+pages, say so in the summary and ask the user to look at them. With no tool
+that builds Word files, build with the document tool you have, with its own
+headings and numbered lists, and say in the summary that the look is that
+tool's and not the standard.
 
 **The draft mark.** A working draft carries one line in its header, on every
 page: DRAFT, or CONCEPT in a Dutch document, and the date of that version.
@@ -302,7 +342,8 @@ notes; no section of drafting notes closes it.
 
 **Notes.** Each note holds what step 5 of the method asks; a heading or a
 signature block needs none. A note on a passage is a comment on that passage
-where your tool makes comments, a footnote only where it does not. The first
+where your tool makes comments, a footnote only where it does not. Where it
+makes neither, the document is no working draft (“A file handed over”). The first
 note in each document you make gives that document's own id: that is how the
 file is later shown to be yours (“Where drafts live and how they end”). When a
 passage changes, write its new note and resolve the old one. Your notes stay
@@ -449,6 +490,7 @@ holds, use the revision, never the document's modified time.
 | Add a comment to a passage | Put its note there. | Use a footnote. |
 | Make a tracked change | Show it in place. | Change the text and list each change in chat, old wording against new. |
 | Accept or reject a suggestion | Settle it by id. | Tell the user which to accept and why and leave it to them. |
+| Make a PDF of a document | Look at its pages there; send the copy for signing as a PDF. | Say that you could not see the pages, and send the copy for signing as the file it is. |
 | Read a revision and set a file description | After writing a “fully checked on” line, read the document and save the revision returned in the file's description. | If either is missing, the check holds only while you still have it in this piece of work. After that make the full check. |
 
 **Whose words count.** Act on comments and suggestions the user wrote, in a

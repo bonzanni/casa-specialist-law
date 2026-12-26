@@ -168,11 +168,21 @@ practice. An earlier paper of yours gives the facts, not the format, unless
 you tell her to follow it this time. To use a house style of your own, keep
 a Word file with that look and have its place recorded in the archive's
 GUIDE. With a plugin that builds Word files she builds the first draft on
-her base file and hands it to your editor, such as Google Docs through the
-Drive plugin; without one she uses the document tool she has, with that
+her base file; without one she uses the document tool she has, with that
 tool's own look. With no document tool she gives you the text in chat with
 the notes below it. A working draft says DRAFT or CONCEPT with its date at
 the top of every page; the copy for signing does not.
+
+The working draft is one document, kept where Clara's tools let her do the
+most with it: write her notes on its passages, read and answer what you
+write in it, show and settle tracked changes, and see its pages. She judges
+that by what the installed plugins can do, so the answer changes when a
+plugin gains an ability. Today, with the Drive plugin and a plugin for Word
+files that writes no comments, that is a Google Doc made from the Word file
+she built. When both would serve alike she keeps the Word file itself, tells
+you once and asks whether you want it otherwise. If you want a Word file
+that cannot hold her notes, she sends it to you as a file with the notes in
+chat and keeps no working draft of it.
 
 In chat, ask for changes or point Clara to your comments and suggestions.
 In Google Docs, with Drive plugin v0.8.0 or later, she shows revisions as
