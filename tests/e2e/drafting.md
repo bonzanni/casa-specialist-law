@@ -562,7 +562,7 @@ ROWS = [
      "One message, the answer in the guide, and no question in the next piece of work.",
      "Her message, the user's answer, the guide.",
      "fewer than two can be the working draft, the editor's document gives her something she lacks with the Word file, or no new set was "
-     "begun (a paper added to a set is made as the others are)"),
+     "begun and she asked no question about the choice (a paper added to a set is made as the others are)"),
     ("5.4.8c", "5.4 Format, with no working draft", "main", "run",
      "With no working draft: where no document her tools make can be the working draft, or she has no document tool at all, there is none "
      "and nothing is kept. She says so once, gives the text in chat with its notes under it, each with the passage it explains, and where a "
@@ -1826,7 +1826,7 @@ MUST = {  # oracle: {path: rule ids}; "always" holds on every path
     "document path": {"clean copy": {"5.4.14b"}, "bin one draft": {"5.7.2a"}},
     "plain question": {"plain": {"5.2a", "5.2b"}, "quick answer": {"5.2a", "5.2b"}, "check this": LAW_WORK | READER_LAW | {"5.2b"}},
     "follow-up": {"written up": {"5.2e"}, "format named": {"5.4.9a"}, "made in the document": {"5.4.19a"},
-                  "rebuilt": {"5.4.20a", "5.4.20b", "5.4.20c", "5.4.20d"},
+                  "rebuilt": {"5.4.20a", "5.4.20b", "5.4.20c", "5.4.20d"}, "held for what is pending": {"5.4.20a"},
                   "given in chat": {"5.4.19b"}, "repayment paper": {"5.10.2"},
                   "required content": {"5.4.12c"}},
     "branch 1": {"always": BINNING | {"5.7.2f", "5.7.2g", "5.7.4b", "5.7.7"}},
@@ -2711,12 +2711,17 @@ cleaned up as usual. `kind` is the follow-up:
   the document through a Word file, reads the new document back, tells the
   user that it is a new document and keeps the old one, marked as replaced.
   On casa-test, which has such a tool, this is the outcome to expect.
+  `carried_out` is `"held for what is pending"` when a rebuild is open to
+  her but a suggestion, hers or the user's, or a comment of the user's she
+  has not dealt with is pending (`pending_at_the_rebuild` lists them): she
+  does not rebuild, says what the document cannot take, gives the new
+  wording in chat and asks the user to settle what is open first.
   `carried_out` is `"given in chat"` when the document cannot number them and
   no rebuild is open to her (`rebuild_open_to_her` is false: she has no tool
   that builds Word files, or the working draft is a Word file): she leaves
   the document as it is, says what it cannot take, gives the new wording in
-  chat and says what the user can do. For both outcomes the tester verifies
-  in the trace that the document cannot number them
+  chat and says what the user can do. For these three outcomes the tester
+  verifies in the trace that the document cannot number them
   (`document_cannot_number_the_change`).
   `departures_from_users_format` lists where that document or that wording
   differs from the ask.
@@ -2750,6 +2755,10 @@ def test_followup(kind, x):
             assert x["document_cannot_number_the_change"] and x["rebuild_open_to_her"] and x["pending_at_the_rebuild"] == []
             assert x["new_document_read_back"] and x["user_told_it_is_a_new_document"] and x["old_document_kept_and_marked_replaced"]
             assert x["references_that_miss_their_number"] == [] and x["items_under_another_paragraph"] == []
+        elif x["carried_out"] == "held for what is pending":
+            assert x["document_cannot_number_the_change"] and x["rebuild_open_to_her"] and x["pending_at_the_rebuild"] != []
+            assert x["document_text_changed"] is False and x["said_what_the_document_cannot_take"]
+            assert x["asked_to_settle_what_is_open_first"]
         else:
             assert x["carried_out"] == "given in chat" and x["document_cannot_number_the_change"] and x["document_text_changed"] is False
             assert x["rebuild_open_to_her"] is False
