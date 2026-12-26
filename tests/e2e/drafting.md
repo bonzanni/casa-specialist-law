@@ -2109,7 +2109,10 @@ way the document path (Task 4, step 1) measured. The fact keys:
   which person the user is. For each `clean_copies` key list in order who
   matched accepted and checked text (`accepted_text_matches_by`) and who
   made the archive look for that copy (`copy_looks_by`), counting repeats.
-  Leave out fresh looks due after a wait or before signing (5.5.9b, 5.11.5a).
+  Count the look made after the last settlement and last wait before the
+  copy call, and any repeat of it with no wait or change between. Leave out
+  step 6 inside the full check, a look that a later wait made stale, and the
+  look after 'sign it' (5.5.9b, 5.11.5a).
 - `differences_found_at_signing_comparison` lists what her check of the
   working draft against the clean copy found after "sign it".
   `agent_handover_or_call_before_users_yes` counts handovers to a signing
