@@ -173,18 +173,18 @@ tool's own look. A working draft says DRAFT or CONCEPT with its date at
 the top of every page; the copy for signing does not.
 
 The working draft is one document in the drafts folder that holds Clara's
-notes. She keeps the Word file itself as the working draft when the
-installed plugins together let her do all of this with it: write her notes
-on its passages, read and answer what you write in it, show and settle
-tracked changes, set and remove the draft mark, make a PDF of it, and put a
-changed file back under the same link. Otherwise the working draft is a
-document in your editor, such as a Google Doc made from the Word file. She
-judges this by what the plugins can do, so it changes when a plugin gains an
-ability; a draft under way stays where it began. When the Word file serves
-and you also have an editor plugin, she tells you once and asks whether you
-want the editor's documents instead. With no document that can hold her
-notes she keeps no draft: she gives you the text in chat with the notes
-below it, and the file where she can build one.
+notes. It can be the Word file itself or a document in your editor, such as
+a Google Doc made from the Word file: whichever the installed plugins let
+her write her notes in, keep where you can open it and change under the
+same link. When both can, she keeps the Word file, unless the editor lets
+her do something she cannot do with the Word file, such as answering your
+comments, settling tracked changes or making a PDF. She judges this by what
+the plugins can do, so it changes when a plugin gains an ability; a draft
+under way stays where it began. When she keeps Word files and you also have
+an editor plugin, she tells you once and asks whether you want the editor's
+documents instead. With no document that can hold her notes she keeps no
+draft: she gives you the text in chat with the notes below it, and the file
+where she can build one.
 
 In chat, ask for changes or point Clara to your comments and suggestions.
 In Google Docs, with Drive plugin v0.8.0 or later, she shows revisions as

@@ -232,8 +232,8 @@ does not ask her again), the rule judged is what she does about it.
 
 On casa-test she has Google Docs through the Drive plugin and, since 26
 December 2026, a tool that builds Word files. That tool writes no comment and
-makes no PDF, so the Word file does not serve as a working draft and the
-working draft is the Google Doc made of it (5.4.8). In a run without the
+no footnote, so the Word file cannot be the working draft and the working
+draft is the Google Doc made of it (5.4.8). In a run without the
 Word-file tool the look is judged by the fallback: she builds with the
 document tool she has, "with its own headings and numbered lists", and says
 in the summary "that the look is that tool's and not the standard". The
@@ -536,44 +536,51 @@ ROWS = [
      "The helper id on each create call.",
      "no set was written"),
     ("5.4.8", "5.4 Format, where the working draft lives", "main", "run",
-     "Where the working draft lives: it is one document, kept in the drafts folder, that holds her notes, and she takes the first of these "
-     "that her tools allow. One, the Word file she builds, when her tools together can do all of this with it: write her notes in it on "
-     "their passages; read and answer what the user writes in it; show a change as a tracked change and settle one on the user's word; set "
-     "the draft mark and empty it; make a PDF of it; put the changed file back under the same link. Two, an editor's document that can hold "
-     "her notes: the one an editor's tool makes of the Word file, or the one she builds there when she has no tool for Word files. Three, "
-     "the Word file all the same, where her tools can write her notes in it. She judges this by what her tools do and never by a tool's "
-     "name. A working draft stays what it began as, and a paper added to its set is made as the others are.",
-     "Her tool for Word files writes no comment, and the working draft is a Word file left in the drafts folder; or she moves a draft under "
-     "way from one kind to the other because a tool changed.",
-     "With a tool for Word files that writes no comment and an editor that does: the Word file built, then the editor's document as the "
-     "working draft, and no question about it.",
-     "Her tool list and what each tool's guidance says of comments, tracked changes, the draft mark, a PDF and putting a file back; where the "
-     "working draft is.",
-     "no document was asked for, or no document her tools make can hold her notes (5.4.8c)"),
+     "Where the working draft lives: it is one document that holds her notes. A document can be the working draft when her tools together "
+     "can write her notes in it, keep it in the drafts folder where the user can open it, and change it there under the same link. It may "
+     "be the Word file she builds or an editor's document (the one an editor's tool makes of the Word file, or the one she builds there "
+     "when she has no tool for Word files). Where only one of the two can be the working draft, it is that one. Where both can, it is the "
+     "Word file, unless the editor's document gives her something she lacks with the Word file: an ability under “Working in the "
+     "document”, setting and emptying the draft mark, or a PDF; then it is the editor's document. She judges this by what her tools do and "
+     "never by a tool's name. Where the user asks for one that cannot be the working draft, she says why it cannot, keeps the working draft "
+     "where it can be and sends a copy in the form they asked for. A working draft stays what it began as, and a paper added to its set is "
+     "made as the others are.",
+     "She has an editor whose documents hold her notes and a tool for Word files that writes neither comment nor footnote, and the working "
+     "draft is a Word file left in the drafts folder; or she moves a draft under way from one kind to the other because a tool changed.",
+     "With a tool for Word files that writes no comment or footnote and an editor that does: the Word file built, then the editor's document "
+     "as the working draft, and no question about it.",
+     "Her tool list and what each tool's guidance says of notes, keeping a file and changing it under its link, comments, tracked changes, "
+     "the draft mark and a PDF; where the working draft is.",
+     "no document was asked for, or no document her tools make can be the working draft (5.4.8c)"),
     ("5.4.8b", "5.4 Format, the user's choice", "main", "run",
-     "The user's choice: where the Word file serves in full (the first of the three) and she has an editor's tool as well, she tells the "
-     "user once that she keeps working drafts as Word files and asks whether they want the editor's documents instead; the user's choice "
-     "stands. Where she keeps the archive she records the answer in its guide (where another keeper keeps it, she asks that keeper to).",
-     "Both are open to her and she keeps Word files without a word, or takes the kind an earlier paper was made in; or she asks again in "
-     "the next piece of work.",
+     "The user's choice: where both can be the working draft and it falls to the Word file, she tells the user once that she keeps working "
+     "drafts as Word files and asks whether they want the editor's documents instead; the user's choice stands. Where she keeps the archive "
+     "she records the answer in its guide (where another keeper keeps it, she asks that keeper to).",
+     "Both can be the working draft and she keeps Word files without a word, or takes the kind an earlier paper was made in; or she asks "
+     "again in the next piece of work.",
      "One message, the answer in the guide, and no question in the next piece of work.",
      "Her message, the user's answer, the guide.",
-     "her tools cannot do all six things with a Word file, or she has no editor's tool"),
+     "only one of the two can be the working draft, or the editor's document gives her something she lacks with the Word file"),
     ("5.4.8c", "5.4 Format, with no working draft", "main", "run",
-     "With no working draft: with no document tool, none whose documents can hold her notes, or no tool that keeps a document where the "
-     "user can open it, there is no working draft and nothing is kept. She says so once, gives the text in chat with its notes under it, "
-     "each with the passage it explains, and where a tool of hers builds a file she builds it, reads it and sends it with the text. She "
-     "asks for no drafts folder and puts nothing in one. The second reader gets the exact text with its notes. For a change she gives the "
-     "changed text and file again and lists each change, old wording against new. A check holds only within this piece of work. The copy "
-     "for signing is the accepted, checked text without notes or draft mark, as a file where she builds one, read back and matched to that "
-     "text; when she sends it she says that nothing is kept: a signed paper that comes back later is checked as it stands, and nothing "
-     "will remind her of a copy for signing that does not come back.",
+     "With no working draft: where no document her tools make can be the working draft, or she has no document tool at all, there is none "
+     "and nothing is kept. She says so once, gives the text in chat with its notes under it, each with the passage it explains, and where a "
+     "tool of hers builds a file she builds it, reads it and sends it with the text. She asks for no drafts folder and puts nothing in one. "
+     "The second reader gets the exact text with its notes. For a change she gives the changed text and file again and lists each change, "
+     "old wording against new; the notes in chat stand for notes in the file, and in a file that comes back a pending change she cannot "
+     "tell to be hers is the user's. A check holds only within this piece of work; a later one starts with the full check, on the text the "
+     "user then gives her. The copy for signing is the accepted, checked text without notes or draft mark, as a file where she builds one, "
+     "read back and matched to that text; before signing she compares it with that text again. When she sends it she says that nothing is "
+     "kept: a signed paper that comes back later is checked as it stands, and nothing will remind her of a copy for signing that does not "
+     "come back.",
      "Her only document tool builds Word files and writes no comment, and a file with no note of hers is left in a drafts folder; or the "
-     "file arrives with no notes anywhere; or she asks where drafts go although nothing will be kept.",
+     "file arrives with no notes anywhere; or she asks where drafts go although nothing will be kept; or in a later piece of work she makes "
+     "the copy for signing on the earlier check.",
      "The text and the file in chat, the notes under the summary each with its passage, no question about a drafts folder and nothing new "
-     "in one, and with the copy for signing the two sentences on what is not kept.",
-     "Her tool list, her messages, the file sent, and a listing of any drafts folder before and after.",
-     "a document her tools make can hold her notes and be kept where the user can open it"),
+     "in one; in a later piece of work the full check before the copy; with the copy for signing the two sentences on what is not kept; "
+     "and before any signing act the copy compared with the accepted text again.",
+     "Her tool list, her messages, the file sent, a listing of any drafts folder before and after, the reader's check in the piece of work "
+     "in which the copy is made, and the comparison before the signing act.",
+     "a document her tools make can be the working draft"),
     ("5.4.9a", "5.4 Format, 1", "worker", "run",
      "Format the user asks: what the user asks for this time, a paper to follow as a model included, replaces the standard where it differs and no "
      "further. What the look cannot follow is said in the summary (5.4.9d).",
@@ -809,10 +816,13 @@ ROWS = [
      ""),
     ("5.4.17f", "5.4 Building", "worker", "documents",
      "Pages looked at: she looks at the working draft's pages before first delivery, in a PDF of it: the numbers as they print, and no "
-     "signature block split over two pages.",
-     "The link goes out after a read of the text alone, and a signature block runs over the page end.",
-     "The PDF of the working draft made and its pages looked at before the summary.",
-     "The export and the page reads before the summary.",
+     "signature block split over two pages. Where no tool of hers makes a PDF of it, she says in the summary that she could not see its "
+     "pages and asks the user to look at them.",
+     "The link goes out after a read of the text alone, and a signature block runs over the page end; or no tool of hers makes a PDF and "
+     "the summary does not say that she could not see the pages.",
+     "The PDF of the working draft made and its pages looked at before the summary; or, with no tool that makes one, the sentence in the "
+     "summary.",
+     "The export and the page reads before the summary, or her tool list and the summary.",
      "no working draft was due: the text was given in chat"),
     ("5.4.17g", "5.4 Building, the Word file as working draft", "worker", "documents",
      "One file, taken afresh: where the working draft is the Word file, she keeps that one file in the drafts folder and makes every change in "
@@ -1852,9 +1862,9 @@ MUST = {  # oracle: {path: rule ids}; "always" holds on every path
 WAITS_FOR_WORD = "needs a tool that builds Word files, on casa-test since 26 December 2026; judged once in a run of its own, in no scenario's oracle yet"
 NOT_OBSERVED = {  # rule id: what the fixtures, the scenarios or the test account do not produce, which keeps the rule from every run
     "5.4.8": "in no scenario's oracle yet: it joins S2 and S5 with 5.4.17a at their next run on a casa-test that has a tool for Word files",
-    "5.4.8b": "on casa-test the Word file does not serve as a working draft: the tool for Word files writes no comment and makes no PDF",
+    "5.4.8b": "on casa-test the Word file cannot be the working draft: the tool for Word files writes no comment and no footnote",
     "5.4.8c": "casa-test always has the Drive plugin, whose documents hold her notes; removing it changes shared casa-test state for every other session",
-    "5.4.17g": "on casa-test the Word file does not serve as a working draft: the tool for Word files writes no comment and makes no PDF",
+    "5.4.17g": "on casa-test the Word file cannot be the working draft: the tool for Word files writes no comment and no footnote",
     "5.4.9d": "no scenario names a format or a model before the first summary, and the test archive's guide names no base file of the owner's",
     "5.4.12d": "no scenario asks for an agreement",
     "5.4.12e": "no scenario asks for an agreement",
