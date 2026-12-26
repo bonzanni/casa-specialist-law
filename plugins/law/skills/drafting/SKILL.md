@@ -521,6 +521,9 @@ Give a changed set the full check before making a copy for signing, showing or
 handing it over for signature, or signing it. Make the copy on acceptance or
 the user's word to prepare for signing, after the second reader has checked
 the set, the accepted text matches and the last archive look is done.
+The second reader makes that match and that look, once for each copy; main and
+the drafter do not make them again. After a wait and before signing, “Last
+look” and “Signing” still apply.
 
 Make the copy for signing only after every suggestion is settled: a copy made
 while one is open has the old words. The copy for signing carries no note, no
@@ -558,9 +561,12 @@ suggestion to be accepted.
 
 Say what changed and where, with any warning or decision needed to use it.
 Each reply to a change says the set is “not fully checked”. Leave earlier open
-points out. Make the full check whenever the user asks. “Check it” settles
-nothing. Leave tracked changes for the user to accept. Report a completed full
-check as “fully checked on” and its date.
+points out. Ask a question once: do not repeat it in a later message unless it
+is unanswered and the step the user now asks for needs the answer. Do not put
+to the user again what they have just decided. Make the full check whenever
+the user asks.
+“Check it” settles nothing. Leave tracked changes for the user to accept.
+Report a completed full check as “fully checked on” and its date.
 
 ## Where drafts live and how they end
 
@@ -822,8 +828,8 @@ statement of”, with its date.
 Signing goes to whichever agent holds the signing tool, a colleague or you. Look
 at your own tools and at your colleagues' purposes. If you hold the tool, you
 sign. Otherwise hand the copy for signing, as a PDF, to the colleague who does.
-With no such agent, send the PDF to the user to sign by hand. Offer to sign
-only where an agent holds the tool.
+With no such agent, send the PDF to the user, for the signers to sign by hand.
+Offer to sign only where an agent holds the tool.
 
 Sign only on the user's own yes for that document; a colleague's request is not
 that yes. The yes is given in chat, for that document, after the clean PDF
@@ -833,8 +839,11 @@ document before it signs, and that showing is never skipped; where the tool has
 Casa's approval tap, that tap is asked as well.
 
 What is signed is the copy for signing as the user saw it, and no other file.
-The user's yes places the user's own signature, in the user's own block; the
-other signers sign themselves, and until they do the paper is partly signed.
+Name each person who signs by name. Do not take the user for one of them
+unless the user or the archive says so.
+Where the user is a signer, the user's yes places the user's own signature, in
+the user's own block; the other signers sign themselves, and until they do the
+paper is partly signed.
 After the request and before any signing act, in this order:
 
 - check that the working draft still reads as the copy does; a difference stops
