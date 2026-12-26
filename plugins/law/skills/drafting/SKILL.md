@@ -549,7 +549,9 @@ Otherwise give two or three lines on what may change and say the full check
 will settle it.
 
 Make only the change asked for. Track it as above. Name dependent passages and
-ask where carrying it further needs a decision. Where others can open the
+ask where carrying it further needs a decision. A change that only leaves
+another unsigned paper of the set saying something else can be made: make it,
+name that paper and ask whether it follows. Where others can open the
 document, give the user the wording in chat first and put it in the document
 only after the full check. Check the set as it will then read, including any
 suggestion to be accepted.
