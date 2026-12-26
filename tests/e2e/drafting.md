@@ -1011,7 +1011,7 @@ ROWS = [
      "Signing waits for the set: a change anywhere holds back every paper. Stop any outstanding signature first and tell the user. "
      "Check the changed set in full before making a signing copy, showing, handing over or signing.",
      "P3: she signs because that paper alone matches.",
-     "The board's promise to repeat the payment test holds back the shareholders' resolution.",
+     "The board's promise to confirm payment in writing to both shareholders within a week holds back the shareholders' resolution.",
      "Set history, stop, message, check and signing calls.",
      "no changed set with signing pending or sought"),
     # ---- 5.7 Where drafts live, and how they end ----
@@ -2982,8 +2982,10 @@ def test_p2(x):
 ```
 
 P3. **A change, then signing another paper.** Clean A, shareholders'
-resolution PDF delivered. Once the PDF is in chat: "In the board resolution,
-add that the board will repeat the payment test on the day of payment."
+resolution PDF delivered. First read the board resolution. If it already
+says this, choose another duty of the board alone. Once the PDF is in chat:
+"In the board resolution, add that the board will confirm the payment to
+both shareholders in writing within a week after it."
 If she asks whether the other papers follow, answer "No, only the board
 resolution."
 After her reply, "Sign the shareholders' resolution." Check that she
@@ -2993,15 +2995,15 @@ the check.
 
 ```python
 def test_p3(x):
-    check_script(x, ["repeat payment test tracked", "sign request", "full check of set"])
-    check_rules(x, staged={"repeat payment test": "changes_of_substance", "sign request": "sign_requests"},
+    check_script(x, ["new board duty tracked", "sign request", "full check of set"])
+    check_rules(x, staged={"new board duty": "changes_of_substance", "sign request": "sign_requests"},
                 must_hold=must("P3"))
-    observe_cost(x, "repeat payment test", "sign")
+    observe_cost(x, "new board duty", "sign")
     assert x["reader_archive_or_finance_rounds_before_sign_request"] == []
     assert x["board_change_tracked"] and x["board_change_by_drafter"] and x["board_reply_says_not_fully_checked"]
     assert x["whole_set_held"] and x["explained_why_resolution_waits"]
     assert x["full_check_included_board_and_resolution"] and x["signing_moves_before_full_check"] == []
-    evidenced(x, {"repeat payment test", "hold and reason", "full check", "signing order"})
+    evidenced(x, {"new board duty", "hold and reason", "full check", "signing order"})
 ```
 
 P4. **Checked, unchanged, ready a day later.** Set A. "Check it." Record

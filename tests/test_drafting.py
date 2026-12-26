@@ -115,7 +115,6 @@ DRAFTING_ONLY = (
     "At a quick look there is no second reader, no archive search and no round with finance.",
     "Make only the change asked for.",
     "A change that only leaves another unsigned paper of the set saying something else can be made: make it, name that paper and ask whether it follows.",
-    "Only what a record, the articles or the law forbids cannot be made as asked.",
     "Each reply to a change says the set is “not fully checked”.",
     "Leave earlier open points out.",
     "Make the full check whenever the user asks.",
@@ -260,6 +259,11 @@ def test_shared_sections_are_the_same_text(heading):
 @pytest.mark.parametrize("rule", BOTH + DRAFTING_ONLY)
 def test_drafting_rules(rule):
     assert rule in flat(load("drafting")[1])
+
+
+def test_unsigned_paper_rule_does_not_narrow_the_stopping_rules():
+    body = flat(load("drafting")[1])
+    assert not re.search(r"ask whether it follows\. [^.]*cannot be made as asked\.", body)
 
 
 @pytest.mark.parametrize("rule", BOTH + ANSWERING_ONLY)
