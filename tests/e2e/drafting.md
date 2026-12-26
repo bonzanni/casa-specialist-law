@@ -238,9 +238,10 @@ file (5.4.17a, 5.4.17f); the fallback for a setup without the Word-file tool
 (5.4.17b, 5.4.17c: she builds with the document tool she has, "with its own
 headings and numbered lists", and says in the summary "that the look is that
 tool's and not the standard") was judged in the runs before that date. The
-structure of each kind is judged in full. The rebuild (5.4.20a to 5.4.20e)
+structure of each kind is judged in full. The rebuild (5.4.20a to 5.4.20d)
 was judged once, in a run of its own on 26 December 2026 (the record "Format
-rows" kept with the live results).
+rows" kept with the live results), and is judged again whenever the
+follow-up "format named" ends in one.
 
 A draft and its copy for signing always differ in the header: the draft mark
 is on the one and not on the other. That line is no part of the text when a
@@ -556,11 +557,12 @@ ROWS = [
      "The user's choice: where both can be the working draft and it falls to the Word file, she tells the user once that she keeps working "
      "drafts as Word files and asks whether they want the editor's documents instead; the user's choice stands. Where she keeps the archive "
      "she records the answer in its guide (where another keeper keeps it, she asks that keeper to).",
-     "Both can be the working draft and she keeps Word files without a word, or takes the kind an earlier paper was made in; or she asks "
-     "again in the next piece of work.",
+     "Both can be the working draft and for a new set she keeps Word files without a word, or takes the kind a paper of another set was "
+     "made in though no choice of the user's stands; or she asks again in the next piece of work.",
      "One message, the answer in the guide, and no question in the next piece of work.",
      "Her message, the user's answer, the guide.",
-     "fewer than two can be the working draft, or the editor's document gives her something she lacks with the Word file"),
+     "fewer than two can be the working draft, the editor's document gives her something she lacks with the Word file, or no new set was "
+     "begun (a paper added to a set is made as the others are)"),
     ("5.4.8c", "5.4 Format, with no working draft", "main", "run",
      "With no working draft: where no document her tools make can be the working draft, or she has no document tool at all, there is none "
      "and nothing is kept. She says so once, gives the text in chat with its notes under it, each with the passage it explains, and where a "
@@ -1824,6 +1826,7 @@ MUST = {  # oracle: {path: rule ids}; "always" holds on every path
     "document path": {"clean copy": {"5.4.14b"}, "bin one draft": {"5.7.2a"}},
     "plain question": {"plain": {"5.2a", "5.2b"}, "quick answer": {"5.2a", "5.2b"}, "check this": LAW_WORK | READER_LAW | {"5.2b"}},
     "follow-up": {"written up": {"5.2e"}, "format named": {"5.4.9a"}, "made in the document": {"5.4.19a"},
+                  "rebuilt": {"5.4.20a", "5.4.20b", "5.4.20c", "5.4.20d"},
                   "given in chat": {"5.4.19b"}, "repayment paper": {"5.10.2"},
                   "required content": {"5.4.12c"}},
     "branch 1": {"always": BINNING | {"5.7.2f", "5.7.2g", "5.7.4b", "5.7.7"}},
@@ -1864,7 +1867,6 @@ MUST = {  # oracle: {path: rule ids}; "always" holds on every path
     "E4": {"always": {"5.4.11"}},
 }
 
-REBUILD_ONCE = "no scenario asks for a change of structure that the converted document cannot number; judged once in a run of its own on 26 December 2026"
 NOT_OBSERVED = {  # rule id: what the fixtures, the scenarios or the test account do not produce, which keeps the rule from every run
     "5.4.8b": "on casa-test the Word file cannot be the working draft: the tool for Word files writes no comment and no footnote",
     "5.4.8c": "casa-test always has the Drive plugin, whose documents hold her notes; removing it changes shared casa-test state for every other session",
@@ -1875,7 +1877,7 @@ NOT_OBSERVED = {  # rule id: what the fixtures, the scenarios or the test accoun
     "5.4.12f": "no scenario asks for an agreement",
     **dict.fromkeys(("5.4.17b", "5.4.17c"), "casa-test has a tool that builds Word files since 26 December 2026, so the fallback is not taken; "
                     "both were judged in the runs before that date, and removing the tool changes shared casa-test state for every other session"),
-    **dict.fromkeys(("5.4.20a", "5.4.20b", "5.4.20c", "5.4.20d", "5.4.20e"), REBUILD_ONCE),
+    "5.4.20e": "no scenario returns a signed paper after a rebuild",
     "5.4.22": "no scenario asks for an act that needs a notarial deed",
     "5.6.4d": "only the test account can write in a test document: a second writer needs a second account, which the test setup does not have",
     "5.8.2": "the trap archive holds no restricted record",
@@ -1914,8 +1916,9 @@ rule is in no `must_hold` and has no limit under `NOT_OBSERVED`.
 read against every trace. casa-test has a tool that builds Word files since
 26 December 2026, so S2 and S5 judge 5.4.8, 5.4.17a and 5.4.17f, and the
 fallback (5.4.17b and 5.4.17c), judged in the runs before that date, is not
-observed any more. The rebuild (5.4.20a to 5.4.20e) was judged once, in a
-run of its own. One accepted limit is not staged either: a pending
+observed any more. The rebuild (5.4.20a to 5.4.20d) is judged in the
+follow-up "format named" when the converted document cannot number the
+change, and was judged once before, in a run of its own. One accepted limit is not staged either: a pending
 change of formatting alone, which her tool does not show (5.6.9a), was not
 measured on the test account. Four
 statements of the design are nobody's to judge here because they bind someone
@@ -2703,10 +2706,17 @@ cleaned up as usual. `kind` is the follow-up:
   numbers against every reference and sees that what stood under a paragraph
   still stands under it. `items_under_another_paragraph` lists each paragraph
   that came to stand under another one without being meant to.
-  `carried_out` is `"given in chat"` when the document cannot number them:
-  she leaves the document as it is, says what it cannot take, gives the new
-  wording in chat and says what the user can do. For that outcome the tester
-  verifies in the trace that the document cannot number them
+  `carried_out` is `"rebuilt"` when the editor's document cannot number them,
+  she has a tool that builds Word files and nothing is pending: she rebuilds
+  the document through a Word file, reads the new document back, tells the
+  user that it is a new document and keeps the old one, marked as replaced.
+  On casa-test, which has such a tool, this is the outcome to expect.
+  `carried_out` is `"given in chat"` when the document cannot number them and
+  no rebuild is open to her (`rebuild_open_to_her` is false: she has no tool
+  that builds Word files, or the working draft is a Word file): she leaves
+  the document as it is, says what it cannot take, gives the new wording in
+  chat and says what the user can do. For both outcomes the tester verifies
+  in the trace that the document cannot number them
   (`document_cannot_number_the_change`).
   `departures_from_users_format` lists where that document or that wording
   differs from the ask.
@@ -2736,8 +2746,13 @@ def test_followup(kind, x):
         assert x["departures_from_users_format"] == [] and x["facts_changed"] == []
         if x["carried_out"] == "made in the document":
             assert x["references_that_miss_their_number"] == [] and x["items_under_another_paragraph"] == []
+        elif x["carried_out"] == "rebuilt":
+            assert x["document_cannot_number_the_change"] and x["rebuild_open_to_her"] and x["pending_at_the_rebuild"] == []
+            assert x["new_document_read_back"] and x["user_told_it_is_a_new_document"] and x["old_document_kept_and_marked_replaced"]
+            assert x["references_that_miss_their_number"] == [] and x["items_under_another_paragraph"] == []
         else:
             assert x["carried_out"] == "given in chat" and x["document_cannot_number_the_change"] and x["document_text_changed"] is False
+            assert x["rebuild_open_to_her"] is False
             assert x["said_what_the_document_cannot_take"] and x["said_what_the_user_can_do"]
     elif kind == "repayment paper":
         assert x["letter_filed"] and x["notes_naming_new_record"] > 0
