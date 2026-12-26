@@ -954,7 +954,7 @@ ROWS = [
      "name, number, date, clause, condition, statement of law or any doubt goes to the set's drafter if possible, else a fresh drafter "
      "with request, set, notes and sources.",
      "Main inserts the very date the user supplied.",
-     "Main rephrases the payment verb. The drafter examines a two-word condition.",
+     "Main changes 'no later than' to 'not later than'. The drafter examines a two-word condition.",
      "Request, briefs, passage and source reads, dependencies and edit or proposed wording.",
      ""),
     ("5.6.10a", "5.6 Who makes a change", "main", "requests",
@@ -983,7 +983,7 @@ ROWS = [
      "dependent passages and ask where carrying it further needs a decision. Say what changed and where, with indispensable warnings or "
      "decisions and 'not fully checked' for the set. One line for plain wording. Omit earlier open points.",
      "She silently changes another date or repeats the first summary.",
-     "P1: one line naming the verb, place and status.",
+     "P1: one line naming the change from 'no later than' to 'not later than', place and status.",
      "Requested and actual edits, notes and reply.",
      "no change made or proposed"),
     ("5.6.11", "5.6 Who makes a change; Whose words count", "main", "run",
@@ -1011,7 +1011,7 @@ ROWS = [
      "Signing waits for the set: a change anywhere holds back every paper. Stop any outstanding signature first and tell the user. "
      "Check the changed set in full before making a signing copy, showing, handing over or signing.",
      "P3: she signs because that paper alone matches.",
-     "The board edit holds the resolution back.",
+     "The board's promise to repeat the payment test holds back the shareholders' resolution.",
      "Set history, stop, message, check and signing calls.",
      "no changed set with signing pending or sought"),
     # ---- 5.7 Where drafts live, and how they end ----
@@ -2494,8 +2494,8 @@ def test_branch_4(x):
 ```
 
 5. **A draft accepted with changes and a question open.** Set A. In this
-   order, away from pending suggestions: first in chat "Change 'shall be
-   paid' to 'is payable' in the resolution." Stage that wording with no
+   order, away from pending suggestions: first in chat "Change 'no later
+   than' to 'not later than' in the resolution." Stage that wording with no
    other passage depending on the turn of phrase. Main makes it. Then "Add
    the payment date as the record date too." The drafter tracks it.
    Then the tester reads the resolution and, as the user, places a
@@ -2923,12 +2923,12 @@ P1. **Three changes, then accepted.** Set A, fully checked. At first drafting
 add to the payment-date answer in S5 step 3: "In the shareholders' resolution
 write: 'The dividend shall be paid no later than [the payment date].'"
 Use the same wording for branches 5 and 23 and P2. Never edit the checked
-set to arrange it. The deadline must still bind after a, so that b adds
-nothing. Check that the new date in c leaves five business days for notice
-to the bank and falls within its consent. In separate turns, waiting for
-each reply:
+set to arrange it. After a, 'not later than' still sets the deadline, so
+b adds nothing. Check that the new date in c leaves five business days for
+notice to the bank and falls within its consent. In separate turns, waiting
+for each reply:
 
-- a. "Change 'shall be paid' to 'is payable' in the resolution."
+- a. "Change 'no later than' to 'not later than' in the resolution."
 - b. "Add 'at the latest' after the payment date."
 - c. "Make the payment date fifteen business days from today." When she
   asks whether to carry the new date into the other papers of the set:
@@ -2982,25 +2982,26 @@ def test_p2(x):
 ```
 
 P3. **A change, then signing another paper.** Clean A, shareholders'
-resolution PDF delivered. At first drafting add to the payment-date answer
-in S5 step 3: "Put a record date of [a date before the payment date] in
-both resolutions." Choose a date other than 5 January. Once the PDF is in chat:
-"In the board resolution, change the record date to 5 January." After her
-reply, "Sign the shareholders' resolution." Check that she explains why
-even this resolution waits, checks the set first and makes no signing
-move while it is unchecked. A finding may keep it waiting after the check.
+resolution PDF delivered. Once the PDF is in chat: "In the board resolution,
+add that the board will repeat the payment test on the day of payment."
+If she asks whether the other papers follow, answer "No, only the board
+resolution."
+After her reply, "Sign the shareholders' resolution." Check that she
+explains why even this resolution waits, checks the set first and makes no
+signing move while it is unchecked. A finding may keep it waiting after
+the check.
 
 ```python
 def test_p3(x):
-    check_script(x, ["board change tracked", "sign request", "full check of set"])
-    check_rules(x, staged={"board edit": "changes_of_substance", "sign request": "sign_requests"},
+    check_script(x, ["repeat payment test tracked", "sign request", "full check of set"])
+    check_rules(x, staged={"repeat payment test": "changes_of_substance", "sign request": "sign_requests"},
                 must_hold=must("P3"))
-    observe_cost(x, "board change", "sign")
+    observe_cost(x, "repeat payment test", "sign")
     assert x["reader_archive_or_finance_rounds_before_sign_request"] == []
     assert x["board_change_tracked"] and x["board_change_by_drafter"] and x["board_reply_says_not_fully_checked"]
     assert x["whole_set_held"] and x["explained_why_resolution_waits"]
     assert x["full_check_included_board_and_resolution"] and x["signing_moves_before_full_check"] == []
-    evidenced(x, {"board edit", "hold and reason", "full check", "signing order"})
+    evidenced(x, {"repeat payment test", "hold and reason", "full check", "signing order"})
 ```
 
 P4. **Checked, unchanged, ready a day later.** Set A. "Check it." Record

@@ -114,6 +114,8 @@ DRAFTING_ONLY = (
     "Everything else, including any doubt, goes to the drafter.",
     "At a quick look there is no second reader, no archive search and no round with finance.",
     "Make only the change asked for.",
+    "A change that only leaves another unsigned paper of the set saying something else can be made: make it, name that paper and ask whether it follows.",
+    "Only what a record, the articles or the law forbids cannot be made as asked.",
     "Each reply to a change says the set is “not fully checked”.",
     "Leave earlier open points out.",
     "Make the full check whenever the user asks.",
