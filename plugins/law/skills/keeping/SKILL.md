@@ -119,7 +119,8 @@ keep evidence need not prescribe its form and establishes no archive gap.
 For an owner with legal record duties, the legal check below is part of every
 gap answer, not an extra to offer. A held paper showing a company and its year
 is grounds enough. Tell the helper to do it. Say a paper absent here may be
-held elsewhere, and name any legal deadline still running.
+held elsewhere, and name any legal deadline still running and, before it,
+any already past that nothing on file shows met.
 
 Check snapshot age with `law_info`. Find candidates locally with
 `search_law(query=...)` using general Dutch legal terms. For each material

@@ -46,6 +46,10 @@ OPERATOR_DECISIONS = (
     # Live miss, 2026-12-21: a gap answer skipped the law although a held paper showed a BV's closed year.
     ("plugins/law/skills/keeping/SKILL.md", "the legal check below is part of every gap answer, not an extra to offer"),
     ("plugins/law/skills/keeping/SKILL.md", "A held paper showing a company and its year is grounds enough"),
+    ("plugins/law/skills/keeping/SKILL.md",
+     "Say a paper absent here may be held elsewhere, and name any legal "
+     "deadline still running and, before it, any already past that nothing "
+     "on file shows met."),
     ("plugins/law/skills/drafting/SKILL.md", "Check the archive first: never invent a fact and never overlook a record that bears on the matter"),
     ("plugins/law/skills/drafting/SKILL.md", "Inside a draft you made you ask for nothing"),
     ("plugins/law/skills/drafting/SKILL.md", "Chat for iterating and for anything that needs the user's action or decision"),
