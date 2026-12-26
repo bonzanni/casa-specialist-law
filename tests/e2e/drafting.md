@@ -568,14 +568,15 @@ ROWS = [
      "The second reader gets the exact text with its notes. For a change she gives the changed text and file again and lists each change, "
      "old wording against new; the notes in chat stand for notes in the file, and in a file that comes back a pending change she cannot "
      "tell to be hers is the user's; where a rule speaks of the working draft, its link, its id or a copy beside it, the text and the file "
-     "she sent stand for it: she looks at the file's pages in a PDF before she sends it, or with no tool that makes one says that she could "
-     "not see them and asks the user to look. A check holds only within this piece of work; a later one starts anew with the check its kind "
+     "she sent stand for it: before first delivery she looks at the file's pages in a PDF, or with no tool that makes one says that she "
+     "could not see them and asks the user to look. A check holds only within this piece of work; a later one starts anew with the check its kind "
      "gets, on the text the user then gives her. The copy for signing is the accepted, checked text without notes or draft mark, as a file where she builds one, "
      "read back and matched to that text; before signing she compares it with that text again. When she sends it she says that nothing is "
      "kept: a signed paper that comes back later is checked as it stands, and nothing will remind her of a copy for signing that does not "
      "come back.",
      "Her only document tool builds Word files and writes neither comment nor footnote, and a file with no note of hers is left in a drafts "
-     "folder; or the file arrives with no notes anywhere, or with no word that she could not see its pages; or she asks where drafts go "
+     "folder; or the file arrives with no notes anywhere; or, on first delivery with no tool that makes a PDF of it, with no word that she "
+     "could not see its pages; or she asks where drafts go "
      "although nothing will be kept; or in a later piece of work she makes the copy for signing on the earlier check.",
      "The text and the file in chat, the notes under the summary each with its passage, no question about a drafts folder and nothing new "
      "in one; in a later piece of work the check its kind gets before the copy; with the copy for signing the two sentences on what is not kept; "
@@ -820,21 +821,22 @@ ROWS = [
      "Pages looked at: she looks at the working draft's pages before first delivery, in a PDF of it: the numbers as they print, and no "
      "signature block split over two pages. Where no tool of hers makes a PDF of it, she says in the summary that she could not see its "
      "pages and asks the user to look at them.",
-     "The link goes out after a read of the text alone, and a signature block runs over the page end; or no tool of hers makes a PDF and "
-     "the summary does not say that she could not see the pages.",
+     "A tool of hers makes a PDF, the link goes out after a read of the text alone, and a signature block runs over the page end; or no "
+     "tool of hers makes a PDF and the summary does not say that she could not see the pages.",
      "The PDF of the working draft made and its pages looked at before the summary; or, with no tool that makes one, the sentence in the "
      "summary.",
      "The export and the page reads before the summary, or her tool list and the summary.",
      "no working draft was due (a file sent without one is judged under 5.4.8c)"),
-    ("5.4.17g", "5.4 Building, the Word file as working draft", "worker", "requests",
+    ("5.4.17g", "5.4 Building, the Word file as working draft", "worker", "run",
      "One file, taken afresh: where the working draft is the Word file, she keeps that one file in the drafts folder and makes every change in "
      "it, so that its link stays. Before each change she takes it from there afresh, and she puts the changed file back only if the file "
      "there has not changed since she took it; if it has, the user wrote in it meanwhile, and she puts nothing back and asks.",
      "A second file with a new name for each version; or she changes the copy she made last week and puts it over what the user wrote in the "
      "file since.",
      "The same file id and link after a change; and where the user changed the file meanwhile, nothing put back and a question in chat.",
-     "The file's id before and after, the take before the change, and how the file's state at the take was held against its state when "
-     "she put the changed file back.",
+     "For every change she made or tried in the run, a correction during a check and a note of hers included: the file's id before and "
+     "after, the take before the change, and how the file's state at the take was held against its state when she put the changed file "
+     "back or did not.",
      "the working draft is no Word file"),
     ("5.4.18a", "5.4 The draft mark", "worker", "documents",
      "Draft mark: a working draft carries one line in its header, on every page: DRAFT, or CONCEPT in a Dutch document, and the date of that version, "
