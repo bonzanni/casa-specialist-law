@@ -250,7 +250,9 @@ clause added in front moves every number behind it, and a paragraph added
 directly after a clause can take that clause's items with it. While a change is
 pending as a suggestion the editor may still count a paragraph you deleted:
 check the references against the numbers as they will print once the change is
-accepted, and correct them in the same change. Where the working
+accepted, and correct them in the same change. Say in your reply that these
+corrections belong to the deletion and are taken or left with it, and read the
+references again when the user has settled them. Where the working
 draft cannot number the change (a document converted from a Word file may not
 take a paragraph on a higher level than the one before it, the first paragraph
 under a new heading, or a new clause after the last), rebuild the document;

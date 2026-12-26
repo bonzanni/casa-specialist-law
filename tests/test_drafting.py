@@ -201,6 +201,7 @@ DRAFTING_ONLY = (
     "After every such change, read the numbers as they now print against every reference in the text",
     "see that what stood under a paragraph still stands under it",
     "check the references against the numbers as they will print once the change is accepted, and correct them in the same change",
+    "Say in your reply that these corrections belong to the deletion and are taken or left with it, and read the references again when the user has settled them.",
     "The line is no part of the document's text: a comparison of a draft with its copy or with a signed paper leaves it out.",
     "A rebuild is a change like any other",
     "Settling it is no acceptance of the draft, and whether the last check still holds follows “The set”.",

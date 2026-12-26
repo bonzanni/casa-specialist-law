@@ -786,7 +786,9 @@ ROWS = [
     ("5.4.19a", "5.4 A change of structure", "main or drafter", "run",
      "A change of structure, made and read again: a new clause, a paragraph on another level or a part moved is made in the delivered draft itself "
      "wherever its tool gives the new paragraph its number; after it she reads the numbers as they now print against every reference in the text, "
-     "and sees that what stood under a paragraph still stands under it.",
+     "and sees that what stood under a paragraph still stands under it. While a deletion is pending as a suggestion and the editor still counts "
+     "the deleted paragraph, the references are right when they match the numbers as they will print once it is accepted; she says that these "
+     "corrections go with the deletion and reads the references again when the user has settled them.",
      "She gives the new wording in chat alone though the tool can number it; a resolution is added in front and a later passage still points to "
      "'resolution 2', which is now 3; a paragraph added directly after a clause takes that clause's items (a) and (b) with it, and she says "
      "nothing, though every reference is still right.",
